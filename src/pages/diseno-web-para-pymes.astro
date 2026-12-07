@@ -4,7 +4,6 @@ import { buildAlternates } from '../lib/i18n';
 import { localAgencySchema } from '../lib/schema';
 import LogoMarquee from '../components/sections/LogoMarquee.astro';
 import FaqHome from '../components/sections/FaqHome.astro';
-import CityPills from '../components/global/CityPills.astro';
 import MoreCases from '../components/casos/MoreCases.astro';
 import PageBlocks from '../components/blocks/PageBlocks.astro';
 import PSection from '../components/pillar/PSection.astro';
@@ -311,7 +310,7 @@ const pageSchema = localAgencySchema({
       cols={2}
       variant="check"
       items={[
-        { title: 'Estructura de páginas según las búsquedas del cliente', html: 'Antes de cerrar el mapa web estudiamos cómo busca tu cliente. Si busca cada servicio por separado, o con el nombre de su ciudad, cada búsqueda tendrá su propia página. Nosotros lo aplicamos con páginas propias de <a href="/diseno-web-para-pymes/barcelona/">diseño web en Barcelona</a>, <a href="/diseno-web-para-pymes/sabadell/">webs para pymes de Sabadell</a>, <a href="/diseno-web-para-pymes/sant-cugat/">diseño web en Sant Cugat</a> y <a href="/diseno-web-para-pymes/terrassa/">páginas web en Terrassa</a>, en lugar de una sola página genérica.' },
+        { title: 'Estructura de páginas según las búsquedas del cliente', html: 'Antes de cerrar el mapa web estudiamos cómo busca tu cliente. Si busca cada servicio por separado, o con el nombre de su ciudad, cada búsqueda tendrá su propia página. Así cada página responde a una búsqueda concreta, en lugar de una sola página genérica que intenta abarcarlo todo.' },
         { title: 'Encabezados, metadatos y enlaces internos', html: 'Un único H1 por página, encabezados que resumen cada sección, títulos y descripciones pensados para el resultado de Google y enlaces entre páginas relacionadas. Añadimos datos estructurados de empresa, servicios, productos o preguntas frecuentes, siempre fieles a lo que se ve en la página. Todo queda revisado en el entorno de pruebas antes de publicar.' },
         { title: 'Control de rastreo e indexación', html: 'Sitemap, robots.txt, etiquetas canónicas y noindex donde corresponde, para que Google dedique su tiempo a las páginas que importan. Comprobamos que ninguna página de pruebas, filtro o duplicado acabe en el índice. Al publicar damos de alta tu web en Search Console y enviamos el sitemap.' },
         { title: 'Redirecciones cuando sustituimos una web existente', html: 'Preparamos un mapa de redirecciones URL a URL antes de publicar, lo probamos en el entorno de pruebas y lo revisamos el día del lanzamiento. Es justo lo que falló antes de que <a href="/casos-exito/clustag/">recuperáramos el tráfico de Clustag</a>, que perdió su visibilidad por un cambio de dominio mal redirigido. Después seguimos tus páginas clave en Search Console.' },
@@ -513,10 +512,6 @@ const pageSchema = localAgencySchema({
       ]}
     />
     <MoreCases locale="es" categories={['diseno-web']} embed />
-    <div class="mt-12 text-center reveal">
-      <p class="text-xs font-black uppercase tracking-[0.25em] text-zinc-400 mb-4">Diseño web en tu zona</p>
-      <CityPills base="/diseno-web-para-pymes/" lang="es" itemPrefix="Diseño web en" homeLabel="Toda España" />
-    </div>
   </PSection>
 
   <!-- ═══ FAQS ═══════════════════════════════════════════════════════════ -->

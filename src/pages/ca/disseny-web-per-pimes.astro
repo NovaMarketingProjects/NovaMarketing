@@ -4,7 +4,6 @@ import { buildAlternates } from '../../lib/i18n';
 import { localAgencySchema } from '../../lib/schema';
 import LogoMarquee from '../../components/sections/LogoMarquee.astro';
 import FaqHome from '../../components/sections/FaqHome.astro';
-import CityPills from '../../components/global/CityPills.astro';
 import MoreCases from '../../components/casos/MoreCases.astro';
 import PageBlocks from '../../components/blocks/PageBlocks.astro';
 import PSection from '../../components/pillar/PSection.astro';
@@ -312,7 +311,7 @@ const pageSchema = localAgencySchema({
       cols={2}
       variant="check"
       items={[
-        { title: 'Estructura de pàgines segons les cerques del client', html: 'Abans de tancar el mapa web estudiem com busca el teu client. Si busca cada servei per separat, o amb el nom de la seva ciutat, cada cerca tindrà la seva pròpia pàgina. Nosaltres ho apliquem amb pàgines pròpies de <a href="/ca/disseny-web-per-pimes/barcelona/">disseny web a Barcelona</a>, <a href="/ca/disseny-web-per-pimes/sabadell/">webs per a pimes de Sabadell</a>, <a href="/ca/disseny-web-per-pimes/sant-cugat/">disseny web a Sant Cugat</a> i <a href="/ca/disseny-web-per-pimes/terrassa/">pàgines web a Terrassa</a>, en lloc d\'una sola pàgina genèrica.' },
+        { title: 'Estructura de pàgines segons les cerques del client', html: 'Abans de tancar el mapa web estudiem com busca el teu client. Si busca cada servei per separat, o amb el nom de la seva ciutat, cada cerca tindrà la seva pròpia pàgina. Així cada pàgina respon a una cerca concreta, en lloc d\'una sola pàgina genèrica que intenta abastar-ho tot.' },
         { title: 'Encapçalaments, metadades i enllaços interns', html: 'Un únic H1 per pàgina, encapçalaments que resumeixen cada secció, títols i descripcions pensats per al resultat de Google i enllaços entre pàgines relacionades. Afegim dades estructurades d\'empresa, serveis, productes o preguntes freqüents, sempre fidels al que es veu a la pàgina. Tot queda revisat a l\'entorn de proves abans de publicar.' },
         { title: 'Control del rastreig i la indexació', html: 'Sitemap, robots.txt, etiquetes canòniques i noindex on correspon, perquè Google dediqui el seu temps a les pàgines que importen. Comprovem que cap pàgina de proves, filtre o duplicat no acabi a l\'índex. En publicar donem d\'alta la teva web a Search Console i enviem el sitemap.' },
         { title: 'Redireccions quan substituïm una web existent', html: 'Preparem un mapa de redireccions URL a URL abans de publicar, el provem a l\'entorn de proves i el revisem el dia del llançament. És just el que va fallar abans que <a href="/ca/casos-exit/clustag/">recuperéssim el trànsit de Clustag</a>, que va perdre la visibilitat per un canvi de domini mal redirigit. Després seguim les teves pàgines clau a Search Console.' },
@@ -515,10 +514,6 @@ const pageSchema = localAgencySchema({
       ]}
     />
     <MoreCases locale="ca" categories={['diseno-web']} embed />
-    <div class="mt-12 text-center reveal">
-      <p class="text-xs font-black uppercase tracking-[0.25em] text-zinc-400 mb-4">Disseny web a la teva zona</p>
-      <CityPills base="/ca/disseny-web-per-pimes/" lang="ca" itemPrefix="Disseny web a" homeLabel="Tot Espanya" />
-    </div>
   </PSection>
 
   <!-- ═══ FAQS ═══════════════════════════════════════════════════════════ -->
