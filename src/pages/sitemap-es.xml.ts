@@ -22,6 +22,7 @@ const STATIC_PAGES: { path: string; lastmod: string }[] = [
   { path: '/casos-exito/caso-de-exito-superwagen/', lastmod: '2026-10-22' },
   { path: '/casos-exito/restaurante-loremar/', lastmod: '2026-10-22' },
   { path: '/blog/', lastmod: '2026-07-20' },
+  { path: '/sobre-mi/', lastmod: '2026-12-07' },
   { path: '/agencia-de-marketing-digital-en-barcelona/', lastmod: '2026-07-23' },
   { path: '/agencia-de-marketing-digital-en-sabadell/', lastmod: '2026-07-20' },
   { path: '/agencia-de-marketing-digital-en-sant-cugat/', lastmod: '2026-07-20' },

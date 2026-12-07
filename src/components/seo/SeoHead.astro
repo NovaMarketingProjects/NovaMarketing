@@ -78,6 +78,10 @@ const ogImageFull = ogImage.startsWith('http') ? ogImage : `${cleanSiteUrl}${ogI
 {alternates.map(({ lang, url }) => (
   <link rel="alternate" hreflang={lang} href={url} />
 ))}
+<!-- Página sin versión en el otro idioma: declara al menos la suya propia -->
+{alternates.length === 0 && (
+  <link rel="alternate" hreflang={locale === 'ca' ? 'ca-ES' : 'es-ES'} href={canonicalUrl} />
+)}
 <!-- x-default siempre apunta a la versión española -->
 {!alternates.find(a => a.lang === 'x-default') && (
   <link rel="alternate" hreflang="x-default" href={canonicalUrl} />

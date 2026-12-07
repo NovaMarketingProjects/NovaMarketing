@@ -22,6 +22,8 @@
 import StrapiBlocks from './StrapiBlocks.astro';
 import { safeHref } from '../../lib/url';
 import { faqSchema } from '../../lib/schema';
+import sharp from 'sharp';
+import nodePath from 'node:path';
 
 interface Props {
   blocks: any[];
@@ -66,8 +68,24 @@ const renderBlocks = (blocks ?? []).flatMap((block: any) => {
   return out;
 });
 const faqLd = faqItems.length ? JSON.stringify(faqSchema(faqItems)).replace(/</g, '\\u003c') : '';
+const imgSizes = new Map<any, { w?: number; h?: number }>();
+for (const b of renderBlocks) if (b?.image) imgSizes.set(b, await imgSize(b.image));
 
 const STRAPI_URL = import.meta.env.STRAPI_URL || 'http://localhost:1337';
+
+// Ancho y alto reales de una imagen, para reservar su hueco y evitar saltos de maquetación.
+async function imgSize(img: any): Promise<{ w?: number; h?: number }> {
+  const w = img?.width ?? img?.data?.attributes?.width;
+  const h = img?.height ?? img?.data?.attributes?.height;
+  if (w && h) return { w, h };
+  if (img?.local && typeof img.url === 'string') {
+    try {
+      const m = await sharp(nodePath.join(process.cwd(), 'public', img.url)).metadata();
+      return { w: m.width, h: m.height };
+    } catch {}
+  }
+  return {};
+}
 
 function imgUrl(img: any): string {
   if (!img) return '';
@@ -134,7 +152,7 @@ function embedUrl(url: string): string {
     {/* ── Image ── */}
     {block.__component === 'blocks.image' && block.image && (
       <figure class={`pb-image pb-image--${block.size ?? 'normal'}`}>
-        <img src={imgUrl(block.image)} alt={block.image.alternativeText ?? ''} title={block.image.alternativeText ?? ''} loading="lazy" class="pb-img" />
+        <img src={imgUrl(block.image)} alt={block.image.alternativeText ?? ''} title={block.image.alternativeText ?? ''} width={imgSizes.get(block)?.w} height={imgSizes.get(block)?.h} loading="lazy" decoding="async" class="pb-img" />
         {block.caption && <figcaption class="pb-figcaption">{block.caption}</figcaption>}
       </figure>
     )}
@@ -220,7 +238,7 @@ function embedUrl(url: string): string {
     {block.__component === 'blocks.image-text' && block.image && (
       <div class={`pb-imgtext pb-imgtext--${block.image_side ?? 'right'}`}>
         <figure class="pb-imgtext__figure">
-          <img src={imgUrl(block.image)} alt={block.image.alternativeText ?? ''} title={block.image.alternativeText ?? ''} loading="lazy" class="pb-img" />
+          <img src={imgUrl(block.image)} alt={block.image.alternativeText ?? ''} title={block.image.alternativeText ?? ''} width={imgSizes.get(block)?.w} height={imgSizes.get(block)?.h} loading="lazy" decoding="async" class="pb-img" />
         </figure>
         <div class="pb-imgtext__body sb-content">
           {block.title && <h3 class="pb-imgtext__title">{block.title}</h3>}
@@ -734,6 +752,7 @@ function embedUrl(url: string): string {
 
 .pb-img {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 1rem;
   box-shadow: 0 30px 80px -15px rgba(0,0,0,0.15);

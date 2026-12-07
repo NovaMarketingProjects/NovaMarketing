@@ -1,0 +1,267 @@
+---
+/**
+ * AboutPage.astro — Página «Sobre mí» de Sergio Galo (Sergio García López), en ES y CA.
+ * Une en una sola entidad el nombre comercial (Sergio Galo / Sergio Galo's) y el nombre
+ * completo del schema, con ProfilePage + Person + BreadcrumbList.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildAlternates } from '../../lib/i18n';
+
+interface Props { locale: 'es' | 'ca' }
+const { locale } = Astro.props;
+const ca = locale === 'ca';
+const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://novamarketing.es';
+const alternates = buildAlternates('/sobre-mi/', '/sobre-mi/', SITE_URL);
+const pageUrl = `${SITE_URL}${ca ? '/ca' : ''}/sobre-mi/`;
+const p = ca ? '/ca' : '';
+const caseBase = ca ? '/ca/casos-exit' : '/casos-exito';
+
+const T = ca ? {
+  title: 'Sergio Galo, consultor de màrqueting | Nova Marketing',
+  description: "Sergio Galo (Sergio García López), fundador de Nova Marketing: com treballo, resultats amb clients reals i on em trobaràs, a Sabadell i Barcelona.",
+  kicker: 'Sobre mi',
+  lead: "Consultor de màrqueting digital i fundador de Nova Marketing. Porto personalment cada compte, des de l'auditoria fins a la reunió de cada mes.",
+  cta: "Explica'm el teu projecte",
+  alt: 'Sergio Galo, consultor de màrqueting digital i fundador de Nova Marketing',
+  whoTitle: 'Qui soc',
+  who: [
+    "Em dic Sergio García López, tot i que al sector gairebé tothom em coneix com a Sergio Galo. Soc consultor de màrqueting digital i SEO, i el 2023 vaig fundar Nova Marketing amb un model concret: una sola persona al capdavant de cada compte, que coneix el negoci i respon dels resultats.",
+    "Treballo sobretot amb pimes de sectors molt disputats, com la indústria i les empreses B2B, la salut, l'ecommerce i els serveis professionals. Totes comparteixen el mateix objectiu, que és aconseguir clients, i per això mesuro la feina en contactes, comandes i vendes.",
+  ],
+  howTitle: 'Com treballo',
+  how: [
+    "Quan contractes amb Nova parles sempre amb mi. Faig l'auditoria, dissenyo l'estratègia de SEO, de Google Ads o de la part que necessitis, i soc qui t'explica els resultats a la reunió mensual. Sense comercials ni gestors que canvien cada trimestre.",
+    "Treballo sense permanències i amb pressupostos tancats per escrit. El web, els comptes de publicitat, l'analítica i la fitxa de Google són sempre a nom teu, així que si un dia deixem de treballar junts t'ho emportes tot.",
+  ],
+  principles: [
+    ['Un sol interlocutor', 'La mateixa persona fa la feina i te l’explica.'],
+    ['Sense permanència', 'Continues mentre et funcioni.'],
+    ['Tot a nom teu', 'Web, comptes, analítica i fitxa de Google.'],
+    ['Objectius mesurables', 'Contactes, comandes i vendes, cada mes.'],
+  ],
+  resultsTitle: 'Resultats amb clients reals',
+  resultsIntro: "Aquests són alguns dels projectes que he portat. Cadascun té el seu cas, amb el punt de partida, el que vam fer i les xifres.",
+  resultsOutro: 'Tens tots els projectes, amb el detall de cada un, a la pàgina de',
+  resultsLink: "casos d'èxit",
+  cases: [
+    ['Dipole RFID', "De 1.500 a 6.390 visites orgàniques al mes amb SEO tècnic i contingut B2B.", 'cas-d-exit-dipole-rfid'],
+    ['Superwagen', 'Concessionari Audi i Volkswagen a Sabadell i Sant Cugat: +323 % de trànsit orgànic i més de 50 leads al mes.', 'cas-d-exit-superwagen'],
+    ['Palacio del Bebé', 'Botiga de puericultura a Barcelona: +47 % de trànsit orgànic i primera posició en sis cerques clau.', 'palacio-del-bebe'],
+    ['Tattoox', "+156 % de trànsit orgànic i aparicions a les respostes amb IA de Google.", 'tattoox'],
+    ['CTS Formación', 'Web nova amb 100 al PageSpeed mòbil i un 25 % més de leads.', 'cts-formacion'],
+  ],
+  whereTitle: 'On treballo',
+  where: [
+    "La seu de Nova és a Sabadell, al Carrer de Bilbao, 1, i tenim una segona oficina a Barcelona, al Carrer del General Mendoza, 10. Amb les empreses del Vallès i de l'àrea de Barcelona em reuneixo en persona, a l'oficina o al teu negoci.",
+    'Amb pimes de la resta d’Espanya treballo per videotrucada, amb el mateix seguiment i la mateixa reunió mensual. Atenc en català i en castellà.',
+  ],
+  pressTitle: 'Premsa i on més escric',
+  pressIntro: "Alguns mitjans han escrit sobre la manera de treballar de Nova:",
+  pressOutro: ['També publico guies pràctiques al', 'blog de Nova', 'i a', 'el meu web com a consultor', '.'],
+  ctaTitle: 'Parlem del teu negoci?',
+  ctaText: "Explica'm què necessites i et proposo per on començar, amb un pressupost tancat i sense compromís.",
+  home: 'Inici',
+} : {
+  title: 'Sergio Galo, consultor de marketing digital | Nova Marketing',
+  description: 'Sergio Galo (Sergio García López), fundador de Nova Marketing: cómo trabajo, resultados con clientes reales y dónde encontrarme, en Sabadell y Barcelona.',
+  kicker: 'Sobre mí',
+  lead: 'Consultor de marketing digital y fundador de Nova Marketing. Llevo personalmente cada cuenta, desde la auditoría hasta la reunión de cada mes.',
+  cta: 'Cuéntame tu proyecto',
+  alt: 'Sergio Galo, consultor de marketing digital y fundador de Nova Marketing',
+  whoTitle: 'Quién soy',
+  who: [
+    'Me llamo Sergio García López, aunque en el sector casi todo el mundo me conoce como Sergio Galo. Soy consultor de marketing digital y SEO, y en 2023 fundé Nova Marketing con un modelo concreto: una sola persona al frente de cada cuenta, que conoce el negocio y responde de los resultados.',
+    'Trabajo sobre todo con pymes de sectores muy competidos, como la industria y las empresas B2B, la salud, el ecommerce y los servicios profesionales. Todas comparten el mismo objetivo, que es conseguir clientes, y por eso mido el trabajo en contactos, pedidos y ventas.',
+  ],
+  howTitle: 'Cómo trabajo',
+  how: [
+    'Cuando contratas con Nova hablas siempre conmigo. Hago la auditoría, diseño la estrategia de SEO, de Google Ads o de la parte que necesites, y soy quien te explica los resultados en la reunión mensual. Sin comerciales ni gestores que cambian cada trimestre.',
+    'Trabajo sin permanencias y con presupuestos cerrados por escrito. La web, las cuentas de publicidad, la analítica y la ficha de Google están siempre a tu nombre, así que si un día dejamos de trabajar juntos te lo llevas todo.',
+  ],
+  principles: [
+    ['Un solo interlocutor', 'La misma persona hace el trabajo y te lo explica.'],
+    ['Sin permanencia', 'Sigues mientras te funcione.'],
+    ['Todo a tu nombre', 'Web, cuentas, analítica y ficha de Google.'],
+    ['Objetivos medibles', 'Contactos, pedidos y ventas, cada mes.'],
+  ],
+  resultsTitle: 'Resultados con clientes reales',
+  resultsIntro: 'Estos son algunos de los proyectos que he llevado. Cada uno tiene su caso, con el punto de partida, lo que hicimos y las cifras.',
+  resultsOutro: 'Tienes todos los proyectos, con el detalle de cada uno, en la página de',
+  resultsLink: 'casos de éxito',
+  cases: [
+    ['Dipole RFID', 'De 1.500 a 6.390 visitas orgánicas al mes con SEO técnico y contenido B2B.', 'caso-de-exito-dipole-rfid'],
+    ['Superwagen', 'Concesionario Audi y Volkswagen en Sabadell y Sant Cugat: +323 % de tráfico orgánico y más de 50 leads al mes.', 'caso-de-exito-superwagen'],
+    ['Palacio del Bebé', 'Tienda de puericultura en Barcelona: +47 % de tráfico orgánico y primera posición en seis búsquedas clave.', 'palacio-del-bebe'],
+    ['Tattoox', '+156 % de tráfico orgánico y apariciones en las respuestas con IA de Google.', 'tattoox'],
+    ['CTS Formación', 'Web nueva con 100 en PageSpeed móvil y un 25 % más de leads.', 'cts-formacion'],
+  ],
+  whereTitle: 'Dónde trabajo',
+  where: [
+    'La sede de Nova está en Sabadell, en el Carrer de Bilbao, 1, y tenemos una segunda oficina en Barcelona, en el Carrer del General Mendoza, 10. Con las empresas del Vallès y del área de Barcelona me reúno en persona, en la oficina o en tu negocio.',
+    'Con pymes del resto de España trabajo por videollamada, con el mismo seguimiento y la misma reunión mensual. Atiendo en castellano y en catalán.',
+  ],
+  pressTitle: 'Prensa y dónde más escribo',
+  pressIntro: 'Algunos medios han escrito sobre la forma de trabajar de Nova:',
+  pressOutro: ['También publico guías prácticas en el', 'blog de Nova', 'y en', 'mi web como consultor', '.'],
+  ctaTitle: '¿Hablamos de tu negocio?',
+  ctaText: 'Cuéntame qué necesitas y te propongo por dónde empezar, con un presupuesto cerrado y sin compromiso.',
+  home: 'Inicio',
+};
+
+const press = [
+  { media: 'El Diario PYME', title: 'Nova Marketing, la agencia referente en marketing digital para pymes y autónomos', url: 'https://eldiariopyme.es/catalunya/general/nova-marketing-la-agencia-referente-en-marketing-digital-para-pymes-y-autonomos' },
+  { media: 'Diari Catalunya', title: 'El nuevo modelo de agencia que potencia a las pymes', url: 'https://diaricatalunya.cat/valles-occidental/sabadell/nova-marketing-la-agencia-referente-en-marketing-digital-para-pymes-y-autonomos' },
+  { media: 'Catalunya Digital', title: 'Agencias de marketing en Barcelona', url: 'https://catalunyadigital.es/agencias-de-marketing-en-barcelona/' },
+];
+
+const personId = `${SITE_URL}/#sergio-garcia`;
+const orgId = `${SITE_URL}/#organization`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: T.title,
+      description: T.description,
+      inLanguage: ca ? 'ca-ES' : 'es-ES',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      mainEntity: { '@id': personId },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: 'Sergio García López',
+      alternateName: ['Sergio Galo', "Sergio Galo's"],
+      url: pageUrl,
+      image: `${SITE_URL}/consultor-marketing-digital.webp`,
+      jobTitle: ca ? 'Consultor de màrqueting digital' : 'Consultor de marketing digital',
+      worksFor: { '@id': orgId },
+      knowsAbout: ['SEO', 'SEO local', 'Google Ads', 'Meta Ads', 'GEO', 'Email marketing', ca ? 'Disseny web' : 'Diseño web'],
+      knowsLanguage: ['es', 'ca', 'en'],
+      workLocation: [{ '@id': `${SITE_URL}/#localbusiness` }, { '@id': `${SITE_URL}/#localbusiness-barcelona` }],
+      sameAs: ['https://www.linkedin.com/in/sergiogarcialopez/', 'https://sergiogalos.es/'],
+    },
+    {
+      '@type': 'Organization',
+      '@id': orgId,
+      name: 'Nova Marketing',
+      url: `${SITE_URL}/`,
+      foundingDate: '2023',
+      founder: { '@id': personId },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: T.home, item: `${SITE_URL}${ca ? '/ca/' : '/'}` },
+        { '@type': 'ListItem', position: 2, name: T.kicker, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<BaseLayout title={T.title} description={T.description} locale={locale} alternates={alternates} schemas={[schema]}>
+  <!-- ═══ HERO ═══ -->
+  <section class="pt-28 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-6 bg-white border-b border-black/5">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-[1fr_340px] gap-10 sm:gap-16 items-center">
+      <div class="reveal">
+        <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">{T.kicker}</span>
+        <h1 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter text-zinc-900 leading-[0.85] mb-8">Sergio Galo</h1>
+        <p class="text-lg sm:text-2xl text-zinc-600 font-light leading-relaxed max-w-2xl mb-10">{T.lead}</p>
+        <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">{T.cta}</a>
+      </div>
+      <div class="rounded-3xl overflow-hidden bg-zinc-100 reveal">
+        <img src="/consultor-marketing-digital.webp" alt={T.alt} title={T.alt} class="w-full h-auto object-cover object-top" width="473" height="591" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ QUIÉN SOY / CÓMO TRABAJO ═══ -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 bg-white">
+    <div class="max-w-3xl mx-auto space-y-16">
+      <div class="reveal">
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9] mb-8">{T.whoTitle}</h2>
+        <div class="space-y-5 text-base sm:text-lg text-zinc-600 font-light leading-relaxed">
+          {T.who.map(t => <p>{t}</p>)}
+        </div>
+      </div>
+      <div class="reveal">
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9] mb-8">{T.howTitle}</h2>
+        <div class="space-y-5 text-base sm:text-lg text-zinc-600 font-light leading-relaxed">
+          {T.how.map(t => <p>{t}</p>)}
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-4 mt-10">
+          {T.principles.map(([lead, text]) => (
+            <li class="flex items-start gap-4 p-6 bg-zinc-50 rounded-2xl border border-black/5">
+              <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed"><strong class="font-bold text-zinc-900 block">{lead}</strong>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ RESULTADOS ═══ -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 bg-zinc-50 border-t border-black/5">
+    <div class="max-w-4xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9] mb-8">{T.resultsTitle}</h2>
+      <p class="text-base sm:text-lg text-zinc-600 font-light leading-relaxed mb-10">{T.resultsIntro}</p>
+      <ul class="grid gap-4">
+        {T.cases.map(([name, text, slug]) => (
+          <li>
+            <a href={`${caseBase}/${slug}/`} class="block p-6 sm:p-8 bg-white rounded-2xl border border-black/5 hover:border-accent/30 hover:shadow-lg transition-all">
+              <span class="block text-lg font-black uppercase tracking-tight text-zinc-900 mb-2">{name}</span>
+              <span class="block text-sm sm:text-base text-zinc-600 font-light leading-relaxed">{text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-base sm:text-lg text-zinc-600 font-light leading-relaxed mt-10">{T.resultsOutro} <a href={`${caseBase}/`} class="text-accent font-medium underline decoration-accent/30 underline-offset-4 hover:decoration-accent">{T.resultsLink}</a>.</p>
+    </div>
+  </section>
+
+  <!-- ═══ DÓNDE TRABAJO ═══ -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 bg-white border-t border-black/5">
+    <div class="max-w-3xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9] mb-8">{T.whereTitle}</h2>
+      <div class="space-y-5 text-base sm:text-lg text-zinc-600 font-light leading-relaxed">
+        {T.where.map(t => <p>{t}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRENSA ═══ -->
+  <section class="py-20 sm:py-28 px-4 sm:px-6 bg-zinc-50 border-t border-black/5">
+    <div class="max-w-4xl mx-auto reveal">
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9] mb-8">{T.pressTitle}</h2>
+      <p class="text-base sm:text-lg text-zinc-600 font-light leading-relaxed mb-10">{T.pressIntro}</p>
+      <ul class="grid sm:grid-cols-3 gap-4">
+        {press.map(a => (
+          <li>
+            <a href={a.url} target="_blank" rel="noopener" class="block h-full p-6 bg-white rounded-2xl border border-black/5 hover:border-accent/30 hover:shadow-lg transition-all">
+              <span class="block text-[10px] font-black uppercase tracking-[0.25em] text-accent mb-3">{a.media}</span>
+              <span class="block text-sm text-zinc-700 leading-relaxed">{a.title}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="text-base sm:text-lg text-zinc-600 font-light leading-relaxed mt-10">
+        {T.pressOutro[0]} <a href={`${p}/blog/`} class="text-accent font-medium underline decoration-accent/30 underline-offset-4 hover:decoration-accent">{T.pressOutro[1]}</a> {T.pressOutro[2]} <a href="https://sergiogalos.es/" target="_blank" rel="noopener" class="text-accent font-medium underline decoration-accent/30 underline-offset-4 hover:decoration-accent">{T.pressOutro[3]}</a>{T.pressOutro[4]}
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section id="contacto" class="py-20 sm:py-32 px-4 sm:px-6 bg-accent text-white text-center">
+    <div class="max-w-3xl mx-auto reveal">
+      <p class="font-heading text-4xl sm:text-6xl font-black uppercase tracking-tighter leading-[0.9] mb-6">{T.ctaTitle}</p>
+      <p class="text-base sm:text-xl font-light mb-10">{T.ctaText}</p>
+      <a href="#contacto" class="contact-modal-trigger inline-block bg-white text-zinc-900 rounded-full !py-4 sm:!py-5 !px-8 sm:!px-12 text-[11px] tracking-widest font-black uppercase shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:scale-105 transition-transform">{T.cta}</a>
+    </div>
+  </section>
+</BaseLayout>

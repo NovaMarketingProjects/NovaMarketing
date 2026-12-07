@@ -92,6 +92,8 @@ const alternates = buildAlternates(canonicalPathES, canonicalPathCA, SITE_URL);
 
 // Preparar imagen
 const coverUrl = pageType === 'case-study' ? (getStrapiImageUrl(caseStudy.cover_image) || '/og-default.jpg') : '';
+const coverW = (caseStudy as any)?.cover_image?.width ?? 1500;
+const coverH = (caseStudy as any)?.cover_image?.height ?? 1000;
 const publishedDate = (pageType === 'case-study' && caseStudy.publishedAt) ? new Date(caseStudy.publishedAt).toLocaleDateString('ca', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
 // Sidebar data (solo en páginas de caso individual)
@@ -143,6 +145,7 @@ const ctaTitle = caseCategories.some((c: string) => c.includes('seo') || c.inclu
               src={coverUrl} 
               alt={caseStudy.title} title={caseStudy.title} 
               class="w-full h-full object-cover scale-105 opacity-60"
+              width={coverW} height={coverH} fetchpriority="high"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent"></div>
         </div>

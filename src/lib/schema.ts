@@ -115,6 +115,118 @@ function mainServiceNode(svc: MainService, pageUrl: string, providerId: string, 
   };
 }
 
+// ── Negocio local: una sede (Sabadell) y una oficina (Barcelona) ──
+// Son las dos fichas de Google Business Profile. Cada página referencia la misma
+// entidad con el mismo @id; lo que cambia entre páginas es el Service y su areaServed.
+// El nombre debe coincidir exactamente con el de cada ficha de Google.
+const LB_MAIN_ID = `${SITE_URL}/#localbusiness`;
+const LB_BCN_ID = `${SITE_URL}/#localbusiness-barcelona`;
+
+interface LocalBusinessData {
+  id: string;
+  name: string;
+  url: { es: string; ca: string };
+  street: string;
+  postalCode: string;
+  city: string;
+  geo: { lat: number; lng: number };
+  hasMap: string;
+  rating: { ratingValue: string; reviewCount: string };
+  areaServed: { es: string; ca: string; type: 'City' | 'AdministrativeArea' | 'Country' }[];
+  department?: string;
+}
+
+const LOCAL_BUSINESSES: LocalBusinessData[] = [
+  {
+    id: LB_MAIN_ID,
+    name: 'Nova Marketing | Agencia de marketing digital en Sabadell',
+    url: { es: `${SITE_URL}/`, ca: `${SITE_URL}/ca/` },
+    street: 'Carrer de Bilbao, 1',
+    postalCode: '08202',
+    city: 'Sabadell',
+    geo: { lat: 41.5491548, lng: 2.1150707 },
+    hasMap: 'https://maps.app.goo.gl/ETtzpajqEucNf22D7',
+    rating: { ratingValue: '5.0', reviewCount: '16' },
+    areaServed: [
+      { es: 'Sabadell', ca: 'Sabadell', type: 'City' },
+      { es: 'Terrassa', ca: 'Terrassa', type: 'City' },
+      { es: 'Sant Cugat del Vallès', ca: 'Sant Cugat del Vallès', type: 'City' },
+      { es: 'Barcelona', ca: 'Barcelona', type: 'City' },
+      { es: 'Vallès Occidental', ca: 'Vallès Occidental', type: 'AdministrativeArea' },
+      { es: 'Cataluña', ca: 'Catalunya', type: 'AdministrativeArea' },
+      { es: 'España', ca: 'Espanya', type: 'Country' },
+    ],
+    department: LB_BCN_ID,
+  },
+  {
+    id: LB_BCN_ID,
+    name: 'Nova Marketing | Agencia de marketing digital en Barcelona',
+    url: { es: `${SITE_URL}/agencia-de-marketing-digital-en-barcelona/`, ca: `${SITE_URL}/ca/agencia-de-marketing-digital-a-barcelona/` },
+    street: 'Carrer del General Mendoza, 10',
+    postalCode: '08035',
+    city: 'Barcelona',
+    geo: { lat: 41.4212924, lng: 2.1415525 },
+    hasMap: 'https://maps.app.goo.gl/9fbB12UcK32bgjj89',
+    rating: { ratingValue: '5.0', reviewCount: '12' },
+    areaServed: [
+      { es: 'Barcelona', ca: 'Barcelona', type: 'City' },
+      { es: 'Cataluña', ca: 'Catalunya', type: 'AdministrativeArea' },
+    ],
+  },
+];
+
+function localBusinessNode(b: LocalBusinessData, lang: 'es' | 'ca', orgId: string, personId: string, logoId: string, sameAs: string[]) {
+  const ca = lang === 'ca';
+  return {
+    '@type': ['LocalBusiness', 'ProfessionalService'],
+    '@id': b.id,
+    name: b.name,
+    description: ca
+      ? 'Agència de màrqueting digital per a pimes: SEO, Google Ads, Meta Ads, GEO, email màrqueting i disseny web, amb un consultor al capdavant de cada compte.'
+      : 'Agencia de marketing digital para pymes: SEO, Google Ads, Meta Ads, GEO, email marketing y diseño web, con un consultor al frente de cada cuenta.',
+    url: ca ? b.url.ca : b.url.es,
+    image: { '@id': logoId },
+    logo: { '@id': logoId },
+    telephone: '+34644738270',
+    email: 'sgarcia@novamarketing.es',
+    priceRange: '€€',
+    currenciesAccepted: 'EUR',
+    paymentAccepted: ca ? 'Transferència bancària, Targeta de crèdit' : 'Transferencia bancaria, Tarjeta de crédito',
+    parentOrganization: { '@id': orgId },
+    founder: { '@id': personId },
+    employee: { '@id': personId },
+    ...(b.department ? { department: { '@id': b.department } } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: b.street,
+      addressLocality: b.city,
+      addressRegion: 'Barcelona',
+      postalCode: b.postalCode,
+      addressCountry: 'ES',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: b.geo.lat, longitude: b.geo.lng },
+    hasMap: b.hasMap,
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: b.rating.ratingValue,
+      reviewCount: b.rating.reviewCount,
+      bestRating: '5',
+      worstRating: '1',
+    },
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        opens: '09:00',
+        closes: '20:00',
+      },
+    ],
+    areaServed: b.areaServed.map(p => ({ '@type': p.type, name: ca ? p.ca : p.es })),
+    knowsLanguage: ['es', 'ca', 'en'],
+    sameAs,
+  };
+}
+
 // Un único @graph con Organization, Person, WebSite, WebPage,
 // LocalBusiness/ProfessionalService, Service[], BreadcrumbList y FAQPage.
 export function localAgencySchema(opts: {
@@ -136,22 +248,32 @@ export function localAgencySchema(opts: {
   breadcrumbName?: string;       // nombre del segundo nivel del breadcrumb (por defecto "Agencia de marketing digital en {city}")
   mainService?: MainService;     // servicio principal de la página (páginas de servicio): Service con sus tarifas
 }) {
-  const { pageUrl, lang, cityName, postalCode, geo, areaServed, title, description, datePublished, dateModified, faqs, streetAddress, hasMap, aggregateRating, reviews, breadcrumbName, mainService } = opts;
+  // streetAddress, postalCode, geo, hasMap y aggregateRating siguen llegando desde cada página,
+  // pero ya no se usan: el negocio local es uno solo (ver LOCAL_BUSINESSES) y no cambia de una página a otra.
+  const { pageUrl, lang, cityName, areaServed, title, description, datePublished, dateModified, faqs, breadcrumbName, mainService } = opts;
   const orgId = `${SITE_URL}/#organization`;
   const personId = `${SITE_URL}/#sergio-garcia`;
   const logoId = `${SITE_URL}/#logo`;
   const websiteId = `${SITE_URL}/#website`;
-  const lbId = `${pageUrl}#localbusiness`;
+  const isHome = pageUrl === `${SITE_URL}/` || pageUrl === `${SITE_URL}/ca/`;
+  // Página de ciudad: su URL termina en la ciudad (/…/sabadell/, /agencia-de-marketing-digital-en-barcelona/).
+  // El resto (home, pilares, sectores) es de ámbito nacional aunque pase una ciudad por defecto.
+  const cityPage = /(^|[-/])(barcelona|sabadell|sant-cugat|terrassa)\/$/.test(pageUrl);
+  // Las páginas de Barcelona hablan de la oficina de Barcelona; el resto, de la sede de Sabadell.
+  const lbId = cityPage && cityName === 'Barcelona' ? LB_BCN_ID : LB_MAIN_ID;
   const inLang = lang === 'ca' ? 'ca-ES' : 'es-ES';
   const t = (es: string, ca: string) => (lang === 'ca' ? ca : es);
+  // Solo las páginas de ciudad llevan la ciudad en el nombre de sus servicios.
+  const en = cityPage ? ` en ${cityName}` : '';
+  const a = cityPage ? ` a ${cityName}` : '';
 
   const services = [
-    { id: 'servicio-seo', type: 'Posicionamiento SEO', es: `Posicionamiento SEO en ${cityName}`, ca: `Posicionament SEO a ${cityName}` },
-    { id: 'servicio-sem', type: 'SEM / Google Ads', es: `Campañas de Google Ads en ${cityName}`, ca: `Campanyes de Google Ads a ${cityName}` },
-    { id: 'servicio-web', type: 'Diseño web', es: `Diseño web en ${cityName}`, ca: `Disseny web a ${cityName}` },
-    { id: 'servicio-social', type: 'Redes sociales', es: `Gestión de redes sociales en ${cityName}`, ca: `Gestió de xarxes socials a ${cityName}` },
-    { id: 'servicio-email', type: 'Email marketing', es: `Email marketing en ${cityName}`, ca: `Email marketing a ${cityName}` },
-    { id: 'servicio-geo', type: 'GEO / AEO', es: `Visibilidad en buscadores con IA (GEO/AEO) en ${cityName}`, ca: `Visibilitat en cercadors amb IA (GEO/AEO) a ${cityName}` },
+    { id: 'servicio-seo', type: 'Posicionamiento SEO', es: `Posicionamiento SEO${en}`, ca: `Posicionament SEO${a}` },
+    { id: 'servicio-sem', type: 'SEM / Google Ads', es: `Campañas de Google Ads${en}`, ca: `Campanyes de Google Ads${a}` },
+    { id: 'servicio-web', type: 'Diseño web', es: `Diseño web${en}`, ca: `Disseny web${a}` },
+    { id: 'servicio-social', type: 'Redes sociales', es: `Gestión de redes sociales${en}`, ca: `Gestió de xarxes socials${a}` },
+    { id: 'servicio-email', type: 'Email marketing', es: `Email marketing${en}`, ca: `Email marketing${a}` },
+    { id: 'servicio-geo', type: 'GEO / AEO', es: `Visibilidad en buscadores con IA (GEO/AEO)${en}`, ca: `Visibilitat en cercadors amb IA (GEO/AEO)${a}` },
   ];
 
   const sameAs = [
@@ -170,13 +292,17 @@ export function localAgencySchema(opts: {
         logo: {
           '@type': 'ImageObject',
           '@id': logoId,
-          url: `${SITE_URL}/agencia-marketing-pymes-nova-marketing-favicon.png`,
+          url: `${SITE_URL}/agencia-marketing-pymes-nova-marketing-logo.png`,
+          width: 500,
+          height: 500,
           caption: 'Nova Marketing',
         },
         image: { '@id': logoId },
         email: 'sgarcia@novamarketing.es',
         telephone: '+34644738270',
+        foundingDate: '2023',
         founder: { '@id': personId },
+        location: [{ '@id': LB_MAIN_ID }, { '@id': LB_BCN_ID }],
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: '+34644738270',
@@ -191,7 +317,8 @@ export function localAgencySchema(opts: {
         '@type': 'Person',
         '@id': personId,
         name: 'Sergio García López',
-        alternateName: "Sergio Galo's",
+        alternateName: ['Sergio Galo', "Sergio Galo's"],
+        url: `${SITE_URL}${lang === 'ca' ? '/ca' : ''}/sobre-mi/`,
         jobTitle: t('Consultor de Marketing Digital', 'Consultor de Marketing Digital'),
         worksFor: { '@id': orgId },
         knowsAbout: [
@@ -202,7 +329,7 @@ export function localAgencySchema(opts: {
           'GEO y AEO',
           'Marketing digital para PYMEs',
         ],
-        sameAs: ['https://www.linkedin.com/in/sergiogarcialopez/'],
+        sameAs: ['https://www.linkedin.com/in/sergiogarcialopez/', 'https://sergiogalos.es/'],
       },
       {
         '@type': 'WebSite',
@@ -222,93 +349,18 @@ export function localAgencySchema(opts: {
         datePublished,
         dateModified,
         isPartOf: { '@id': websiteId },
-        about: { '@id': lbId },
+        about: { '@id': isHome ? orgId : lbId },
         ...(mainService ? { mainEntity: { '@id': `${pageUrl}#servicio-principal` } } : {}),
         breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
       },
-      {
-        '@type': ['LocalBusiness', 'ProfessionalService'],
-        '@id': lbId,
-        // Debe coincidir exactamente con el nombre de la ficha de Google Business Profile
-        name: `Nova Marketing | Agencia de marketing digital en ${cityName}`,
-        description,
-        url: pageUrl,
-        image: { '@id': logoId },
-        logo: { '@id': logoId },
-        telephone: '+34644738270',
-        email: 'sgarcia@novamarketing.es',
-        priceRange: '€€',
-        currenciesAccepted: 'EUR',
-        paymentAccepted: t('Transferencia bancaria, Tarjeta de crédito', 'Transferència bancària, Targeta de crèdit'),
-        parentOrganization: { '@id': orgId },
-        founder: { '@id': personId },
-        employee: { '@id': personId },
-        mainEntityOfPage: { '@id': `${pageUrl}#webpage` },
-        address: {
-          '@type': 'PostalAddress',
-          ...(streetAddress ? { streetAddress } : {}),
-          addressLocality: cityName,
-          addressRegion: 'Barcelona',
-          postalCode,
-          addressCountry: 'ES',
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: geo.lat,
-          longitude: geo.lng,
-        },
-        ...(hasMap ? { hasMap } : {}),
-        ...(aggregateRating ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: aggregateRating.ratingValue,
-            reviewCount: aggregateRating.reviewCount,
-            bestRating: '5',
-            worstRating: '1',
-          },
-        } : {}),
-        ...(reviews?.length ? {
-          review: reviews.map(r => ({
-            '@type': 'Review',
-            author: { '@type': 'Person', name: r.author },
-            datePublished: r.date,
-            reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-            reviewBody: r.body,
-          })),
-        } : {}),
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '09:00',
-            closes: '20:00',
-          },
-        ],
-        areaServed: areaServed.map(name =>
-          ['España', 'Espanya'].includes(name)
-            ? { '@type': 'Country', name }
-            : ['Vallès Occidental', 'Cataluña', 'Catalunya'].includes(name)
-              ? { '@type': 'AdministrativeArea', name }
-              : { '@type': 'City', name }
-        ),
-        knowsLanguage: ['es', 'ca', 'en'],
-        sameAs,
-        hasOfferCatalog: {
-          '@type': 'OfferCatalog',
-          name: t(`Servicios de marketing digital en ${cityName}`, `Serveis de marketing digital a ${cityName}`),
-          itemListElement: services.map(s => ({
-            '@type': 'Offer',
-            itemOffered: { '@id': `${pageUrl}#${s.id}` },
-          })),
-        },
-      },
+      ...LOCAL_BUSINESSES.map(b => localBusinessNode(b, lang, orgId, personId, logoId, sameAs)),
       ...(mainService ? [mainServiceNode(mainService, pageUrl, lbId, areaServed)] : []),
       ...services.map(s => ({
         '@type': 'Service',
         '@id': `${pageUrl}#${s.id}`,
         name: t(s.es, s.ca),
         serviceType: s.type,
-        provider: { '@id': lbId },
+        provider: { '@id': isHome ? orgId : lbId },
         areaServed: areaServed.map(name => ({ '@type': 'Place', name })),
       })),
       {

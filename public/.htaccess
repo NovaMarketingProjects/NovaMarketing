@@ -12,6 +12,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.novamarketing\.es [NC]
 RewriteRule ^(.*)$ https://novamarketing.es/$1 [L,R=301]
 
+# /index.html (and /ca/index.html, /x/index.html) duplicate their folder: 301 to the folder URL.
+# THE_REQUEST only matches what the visitor asked for, so the internal DirectoryIndex lookup does not loop.
+RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ https://novamarketing.es/$1 [R=301,L]
+
 # Collapse duplicate slashes in the URL path (//foo → /foo) with a 301.
 # THE_REQUEST sees the raw request line, so this catches leading // too.
 RewriteCond %{THE_REQUEST} \s[^?\s]*// [NC]

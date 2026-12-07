@@ -64,6 +64,9 @@ function formatDate(dateStr?: string) {
 }
 
 const coverUrl = getStrapiImageUrl(post.featuredImage ?? (post as any).cover_image) || '/og-default.jpg';
+const coverImg: any = post.featuredImage ?? (post as any).cover_image;
+const coverW = coverImg?.width ?? coverImg?.data?.attributes?.width ?? 1500;
+const coverH = coverImg?.height ?? coverImg?.data?.attributes?.height ?? 1000;
 
 // Fetch autor amb foto (populate=* no retorna foto anidada)
 let author: Author | undefined = post.author;
@@ -139,6 +142,7 @@ const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio 
           src={coverUrl}
           alt={post.title} title={post.title}
           class="w-full h-full object-cover scale-105"
+          width={coverW} height={coverH} fetchpriority="high"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
     </div>
@@ -173,6 +177,7 @@ const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio 
                           : getStrapiImageUrl(author.photo)}
                         alt={authorDisplayName} title={authorDisplayName}
                         class="w-16 h-16 rounded-full border-2 border-white/20 object-cover"
+                        width="64" height="64" loading="lazy" decoding="async"
                     />
                 )}
                 <div>
