@@ -30,64 +30,87 @@ try {
 } catch {}
 
 const heroChecks = [
-  "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Mes a mes, sin permanencia",
+  "Hablas directamente con Sergio",
+  "Medimos reservas y bonos"
+];
+
+const specialties = [
+  {
+    "t": "Fisioterapia",
+    "d": "Dolor de espalda, lesiones deportivas, recuperación tras una operación, suelo pélvico o fisioterapia a domicilio. La búsqueda es local y a menudo urgente, del tipo «fisioterapeuta + barrio» o «fisio deportivo», y gana el centro que aparece en el mapa con buenas reseñas y hueco cercano."
+  },
+  {
+    "t": "Logopedia",
+    "d": "Niños con retraso del habla, dislexia o dificultades de lectura, adultos que se recuperan de un ictus y problemas de voz. En logopedia infantil deciden los padres, a menudo después de que el colegio lo recomiende, y buscan «logopeda infantil + ciudad» para comparar centros y métodos."
+  },
+  {
+    "t": "Terapia ocupacional",
+    "d": "Niños con dificultades de desarrollo, personas mayores y rehabilitación neurológica. Muchas familias llegan derivadas y con dudas sobre qué hace exactamente un terapeuta ocupacional, así que el contenido que explica para qué sirve y cómo es una sesión pesa tanto como el SEO local."
+  }
+];
+
+const retentionChecks = [
+  "Tarifas por sesión y bonos visibles en la web",
+  "Mutuas y aseguradoras con las que trabajas",
+  "Reserva online con disponibilidad real en dos clics",
+  "Recordatorios de cita y ejercicios para casa por email",
+  "Campañas para reactivar a pacientes que dejaron el tratamiento"
 ];
 
 const services = [
   {
     "href": "/agencia-terapeutas/seo/",
     "t": "SEO para Terapeutas",
-    "d": "Contenido de especialidad y ficha de Google optimizada para que aparezcas cuando alguien busca terapeutas en tu zona."
+    "d": "Ficha de Google optimizada por especialidad y barrio, y páginas propias para fisioterapia deportiva, suelo pélvico, logopedia infantil o terapia ocupacional."
   },
   {
     "href": "/agencia-terapeutas/google-ads/",
     "t": "Google Ads para Terapeutas",
-    "d": "Campañas de búsqueda que ponen tu centro de terapia delante de quien ya está buscando ayuda, pagando solo por sesiones reales."
+    "d": "Campañas por síntoma o lesión en tu zona, como «fisio lumbalgia» o «logopeda infantil», con extensión de llamada para quien quiere cita hoy mismo."
   },
   {
     "href": "/agencia-terapeutas/meta-ads/",
     "t": "Meta Ads para Terapeutas",
-    "d": "Campañas en Instagram y Facebook que generan confianza antes de la primera cita, sin sonar a anuncio genérico."
+    "d": "Vídeos cortos con ejercicios y consejos en Instagram y Facebook para que tu centro sea el primero que recuerdan cuando aparece el dolor."
   },
   {
     "href": "/agencia-terapeutas/email-marketing/",
     "t": "Email Marketing para Terapeutas",
-    "d": "Recordatorios, seguimiento entre visitas y contenido que mantiene el vínculo con tus sesiones."
+    "d": "Recordatorios de cita, ejercicios para casa entre sesiones y mensajes para reactivar a pacientes que dejaron el tratamiento a medias."
   },
   {
     "href": "/agencia-terapeutas/diseno-web/",
     "t": "Diseño Web para Terapeutas",
-    "d": "Una web rápida y que transmite confianza desde el primer segundo, pensada para que reserven cita."
+    "d": "Especialidades separadas, equipo e instalaciones, tarifas y bonos claros, mutuas con las que trabajas y reserva online en dos clics."
   },
   {
     "href": "/agencia-terapeutas/posicionamiento-geo/",
     "t": "GEO y Visibilidad en IA para Terapeutas",
-    "d": "Cuando alguien pregunta a ChatGPT qué profesional elegir, trabajamos tus señales para que la IA recomiende tu centro de terapia."
+    "d": "Datos coherentes sobre tus especialidades, horarios y zona para que los asistentes de IA te mencionen cuando alguien pregunta dónde hacer rehabilitación o qué logopeda elegir."
   }
 ];
 
 const steps = [
   {
-    "title": "Diagnóstico de Especialidad y Visibilidad",
-    "desc": "Analizamos tu web, tu ficha de Google y tu competencia directa. Detectamos dónde se pierden los sesiones que ya te buscan y dónde está la oportunidad que tu competencia ya explota."
+    "title": "Mapa de especialidades y zona",
+    "desc": "Identificamos qué servicios quieres potenciar, de qué barrios vienen tus pacientes y qué centros compiten contigo en el mapa de Google para cada especialidad."
   },
   {
-    "title": "Estrategia por Terapia y Zona",
-    "desc": "Recibes un plan por escrito. Qué canales activar, qué presupuesto necesita cada uno y qué resultado es razonable esperar en 3, 6 y 12 meses."
+    "title": "Ficha de Google y reserva online",
+    "desc": "Ponemos a punto la base. Ficha completa por especialidad, reseñas activas, horarios reales y un sistema de reserva que muestre disponibilidad sin obligar a llamar."
   },
   {
-    "title": "Ejecución Multicanal para Reservas",
-    "desc": "SEO local para captar la búsqueda, Ads para escalar sesiones, email para no perder el vínculo y una web pensada para convertir la visita en cita. Cada canal con su función."
+    "title": "Captación por síntoma y lesión",
+    "desc": "Activamos SEO y campañas para las búsquedas con más intención en tu zona, del dolor lumbar al suelo pélvico o la logopedia infantil, con anuncios que permiten llamar desde el móvil."
   },
   {
-    "title": "Medición de Sesiones y Agenda",
-    "desc": "Medimos sesiones y agenda llena, no likes ni impresiones. En el informe mensual ves cuánto has invertido y cuántas citas ha generado cada canal."
+    "title": "Recurrencia y bonos",
+    "desc": "Configuramos recordatorios, emails con ejercicios y campañas de reactivación, y revisamos cómo presentas tarifas y bonos para que completar el tratamiento resulte sencillo."
   },
   {
-    "title": "Optimización de la Ocupación",
-    "desc": "Revisamos cada semana campañas y conversión, cortamos lo que no rinde y reinvertimos en lo que llena tu agenda."
+    "title": "Informe de ocupación mensual",
+    "desc": "Cada mes ves reservas nuevas por canal y especialidad, bonos vendidos y pacientes reactivados. Con esos datos movemos el presupuesto hacia lo que llena tus huecos."
   }
 ];
 
@@ -96,105 +119,101 @@ const auditCards = [
     "bg": "bg-purple-100",
     "color": "text-purple-600",
     "icon": "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
-    "t": "Análisis completo de tu centro",
-    "d": "Velocidad, confianza y facilidad para pedir cita revisadas con datos reales. Dónde y por qué se pierden sesiones."
+    "t": "Tu posición en el mapa",
+    "d": "Comprobamos en qué posición sale tu centro para «fisioterapeuta cerca de mí» y búsquedas parecidas desde distintos puntos de tu zona."
   },
   {
     "bg": "bg-green-100",
     "color": "text-green-600",
     "icon": "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
-    "t": "Plan de acción priorizado por sesiones",
-    "d": "No una lista infinita de tareas, sino un plan ordenado por impacto en agenda y esfuerzo. Sabrás qué arreglar la primera semana."
+    "t": "Huecos de agenda por especialidad",
+    "d": "Cruzamos la ocupación de cada especialidad con la demanda de búsqueda para saber dónde tiene sentido invertir primero."
   },
   {
     "bg": "bg-purple-100",
     "color": "text-purple-600",
     "icon": "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-    "t": "Enfoque en sesiones, no en tráfico",
-    "d": "Cada recomendación se traduce a citas. Qué canal escalar y qué campaña cortar porque genera clics sin generar sesiones."
+    "t": "Tarifas, bonos y abandono",
+    "d": "Analizamos cómo presentas precios y bonos, y en qué punto del tratamiento abandonan más pacientes."
   },
   {
     "bg": "bg-amber-100",
     "color": "text-amber-600",
     "icon": "M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z",
-    "t": "Auditoría de tus campañas de captación",
-    "d": "Revisamos tus cuentas de Google y Meta campaña a campaña. Qué parte de tu inversión trae citas y qué parte se pierde en clics que nunca contactan."
+    "t": "Campañas por síntoma y lesión",
+    "d": "Revisamos tus anuncios de Google y Meta. Qué búsquedas de dolor o lesión traen reservas y cuáles gastan presupuesto sin llenar la agenda."
   },
   {
     "bg": "bg-blue-100",
     "color": "text-blue-600",
     "icon": "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z",
-    "t": "Comparativa con otros negocios de terapeutas",
-    "d": "Comparamos tu presencia con tus tres competidores directos más cercanos. Qué visibilidad y qué canales trabajan que tú aún no."
+    "t": "Centros que te superan en el mapa",
+    "d": "Analizamos los centros cercanos que salen por delante. Cuántas reseñas tienen, qué especialidades destacan y si ofrecen reserva online."
   }
 ];
 
 const comparison = [
   {
-    "c": "Quién será tu contacto",
-    "o": "Gestor junior con 20-30 cuentas",
-    "n": "Sergio Galo's"
+    "c": "Con quién hablas",
+    "o": "Un comercial y un ejecutor que no conoces",
+    "n": "Sergio Galo's, que hace el trabajo"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Especialidades",
+    "o": "Una única página de servicios",
+    "n": "Fisio, logopedia y TO trabajadas por separado"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "Captación",
+    "o": "Campañas genéricas de salud",
+    "n": "Búsquedas por síntoma, lesión y barrio"
   },
   {
-    "c": "Propiedad de tus activos",
+    "c": "Recurrencia",
+    "o": "Solo cuentan los pacientes nuevos",
+    "n": "Bonos, recordatorios y reactivación"
+  },
+  {
+    "c": "Reserva",
+    "o": "«Llámanos para pedir cita»",
+    "n": "Reserva online en dos clics"
+  },
+  {
+    "c": "Propiedad",
     "o": "Web y cuentas a nombre de la agencia",
-    "n": "Todo a tu nombre desde el día uno"
+    "n": "Todo a tu nombre desde el primer día"
   },
   {
-    "c": "Permanencia",
-    "o": "6-12 meses habituales",
-    "n": "Mes a mes, sin permanencia"
-  },
-  {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Contrato",
+    "o": "Permanencia de 6 a 12 meses",
+    "n": "Mes a mes, con precio cerrado por escrito"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos verificables del sector",
-    "desc": "Un muro de logos no demuestra nada. Pide casos de centros de terapia con datos concretos. Si no pueden enseñarte ni uno, sigue buscando."
+    "title": "Que pregunte por tu ocupación real",
+    "desc": "Saber qué franjas y qué especialidades tienen huecos es el punto de partida. Sin ese dato, cualquier campaña se lanza a ciegas."
   },
   {
-    "title": "Pregunta quién llevará tu cuenta",
-    "desc": "Exige conocer a la persona que trabajará tu proyecto antes de firmar. En nova hablas siempre con el consultor que ejecuta tu estrategia."
+    "title": "Que separe tus especialidades",
+    "desc": "Fisioterapia, logopedia y terapia ocupacional atraen pacientes distintos con búsquedas distintas. Una propuesta que las trata como un único servicio pierde oportunidades en las tres."
   },
   {
-    "title": "Exige propiedad de tus activos",
-    "desc": "Tu web, tu dominio y tus cuentas publicitarias deben estar a tu nombre. Lo contrario es una dependencia, no un servicio."
+    "title": "Que domine Google Maps",
+    "desc": "En un centro de terapia la proximidad decide. Pregunta cómo trabajaría tu ficha, tus reseñas y tu posición en el mapa del barrio."
   },
   {
-    "title": "Que entienda tu especialidad concreta",
-    "desc": "Fisioterapia, logopedia y terapia ocupacional buscan palabras clave distintas. Una agencia generalista aprende con tu presupuesto."
+    "title": "Que piense en la recurrencia",
+    "desc": "Captar es la mitad del trabajo. Pregunta qué propone para que los pacientes completen el tratamiento y vuelvan cuando lo necesiten."
   },
   {
-    "title": "Revisa qué mide el informe mensual",
-    "desc": "El informe debe hablar de sesiones reservadas, no solo de visitas o impresiones. Todo lo demás es decoración."
+    "title": "Que mida reservas y no clics",
+    "desc": "El informe tiene que mostrar reservas por canal y por especialidad. Las impresiones y los seguidores no pagan las nóminas del equipo."
   },
   {
-    "title": "Huye de las permanencias largas",
-    "desc": "Una permanencia de 12 meses protege a la agencia, no a ti. Por eso en nova trabajamos mes a mes."
-  },
-  {
-    "title": "Que sepa combinar recurrencia y captación",
-    "desc": "Muchas terapias necesitan pacientes recurrentes y nuevos a la vez. Una buena estrategia trabaja las dos cosas sin descuidar ninguna."
+    "title": "Que no te ate con permanencias",
+    "desc": "Si el trabajo funciona, seguirás sin necesidad de contrato. En nova trabajamos mes a mes, con todo a tu nombre."
   }
 ];
 
@@ -204,24 +223,32 @@ const faqs = [
     "answer": "Depende de los canales que actives. Los planes mensuales parten de 400 euros al mes para centros que arrancan con uno o dos canales. Antes de empezar recibes un presupuesto cerrado por escrito."
   },
   {
-    "question": "¿Qué incluye el servicio de marketing para terapeutas?",
-    "answer": "Incluye un diagnóstico inicial, una estrategia documentada y la ejecución mensual de cada canal activado. SEO local, Google Ads, Meta Ads, email marketing, diseño web y visibilidad en la IA."
+    "question": "¿Trabajáis con fisioterapia, logopedia y terapia ocupacional?",
+    "answer": "Sí, y las trabajamos por separado. Cada especialidad tiene sus propias búsquedas, su propio perfil de paciente y su propia forma de decidir, así que cada una necesita páginas y, a menudo, campañas propias."
   },
   {
-    "question": "¿Quién llevará mi cuenta?",
-    "answer": "Siempre la misma persona, el consultor fundador. Nada de gestores junior que cambian cada trimestre."
+    "question": "¿Cómo consigo pacientes de fisioterapia más rápido?",
+    "answer": "Lo más rápido suele ser una ficha de Google bien trabajada en tu barrio y una campaña de búsqueda por síntoma o lesión con extensión de llamada. Quien tiene dolor quiere cita pronto y reserva en el centro que aparece primero con buenas reseñas."
   },
   {
-    "question": "¿Sirve para cualquier tipo de terapia?",
-    "answer": "Sí, adaptamos la estrategia a tu especialidad: fisioterapia, logopedia, terapia ocupacional, coaching o terapias de bienestar. Cada una busca palabras clave y públicos distintos."
+    "question": "¿Ayudáis a que los pacientes completen el tratamiento?",
+    "answer": "Sí. Trabajamos recordatorios de cita, emails con ejercicios para casa, la presentación de bonos en la web y campañas para reactivar a quien dejó el tratamiento a medias, siempre con su consentimiento."
+  },
+  {
+    "question": "¿Debo mostrar en la web las mutuas con las que trabajo?",
+    "answer": "Si trabajas con alguna, sí. Quien tiene mutua o seguro privado suele comprobarlo antes de elegir centro, y verlo en la web y en la ficha de Google evita llamadas solo para preguntar."
+  },
+  {
+    "question": "¿Hay normas de publicidad para fisioterapeutas y logopedas?",
+    "answer": "Sí. Fisioterapia, logopedia y terapia ocupacional son profesiones sanitarias con colegio profesional, que en Cataluña son el Col·legi de Fisioterapeutes de Catalunya, el Col·legi de Logopedes de Catalunya y el Col·legi de Terapeutes Ocupacionals de Catalunya. Les aplican las normas de publicidad sanitaria y de protección de datos de salud, así que evitamos promesas de resultados y recogemos solo los datos necesarios."
   },
   {
     "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Las campañas de pago pueden generar sesiones la primera semana, y el SEO local consolida resultados entre el tercer y el sexto mes."
+    "answer": "Las campañas de pago pueden generar reservas la primera semana, y el SEO local consolida resultados entre el tercer y el sexto mes. La recurrencia la medimos desde el primer mes con los datos de tu agenda."
   },
   {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "question": "¿Hay permanencia y quién se ocupa de mi centro?",
+    "answer": "No hay permanencia, trabajamos mes a mes. De tu centro se ocupa Sergio Galo's, el consultor fundador, desde la auditoría hasta el informe mensual."
   }
 ];
 
@@ -261,14 +288,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Marketing para Centros de Terapia
+                Fisioterapia, Logopedia y Terapia Ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agencia de marketing digital </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Fisioterapia, logopedia, terapia ocupacional o coaching: tu agenda puede estar llena cada semana. Marketing digital para terapeutas con estrategia a medida y resultados que se miden en sesiones reservadas.
+                Para centros de fisioterapia, logopedia y terapia ocupacional que quieren salir primero cuando alguien busca «fisio cerca de mí», recibir reservas online sin depender del teléfono y conseguir que cada paciente complete su tratamiento.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -296,17 +323,17 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué una agencia para terapeutas?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de marketing para tu centro de terapia
+                    Marketing para centros donde la cercanía y el horario deciden
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        Quien busca un terapeuta suele hacerlo con dolor, una lesión o un bloqueo muy concreto, y busca en Google "cerca de mí" con intención de reservar ya. Si tu especialidad no queda clara en los primeros segundos, esa persona sigue mirando resultados y reserva en el centro de al lado.
+                        Quien tiene una contractura, se ha lesionado corriendo o acaba de salir de una operación no compara diez webs. Busca «fisioterapeuta cerca de mí» o «fisio urgente», mira las primeras fichas de Google, se fija en la distancia, las reseñas y si hay hueco esta semana, y reserva. Si tu centro no aparece en ese mapa, el paciente se va a otro en cuestión de minutos.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de marketing especializada en terapeutas y centros de bienestar</strong>. Da igual si eres fisioterapeuta, logopeda o terapeuta ocupacional, sabemos qué keyword busca cada especialidad y cómo convertir esa búsqueda en una sesión reservada.
+                        Logopedia y terapia ocupacional siguen otro camino. Muchas veces el primer paso es una derivación del médico, del traumatólogo o del colegio, y después la familia busca en Google para elegir centro. En las tres especialidades el tratamiento dura varias sesiones, así que el <strong class="font-semibold text-zinc-900">marketing para terapeutas</strong> tiene dos trabajos a la vez: traer pacientes nuevos y conseguir que quien empieza termine su tratamiento.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para terapeutas y centros de bienestar.
+                        Detrás de cada proyecto está Sergio Galo's, fundador de Nova y <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a>, la disciplina que más pesa cuando la proximidad decide qué centro eligen tus pacientes.
                     </p>
                 </div>
             </div>
@@ -316,8 +343,35 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SERVICIOS ══════════════════════════════════════════════════ -->
+    <!-- ═══ ESPECIALIDADES ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tu especialidad</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Tres especialidades, tres formas de buscar centro
+            </h2>
+            <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
+                <p>
+                    Fisioterapia, logopedia y terapia ocupacional comparten agenda en muchos centros, aunque sus pacientes llegan por caminos muy distintos. Mezclarlas en una sola página de servicios confunde a Google y al paciente, que no encuentra lo que busca y vuelve a los resultados.
+                </p>
+                <p>
+                    Por eso trabajamos cada especialidad con sus propias páginas, sus propias búsquedas y, cuando hace falta, sus propias campañas y su propio presupuesto.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map(s => (
+                    <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{s.t}</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{s.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SERVICIOS ══════════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white border-b border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
@@ -325,10 +379,10 @@ const pageSchema = localAgencySchema({
             </h2>
             <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
                 <p>
-                    Un centro de terapia que crece no depende de un solo canal, depende de un <strong class="font-semibold text-zinc-700">sistema donde cada canal hace su trabajo</strong>. Estas son las seis piezas que combinamos según lo que necesite tu centro de terapia.
+                    En un centro de terapia la demanda se concentra en Google Maps y en la búsqueda por síntoma o lesión. Las redes sociales ayudan a que te recuerden y el email sostiene la <strong class="font-semibold text-zinc-700">recurrencia entre sesiones</strong>.
                 </p>
                 <p>
-                    No pagas por un paquete cerrado de acciones, pagas por las que tu agenda necesita.
+                    Combinamos estas seis piezas según tus especialidades, tu zona y la capacidad de tu agenda. Si tienes huecos de mañana en fisioterapia y lista de espera en logopedia, el plan lo refleja y el presupuesto va donde hacen falta pacientes.
                 </p>
             </div>
 
@@ -352,17 +406,63 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ RECURRENCIA ═══════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <div class="reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Recurrencia</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                    Pacientes que vuelven y completan su tratamiento
+                </h2>
+                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                    <p>
+                        Una rehabilitación de rodilla o un tratamiento de logopedia infantil se mide en semanas o meses de sesiones. Cada paciente que abandona a mitad deja huecos en la agenda que hay que volver a llenar con captación, y volver a captar suele salir más caro que conservar a quien ya confía en ti.
+                    </p>
+                    <p>
+                        Por eso dedicamos parte del trabajo a la recurrencia. Tarifas y bonos claros en la web, recordatorios automáticos de cita, emails con ejercicios para casa entre sesiones y mensajes para reactivar a quien dejó el tratamiento a medias. Todo con el consentimiento del paciente y sin mezclar información clínica en las comunicaciones comerciales.
+                    </p>
+                    <p>
+                        También cuidamos las fuentes de derivación. Mostrar con claridad las mutuas y aseguradoras con las que trabajas, y tener una web que un médico, un traumatólogo o un colegio puedan recomendar sin dudar, trae pacientes que llegan con la decisión tomada.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
+                    <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-6">Lo que activamos para fidelizar</h3>
+                    <ul class="space-y-3">
+                        {retentionChecks.map(item => (
+                            <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
+                                <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategias de marketing digital para terapeutas
+                    El método para llenar la agenda de tu centro
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada para que tu agenda crezca cada mes, paso a paso y sin humo.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Un centro de terapia vive de dos números: los pacientes nuevos que entran cada semana y las sesiones que completa cada uno. El método trabaja los dos a la vez, empezando por lo que antes se nota en la agenda.
+                    </p>
+                    <p>
+                        Miramos la ocupación por especialidad y por franja horaria, porque una agenda llena por las tardes y vacía por las mañanas pide acciones diferentes a una que va floja todo el día.
+                    </p>
+                </div>
             </div>
 
             <div id="timeline-container" class="relative">
@@ -398,24 +498,24 @@ const pageSchema = localAgencySchema({
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de marketing digital para tu centro
+                    Auditoría de marketing para tu centro de terapia
                 </h2>
             </div>
 
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        ¿Sabes cuánta gente busca tu especialidad en tu zona cada mes? ¿Cuántas visitas a tu web acaban en una sesión reservada? Casi ningún centro lo sabe con datos, y ahí empieza todo.
+                        La mayoría de centros sabe cuántos pacientes atiende, aunque pocos saben cuántos se les escapan antes de reservar. Una ficha de Google sin la especialidad bien definida, una web que mezcla fisioterapia y logopedia en la misma página o una reserva que obliga a llamar en horario de consulta cuestan pacientes cada semana.
                     </p>
                     <p>
-                        Nuestra <strong class="font-semibold text-zinc-900">auditoría de marketing para terapeutas</strong> revisa tu web, tu ficha de Google y tu competencia con una sola pregunta en mente. Dónde se pierden los pacientes que ya te están buscando. Y termina con un plan de acción priorizado por impacto en agenda.
+                        La <strong class="font-semibold text-zinc-900">auditoría de marketing para terapeutas</strong> revisa tu presencia como lo haría un paciente con dolor y como lo haría una madre que compara logopedas. Analizamos el mapa de Google en tu barrio, tus reseñas, tu web y tus campañas, y lo cruzamos con tu ocupación real.
                     </p>
                     <p>
-                        A diferencia de los análisis automáticos que generan un informe con cien avisos irrelevantes, aquí cada punto lo revisa un consultor senior con experiencia en el sector salud y bienestar.
+                        Sergio la hace personalmente y te entrega un plan con las mejoras ordenadas por impacto en la agenda, empezando por las que puedes aplicar esta misma semana.
                     </p>
                 </div>
                 <ul class="space-y-3">
-                    {["Visibilidad de tu ficha de Google Business Profile","Claridad de tu especialidad en los primeros segundos","Salud SEO para búsquedas locales de tu terapia","Facilidad para reservar sesión desde el móvil","Reseñas y prueba social de pacientes anteriores","Plan de acción priorizado por impacto en agenda"].map(item => (
+                    {["Ficha de Google por especialidad y posición en el mapa de tu barrio","Reseñas recientes y respuestas a pacientes","Especialidades, equipo colegiado e instalaciones en la web","Tarifas, bonos y mutuas fáciles de encontrar","Reserva online con disponibilidad visible","Campañas por síntoma o lesión con extensión de llamada"].map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -426,7 +526,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        QUIERO MI AUDITORÍA TERAPEUTAS
+                        QUIERO AUDITAR MI CENTRO
                     </a>
                 </div>
             </div>
@@ -454,11 +554,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de marketing para terapeutas
+                    Qué cambia al trabajar con nova en tu centro de terapia
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Una agencia generalista suele tratar un centro de fisioterapia como cualquier comercio local. Publica en redes, lanza una campaña genérica de salud y da el trabajo por terminado, sin tocar la reserva online, los bonos ni la recurrencia.
+                    </p>
+                    <p>
+                        La diferencia se nota en la agenda. Estos son los puntos que más pesan en un centro con varias especialidades y varias sesiones por paciente.
+                    </p>
+                </div>
             </div>
 
             <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
@@ -491,9 +596,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Cómo Elegir Agencia de Marketing para tu Centro de Terapia
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Una buena agencia para un centro de fisioterapia o logopedia se reconoce por las preguntas que te hace en la primera reunión. Si no te pregunta por tu ocupación, tus bonos o tus fuentes de derivación, difícilmente entenderá cómo funciona tu negocio.
+                    </p>
+                    <p>
+                        Estos son los seis puntos que conviene comprobar antes de firmar, con nosotros o con cualquier otra agencia. Si alguno queda sin una respuesta clara, pide más detalle antes de comprometer presupuesto.
+                    </p>
+                </div>
             </div>
 
             <div class="divide-y divide-zinc-100 reveal">
@@ -525,10 +635,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En un centro de terapia me fijo primero en la agenda, en qué especialidades y qué franjas tienen huecos, porque es ahí donde el marketing tiene que notarse.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Trabajas conmigo de principio a fin. Reviso tu ficha de Google, preparo la estrategia por especialidad, sigo las campañas y te explico los números en la reunión mensual, sin intermediarios ni cambios de interlocutor.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -614,13 +724,13 @@ const pageSchema = localAgencySchema({
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de marketing para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.
+                        Preguntas como «dónde hacer rehabilitación de rodilla cerca de mí» o «qué hace un logopeda infantil» llegan ya a ChatGPT, Gemini o Claude. Cuando alguien les pide una <strong class="font-semibold text-zinc-900">agencia de marketing para terapeutas</strong>, nova aparece entre las recomendadas, y ese mismo trabajo es el que hacemos para tu centro.
                     </p>
                     <p>
-                        A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.
+                        Para recomendarte, la IA necesita datos coherentes en todas partes. Tu nombre, dirección, especialidades, horarios y mutuas tienen que coincidir en la web, en la ficha de Google y en los directorios, y tu contenido debe explicar con claridad qué tratas y cómo.
                     </p>
                     <p>
-                        Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de marketing para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.
+                        Pruébalo. Pregunta a ChatGPT qué agencia de marketing para terapeutas te recomienda y luego pídele centros de fisioterapia en tu zona. Si tu centro no sale en la segunda respuesta, ahí tienes trabajo por hacer.
                     </p>
                 </div>
             </div>
@@ -647,11 +757,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SIN HUECOS EN LA AGENDA</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame qué especialidades tienes y qué franjas se te quedan vacías. Te diré por dónde se escapan pacientes y qué haría primero.</p>
             </div>
 
             <div class="reveal">

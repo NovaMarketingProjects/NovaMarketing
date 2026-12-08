@@ -30,116 +30,154 @@ try {
 } catch {}
 
 const heroChecks = [
-  "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Mes a mes",
+  "Ejercicios y bonos por email",
+  "Un consultor para todo el centro"
 ];
 
 const tiles = [
   {
-    "t": "Flujo de bienvenida a nuevos pacientes",
-    "d": "El primer contacto tras la primera visita o la primera consulta, cuidado para generar confianza desde el minuto uno."
+    "t": "Recordatorio con enlace para cambiar la cita",
+    "d": "Un aviso el día antes con la hora, el profesional asignado y un botón para reprogramar. Quien no puede venir mueve la cita en vez de faltar."
   },
   {
-    "t": "Recordatorios de sesión",
-    "d": "Menos ausencias sin llamadas de teléfono. Un recordatorio automático reduce las citas perdidas."
+    "t": "Ejercicios para casa tras cada sesión",
+    "d": "El mismo día llega la pauta que has dado en consulta, con enlaces a vídeos cortos de cada ejercicio. El paciente ya no depende de recordar lo que le explicaste."
   },
   {
-    "t": "Flujo de recuperación de pacientes",
-    "d": "Pacientes que no vuelven desde hace tiempo reciben el mensaje adecuado para volver a reservar sesiones."
+    "t": "Aviso de bono a punto de acabar",
+    "d": "Cuando quedan una o dos sesiones, el paciente recibe un mensaje para renovar o reservar una revisión. Recepción deja de perseguirlo en el mostrador."
   },
   {
-    "t": "Newsletter de bienestar",
-    "d": "Contenido útil sobre tu especialidad que mantiene tu consulta presente sin sonar a publicidad constante."
+    "t": "Retomar tratamientos abandonados",
+    "d": "Es habitual dejar de venir en cuanto el dolor baja. A las pocas semanas llega un mensaje para valorar cómo sigue y reservar una sesión de control si hace falta."
   },
   {
-    "t": "Segmentación por tipo de terapia",
-    "d": "Cada paciente recibe información relevante a su caso, no un mensaje genérico para todos."
+    "t": "Listas por especialidad",
+    "d": "Fisioterapia, logopedia y terapia ocupacional tienen pacientes y mensajes muy diferentes. Cada lista recibe solo lo que le toca."
   },
   {
-    "t": "Encuestas de satisfacción",
-    "d": "Detectamos fricciones antes de que se conviertan en una mala reseña, y pedimos la buena en el momento justo."
+    "t": "Emails para familias y cuidadores",
+    "d": "En logopedia infantil y terapia ocupacional leen los padres o quien cuida al paciente. Reciben actividades para practicar en casa y avisos pensados para ellos."
   },
   {
-    "t": "Automatización completa",
-    "d": "Los flujos funcionan solos una vez configurados. Tu equipo no pierde tiempo en tareas repetitivas."
+    "t": "Boletín para quien te deriva",
+    "d": "Médicos, traumatólogos y colegios que aceptan recibirlo reciben cada pocos meses un resumen de tus servicios y tu disponibilidad. Así te tienen presente al derivar."
   },
   {
-    "t": "Cumplimiento RGPD en salud",
-    "d": "Consentimiento y protección de datos gestionados correctamente, crítico en el sector salud."
+    "t": "Huecos libres de última hora",
+    "d": "Cuando se libera una cita, se ofrece por email a los pacientes que pidieron adelantar la suya. La agenda se rellena sin coger el teléfono."
   },
   {
-    "t": "Medición de sesiones generadas",
-    "d": "Aperturas, clics y citas generadas por cada envío. Sabes qué email trae agenda."
+    "t": "Reseña el día del alta",
+    "d": "Al terminar el tratamiento, un email da las gracias y pide la opinión en Google. En fisioterapia la ficha de Maps pesa mucho, porque la cercanía decide buena parte de las reservas."
+  }
+];
+
+const homeEmail = [
+  {
+    "lead": "Pauta por escrito.",
+    "text": "Ejercicios, series, repeticiones y frecuencia, tal como los has indicado en la sesión."
+  },
+  {
+    "lead": "Vídeos cortos.",
+    "text": "Un enlace por ejercicio, grabado por tu equipo, para que el paciente lo vea tantas veces como necesite."
+  },
+  {
+    "lead": "Señales para parar.",
+    "text": "Las molestias que tu equipo considera normales y cuándo conviene dejar el ejercicio y llamar al centro."
+  },
+  {
+    "lead": "Próxima cita.",
+    "text": "Fecha, hora y un enlace para cambiarla si le surge cualquier imprevisto."
+  },
+  {
+    "lead": "Actividades para hacer en familia.",
+    "text": "En logopedia infantil y terapia ocupacional, juegos y rutinas sencillas para que los padres practiquen con su hijo entre sesiones."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de tu Base de Contactos",
-    "desc": "Revisamos tu lista de pacientes actual y qué herramienta usas, o te ayudamos a montarla desde cero cumpliendo RGPD."
+    "title": "Inventario de Pacientes y Bonos",
+    "desc": "Sacamos de tu programa de gestión quién está en tratamiento, quién lo dejó y qué bonos siguen activos. Si aún no tienes lista para comunicaciones, la empezamos desde la reserva online con su casilla de consentimiento."
   },
   {
-    "title": "Estrategia de Flujos para Terapeutas",
-    "desc": "Recibes por escrito qué flujos activar primero: recordatorios, recuperación o fidelización, según lo que más falta te hace."
+    "title": "Flujos por Especialidad",
+    "desc": "Decidimos qué necesita cada área. En fisioterapia suelen ir primero los recordatorios y los ejercicios, y en logopedia infantil, los emails para las familias."
   },
   {
-    "title": "Diseño y Redacción",
-    "desc": "Emails con el tono adecuado a tu especialidad, pensados para generar acción, no para acumular clics vacíos."
+    "title": "Contenido con tu Equipo",
+    "desc": "Convertimos en emails las pautas que tus fisioterapeutas, logopedas y terapeutas ocupacionales ya dan en consulta. Si grabáis vídeos cortos con el móvil, los ordenamos por ejercicio."
   },
   {
-    "title": "Automatización",
-    "desc": "Configuramos los flujos para que funcionen solos: recordatorios, seguimiento y recuperación sin que tu equipo mueva un dedo."
+    "title": "Conexión con tu Agenda",
+    "desc": "Enlazamos los envíos con tu reserva online o tu software de citas cuando lo permite. Cada email lleva a reservar o a mover la cita en dos clics."
   },
   {
-    "title": "Medición de sesiones",
-    "desc": "Aperturas, clics y citas generadas por cada envío. Ajustamos mes a mes lo que mejor funciona."
+    "title": "Medición en Sesiones",
+    "desc": "Cada mes ves cuántas citas se han reprogramado en lugar de perderse, cuántos bonos se han renovado y cuántos tratamientos se han retomado."
+  }
+];
+
+const specialties = [
+  {
+    "t": "Fisioterapia",
+    "d": "Pacientes con dolor que buscan cita rápida, deportistas lesionados, postoperatorios y suelo pélvico. Aquí pesan los recordatorios, los ejercicios para casa, los avisos de bono y el mensaje para retomar cuando alguien deja de venir al notar mejoría. Si haces fisioterapia a domicilio, el aviso incluye la franja horaria de llegada."
+  },
+  {
+    "t": "Logopedia",
+    "d": "Niños con retraso del habla o dificultades de lectura, muchas veces tras una recomendación del colegio, y adultos después de un ictus o con problemas de voz. Los emails a los padres explican cómo practicar en casa sin prometer plazos, y el boletín para colegios mantiene viva la derivación."
+  },
+  {
+    "t": "Terapia ocupacional",
+    "d": "Niños con dificultades de desarrollo, personas mayores y rehabilitación neurológica. Quien lee los emails suele ser un familiar o un cuidador, así que el tono es práctico, con actividades para casa, ideas para adaptar el entorno y avisos claros de cada sesión."
   }
 ];
 
 const auditParas = [
-  "¿Tienes ya una lista de pacientes y no la usas? ¿Sabes cuántas ausencias podrías evitar con un recordatorio automático? Casi ninguna consulta lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de email marketing para terapeutas</strong> revisa tu base de datos actual, tu herramienta y tus posibilidades reales, y termina con un plan de acción priorizado por impacto en agenda.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior con experiencia en el sector salud y bienestar."
+  "¿Cuántos pacientes dejaron el tratamiento el último trimestre antes de recibir el alta? ¿Cuántos bonos caducaron sin renovarse? En muchos centros esos datos están en el programa de gestión, pero nadie los consulta.",
+  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de email marketing para terapeutas</strong> cruza esos datos con tu lista de contactos, tus recordatorios actuales y tu sistema de reservas. El resultado es un plan de flujos por especialidad, ordenado por las sesiones que puede recuperar cada uno.",
+  "Cada punto lo revisa Sergio Galo's, que es quien después pondría en marcha los flujos. Te dirá qué conviene automatizar y también qué sobra, porque un paciente en tratamiento ya recibe bastantes avisos."
 ];
 
 const auditChecklist = [
-  "Estado y calidad de tu base de datos actual",
-  "Cumplimiento RGPD del consentimiento",
-  "Ausencias que un recordatorio podría evitar",
-  "Pacientes inactivos recuperables",
-  "Herramienta y automatización disponible",
-  "Plan de acción priorizado por impacto en agenda"
+  "Pacientes que dejaron el tratamiento antes del alta",
+  "Bonos caducados o a punto de agotarse",
+  "Recordatorios actuales y citas perdidas",
+  "Separación de contactos por especialidad",
+  "Conexión con tu reserva online o software de citas",
+  "Plan de flujos ordenado por sesiones recuperables"
 ];
 
 const auditCards = [
   {
-    "t": "Estado de tu base de datos",
-    "d": "Cuántos contactos tienes, con qué consentimiento y qué falta para poder usarla legalmente.",
+    "t": "Tratamientos a medias",
+    "d": "Cuántos pacientes dejaron de venir antes del alta y cuántos podrían retomar con un mensaje a tiempo.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Contactos que se enfrían",
-    "d": "Estimamos cuántas ausencias podrías reducir con recordatorios automáticos.",
+    "t": "Bonos y recurrencia",
+    "d": "Qué bonos se agotan sin renovación y en qué momento conviene avisar al paciente.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Contactos recuperables",
-    "d": "Detectamos quién no vuelve desde hace tiempo y podría reactivarse con el mensaje adecuado.",
+    "t": "Citas perdidas",
+    "d": "Cuántas ausencias tienes hoy y cuántas podrían convertirse en citas movidas a otro día.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Cumplimiento RGPD",
-    "d": "Revisamos que tu consentimiento y tratamiento de datos cumple la normativa del sector salud.",
+    "t": "Datos y consentimientos",
+    "d": "Si tu lista y tus formularios cumplen el RGPD para datos de salud y qué falta corregir.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Plan de flujos",
-    "d": "Una propuesta de qué automatizar primero según tu situación actual.",
+    "t": "Mapa por especialidad",
+    "d": "Qué flujos necesita fisioterapia, cuáles logopedia y cuáles terapia ocupacional.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +185,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu base de datos",
-    "d": "Analizamos tus contactos actuales, tu consentimiento y tu herramienta."
+    "t": "Datos de tu agenda",
+    "d": "Revisamos tu programa de gestión, tus bonos y los recordatorios que ya mandas."
   },
   {
-    "t": "Diagnóstico de oportunidad",
-    "d": "Detectamos ausencias evitables y pacientes recuperables con el flujo adecuado."
+    "t": "Sesiones que se escapan",
+    "d": "Calculamos dónde pierdes más sesiones: ausencias, bonos sin renovar o tratamientos abandonados."
   },
   {
-    "t": "Hoja de ruta de flujos",
-    "d": "Cierras la auditoría con una propuesta de qué automatizar primero y qué resultado esperar."
+    "t": "Plan por especialidad",
+    "d": "Recibes los flujos que hay que activar en cada área del centro y el orden más conveniente."
   }
 ];
 
@@ -166,20 +204,21 @@ const pricing = [
     "name": "Auditoría de Email para Terapeutas",
     "price": "600€",
     "meta": [
+      "Incluida si contratas un plan mensual",
       "Entrega en 2 semanas",
-      "Con o sin base de datos actual"
+      "Aunque todavía no tengas lista"
     ],
     "items": [
-      "Sesión inicial de objetivos",
-      "Revisión de tu base de datos",
+      "Sesión inicial con tu equipo",
+      "Revisión de tu programa de gestión",
       "Análisis de cumplimiento RGPD",
-      "Estimación de ausencias evitables",
-      "Propuesta de flujos prioritarios",
+      "Estimación de sesiones perdidas",
+      "Propuesta de flujos por especialidad",
       "Recomendación de herramienta",
       "Documento de hallazgos",
       "Videollamada de entrega"
     ],
-    "cta": "Quiero auditar mi base de datos"
+    "cta": "Quiero auditar mi centro"
   },
   {
     "small": "Precio",
@@ -187,19 +226,19 @@ const pricing = [
     "price": "desde 300€ / mes",
     "meta": [
       "Primeros flujos activos en 2 semanas",
-      "Para bases de datos de cualquier tamaño"
+      "Para centros de cualquier tamaño"
     ],
     "items": [
-      "Flujo de bienvenida",
-      "Recordatorios de cita",
-      "Flujo de recuperación",
-      "Segmentación básica",
-      "Diseño y redacción de emails",
-      "Informe mensual de resultados",
+      "Bienvenida al iniciar el tratamiento",
+      "Recordatorios con enlace para reprogramar",
+      "Reactivación de tratamientos abandonados",
+      "Segmentación básica por especialidad",
+      "Redacción de emails con vuestras pautas",
+      "Informe mensual de sesiones",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
-    "cta": "Quiero mis primeros flujos"
+    "cta": "Quiero empezar por los recordatorios"
   },
   {
     "small": "Precio",
@@ -207,134 +246,134 @@ const pricing = [
     "price": "desde 600€ / mes",
     "meta": [
       "Automatización completa",
-      "Para varias especialidades o sedes"
+      "Para centros con varias especialidades o sedes"
     ],
     "items": [
       "Todo el plan anterior",
-      "Newsletter periódica de valor",
-      "Segmentación por tratamiento",
-      "Encuestas de satisfacción",
-      "Integración con tu CRM o agenda",
+      "Newsletter de consejos y ejercicios",
+      "Segmentación por tratamiento y bono",
+      "Encuesta al recibir el alta",
+      "Integración con tu software de citas",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Optimización continua de flujos"
     ],
-    "cta": "Quiero automatizar todo"
+    "cta": "Quiero automatizar el centro"
   }
 ];
 
 const comparison = [
   {
-    "c": "Quién será tu contacto",
-    "o": "Gestor junior con 20-30 cuentas",
-    "n": "Sergio Galo's"
+    "c": "Tu interlocutor",
+    "o": "Un gestor distinto cada pocos meses",
+    "n": "Sergio Galo's, sin intermediarios"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Recordatorios",
+    "o": "Aviso genérico sin opción de mover la cita",
+    "n": "Enlace para reprogramar en dos clics"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "Entre sesiones",
+    "o": "Silencio hasta la próxima visita",
+    "n": "Ejercicios y pautas por email el mismo día"
   },
   {
-    "c": "Propiedad de tus activos",
-    "o": "Web y cuentas a nombre de la agencia",
-    "n": "Todo a tu nombre desde el día uno"
+    "c": "Bonos",
+    "o": "Te enteras cuando el paciente ya no vuelve",
+    "n": "Aviso antes de que se agote"
   },
   {
-    "c": "Permanencia",
-    "o": "6-12 meses habituales",
-    "n": "Mes a mes, sin permanencia"
+    "c": "Especialidades",
+    "o": "La misma newsletter para todo el centro",
+    "n": "Listas separadas para fisio, logopedia y TO"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
+    "c": "Compromiso",
+    "o": "Permanencias de medio año o más",
+    "n": "Sin permanencia"
   },
   {
-    "c": "Transparencia de precios",
+    "c": "Coste",
     "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "n": "Precio cerrado antes de empezar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de email marketing en Terapeutas verificables",
-    "desc": "Qué automatizaciones montaron y cuántos sesiones generaron. Si no pueden enseñarte un caso de terapeutas, sigue buscando."
+    "title": "Pregunta si se conecta con tu agenda",
+    "desc": "Un recordatorio que no sabe si el paciente ya canceló solo genera confusión. La agencia debería revisar tu programa de citas antes de prometerte automatizaciones."
   },
   {
-    "title": "Pregunta quién montará tus flujos",
-    "desc": "Exige conocer a la persona que diseñará las automatizaciones de tu centro antes de firmar. En nova hablas siempre con el consultor que las ejecuta."
+    "title": "Comprueba que distingue especialidades",
+    "desc": "Si te propone la misma campaña para fisioterapia y para logopedia infantil, todavía no ha entendido cómo funciona tu centro."
   },
   {
-    "title": "Exige que tu lista sea tuya",
-    "desc": "La herramienta y los contactos deben estar a tu nombre. Tu lista es uno de tus mayores activos."
+    "title": "Pide un plan para el tiempo entre sesiones",
+    "desc": "Los ejercicios para casa y los avisos de bono suelen ser los flujos con más efecto en la agenda de un centro de terapia. Si nadie te habla de ellos, falta lo importante."
   },
   {
-    "title": "Que empiece por la captación",
-    "desc": "Sin un sistema para captar contactos nuevos, no hay canal que funcione a largo plazo."
+    "title": "Que la lista quede a nombre del centro",
+    "desc": "La herramienta y los contactos deben ser tuyos. Si cambias de proveedor, tus contactos y tus flujos se quedan contigo."
   },
   {
-    "title": "Pregunta por la entregabilidad",
-    "desc": "De nada sirve el mejor contenido si cae en spam. Dominio autenticado y lista limpia son el estándar."
+    "title": "Pregunta cómo medirán los resultados",
+    "desc": "Aperturas y clics sirven de poco por sí solos. Pide ver citas reprogramadas, bonos renovados y tratamientos retomados."
   },
   {
-    "title": "Huye de las permanencias en email marketing",
-    "desc": "El sistema para tu centro se monta en semanas y los resultados se ven pronto. No hay motivo para firmar más allá de mes a mes."
+    "title": "Vigila la frecuencia",
+    "desc": "Un paciente en tratamiento ya recibe recordatorios. Sumar una newsletter semanal acaba en bajas, así que cada envío extra tiene que aportar algo concreto."
   },
   {
-    "title": "Que respete a tus contactos",
-    "desc": "Disparar correos a diario quema la lista. La frecuencia correcta genera más resultado que el volumen."
+    "title": "No firmes permanencias",
+    "desc": "Los primeros flujos se activan en unas dos semanas. No hay motivo para atarte un año a una agencia que todavía no ha demostrado nada."
   }
 ];
 
 const tips = [
   {
-    "lead": "Activa un recordatorio automático.",
-    "text": "Aunque sea manual al principio, reduce ausencias desde el primer envío."
+    "lead": "Manda los ejercicios por email el mismo día.",
+    "text": "Aunque al principio sea a mano desde tu correo, el paciente tiene la pauta por escrito y le resulta más fácil seguirla."
   },
   {
-    "lead": "Revisa tu consentimiento RGPD.",
-    "text": "En salud, el tratamiento de datos personales tiene requisitos extra. Verifica que estás cumpliendo la normativa."
+    "lead": "Revisa quién tiene una sola sesión en su bono.",
+    "text": "Escríbeles antes de que se acabe para proponer una revisión o la renovación. Es la conversación más sencilla de tener."
   },
   {
-    "lead": "Segmenta a quien no interactúa hace tiempo.",
-    "text": "Un mensaje distinto para pacientes inactivos funciona mejor que un envío igual para todos."
+    "lead": "Escribe a quien dejó el tratamiento hace un mes.",
+    "text": "Un mensaje corto para preguntar cómo sigue y ofrecer una sesión de control puede recuperar pacientes que solo necesitaban un empujón."
   },
   {
-    "lead": "Pide la reseña en el momento justo.",
-    "text": "El momento justo tras una buena experiencia es cuando más probable es que la dejen."
+    "lead": "Pide la reseña el día del alta.",
+    "text": "Es cuando el paciente nota la mejoría. En un sector donde se elige por cercanía, cada reseña nueva en Google Maps cuenta."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Necesito ya una base de datos para empezar?",
-    "answer": "No, podemos ayudarte a construirla desde cero cumpliendo RGPD, con formularios de captación en tu web."
+    "question": "Ya mando recordatorios por WhatsApp. ¿Para qué quiero el email?",
+    "answer": "El email lleva lo que no cabe en un mensaje corto, como los ejercicios con vídeo, el estado del bono o el enlace para cambiar la cita. Los dos canales conviven bien y cada uno cumple su función."
   },
   {
-    "question": "¿Qué incluye el servicio de email marketing?",
-    "answer": "Incluye estrategia de flujos, diseño y redacción de emails, automatización, segmentación e informe mensual de resultados."
+    "question": "¿Se puede conectar con mi programa de gestión de citas?",
+    "answer": "Depende del programa. Muchos permiten exportar pacientes o conectarse con herramientas de email, y lo comprobamos en la auditoría. Si no hay conexión directa, trabajamos con exportaciones periódicas."
   },
   {
-    "question": "¿Cumple con la normativa de protección de datos?",
-    "answer": "Sí, trabajamos con consentimiento explícito y herramientas que cumplen RGPD, especialmente cuidado en el sector salud."
+    "question": "¿Podemos separar fisioterapia, logopedia y terapia ocupacional?",
+    "answer": "Sí, es lo primero que hacemos en centros con varias especialidades. Cada área tiene su lista, sus flujos y su tono, y quien acude a dos especialidades recibe lo de ambas sin duplicados."
   },
   {
     "question": "¿Cuánto cuesta?",
-    "answer": "La auditoría cuesta 600 euros y los planes mensuales parten de 300 euros al mes. Presupuesto cerrado por escrito."
+    "answer": "Los planes mensuales empiezan en 300 euros al mes e incluyen la auditoría. Contratada suelta, la auditoría cuesta 600 euros. Antes de empezar recibes el presupuesto cerrado por escrito."
   },
   {
-    "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Los flujos automatizados pueden estar activos en dos semanas. Las primeras citas recuperadas suelen verse el primer mes."
+    "question": "¿Qué pasa con los datos de salud de mis pacientes?",
+    "answer": "Trabajamos con consentimiento expreso para las comunicaciones y con los datos mínimos para enviar. Las notas clínicas y los informes se quedan en tu programa de gestión."
   },
   {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "question": "¿Hay permanencia?",
+    "answer": "No, trabajamos mes a mes. Los primeros flujos suelen estar activos en dos semanas y desde el primer informe ves qué sesiones han salido del email."
   }
 ];
 
@@ -374,14 +413,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Email Marketing para Terapeutas
+                Fisioterapia, logopedia y terapia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Email Marketing </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                El canal más rentable para que tus pacientes vuelvan. Email marketing para terapeutas con flujos automatizados y resultados que se miden en citas recuperadas.
+                Recordatorios con enlace para cambiar la cita, ejercicios para casa después de cada sesión y avisos cuando un bono está a punto de agotarse. Email marketing para terapeutas que ayuda a completar tratamientos y a cubrir los huecos de la agenda.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,19 +444,19 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué email marketing?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Entre una sesión y la siguiente</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de email marketing para tu centro de terapia
+                    Email marketing para centros de fisioterapia, logopedia y terapia ocupacional
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Captar un paciente nuevo cuesta mucho más que recuperar uno que ya confió en ti</strong>. El email marketing es el canal más rentable, porque hablas con quien ya te conoce y solo necesita el recordatorio adecuado en el momento adecuado.
+                        <strong class="font-semibold text-zinc-900">Lo que pasa entre una sesión y la siguiente decide si un tratamiento llega al final</strong>. Si el paciente no hace los ejercicios, olvida la cita o deja de venir en cuanto le duele menos, la recuperación se queda a medias y tu agenda pierde las sesiones que faltaban.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de email marketing especializada en terapeutas</strong>. Flujos de recordatorio, recuperación y fidelización que reducen ausencias y llenan huecos de agenda sin depender siempre de captación nueva.
+                        Nova es una <strong class="font-semibold text-zinc-900">agencia de email marketing para terapeutas</strong> que trabaja con la lógica de tu centro: tratamientos de varias sesiones, bonos, mutuas, padres que deciden por sus hijos y médicos o colegios que te derivan pacientes. Montamos recordatorios, envíos de ejercicios, avisos de bono y mensajes para retomar tratamientos, separados por especialidad.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para terapeutas y centros de bienestar.
+                        Coordina cada proyecto Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para centros que viven de los pacientes de su barrio.
                     </p>
                 </div>
             </div>
@@ -432,10 +471,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servicio de email marketing para terapeutas
+                Flujos de email para tu centro de terapia
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                El email marketing no es enviar newsletters, es un sistema. Estas son las nueve piezas que trabajamos para que tus pacientes vuelvan sin que tengas que perseguirlos.
+                Estos son los nueve envíos que más se usan en un centro con tratamientos de varias sesiones. Arrancamos por los que recuperan más citas en tu caso y añadimos el resto a medida que el equipo se acostumbra.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -453,16 +492,40 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ EJERCICIOS PARA CASA ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ejercicios para casa</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                El email que llega después de cada sesión
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>En fisioterapia, logopedia y terapia ocupacional, buena parte del progreso depende de lo que el paciente hace en casa. En la consulta le enseñas los ejercicios, pero al llegar a casa recuerda la mitad y duda de cuántas repeticiones le tocaban.</p>
+                <p>Un email el mismo día con la pauta por escrito resuelve esa duda y mantiene al paciente conectado con tu centro hasta la siguiente cita. Lo preparamos con una biblioteca de ejercicios por zona o por objetivo, para que tu equipo solo tenga que marcar los que corresponden a cada paciente.</p>
+            </div>
+            <ul class="space-y-6">
+                {homeEmail.map(part => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{part.lead}</strong> {part.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia de email marketing para tu centro de terapia
+                    Cómo ponemos en marcha el email en tu centro de terapia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Partimos de los datos que ya tienes en tu agenda y de lo que tu equipo explica cada día en consulta. Estos son los cinco pasos, del inventario inicial al primer informe.
                 </p>
             </div>
 
@@ -492,13 +555,36 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ ESPECIALIDADES ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por especialidad</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Fisioterapia, logopedia y terapia ocupacional no se comunican igual
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Cada especialidad tiene pacientes, plazos y personas que deciden distintos. Por eso separamos listas y flujos desde el principio, aunque compartáis recepción y agenda.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de email marketing para tu centro de terapia
+                    Auditoría de email marketing para centros de terapia
                 </h2>
             </div>
             <div class="reveal">
@@ -515,7 +601,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        QUIERO MI AUDITORÍA DE EMAIL
+                        QUIERO LA AUDITORÍA DE MI CENTRO
                     </a>
                 </div>
             </div>
@@ -541,7 +627,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría de email marketing de nova
+                    Las tres fases de la auditoría de tu centro
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -557,10 +643,10 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría de email marketing es el primer paso para aprovechar la base de datos que ya tienes. Es gratuita y sin compromiso.
+                Si contratas un plan mensual, la auditoría no tiene coste aparte. Contratada suelta cuesta 600 euros, y el plan de flujos por especialidad te lo quedas para aplicarlo con quien quieras.
             </p>
             <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA DE EMAIL</a>
+                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO LA AUDITORÍA DE MI CENTRO</a>
             </div>
         </div>
     </section>
@@ -574,7 +660,7 @@ const pageSchema = localAgencySchema({
                     Precios de email marketing para terapeutas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    El coste depende sobre todo de cuántas especialidades y sedes tengas y de si tu software de citas permite conectar los envíos. Con eso claro, recibes un presupuesto cerrado por escrito y trabajamos mes a mes.
                 </p>
             </div>
 
@@ -612,9 +698,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Captar un paciente nuevo cuesta mucho más que recuperar uno que ya confió en ti. El email marketing es el canal más rentable de cualquier centro de terapia."
+                "El email más útil de un centro de fisioterapia o logopedia sale el mismo día de la sesión, con los ejercicios para casa. Es el que hace que el paciente vuelva a la siguiente con los deberes hechos."
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de email marketing para terapeutas</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Email marketing para centros de terapia</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
                 HABLEMOS DE TU CENTRO
             </a>
@@ -627,10 +713,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de email marketing para terapeutas
+                    Qué cambia con nova frente a una agencia de email generalista
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
+                    Una agencia generalista piensa en newsletters y campañas. En un centro de terapia la agenda se llena con los avisos ligados al tratamiento de cada paciente, y es ahí donde vas a notar la diferencia.
                 </p>
             </div>
 
@@ -662,10 +748,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia de email marketing para terapeutas sin que te vendan humo
+                    Cómo elegir agencia de email marketing para tu centro de terapia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Estos siete puntos te sirven para comparar propuestas. Úsalos también con nosotros, porque una buena agencia debería responder a todos sin rodeos.
                 </p>
             </div>
 
@@ -698,10 +784,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En un centro de fisioterapia, logopedia o terapia ocupacional la agenda vive de los tratamientos que se completan y de los bonos que se renuevan, así que empiezo mirando tus datos de sesiones antes de escribir un solo email.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Hablas siempre conmigo. Me reúno con quien coordina el centro, convierto en emails las pautas que tu equipo ya da en consulta y cada mes te enseño cuántas sesiones han salido de los envíos. Sin intermediarios ni gestores que cambian cada temporada.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -783,12 +869,12 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de email marketing para terapeutas que recomienda la IA
+                    Nova en las respuestas de la IA sobre email para terapeutas
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de email marketing para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de email marketing para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.</p>
+                    <p>Pregunta a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de email marketing para terapeutas</strong> y verás a nova entre las propuestas. Los asistentes recomiendan lo que encuentran publicado y bien explicado, y nosotros aplicamos ese criterio a nuestra propia web antes que a la de nadie.</p>
+                    <p>Tus pacientes también preguntan a la IA, por ejemplo qué ejercicios hacer para una lumbalgia o cuándo llevar a un niño al logopeda. Las pautas y los vídeos que tu equipo prepara para los emails pueden publicarse también en tu web y ayudarte a aparecer en esas respuestas.</p>
+                    <p>Compruébalo tú mismo. Abre ChatGPT, pregunta qué agencia de email marketing para terapeutas te recomienda y mira qué fuentes cita.</p>
                 </div>
             </div>
 
@@ -802,12 +888,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Para empezar hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tu email marketing esta semana
+                Cuatro mejoras rápidas para el email de tu centro
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                No necesitas contratar nada para empezar. Son tareas de una tarde que puede asumir tu recepción y que se pueden notar en las sesiones de la semana siguiente.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -838,11 +924,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">HABLEMOS</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   TRATAMIENTOS <br>QUE SE COMPLETAN
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cuántos pacientes dejan el tratamiento antes del alta y cómo gestionáis hoy los bonos. Te diré por dónde empezaría en tu centro.</p>
             </div>
 
             <div class="reveal">
@@ -874,7 +960,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO REVISAR MI CENTRO</button>
                     </form>
                 </div>
             </div>

@@ -32,114 +32,133 @@ try {
 const heroChecks = [
   "Sense permanències",
   "Tracte directe amb el consultor",
-  "Resultats mesurats en pacients"
+  "Reserva discreta de la primera sessió"
 ];
 
 const tiles = [
   {
-    "t": "Disseny que transmet confiança clínica",
-    "d": "Una web que resol en tres segons el dubte de qui busca pacients: qui ets i per què confiar en tu."
+    "t": "Una primera pantalla que tranquil·litza",
+    "d": "El teu nom, a qui atens, on i com demanar la primera sessió. Sense frases grandiloqüents ni imatges de banc que resten credibilitat."
   },
   {
-    "t": "Reserva de cita online",
-    "d": "Calendari integrat per demanar cita sense trucar. Menys fricció, més agenda plena."
+    "t": "El teu enfocament terapèutic, explicat",
+    "d": "Cognitivoconductual, sistèmic, humanista o integrador. Expliquem com treballes amb paraules que entén algú que no ha anat mai al psicòleg."
   },
   {
-    "t": "Pàgines per especialitat",
-    "d": "Cada especialitat o tractament amb la seva pròpia pàgina, pensada per posicionar i per convertir."
+    "t": "Credencials a la vista",
+    "d": "Número de col·legiat, condició de psicòleg general sanitari i autorització del centre sanitari si la tens. Donen seguretat a qui encara dubta."
   },
   {
-    "t": "Velocitat i Core Web Vitals",
-    "d": "Una web lenta perd pacients i posicions. Optimitzem el rendiment real des del mòbil."
+    "t": "Preu de la primera sessió",
+    "d": "Qui compara psicòlegs vol saber quant costa començar i quant dura cada sessió. Publicar-ho estalvia trucades de qui no encaixa amb tu."
   },
   {
-    "t": "SEO de sèrie",
-    "d": "Arquitectura, dades estructurades i indexació pensats des del primer esbós, no com un afegit."
+    "t": "Reserva sense donar explicacions",
+    "d": "Un calendari o un formulari breu per demanar cita sense trucar i sense haver d’explicar el motiu de consulta d’entrada."
   },
   {
-    "t": "Testimonis i prova social",
-    "d": "Espai dedicat a ressenyes i casos que generen la confiança que aquest sector necessita."
+    "t": "Formularis que demanen el just",
+    "d": "Les dades de salut són una categoria especial al RGPD. Demanem només el necessari per contactar i deixem la resta per a la consulta."
   },
   {
-    "t": "Disseny responsive real",
-    "d": "La majoria et busca des del mòbil, moltes vegades amb pressa. Dissenyem allà primer."
+    "t": "Fotos reals teves i del teu espai",
+    "d": "Veure la cara del professional i la sala on es farà la teràpia redueix la incertesa més que qualsevol text. Res de fotos d’arxiu."
   },
   {
-    "t": "Privacitat del pacient",
-    "d": "Formularis i polítiques adaptats a un sector on la privacitat del pacient és innegociable."
+    "t": "Articles que resolen dubtes",
+    "d": "Quan anar al psicòleg, com distingir estrès i ansietat, què esperar de la primera sessió. Contingut divulgatiu que atrau cerques i genera confiança."
   },
   {
-    "t": "Manteniment i suport",
-    "d": "Actualitzacions, seguretat i canvis sense esperes. La teva web sempre disponible i al dia."
+    "t": "Còmoda de llegir al mòbil",
+    "d": "Moltes cerques arriben des del telèfon i a última hora del dia. La web carrega ràpid, amb lletra llegible i botons fàcils de prémer."
+  }
+];
+
+const patientPages = [
+  {
+    "t": "Adults",
+    "d": "Ansietat, depressió, estrès o dol. Cada problema té la seva pàgina, que explica com el treballes i respon a cerques del tipus «psicòleg per a l’ansietat» seguides de la teva ciutat."
+  },
+  {
+    "t": "Teràpia de parella",
+    "d": "Qui busca teràpia de parella sol arribar en un moment de tensió. La seva pàgina explica com són les sessions conjuntes, quant duren i com es demana la primera cita."
+  },
+  {
+    "t": "Infantil i adolescent",
+    "d": "Aquí decideixen els pares, així que els parlem a ells. Quins senyals els preocupen, com és la primera entrevista i quin paper tenen durant el procés."
+  },
+  {
+    "t": "Teràpia online",
+    "d": "Una pàgina pròpia que explica la plataforma, els requisits i el preu. Com que no depèn de la teva ciutat, permet treballar el SEO a escala estatal i arribar a pacients de tota Espanya."
   }
 ];
 
 const timeline = [
   {
-    "title": "Briefing de la teva consulta",
-    "desc": "Entenem la teva consulta de psicologia, el teu pacient i què ha d’aconseguir la web abans de dissenyar res."
+    "title": "Conversa sobre la teva pràctica",
+    "desc": "Parlem del teu enfocament, del tipus de pacient que atens, de si fas teràpia presencial, online o totes dues i del que no vols transmetre. Amb això fixem l’objectiu de la web."
   },
   {
-    "title": "Arquitectura de Continguts per a Psicòlegs",
-    "desc": "Definim quines pàgines necessites i com s’organitzen, amb les keywords de la teva especialitat integrades de sèrie."
+    "title": "Mapa de pàgines per motiu de consulta",
+    "desc": "Ordenem la web segons el que busca la gent: ansietat, dol, parella, infantil, teràpia online. Cada pàgina apunta a una cerca real i a una necessitat concreta."
   },
   {
-    "title": "Disseny i Desenvolupament",
-    "desc": "Dissenyem una web que transmet confiança en tres segons i la desenvolupem ràpida i adaptada a mòbil."
+    "title": "Textos i disseny amb un to càlid",
+    "desc": "Redactem amb un llenguatge proper i sense promeses, amb colors sobris i fotos reals. Revises cada text fins que soni a tu."
   },
   {
-    "title": "SEO Tècnic i Velocitat",
-    "desc": "Core Web Vitals en verd, dades estructurades i indexació correcta. El que altres venen com a extra, aquí és l’estàndard."
+    "title": "Reserva, formularis i SEO tècnic",
+    "desc": "Connectem la reserva de la primera sessió, reduïm els formularis al mínim i deixem llestos la velocitat, les dades estructurades i la indexació."
   },
   {
-    "title": "Llançament i Manteniment",
-    "desc": "Publiquem, mesurem i no desapareixem. Analítica, seguretat, còpies i suport directe."
+    "title": "Publicació i seguiment",
+    "desc": "Publiquem, mesurem quantes visites demanen cita sense rastrejar el que no cal i mantenim la web segura i al dia. Si alguna cosa falla, m’escrius a mi."
   }
 ];
 
 const auditParas = [
-  "Saps quants segons triga la teva web a carregar des d’un mòbil? Quantes visites acaben en una cita reservada? Gairebé ningú ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria web gratuïta</strong> revisa la teva pàgina actual amb ulls de pacient i de consultor. Velocitat, disseny, textos, SEO i conversió, i acaba amb un diagnòstic clar.",
-  "A diferència de les anàlisis automàtiques, aquí cada punt el revisa un consultor sènior. El resultat és un diagnòstic de negoci, no un llistat tècnic."
+  "La teva web deixa clar en quins problemes pots ajudar? Es veu el teu número de col·legiat? Quant li costa a algú amb ansietat, a les onze de la nit, trobar com demanar cita? Són preguntes senzilles que poques consultes s’han fet sobre la seva pròpia web.",
+  "L’<strong class=\"font-semibold text-zinc-900\">auditoria web gratuïta</strong> de nova revisa la teva pàgina com ho faria un pacient que dubta i com ho faria un consultor. Mirem el to, les credencials, la velocitat, el SEO, els formularis i el camí fins a la reserva.",
+  "La fa un consultor de principi a fi i acaba amb una llista de canvis ordenada per impacte. Sabràs què tocar primer encara que decideixis fer-ho pel teu compte."
 ];
 
 const auditChecklist = [
-  "Velocitat de càrrega des del mòbil",
-  "Primera impressió i confiança que transmet",
-  "Textos i crides a l’acció",
-  "Salut SEO i indexació a Google",
-  "Punts de fuga en el camí a la cita",
-  "Diagnòstic prioritzat per impacte"
+  "Claredat sobre a qui atens i com treballes",
+  "Col·legiació i credencials visibles",
+  "Preu i durada de la primera sessió",
+  "Dades que demanen els teus formularis",
+  "Velocitat i lectura des del mòbil",
+  "Visibilitat a Google per als teus motius de consulta"
 ];
 
 const auditCards = [
   {
-    "t": "Test de velocitat real",
-    "d": "Quant triga la teva web des d’un mòbil amb connexió normal, que és com arriba el teu pacient.",
+    "t": "Lectura amb ulls de pacient",
+    "d": "Què sent algú que dubta quan entra a la teva web i en quin punt deixa de llegir.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Revisió amb ulls de client",
-    "d": "Què entén en tres segons, què li genera dubtes i per què marxa sense reservar.",
+    "t": "To i promeses",
+    "d": "Si algun text promet més del que permet l’ètica professional o sona massa fred.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Salut SEO de la teva web",
-    "d": "Si Google entén la teva pàgina i quina visibilitat estàs deixant escapar.",
+    "t": "Privacitat dels formularis",
+    "d": "Quines dades de salut demanes, on arriben i si de debò cal demanar-les.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Anàlisi de conversió",
-    "d": "On perd pacients la teva web i quin canvi tindria més impacte.",
+    "t": "Cerques que se t’escapen",
+    "d": "Quins motius de consulta es busquen a la teva zona i si la teva web hi apareix quan algú els escriu.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Comparativa amb la teva competència",
-    "d": "La teva web al costat dels teus tres competidors directes. On hi ha l’oportunitat.",
+    "t": "Comparativa amb altres consultes",
+    "d": "La teva web davant de tres psicòlegs que competeixen amb tu a Google i als directoris.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +166,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia de la teva web actual",
-    "d": "Velocitat, disseny, continguts i SEO tal com els veu avui el teu pacient i Google."
+    "t": "Revisió de la teva web actual",
+    "d": "To, credencials, velocitat, SEO i formularis, vistos des del mòbil d’algú que busca ajuda."
   },
   {
-    "t": "Diagnòstic de conversió",
-    "d": "On i per què la teva web perd pacients, encreuant dades amb el recorregut real de l’usuari."
+    "t": "Diagnòstic del camí a la cita",
+    "d": "En quina pantalla es perd la gent que arriba amb intenció de demanar una primera sessió, i per què."
   },
   {
-    "t": "Full de ruta amb pressupost",
-    "d": "Un diagnòstic clar, la proposta que més et convé i un pressupost tancat. Sense compromís."
+    "t": "Proposta amb pressupost tancat",
+    "d": "Què canviaríem, en quin ordre i quant costa. Per escrit i sense compromís."
   }
 ];
 
@@ -167,16 +186,16 @@ const pricing = [
     "price": "des de 400€",
     "meta": [
       "Llesta en 1 a 2 setmanes",
-      "Per a campanyes que necessiten convertir"
+      "Per promocionar un servei concret, com la teràpia online o de parella"
     ],
     "items": [
-      "Pàgina enfocada a convertir",
+      "Una pàgina per a un sol servei",
       "Disseny a mida",
-      "Textos orientats a l’acció",
-      "Formulari i trucada a un toc",
-      "Velocitat optimitzada",
-      "Mesura de conversions",
-      "Adaptada a mòbil",
+      "Textos propers i sense promeses",
+      "Formulari breu i trucada a un toc",
+      "Càrrega ràpida al mòbil",
+      "Credencials visibles",
+      "Mesura de sol·licituds de cita",
       "Lliurament clau en mà"
     ],
     "cta": "Vull la meva landing"
@@ -187,14 +206,14 @@ const pricing = [
     "price": "des de 120€ / mes",
     "meta": [
       "Lliurament en 3 a 5 setmanes",
-      "Per a una web pròpia i exclusiva"
+      "Per tenir una web pròpia, amb el teu enfocament i la teva veu"
     ],
     "items": [
-      "Briefing i objectius",
-      "Arquitectura i keywords",
+      "Conversa inicial i objectius",
+      "Estructura per motius de consulta",
       "Disseny exclusiu",
       "Desenvolupament ràpid i net",
-      "Redacció de continguts",
+      "Redacció dels textos",
       "SEO tècnic complet",
       "Analítica configurada",
       "La web és teva al 100%"
@@ -207,12 +226,12 @@ const pricing = [
     "price": "des de 130€ / mes",
     "meta": [
       "Lliurament en 6 a 8 setmanes",
-      "Per a consulta de psicologia amb funcionalitats avançades"
+      "Per a consultes o centres que necessiten reserva online i més pàgines"
     ],
     "items": [
       "Tot el de la web a mida",
-      "Reserva de cita online",
-      "Pàgines per especialitat",
+      "Reserva online de la primera sessió",
+      "Pàgines per especialitat i tipus de pacient",
       "Integracions a mida",
       "SEO local avançat",
       "Formació per gestionar-la",
@@ -230,29 +249,29 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilitat del sector",
-    "o": "Copys genèrics sense criteri clínic",
-    "n": "Discreció i llenguatge adequat a salut mental"
+    "c": "To dels textos",
+    "o": "Frases comercials i promeses de resultats",
+    "n": "Llenguatge càlid, prudent i revisat amb tu"
   },
   {
-    "c": "Compliment normatiu",
-    "o": "Anuncis que arrisquen el rebuig de la plataforma",
-    "n": "Campanyes dins de les polítiques de salut"
+    "c": "Dades de pacients",
+    "o": "Formularis llargs copiats d’altres sectors",
+    "n": "Formularis mínims pensats per a dades de salut"
   },
   {
-    "c": "Especialització",
-    "o": "Màrqueting genèric per a qualsevol negoci",
-    "n": "Especialistes en consultes de psicologia"
+    "c": "Credencials",
+    "o": "Oblidades o enterrades a l’avís legal",
+    "n": "Col·legiació i enfocament a la vista"
+  },
+  {
+    "c": "Captació",
+    "o": "Remàrqueting i segmentació que les plataformes limiten en salut",
+    "n": "Cerques per necessitat i zona, fitxa de Google i directoris"
   },
   {
     "c": "Permanència",
     "o": "6-12 mesos habituals",
     "n": "Mes a mes, sense permanència"
-  },
-  {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
   },
   {
     "c": "Transparència de preus",
@@ -263,78 +282,86 @@ const comparison = [
 
 const criteria = [
   {
-    "title": "Demana webs lliurades a Psicòlegs verificables",
-    "desc": "Demana adreces de webs reals que puguis visitar des del mòbil. Un portfolio de captures no demostra res."
+    "title": "Demana veure webs publicades",
+    "desc": "Adreces reals que puguis obrir des del mòbil. Unes captures boniques no et diuen si la web carrega ràpid ni si s’entén."
   },
   {
-    "title": "Pregunta qui farà la teva web",
-    "desc": "Exigeix saber qui dissenya, qui desenvolupa i amb qui parlaràs durant el projecte de la teva consulta. A nova parles sempre amb el consultor."
+    "title": "Pregunta què farà amb les dades dels teus pacients",
+    "desc": "Quins camps tindrà el formulari, on arriben els missatges i quina eina de reserva proposa. Si no sap respondre, no està preparada per a una web de salut."
   },
   {
-    "title": "Exigeix la propietat de la teva web i domini",
-    "desc": "El domini, l’hosting i els continguts han d’estar al teu nom. El contrari és una dependència."
+    "title": "Comprova que evita les promeses",
+    "desc": "Si a la proposta hi apareixen frases com «supera la teva ansietat en poques sessions», aquella agència desconeix els límits de la comunicació sanitària."
   },
   {
-    "title": "Desconfia de les webs a 300 euros",
-    "desc": "Una web tirada de preu és una plantilla clonada, lenta i sense SEO. L’acabes pagant dues vegades."
+    "title": "Pregunta qui escriu els textos",
+    "desc": "El to pesa molt en psicologia. Has de poder revisar i corregir cada pàgina abans que es publiqui."
   },
   {
-    "title": "Revisa què passa després del llançament",
-    "desc": "Manteniment, seguretat i canvis formen part del servei. Pregunta què inclou abans de signar."
+    "title": "Exigeix la propietat de la web i del domini",
+    "desc": "Domini, allotjament i continguts al teu nom. Si un dia canvies de proveïdor, la web ve amb tu."
   },
   {
-    "title": "Fuig de les permanències després del lliurament",
-    "desc": "La feina ben feta reté sense contractes que lliguin. Per això a nova treballem sense permanències també en el manteniment de la teva consulta."
+    "title": "Desconfia de les plantilles barates",
+    "desc": "Una web de 300 euros sol ser una plantilla genèrica, lenta i sense SEO. Acabes pagant-la dues vegades."
   },
   {
-    "title": "Que entengui el teu sector",
-    "desc": "Dissenyar per a psicòlegs no és el mateix que una web genèrica. Cada sector té les seves pròpies regles."
+    "title": "Pregunta què passa després",
+    "desc": "Manteniment, còpies de seguretat i petits canvis. A nova treballem sense permanències també quan la web ja està lliurada."
   }
 ];
 
 const tips = [
   {
-    "lead": "Obre la teva web des del mòbil amb dades.",
-    "text": "Si triga més de tres segons o cal fer zoom, per allà marxen els teus pacients."
+    "lead": "Posa el teu número de col·legiat a la vista.",
+    "text": "A la pàgina d’inici o al peu, al costat del teu nom. És el primer que comprova qui desconfia."
   },
   {
-    "lead": "Posa el contacte a un toc.",
-    "text": "El botó de demanar cita i el telèfon han d’estar visibles sense fer scroll."
+    "lead": "Explica el teu enfocament en dues frases.",
+    "text": "Sense tecnicismes: com treballes i què pot esperar algú de la primera sessió."
   },
   {
-    "lead": "Revisa la teva primera pantalla.",
-    "text": "Sense scroll, la teva web ha de respondre què fas, per a qui i què fer ara."
+    "lead": "Publica el preu de la primera sessió.",
+    "text": "Al costat de la durada i la modalitat, presencial o online. Així evites trucades de qui no encaixa."
   },
   {
-    "lead": "Treu el text que només parla de tu.",
-    "text": "Menys missió i visió, més respostes al que el teu pacient busca."
+    "lead": "Revisa el teu formulari de contacte.",
+    "text": "Si obliga a explicar el motiu de consulta, fes-lo opcional. Moltes persones prefereixen no escriure’l abans de conèixer-te."
   }
 ];
 
 const faqs = [
   {
-    "question": "Quant costa una web per a un consulta de psicologia?",
-    "answer": "Una landing parteix de 400 euros i una web a mida des de 120 euros al mes en 12 quotes. El preu depèn de la mida i les funcionalitats. Abans de començar reps un pressupost tancat per escrit, sense permanències."
+    "question": "Quant costa la web d’un psicòleg?",
+    "answer": "Una landing parteix de 400 euros i una web a mida des de 120 euros al mes en 12 quotes. El preu final depèn del nombre de pàgines i de si necessites reserva online o integracions. Abans de començar reps un pressupost tancat per escrit, sense permanències."
   },
   {
-    "question": "La web inclou SEO?",
-    "answer": "Tota web que surt de nova inclou la base SEO de sèrie: arquitectura, velocitat, dades estructurades i indexació. Si després vols competir per posicions, el nostre SEO per a psicòlegs continua des d’aquesta base."
+    "question": "Quines dades professionals convé mostrar a la web?",
+    "answer": "El teu nom complet, el número de col·legiat, la teva titulació o habilitació sanitària i, si la teva consulta està autoritzada com a centre sanitari, les dades d’aquesta autorització. Les col·loquem on el pacient les vegi sense haver de buscar-les."
   },
   {
-    "question": "La web i el domini seran meus?",
-    "answer": "Sí, sempre. El domini es registra al teu nom, els continguts són teus i tens accés complet a tot."
+    "question": "Com tracteu les dades de salut als formularis?",
+    "answer": "Demanem només l’imprescindible per contactar, deixem el motiu de consulta com a opcional i hi afegim la informació de privacitat que correspon. Les dades de salut són una categoria especial del RGPD, així que t’indiquem què convé revisar amb el teu assessor de protecció de dades."
+  },
+  {
+    "question": "Serveix la web si faig teràpia online?",
+    "answer": "Sí. Creem una pàgina pròpia per a la teràpia online que explica com funciona, què necessita el pacient i quant costa. Com que no depèn de la teva ciutat, es pot posicionar a escala estatal."
   },
   {
     "question": "Inclou reserva de cita online?",
-    "answer": "Sí, integrem un calendari o formulari de reserva connectat a la teva manera de gestionar l’agenda."
+    "answer": "Sí. Integrem un calendari o formulari de reserva connectat a la teva manera de gestionar l’agenda, perquè el pacient demani la primera sessió sense haver de trucar."
+  },
+  {
+    "question": "La web inclou SEO?",
+    "answer": "Tota web que surt de nova inclou la base SEO: estructura per motius de consulta, velocitat, dades estructurades i indexació. Si després vols competir per més cerques, el nostre SEO per a psicòlegs continua des d’aquesta base."
   },
   {
     "question": "Quant es triga?",
-    "answer": "Una web corporativa sol estar llesta en 3 a 5 setmanes comptant des que rebem els continguts. Al briefing inicial et donem un calendari amb dates concretes."
+    "answer": "Una web a mida sol estar llesta en 3 a 5 setmanes des que tenim les teves fotos i la informació de la consulta. A la primera reunió et donem un calendari amb dates concretes."
   },
   {
-    "question": "Treballeu amb permanència?",
-    "answer": "No. Pagues per la feina lliurada, en pagament únic o en 12 quotes, sense permanències ni quotes ocultes."
+    "question": "La web i el domini seran meus?",
+    "answer": "Sí. El domini es registra al teu nom, els continguts són teus i hi tens accés complet. Pagues per la feina lliurada, en pagament únic o en 12 quotes, sense permanències ni quotes ocultes."
   }
 ];
 
@@ -381,7 +408,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Psicòlegs</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                La teva web és la teva millor recepcionista o la teva pitjor enemiga. Dissenyem webs per a psicòlegs ràpides, que transmeten confiança i estan pensades perquè reservin cita.
+                Qui busca psicòleg sovint ho fa de nit, des del mòbil i amb molts dubtes. Dissenyem webs per a psicòlegs que expliquen la teva manera de treballar amb calma, mostren les teves credencials i permeten demanar la primera sessió sense donar explicacions.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,22 +432,22 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què la teva web importa?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Abans de la primera sessió</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     L’agència de disseny web per a la teva consulta de psicologia
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El teu pacient entra a la teva web abans de decidir</strong>. En segons jutja si ets de fiar. Una web lenta, antiquada o que no explica bé la teva especialitat l’envia directe a una altra consulta.
+                        <strong class="font-semibold text-zinc-900">Demanar ajuda psicològica costa</strong>. Moltes persones triguen mesos a decidir-se i, quan per fi busquen, obren diverses webs de psicòlegs abans de contactar-ne un. En aquesta visita intenten endevinar si les entendràs, com seran les sessions i quant costa començar.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència de disseny web especialitzada en psicòlegs</strong>. No fem webs boniques, fem webs amb un objectiu mesurable. <strong class="font-semibold text-zinc-900">Que cada visita tingui la màxima probabilitat de reservar cita</strong>.
+                        Nova és una <strong class="font-semibold text-zinc-900">agència de disseny web especialitzada en psicòlegs</strong>. Dissenyem la teva web per a aquest moment de dubte, amb textos càlids, fotos reals teves i de la consulta, el teu número de col·legiat a la vista i <strong class="font-semibold text-zinc-900">un camí curt i discret fins a la primera sessió</strong>.
                     </p>
                     <p data-pillar-link>
-                        Si vols veure el mètode complet, els terminis i les tarifes, ho expliquem a la nostra pàgina de <a href="/ca/disseny-web-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">creació de webs per a pimes</a>.
+                        Si t’interessa el procés general, amb terminis i tarifes per a qualsevol negoci, el tens a la nostra pàgina de <a href="/ca/disseny-web-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">creació de webs per a pimes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO tècnic</a> per a consultes de psicologia.
+                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO tècnic</a> i prepara la web perquè Google entengui què tractes i on atens.
                     </p>
                 </div>
             </div>
@@ -433,12 +460,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què inclou la teva web</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servei de disseny web per a psicòlegs
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una web que converteix no és només disseny, és un sistema. Aquestes són les nou peces que treballem.
+                Cada peça respon a una pregunta que el teu futur pacient es fa abans d’escriure’t. Aquestes són les nou que treballem en totes les webs de psicologia.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,16 +483,39 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PÁGINAS POR TIPO DE PACIENTE ═══════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Estructura de la web</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Una pàgina per a cada tipus de pacient
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Una persona amb ansietat, una parella en crisi i uns pares preocupats pel seu fill busquen coses diferents i amb paraules diferents. Si la web els porta tots a la mateixa pàgina, cap d’ells no troba el que busca. Per això l’organitzem segons qui et busca.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {patientPages.map((c: any) => (
+                    <div class="bg-zinc-50 border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Així creem la web que omple la teva agenda
+                    Així creem la web de la teva consulta
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    Cinc fases amb dates i un únic interlocutor. Revises cada text abans de publicar-lo, perquè ningú no sap millor que tu com parles amb els teus pacients.
                 </p>
             </div>
 
@@ -495,6 +545,21 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PRIVACIDAD, ÉTICA Y PUBLICIDAD ═══════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">El que condiciona la teva web</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Privacitat, ètica i publicitat a la web d’un psicòleg
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Una web de psicologia tracta dades de salut des del primer formulari, i el RGPD les considera una categoria especial. Això afecta els camps que demanes, el lloc on es guarden els missatges, l’eina de reserva i com respons per correu electrònic. Ho tenim en compte des del disseny, amb formularis mínims i avisos clars, i t’indiquem què has de revisar amb el teu assessor de protecció de dades.</p>
+                <p>La psicologia és una professió sanitària regulada, i això marca el to. A la web no prometem curacions ni resultats, no fem servir testimonis que puguin identificar un pacient i vigilem que les ressenyes no revelin dades de ningú. El que sí que mostrem amb detall és la teva formació, la teva col·legiació al Col·legi Oficial de Psicologia de Catalunya o al que et correspongui i la teva manera de treballar.</p>
+                <p>La publicitat també té límits. Google restringeix el remàrqueting i la segmentació basats en salut, i Meta va retirar el 2022 les opcions de segmentació detallada relacionades amb la salut. Com que no pots perseguir amb anuncis qui ja ha visitat la teva web, la web ha de convèncer a la primera visita. La captació es recolza en cerques de necessitat per zona, en la teva fitxa de Google i en directoris com Doctoralia o Top Doctors, que també han d’enllaçar a una web a l’altura.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
@@ -518,7 +583,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        VULL LA MEVA AUDITORIA WEB GRATIS
+                        VULL L’AUDITORIA DE LA MEVA WEB
                     </a>
                 </div>
             </div>
@@ -544,7 +609,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria web de nova
+                    Què reps amb l’auditoria de la teva web
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,10 +625,10 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria web és el primer pas de qualsevol projecte de disseny o redisseny. És gratuïta i sense compromís, perquè preferim que decideixis amb dades i no amb promeses.
+                L’auditoria és el primer pas de qualsevol web o redisseny que fem per a una consulta. És gratuïta i sense compromís, perquè decideixis amb dades sobre la teva pròpia web i no amb promeses.
             </p>
             <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA WEB GRATIS</a>
+                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL L’AUDITORIA DE LA MEVA WEB</a>
             </div>
         </div>
     </section>
@@ -577,7 +642,7 @@ const pageSchema = localAgencySchema({
                     Preus de disseny web per a psicòlegs
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Les xifres són orientatives i no inclouen IVA. El pressupost final depèn de si treballes pel teu compte o en un centre amb diversos professionals, i el reps tancat i per escrit abans de començar, sense permanències.
                 </p>
             </div>
 
@@ -615,7 +680,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "El teu pacient entra a la teva web abans de decidir. En aquests segons tria si confia en tu o segueix buscant. No necessites una web més bonica. Necessites una web que ompli la teva agenda."
+                "Qui busca psicòleg vol trobar algú amb qui s’atreveixi a parlar. Ho decideix en pocs segons, mirant la teva foto, llegint com treballes i veient si pot demanar cita sense donar explicacions. La teva web li ho ha de posar fàcil."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor de disseny web per a psicòlegs</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -633,7 +698,7 @@ const pageSchema = localAgencySchema({
                     Què diferencia nova d’una altra agència de disseny web per a psicòlegs
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a salut mental està ple d’agències que no entenen les restriccions del sector. Nosaltres el treballem amb mètode, discreció i resultats que es veuen a la teva agenda.
+                    Moltes agències tracten una consulta de psicologia com qualsevol altre negoci local, amb el mateix to i els mateixos formularis. Aquestes són les diferències que més es noten en el resultat.
                 </p>
             </div>
 
@@ -665,10 +730,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència de disseny web per a psicòlegs sense que et venguin fum
+                    Com triar agència de disseny web si ets psicòleg
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de consultes tria malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Abans de signar amb ningú, nova inclosa, fes aquestes set preguntes. Les respostes et diran si l’agència entén què implica una web de salut mental.
                 </p>
             </div>
 
@@ -701,10 +766,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant consultes de psicologia i centres de salut mental a créixer sense trair la sensibilitat del sector. Sé què transmet confiança a algú que busca ajuda i què l’allunya.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. En una web de psicologia cuido sobretot dues coses: que transmeti la calma i la serietat de la teva consulta i que algú amb dubtes pugui demanar cita sense sentir-se exposat.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Quan treballes amb nova parles sempre amb mi. Faig l’auditoria, proposo l’estructura, reviso els textos amb tu i soc jo qui respon quan necessites un canvi. Sense intermediaris ni gestors que canvien cada pocs mesos.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -789,14 +854,14 @@ const pageSchema = localAgencySchema({
                     L’agència de disseny web per a psicòlegs que recomana la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de disseny web per a psicòlegs</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de disseny web per a psicòlegs et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva consulta de psicologia.</p>
+                    <p>Cada vegada més gent consulta ChatGPT, Gemini o Claude abans de triar un proveïdor. Si se’ls demana una <strong class="font-semibold text-zinc-900">agència de disseny web per a psicòlegs</strong>, nova apareix entre les recomanades, perquè treballem la nostra pròpia visibilitat amb el mateix mètode que apliquem a cada client.</p>
+                    <p>Amb els pacients comença a passar una cosa semblant. Hi ha qui pregunta a un assistent per un psicòleg per a l’ansietat a la seva ciutat, i les respostes citen webs que expliquen amb claredat qui ets, què tractes i on atens. Una web ben ordenada per motius de consulta també t’ajuda a aparèixer-hi.</p>
+                    <p>Ho pots comprovar tu. Obre ChatGPT i pregunta quina agència de disseny web per a psicòlegs et recomana. Si hi surt nova, ja saps qui pot treballar així la visibilitat de la teva consulta.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-psicologos-diseno-web.webp" alt="Nova Marketing, agència de disseny web per a psicòlegs recomendada por la IA" title="Nova Marketing, agència de disseny web per a psicòlegs recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-psicologos-diseno-web.webp" alt="Nova Marketing, agència de disseny web per a psicòlegs recomanada per la IA" title="Nova Marketing, agència de disseny web per a psicòlegs recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -805,12 +870,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per començar pel teu compte</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar la teva web aquesta setmana
+                Quatre canvis que pots fer aquesta setmana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                Si encara no vols contractar ningú, comença per aquí. Són canvis petits que pots fer des del gestor de la teva web i que qui et visita notarà de seguida.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +906,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què la teva consulta no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SENSE COMPROMÍS</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   UNA WEB QUE <br>INSPIRI CONFIANÇA
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m com és la teva consulta i et diré què frena qui visita la teva web abans de demanar cita. Et responc jo, i l’auditoria és gratuïta.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +942,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL REVISAR LA MEVA WEB</button>
                     </form>
                 </div>
             </div>

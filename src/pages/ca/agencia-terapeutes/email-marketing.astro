@@ -30,116 +30,154 @@ try {
 } catch {}
 
 const heroChecks = [
-  "Sense permanències",
-  "Tracte directe amb el consultor",
-  "Resultats mesurats en sessions"
+  "Mes a mes",
+  "Exercicis i bons per email",
+  "Un consultor per a tot el centre"
 ];
 
 const tiles = [
   {
-    "t": "Flux de benvinguda a nous pacients",
-    "d": "El primer contacte després de la primera visita o la primera consulta, cuidat per generar confiança des del minut u."
+    "t": "Recordatori amb enllaç per canviar la cita",
+    "d": "Un avís el dia abans amb l’hora, el professional assignat i un botó per reprogramar. Qui no pot venir mou la cita en comptes de faltar."
   },
   {
-    "t": "Recordatoris de sessió",
-    "d": "Menys absències sense trucades de telèfon. Un recordatori automàtic redueix les cites perdudes."
+    "t": "Exercicis per a casa després de cada sessió",
+    "d": "El mateix dia arriba la pauta que has donat a la consulta, amb enllaços a vídeos curts de cada exercici. El pacient ja no depèn de recordar el que li vas explicar."
   },
   {
-    "t": "Flux de recuperació de pacients",
-    "d": "Pacients que no tornen des de fa temps reben el missatge adequat per tornar a reservar sessions."
+    "t": "Avís de bo a punt d’acabar",
+    "d": "Quan queden una o dues sessions, el pacient rep un missatge per renovar o reservar una revisió. Recepció deixa de perseguir-lo al taulell."
   },
   {
-    "t": "Newsletter de benestar",
-    "d": "Contingut útil sobre la teva especialitat que manté la teva consulta present sense sonar a publicitat constant."
+    "t": "Reprendre tractaments abandonats",
+    "d": "És habitual deixar de venir quan el dolor baixa. Al cap de poques setmanes arriba un missatge per valorar com segueix i reservar una sessió de control si cal."
   },
   {
-    "t": "Segmentació per tipus de teràpia",
-    "d": "Cada pacient rep informació rellevant al seu cas, no un missatge genèric per a tothom."
+    "t": "Llistes per especialitat",
+    "d": "Fisioteràpia, logopèdia i teràpia ocupacional tenen pacients i missatges molt diferents. Cada llista rep només el que li toca."
   },
   {
-    "t": "Enquestes de satisfacció",
-    "d": "Detectem friccions abans que es converteixin en una mala ressenya, i demanem la bona en el moment just."
+    "t": "Emails per a famílies i cuidadors",
+    "d": "En logopèdia infantil i teràpia ocupacional llegeixen els pares o qui té cura del pacient. Reben activitats per practicar a casa i avisos pensats per a ells."
   },
   {
-    "t": "Automatització completa",
-    "d": "Els fluxos funcionen sols un cop configurats. El teu equip no perd temps en tasques repetitives."
+    "t": "Butlletí per a qui et deriva",
+    "d": "Metges, traumatòlegs i escoles que accepten rebre’l reben cada pocs mesos un resum dels teus serveis i la teva disponibilitat. Així et tenen present quan deriven."
   },
   {
-    "t": "Compliment RGPD en salut",
-    "d": "Consentiment i protecció de dades gestionats correctament, crític en el sector salut."
+    "t": "Forats lliures d’última hora",
+    "d": "Quan s’allibera una cita, s’ofereix per email als pacients que van demanar avançar la seva. L’agenda s’omple sense agafar el telèfon."
   },
   {
-    "t": "Mesura de sessions generades",
-    "d": "Obertures, clics i cites generades per cada enviament. Saps quin email porta agenda."
+    "t": "Ressenya el dia de l’alta",
+    "d": "En acabar el tractament, un email dona les gràcies i demana l’opinió a Google. En fisioteràpia la fitxa de Maps pesa molt, perquè la proximitat decideix bona part de les reserves."
+  }
+];
+
+const homeEmail = [
+  {
+    "lead": "Pauta per escrit.",
+    "text": "Exercicis, sèries, repeticions i freqüència, tal com els has indicat a la sessió."
+  },
+  {
+    "lead": "Vídeos curts.",
+    "text": "Un enllaç per exercici, gravat pel teu equip, perquè el pacient el vegi tantes vegades com necessiti."
+  },
+  {
+    "lead": "Senyals per parar.",
+    "text": "Les molèsties que el teu equip considera normals i quan convé deixar l’exercici i trucar al centre."
+  },
+  {
+    "lead": "Propera cita.",
+    "text": "Data, hora i un enllaç per canviar-la si li sorgeix qualsevol imprevist."
+  },
+  {
+    "lead": "Activitats per fer en família.",
+    "text": "En logopèdia infantil i teràpia ocupacional, jocs i rutines senzilles perquè els pares practiquin amb el seu fill entre sessions."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoria de la teva Base de Contactes",
-    "desc": "Revisem la teva llista de pacients actual i quina eina fas servir, o t’ajudem a muntar-la des de zero complint RGPD."
+    "title": "Inventari de Pacients i Bons",
+    "desc": "Traiem del teu programa de gestió qui està en tractament, qui el va deixar i quins bons continuen actius. Si encara no tens llista per a comunicacions, la comencem des de la reserva online amb la seva casella de consentiment."
   },
   {
-    "title": "Estratègia de Fluxos per a Terapeutes",
-    "desc": "Reps per escrit quins fluxos activar primer: recordatoris, recuperació o fidelització, segons el que més et fa falta."
+    "title": "Fluxos per Especialitat",
+    "desc": "Decidim què necessita cada àrea. En fisioteràpia solen anar primer els recordatoris i els exercicis, i en logopèdia infantil, els emails per a les famílies."
   },
   {
-    "title": "Disseny i Redacció",
-    "desc": "Emails amb el to adequat a la teva especialitat, pensats per generar acció, no per acumular clics buits."
+    "title": "Contingut amb el teu Equip",
+    "desc": "Convertim en emails les pautes que els teus fisioterapeutes, logopedes i terapeutes ocupacionals ja donen a la consulta. Si graveu vídeos curts amb el mòbil, els ordenem per exercici."
   },
   {
-    "title": "Automatització",
-    "desc": "Configurem els fluxos perquè funcionin sols: recordatoris, seguiment i recuperació sense que el teu equip mogui un dit."
+    "title": "Connexió amb la teva Agenda",
+    "desc": "Enllacem els enviaments amb la teva reserva online o el teu programari de cites quan ho permet. Cada email porta a reservar o a moure la cita en dos clics."
   },
   {
-    "title": "Mesura de sessions",
-    "desc": "Obertures, clics i cites generades per cada enviament. Ajustem mes a mes el que millor funciona."
+    "title": "Mesura en Sessions",
+    "desc": "Cada mes veus quantes cites s’han reprogramat en lloc de perdre’s, quants bons s’han renovat i quants tractaments s’han reprès."
+  }
+];
+
+const specialties = [
+  {
+    "t": "Fisioteràpia",
+    "d": "Pacients amb dolor que busquen cita ràpida, esportistes lesionats, postoperatoris i sòl pelvià. Aquí pesen els recordatoris, els exercicis per a casa, els avisos de bo i el missatge per reprendre quan algú deixa de venir perquè nota millora. Si fas fisioteràpia a domicili, l’avís inclou la franja horària d’arribada."
+  },
+  {
+    "t": "Logopèdia",
+    "d": "Nens amb retard de la parla o dificultats de lectura, moltes vegades després d’una recomanació de l’escola, i adults després d’un ictus o amb problemes de veu. Els emails als pares expliquen com practicar a casa sense prometre terminis, i el butlletí per a escoles manté viva la derivació."
+  },
+  {
+    "t": "Teràpia ocupacional",
+    "d": "Nens amb dificultats de desenvolupament, persones grans i rehabilitació neurològica. Qui llegeix els emails sol ser un familiar o un cuidador, així que el to és pràctic, amb activitats per a casa, idees per adaptar l’entorn i avisos clars de cada sessió."
   }
 ];
 
 const auditParas = [
-  "Tens ja una llista de pacients i no la fas servir? Saps quantes absències podries evitar amb un recordatori automàtic? Gairebé cap consulta ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria d’email marketing per a terapeutes</strong> revisa la teva base de dades actual, la teva eina i les teves possibilitats reals, i acaba amb un pla d’acció prioritzat per impacte en agenda.",
-  "A diferència de les anàlisis automàtiques, aquí cada punt el revisa un consultor sènior amb experiència en el sector salut i benestar."
+  "Quants pacients van deixar el tractament l’últim trimestre abans de rebre l’alta? Quants bons van caducar sense renovar-se? En molts centres aquestes dades són al programa de gestió, però ningú no les consulta.",
+  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria d’email marketing per a terapeutes</strong> creua aquestes dades amb la teva llista de contactes, els teus recordatoris actuals i el teu sistema de reserves. El resultat és un pla de fluxos per especialitat, ordenat per les sessions que pot recuperar cadascun.",
+  "Cada punt el revisa Sergio Galo's, que és qui després posaria en marxa els fluxos. Et dirà què convé automatitzar i també què sobra, perquè un pacient en tractament ja rep prou avisos."
 ];
 
 const auditChecklist = [
-  "Estat i qualitat de la teva base de dades actual",
-  "Compliment RGPD del consentiment",
-  "Absències que un recordatori podria evitar",
-  "Pacients inactius recuperables",
-  "Eina i automatització disponible",
-  "Pla d’acció prioritzat per impacte en agenda"
+  "Pacients que van deixar el tractament abans de l’alta",
+  "Bons caducats o a punt d’esgotar-se",
+  "Recordatoris actuals i cites perdudes",
+  "Separació de contactes per especialitat",
+  "Connexió amb la teva reserva online o programari de cites",
+  "Pla de fluxos ordenat per sessions recuperables"
 ];
 
 const auditCards = [
   {
-    "t": "Estat de la teva base de dades",
-    "d": "Quants contactes tens, amb quin consentiment i què falta per poder-la fer servir legalment.",
+    "t": "Tractaments a mitges",
+    "d": "Quants pacients van deixar de venir abans de l’alta i quants el podrien reprendre amb un missatge a temps.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Contactes que es refreden",
-    "d": "Estimem quantes absències podries reduir amb recordatoris automàtics.",
+    "t": "Bons i recurrència",
+    "d": "Quins bons s’esgoten sense renovació i en quin moment convé avisar el pacient.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Contactes recuperables",
-    "d": "Detectem qui no torna des de fa temps i podria reactivar-se amb el missatge adequat.",
+    "t": "Cites perdudes",
+    "d": "Quantes absències tens avui i quantes es podrien convertir en cites mogudes a un altre dia.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Compliment RGPD",
-    "d": "Revisem que el teu consentiment i tractament de dades compleix la normativa del sector salut.",
+    "t": "Dades i consentiments",
+    "d": "Si la teva llista i els teus formularis compleixen el RGPD per a dades de salut i què falta corregir.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Pla de fluxos",
-    "d": "Una proposta de què automatitzar primer segons la teva situació actual.",
+    "t": "Mapa per especialitat",
+    "d": "Quins fluxos necessita fisioteràpia, quins logopèdia i quins teràpia ocupacional.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +185,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia de la teva base de dades",
-    "d": "Analitzem els teus contactes actuals, el teu consentiment i la teva eina."
+    "t": "Dades de la teva agenda",
+    "d": "Revisem el teu programa de gestió, els teus bons i els recordatoris que ja envies."
   },
   {
-    "t": "Diagnòstic d’oportunitat",
-    "d": "Detectem absències evitables i pacients recuperables amb el flux adequat."
+    "t": "Sessions que s’escapen",
+    "d": "Calculem on perds més sessions: absències, bons sense renovar o tractaments abandonats."
   },
   {
-    "t": "Full de ruta de fluxos",
-    "d": "Tanques l’auditoria amb una proposta de què automatitzar primer i quin resultat esperar."
+    "t": "Pla per especialitat",
+    "d": "Reps els fluxos que cal activar a cada àrea del centre i l’ordre més convenient."
   }
 ];
 
@@ -166,20 +204,21 @@ const pricing = [
     "name": "Auditoria d’Email per a Terapeutes",
     "price": "600€",
     "meta": [
+      "Inclosa si contractes un pla mensual",
       "Lliurament en 2 setmanes",
-      "Amb o sense base de dades actual"
+      "Encara que no tinguis llista"
     ],
     "items": [
-      "Sessió inicial d’objectius",
-      "Revisió de la teva base de dades",
+      "Sessió inicial amb el teu equip",
+      "Revisió del teu programa de gestió",
       "Anàlisi de compliment RGPD",
-      "Estimació d’absències evitables",
-      "Proposta de fluxos prioritaris",
+      "Estimació de sessions perdudes",
+      "Proposta de fluxos per especialitat",
       "Recomanació d’eina",
       "Document de troballes",
       "Videotrucada de lliurament"
     ],
-    "cta": "Vull auditar la meva base de dades"
+    "cta": "Vull auditar el meu centre"
   },
   {
     "small": "Preu",
@@ -187,19 +226,19 @@ const pricing = [
     "price": "des de 300€ / mes",
     "meta": [
       "Primers fluxos actius en 2 setmanes",
-      "Per a bases de dades de qualsevol mida"
+      "Per a centres de qualsevol mida"
     ],
     "items": [
-      "Flux de benvinguda",
-      "Recordatoris de cita",
-      "Flux de recuperació",
-      "Segmentació bàsica",
-      "Disseny i redacció d’emails",
-      "Informe mensual de resultats",
+      "Benvinguda en iniciar el tractament",
+      "Recordatoris amb enllaç per reprogramar",
+      "Reactivació de tractaments abandonats",
+      "Segmentació bàsica per especialitat",
+      "Redacció d’emails amb les vostres pautes",
+      "Informe mensual de sessions",
       "Línia directa amb el consultor",
       "Sense permanència"
     ],
-    "cta": "Vull els meus primers fluxos"
+    "cta": "Vull començar pels recordatoris"
   },
   {
     "small": "Preu",
@@ -207,134 +246,134 @@ const pricing = [
     "price": "des de 600€ / mes",
     "meta": [
       "Automatització completa",
-      "Per a diverses especialitats o seus"
+      "Per a centres amb diverses especialitats o seus"
     ],
     "items": [
       "Tot el pla anterior",
-      "Newsletter periòdica de valor",
-      "Segmentació per tractament",
-      "Enquestes de satisfacció",
-      "Integració amb el teu CRM o agenda",
+      "Newsletter de consells i exercicis",
+      "Segmentació per tractament i bo",
+      "Enquesta en rebre l’alta",
+      "Integració amb el teu programari de cites",
       "Reunió mensual de negoci",
       "Suport prioritari",
       "Optimització contínua de fluxos"
     ],
-    "cta": "Vull automatitzar-ho tot"
+    "cta": "Vull automatitzar el centre"
   }
 ];
 
 const comparison = [
   {
-    "c": "Qui serà el teu contacte",
-    "o": "Gestor júnior amb 20-30 comptes",
-    "n": "Sergio Galo's"
+    "c": "El teu interlocutor",
+    "o": "Un gestor diferent cada pocs mesos",
+    "n": "Sergio Galo's, sense intermediaris"
   },
   {
-    "c": "Coneixement del sector",
-    "o": "Màrqueting genèric per a \"salut\"",
-    "n": "Especialistes en fisio, logopèdia i teràpia"
+    "c": "Recordatoris",
+    "o": "Avís genèric sense opció de moure la cita",
+    "n": "Enllaç per reprogramar en dos clics"
   },
   {
-    "c": "Estratègia",
-    "o": "Plantilles iguals per a tot centre",
-    "n": "Pla a mida segons la teva especialitat"
+    "c": "Entre sessions",
+    "o": "Silenci fins a la propera visita",
+    "n": "Exercicis i pautes per email el mateix dia"
   },
   {
-    "c": "Propietat dels teus actius",
-    "o": "Web i comptes a nom de l’agència",
-    "n": "Tot al teu nom des del dia u"
+    "c": "Bons",
+    "o": "T’assabentes quan el pacient ja no torna",
+    "n": "Avís abans que s’esgoti"
   },
   {
-    "c": "Permanència",
-    "o": "6-12 mesos habituals",
-    "n": "Mes a mes, sense permanència"
+    "c": "Especialitats",
+    "o": "La mateixa newsletter per a tot el centre",
+    "n": "Llistes separades per a fisio, logopèdia i TO"
   },
   {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
+    "c": "Compromís",
+    "o": "Permanències de mig any o més",
+    "n": "Sense permanència"
   },
   {
-    "c": "Transparència de preus",
+    "c": "Cost",
     "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
+    "n": "Preu tancat abans de començar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana casos d’email marketing en Terapeutes verificables",
-    "desc": "Quines automatitzacions van muntar i quants sessions van generar. Si no poden ensenyar-te un cas de terapeutes, segueix buscant."
+    "title": "Pregunta si es connecta amb la teva agenda",
+    "desc": "Un recordatori que no sap si el pacient ja ha cancel·lat només genera confusió. L’agència hauria de revisar el teu programa de cites abans de prometre’t automatitzacions."
   },
   {
-    "title": "Pregunta qui muntarà els teus fluxos",
-    "desc": "Exigeix conèixer la persona que dissenyarà les automatitzacions de la teva centre abans de signar. A nova parles sempre amb el consultor que les executa."
+    "title": "Comprova que distingeix especialitats",
+    "desc": "Si et proposa la mateixa campanya per a fisioteràpia i per a logopèdia infantil, encara no ha entès com funciona el teu centre."
   },
   {
-    "title": "Exigeix que la teva llista sigui teva",
-    "desc": "L’eina i els contactes han d’estar al teu nom. La teva llista és un dels teus actius més grans."
+    "title": "Demana un pla per al temps entre sessions",
+    "desc": "Els exercicis per a casa i els avisos de bo solen ser els fluxos amb més efecte a l’agenda d’un centre de teràpia. Si ningú no te’n parla, falta el més important."
   },
   {
-    "title": "Que comenci per la captació",
-    "desc": "Sense un sistema per captar contactes nous, no hi ha canal que funcioni a llarg termini."
+    "title": "Que la llista quedi a nom del centre",
+    "desc": "L’eina i els contactes han de ser teus. Si canvies de proveïdor, els teus contactes i els teus fluxos es queden amb tu."
   },
   {
-    "title": "Pregunta per l’entregabilitat",
-    "desc": "De res serveix el millor contingut si cau a spam. Domini autenticat i llista neta són l’estàndard."
+    "title": "Pregunta com mesuraran els resultats",
+    "desc": "Obertures i clics serveixen de poc per si sols. Demana veure cites reprogramades, bons renovats i tractaments represos."
   },
   {
-    "title": "Fuig de les permanències en email marketing",
-    "desc": "El sistema per a la teva centre es munta en setmanes i els resultats es veuen aviat. No hi ha motiu per signar més enllà de mes a mes."
+    "title": "Vigila la freqüència",
+    "desc": "Un pacient en tractament ja rep recordatoris. Sumar-hi una newsletter setmanal acaba en baixes, així que cada enviament extra ha d’aportar alguna cosa concreta."
   },
   {
-    "title": "Que respecti els teus contactes",
-    "desc": "Disparar correus cada dia crema la llista. La freqüència correcta genera més resultat que el volum."
+    "title": "No signis permanències",
+    "desc": "Els primers fluxos s’activen en unes dues setmanes. No hi ha motiu per lligar-te un any a una agència que encara no ha demostrat res."
   }
 ];
 
 const tips = [
   {
-    "lead": "Activa un recordatori automàtic.",
-    "text": "Encara que sigui manual al principi, redueix absències des del primer enviament."
+    "lead": "Envia els exercicis per email el mateix dia.",
+    "text": "Encara que al principi sigui a mà des del teu correu, el pacient té la pauta per escrit i li resulta més fàcil seguir-la."
   },
   {
-    "lead": "Revisa el teu consentiment RGPD.",
-    "text": "En salut, el tractament de dades personals té requisits extra. Verifica que compleixes la normativa."
+    "lead": "Revisa qui té una sola sessió al bo.",
+    "text": "Escriu-los abans que s’acabi per proposar una revisió o la renovació. És la conversa més senzilla de tenir."
   },
   {
-    "lead": "Segmenta qui no interactua des de fa temps.",
-    "text": "Un missatge diferent per a pacients inactius funciona millor que un enviament igual per a tothom."
+    "lead": "Escriu a qui va deixar el tractament fa un mes.",
+    "text": "Un missatge curt per preguntar com segueix i oferir una sessió de control pot recuperar pacients que només necessitaven una empenta."
   },
   {
-    "lead": "Demana la ressenya en el moment just.",
-    "text": "El moment just després d’una bona experiència és quan és més probable que la deixin."
+    "lead": "Demana la ressenya el dia de l’alta.",
+    "text": "És quan el pacient nota la millora. En un sector on es tria per proximitat, cada ressenya nova a Google Maps compta."
   }
 ];
 
 const faqs = [
   {
-    "question": "Necessito ja una base de dades per començar?",
-    "answer": "No, podem ajudar-te a construir-la des de zero complint RGPD, amb formularis de captació a la teva web."
+    "question": "Ja envio recordatoris per WhatsApp. Per què vull l’email?",
+    "answer": "L’email porta el que no cap en un missatge curt, com els exercicis amb vídeo, l’estat del bo o l’enllaç per canviar la cita. Els dos canals conviuen bé i cadascun fa la seva funció."
   },
   {
-    "question": "Què inclou el servei d’email marketing?",
-    "answer": "Inclou estratègia de fluxos, disseny i redacció d’emails, automatització, segmentació i informe mensual de resultats."
+    "question": "Es pot connectar amb el meu programa de gestió de cites?",
+    "answer": "Depèn del programa. Molts permeten exportar pacients o connectar-se amb eines d’email, i ho comprovem a l’auditoria. Si no hi ha connexió directa, treballem amb exportacions periòdiques."
   },
   {
-    "question": "Compleix amb la normativa de protecció de dades?",
-    "answer": "Sí, treballem amb consentiment explícit i eines que compleixen RGPD, especialment cura en el sector salut."
+    "question": "Podem separar fisioteràpia, logopèdia i teràpia ocupacional?",
+    "answer": "Sí, és el primer que fem en centres amb diverses especialitats. Cada àrea té la seva llista, els seus fluxos i el seu to, i qui va a dues especialitats rep el de totes dues sense duplicats."
   },
   {
     "question": "Quant costa?",
-    "answer": "L’auditoria costa 600 euros i els plans mensuals parteixen de 300 euros al mes. Pressupost tancat per escrit."
+    "answer": "Els plans mensuals comencen en 300 euros al mes i inclouen l’auditoria. Contractada solta, l’auditoria costa 600 euros. Abans de començar reps el pressupost tancat per escrit."
   },
   {
-    "question": "Quant trigaré a veure resultats?",
-    "answer": "Els fluxos automatitzats poden estar actius en dues setmanes. Les primeres cites recuperades solen veure’s el primer mes."
+    "question": "Què passa amb les dades de salut dels meus pacients?",
+    "answer": "Treballem amb consentiment exprés per a les comunicacions i amb les dades mínimes per enviar. Les notes clíniques i els informes es queden al teu programa de gestió."
   },
   {
-    "question": "Treballeu amb permanència?",
-    "answer": "No, treballem mes a mes. La nostra permanència real és el resultat que veus a la teva agenda cada mes."
+    "question": "Hi ha permanència?",
+    "answer": "No, treballem mes a mes. Els primers fluxos solen estar actius en dues setmanes i des del primer informe veus quines sessions han sortit de l’email."
   }
 ];
 
@@ -374,14 +413,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Email Marketing per a Terapeutes
+                Fisioteràpia, logopèdia i teràpia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Email Marketing </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Terapeutes</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                El canal més rendible perquè els teus pacients tornin. Email marketing per a terapeutes amb fluxos automatitzats i resultats que es mesuren en cites recuperades.
+                Recordatoris amb enllaç per canviar la cita, exercicis per a casa després de cada sessió i avisos quan un bo està a punt d’esgotar-se. Email marketing per a terapeutes que ajuda a completar tractaments i a cobrir els forats de l’agenda.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,19 +444,19 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què email marketing?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Entre una sessió i la següent</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència d’email marketing per a la teva centre de teràpia
+                    Email marketing per a centres de fisioteràpia, logopèdia i teràpia ocupacional
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Captar un pacient nou costa molt més que recuperar-ne un que ja va confiar en tu</strong>. L’email marketing és el canal més rendible, perquè parles amb qui ja et coneix i només necessita el recordatori adequat en el moment adequat.
+                        <strong class="font-semibold text-zinc-900">El que passa entre una sessió i la següent decideix si un tractament arriba al final</strong>. Si el pacient no fa els exercicis, oblida la cita o deixa de venir quan li fa menys mal, la recuperació es queda a mitges i la teva agenda perd les sessions que faltaven.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència d’email marketing especialitzada en terapeutes</strong>. Fluxos de recordatori, recuperació i fidelització que redueixen absències i omplen forats d’agenda sense dependre sempre de captació nova.
+                        Nova és una <strong class="font-semibold text-zinc-900">agència d’email marketing per a terapeutes</strong> que treballa amb la lògica del teu centre: tractaments de diverses sessions, bons, mútues, pares que decideixen pels seus fills i metges o escoles que et deriven pacients. Muntem recordatoris, enviaments d’exercicis, avisos de bo i missatges per reprendre tractaments, separats per especialitat.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> per a terapeutes i centres de benestar.
+                        Coordina cada projecte Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> per a centres que viuen dels pacients del seu barri.
                     </p>
                 </div>
             </div>
@@ -432,10 +471,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servei d’email marketing per a terapeutes
+                Fluxos d’email per al teu centre de teràpia
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                L’email marketing no és enviar newsletters, és un sistema. Aquestes són les nou peces que treballem perquè els teus pacients tornin sense que els hagis de perseguir.
+                Aquests són els nou enviaments que més es fan servir en un centre amb tractaments de diverses sessions. Comencem pels que recuperen més cites en el teu cas i afegim la resta a mesura que l’equip s’hi acostuma.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -453,16 +492,40 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ EJERCICIOS PARA CASA ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Exercicis per a casa</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                L’email que arriba després de cada sessió
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>En fisioteràpia, logopèdia i teràpia ocupacional, bona part del progrés depèn del que el pacient fa a casa. A la consulta li ensenyes els exercicis, però en arribar a casa en recorda la meitat i dubta de quantes repeticions li tocaven.</p>
+                <p>Un email el mateix dia amb la pauta per escrit resol aquest dubte i manté el pacient connectat amb el teu centre fins a la cita següent. El preparem amb una biblioteca d’exercicis per zona o per objectiu, perquè el teu equip només hagi de marcar els que corresponen a cada pacient.</p>
+            </div>
+            <ul class="space-y-6">
+                {homeEmail.map(part => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{part.lead}</strong> {part.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia d’email marketing per a la teva centre de teràpia
+                    Com posem en marxa l’email al teu centre de teràpia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    Partim de les dades que ja tens a la teva agenda i del que el teu equip explica cada dia a la consulta. Aquests són els cinc passos, de l’inventari inicial al primer informe.
                 </p>
             </div>
 
@@ -492,13 +555,36 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ ESPECIALIDADES ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per especialitat</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Fisioteràpia, logopèdia i teràpia ocupacional no es comuniquen igual
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Cada especialitat té pacients, terminis i persones que decideixen diferents. Per això separem llistes i fluxos des del principi, encara que compartiu recepció i agenda.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria d’email marketing per a la teva centre de teràpia
+                    Auditoria d’email marketing per a centres de teràpia
                 </h2>
             </div>
             <div class="reveal">
@@ -515,7 +601,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        VULL LA MEVA AUDITORIA D’EMAIL
+                        VULL L’AUDITORIA DEL MEU CENTRE
                     </a>
                 </div>
             </div>
@@ -541,7 +627,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria d’email marketing de nova
+                    Les tres fases de l’auditoria del teu centre
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -557,10 +643,10 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria d’email marketing és el primer pas per aprofitar la base de dades que ja tens. És gratuïta i sense compromís.
+                Si contractes un pla mensual, l’auditoria no té cost a part. Contractada solta costa 600 euros, i el pla de fluxos per especialitat te’l quedes per aplicar-lo amb qui vulguis.
             </p>
             <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA D’EMAIL</a>
+                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL L’AUDITORIA DEL MEU CENTRE</a>
             </div>
         </div>
     </section>
@@ -574,7 +660,7 @@ const pageSchema = localAgencySchema({
                     Preus d’email marketing per a terapeutes
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    El cost depèn sobretot de quantes especialitats i seus tinguis i de si el teu programari de cites permet connectar els enviaments. Amb això clar, reps un pressupost tancat per escrit i treballem mes a mes.
                 </p>
             </div>
 
@@ -612,9 +698,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Captar un pacient nou costa molt més que recuperar-ne un que ja va confiar en tu. L’email marketing és el canal més rendible de qualsevol centre de teràpia."
+                "L’email més útil d’un centre de fisioteràpia o logopèdia surt el mateix dia de la sessió, amb els exercicis per a casa. És el que fa que el pacient torni a la següent amb els deures fets."
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor d’email marketing per a terapeutes</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Email marketing per a centres de teràpia</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
                 PARLEM DEL TEU CENTRE
             </a>
@@ -627,10 +713,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d’una altra agència d’email marketing per a terapeutes
+                    Què canvia amb nova davant d’una agència d’email generalista
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a centres de teràpia està ple d’agències que no distingeixen una especialitat d’una altra. Nosaltres el treballem amb mètode i resultats que es veuen a la teva agenda.
+                    Una agència generalista pensa en newsletters i campanyes. En un centre de teràpia l’agenda s’omple amb els avisos lligats al tractament de cada pacient, i és aquí on notaràs la diferència.
                 </p>
             </div>
 
@@ -662,10 +748,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència d’email marketing per a terapeutes sense que et venguin fum
+                    Com triar agència d’email marketing per al teu centre de teràpia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de centres trien malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Aquests set punts et serveixen per comparar propostes. Fes-los servir també amb nosaltres, perquè una bona agència hauria de respondre’ls tots sense embuts.
                 </p>
             </div>
 
@@ -698,10 +784,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant centres de fisioteràpia, logopèdia i teràpia ocupacional a omplir la seva agenda sense dependre només del boca-orella. Sé què diferencia la teva especialitat de la del centre del costat.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. En un centre de fisioteràpia, logopèdia o teràpia ocupacional l’agenda viu dels tractaments que es completen i dels bons que es renoven, així que començo mirant les teves dades de sessions abans d’escriure un sol email.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Parles sempre amb mi. Em reuneixo amb qui coordina el centre, converteixo en emails les pautes que el teu equip ja dona a la consulta i cada mes t’ensenyo quantes sessions han sortit dels enviaments. Sense intermediaris ni gestors que canvien cada temporada.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -783,17 +869,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència d’email marketing per a terapeutes que recomana la IA
+                    Nova a les respostes de la IA sobre email per a terapeutes
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència d’email marketing per a terapeutes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència d’email marketing per a terapeutes et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva centre de teràpia.</p>
+                    <p>Pregunta a ChatGPT, Gemini o Claude per una <strong class="font-semibold text-zinc-900">agència d’email marketing per a terapeutes</strong> i veuràs nova entre les propostes. Els assistents recomanen el que troben publicat i ben explicat, i nosaltres apliquem aquest criteri al nostre propi web abans que al de ningú.</p>
+                    <p>Els teus pacients també pregunten a la IA, per exemple quins exercicis fer per a una lumbàlgia o quan portar un nen al logopeda. Les pautes i els vídeos que el teu equip prepara per als emails es poden publicar també al teu web i ajudar-te a aparèixer en aquestes respostes.</p>
+                    <p>Comprova-ho tu mateix. Obre ChatGPT, pregunta quina agència d’email marketing per a terapeutes et recomana i mira quines fonts cita.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-terapeutas-email-marketing.webp" alt="Nova Marketing, agència d’email marketing per a terapeutes recomendada por la IA" title="Nova Marketing, agència d’email marketing per a terapeutes recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-terapeutas-email-marketing.webp" alt="Nova Marketing, agència d’email marketing per a terapeutes recomanada per la IA" title="Nova Marketing, agència d’email marketing per a terapeutes recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -802,12 +888,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per començar avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar el teu email marketing aquesta setmana
+                Quatre millores ràpides per a l’email del teu centre
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                No cal contractar res per començar. Són tasques d’una tarda que pot assumir la teva recepció i que es poden notar en les sessions de la setmana següent.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -838,11 +924,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què el teu centre no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">PARLEM</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   TRACTAMENTS <br>QUE ES COMPLETEN
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m quants pacients deixen el tractament abans de l’alta i com gestioneu avui els bons. Et diré per on començaria al teu centre.</p>
             </div>
 
             <div class="reveal">
@@ -874,7 +960,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL REVISAR EL MEU CENTRE</button>
                     </form>
                 </div>
             </div>

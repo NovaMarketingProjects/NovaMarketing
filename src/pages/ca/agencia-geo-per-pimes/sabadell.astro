@@ -21,46 +21,63 @@ try {
 } catch {}
 
 const steps = [
-  { title: "Auditoria de visibilitat en IA a Sabadell", desc: "Preguntem a ChatGPT, Gemini, Claude i Perplexity el mateix que preguntarien els teus clients. Mesurem si apareixes, com et descriuen i quins competidors recomanen abans que a tu. Aquest és el teu punt de partida real." },
-  { title: "Estratègia GEO per al Vallès", desc: "Reps un full de ruta per escrit. Quines preguntes de client atacar, quin contingut crear, quins senyals d'autoritat reforçar i quins resultats esperar en 3, 6 i 12 mesos. Saps en què s'inverteix cada euro abans d'invertir-lo." },
-  { title: "Optimització per a motors generatius", desc: "Reestructurem el teu contingut perquè la IA pugui citar-lo. Respostes directes, dades verificables, marcatge estructurat i una entitat de marca coherent a tota la web. El que no es pot citar no es recomana." },
-  { title: "Autoritat i citabilitat local", desc: "Els models d'IA recomanen el que troben en fonts fiables. Mencions en mitjans, ressenyes, directoris i contingut expert. Construïm aquests senyals perquè la teva empresa sigui la resposta i no una opció més." },
-  { title: "Mesura de mencions mes a mes", desc: "Monitoritzem mes a mes les teves mencions a ChatGPT, Gemini, Perplexity i Google AI Overviews. A l'informe veus en quines preguntes apareixes, com evoluciones davant la teva competència i què toca ajustar." }
+  { title: "Reunió a l'oficina o al teu negoci", desc: "Comencem amb una conversa al Carrer de Bilbao, 1, o al teu local si et va millor. Volem entendre què vens, a qui ho vens i què et diferencia dels negocis que ja surten quan algú pregunta pel teu sector a Sabadell." },
+  { title: "Panell amb les preguntes dels teus clients", desc: "Redactem les consultes tal com les faria el teu client, en castellà i en català, amb el nom del barri i sense. Les llancem a ChatGPT, Gemini i Perplexity i desem cada resposta com a punt de partida." },
+  { title: "Fitxa, dades i coherència", desc: "Corregim el que confon els models. Noms diferents segons la web, categories mal triades a la fitxa de Google, horaris desactualitzats o serveis que no apareixen descrits enlloc." },
+  { title: "Contingut que la IA pugui citar", desc: "Escrivim o reordenem les pàgines que responen a les preguntes del panell. Preus orientatius, zones que atens, terminis i marques amb què treballes. Dades concretes que un assistent pugui extreure sense interpretar." },
+  { title: "Revisió mensual de resultats", desc: "Cada mes repetim el panell i el comparem amb l'anterior. Veus quines preguntes has guanyat, quines es resisteixen i quins competidors de Sabadell continuen apareixent abans que tu." }
 ];
 
-const criteria = [
-  { title: "Demana resultats verificables en la IA", desc: "Qualsevol pot dir-se expert en GEO perquè és una disciplina nova. Demana una demostració en directe. Que preguntin a ChatGPT o Perplexity pels seus propis clients i t'ensenyin on apareixen. Si no poden ensenyar-te ni un cas, segueix buscant." },
-  { title: "Pregunta qui portarà el teu compte", desc: "En moltes agències ven un director i executa un júnior amb 30 comptes. Exigeix conèixer la persona que treballarà el teu projecte abans de signar. A nova parles sempre amb el consultor que executa la teva estratègia GEO, presencialment o per videotrucada." },
-  { title: "Exigeix la propietat dels teus actius", desc: "La web, el contingut, les dades estructurades i l'analítica han d'estar al teu nom. Si l'agència reté els teus actius no estàs contractant un servei de posicionament GEO, estàs signant una dependència." },
-  { title: "Desconfia de qui garanteix aparèixer a ChatGPT", desc: "Ningú controla què respon un model d'IA. No hi ha anuncis per comprar ni posicions garantides. Qui et promet aparèixer sempre a les respostes de la IA, menteix. El que és seriós és garantir mètode, senyals mesurables i feina verificable." },
-  { title: "Revisa què mesura l'informe mensual", desc: "Si l'informe no inclou en quines preguntes apareixes, com et descriu la IA i quines mencions has guanyat, l'agència està mesurant la seva activitat i no la teva visibilitat. El GEO es mesura en mencions, cites i clients que arriben dient que els ha enviat ChatGPT." },
-  { title: "Fuig de les permanències llargues", desc: "Una permanència de 12 mesos protegeix l'agència, no a tu. La feina ben feta reté clients sense necessitat de contractes que els lliguin. Per això a nova treballem mes a mes." },
-  { title: "Que combini GEO amb SEO", desc: "El GEO no substitueix el SEO, se n'alimenta. Els models d'IA citen contingut que ja és visible, estructurat i amb autoritat. Una consultoria GEO que ignora el teu posicionament a Google està construint sobre sorra." }
+const signals = [
+  { title: "La fitxa de Google Business Profile", desc: "Gemini i les respostes amb IA de Google es basen en les dades del mateix Google. Una fitxa amb la categoria correcta, l'adreça exacta, horaris al dia, fotos recents i serveis ben descrits és la base de qualsevol recomanació local a Sabadell." },
+  { title: "Ressenyes que expliquen el servei", desc: "Importa quantes en tens, tot i que importa més el que expliquen. Una ressenya que parla de «la fisioterapeuta de la Creu Alta» o de «la botiga de l'Eix Macià» dona al model el context que necessita per associar-te a una pregunta concreta." },
+  { title: "Fonts de tercers que confirmen qui ets", desc: "Associacions de comerciants, gremis i directoris sectorials confirmen que existeixes, on ets i a què et dediques. Si participes en jornades de la Cambra de Comerç de Sabadell o en fires de la Fira de Sabadell, convé que aquesta participació quedi publicada." },
+  { title: "Una web que contesta preguntes", desc: "Els assistents citen pàgines que responen de manera directa. Què fas, per a qui, a quina zona, quant costa aproximadament i en quins terminis. Si aquesta informació només és al teu cap o en un PDF, la IA no la pot fer servir." },
+  { title: "Les mateixes dades a tot arreu", desc: "Mateix nom comercial, mateixa adreça i mateix telèfon a la web, la fitxa, les xarxes i els directoris. Quan un negoci apareix amb dos noms diferents, el model té dubtes i acaba recomanant qui no li'n genera." }
+];
+
+const comparison = [
+  { c: "On ens reunim", n: "Al Carrer de Bilbao, 1 o al teu negoci", o: "Videotrucades i poca cosa més" },
+  { c: "Qui porta el teu compte", n: "Un consultor fix, amb Sergio Galo's al capdavant", o: "Un gestor que coneixes després de signar" },
+  { c: "Coneixement de la ciutat", n: "Preguntes pensades per a l'Eix Macià o Can Roqueta", o: "La mateixa plantilla per a qualsevol ciutat" },
+  { c: "Què es mesura", n: "Respostes reals dels assistents, mes a mes", o: "Informes d'activitat sense mencions" },
+  { c: "Permanència", n: "Cap, treballem mes a mes", o: "Contractes de 6 a 12 mesos" },
+  { c: "Preu", n: "Tancat per escrit abans de començar", o: "Extres que apareixen pel camí" },
+];
+
+const auditChecks = [
+  "Què responen ChatGPT, Gemini i Perplexity a les teves preguntes clau",
+  "Si apareixes a les respostes amb IA de Google",
+  "Estat de la teva fitxa de Google i de les teves ressenyes",
+  "Coherència de nom, adreça i telèfon a internet",
+  "Negocis de Sabadell que la IA anomena abans que tu",
+  "Pla d'accions ordenat per impacte i esforç",
+];
+
+const tips = [
+  { lead: "Escriu la teva zona a la fitxa i a la web.", text: "Si atens al Centre, a Gràcia o a la Creu Alta, digues-ho amb aquestes paraules. Els assistents creuen la pregunta de l'usuari amb els noms de lloc que troben publicats." },
+  { lead: "Demana ressenyes que expliquin què vas fer.", text: "Una opinió que explica l'encàrrec i com va sortir li serveix més a la IA que cinc estrelles sense text. Demana-la en acabar la feina, quan el client està content." },
+  { lead: "Publica preus orientatius i terminis.", text: "Són de les dades que més es demanen en un xat. Si no les dones tu, l'assistent les busca en una altra web o recomana qui sí que les publica." },
+  { lead: "Fes la prova en català i en castellà.", text: "A Sabadell es pregunta en les dues llengües. Comprova si la resposta canvia segons l'idioma i si la teva web té contingut en tots dos." },
 ];
 
 const faqs = [
-  { question: "Què és el GEO i per què li importa a una pime de Sabadell?", answer: "El GEO (Generative Engine Optimization) fa que els assistents d'IA com ChatGPT, Gemini o Perplexity recomanin la teva empresa a les seves respostes. Cada cop més clients de Sabadell pregunten directament a la IA quin professional contractar, i qui apareix a la resposta s'emporta el client abans que ningú arribi a Google." },
-  { question: "Quant costa el posicionament GEO a Sabadell?", answer: "Els plans mensuals van des de 400 euros al mes. L'auditoria GEO va inclosa en el pla. Contractada sola, costa 1.800 euros. Pressupost tancat per escrit, sense permanències i amb un informe mensual on veus les mencions guanyades a cada model." },
-  { question: "Funciona el GEO per als negocis locals de Sabadell?", answer: "És on més oportunitat hi ha. Gairebé cap negoci del centre, dels barris o dels polígons treballa encara el seu posicionament en IA, així que ser el primer del teu sector a Sabadell és molt més assolible que al SEO tradicional. Quan algú pregunta a ChatGPT quin dentista li recomana a Sabadell, la IA recomana qui té els senyals correctes." },
-  { question: "Podem reunir-nos en persona a Sabadell?", answer: "Sí. La nostra oficina és al Carrer de Bilbao, 1, a Sabadell, així que les reunions poden ser presencials tant a la nostra oficina com al teu negoci, a qualsevol punt de la ciutat o del Vallès Occidental." },
-  { question: "Quant es triga a sortir a les respostes de la IA?", answer: "Els models actualitzen les seves fonts constantment, així que els primers canvis poden veure's en setmanes quan ja hi ha una base de contingut i autoritat. Partint de zero, l'habitual és començar a guanyar mencions entre el tercer i el sisè mes. Al full de ruta et diem què esperar a cada fase." },
-  { question: "Com mesureu el posicionament en IA?", answer: "Monitorem un panell de preguntes reals de client de Sabadell a ChatGPT, Gemini, Claude i Perplexity, i registrem si apareixes, com et descriu la IA i davant quins competidors. A més mesurem els leads que arriben citant la IA com a origen." },
-  { question: "Treballeu amb permanència?", answer: "No, treballem mes a mes. Si el servei no t'aporta valor, pots cancel·lar-lo quan vulguis. La nostra permanència real és el resultat que veus als informes cada mes." },
+  { question: "Què és el GEO i en què es diferencia del SEO local?", answer: "El GEO treballa la teva visibilitat en assistents com ChatGPT, Gemini o Perplexity i a les respostes amb IA de Google. El SEO local treballa la teva posició a Google i a Google Maps. Comparteixen la mateixa base, que és la fitxa, les ressenyes i el contingut de la teva web, així que a Sabadell els plantegem junts." },
+  { question: "Puc venir a la vostra oficina de Sabadell?", answer: "Sí. Som al Carrer de Bilbao, 1, 08202 Sabadell. Si et resulta més còmode, venim al teu negoci, sigui al centre, en un barri o en un polígon. Les revisions mensuals poden ser presencials o per videotrucada." },
+  { question: "Quant costa el GEO per a una pime de Sabadell?", answer: "Els plans mensuals comencen en 400 euros al mes i el pla per a empreses mitjanes, en 900 euros al mes, sense IVA. L'auditoria GEO va inclosa si contractes un pla mensual. Contractada sola costa 1.800 euros. No hi ha permanència i el pressupost es tanca per escrit abans de començar." },
+  { question: "Funciona si el meu negoci és de barri i no del centre?", answer: "Sí. Les preguntes amb «a prop de» o amb el nom d'un barri són molt habituals als assistents. En zones com Can Feu, Ca n'Oriac o Torre-romeu sol haver-hi menys negocis treballant aquests senyals, així que el marge per aparèixer és més gran." },
+  { question: "La meva empresa és a Can Roqueta i ven a altres empreses. Em serveix?", answer: "Sí. Cada cop més compradors fan servir la IA per fer una primera llista de proveïdors. Per entrar en aquesta llista has de publicar capacitats, materials, sectors als quals serveixes i certificacions en un format que l'assistent pugui resumir sense equivocar-se." },
+  { question: "Quan es veuen els primers resultats?", answer: "Si ja tens una fitxa cuidada i una web amb contingut, algunes respostes poden canviar en poques setmanes. Si parteixes de zero, el normal és començar a aparèixer entre el tercer i el sisè mes. Ho mesurem cada mes amb el mateix panell de preguntes perquè vegis l'evolució." },
+  { question: "Heu treballat amb negocis de Sabadell?", answer: "Sí. Superwagen, concessionari oficial Audi i Volkswagen a Sabadell i Sant Cugat, i Loremar, arrosseria del centre de Sabadell, són clients de la ciutat. Els seus casos són de SEO local, web i Google Ads, i estan publicats amb els seus resultats." },
 ];
 
 const sectors = [
-  { icon: '🛒', title: 'GEO per a ecommerce', href: '/ca/agencia-ecommerce/posicionamiento-geo/', desc: 'Quan algú pregunta a la IA quin producte comprar, qui apareix a la resposta s\'emporta la venda. Optimitzem fitxes, comparatives i ressenyes perquè la teva botiga sigui la recomanada.' },
-  { icon: '🏠', title: 'GEO per a immobiliàries', href: '/ca/agencia-inmobiliarias/posicionamiento-geo/', desc: 'Els compradors ja pregunten a ChatGPT per agències de confiança a la seva zona. Construïm l\'autoritat i els senyals locals perquè la IA et posi a la resposta.' },
-  { icon: '🍽️', title: 'GEO per a restaurants', href: '/ca/agencia-restaurantes/posicionamiento-geo/', desc: 'La pregunta d\'on menjar bé a prop ja se li fa a la IA. Ressenyes, fitxa impecable i contingut citable perquè el teu restaurant surti a la recomanació.' },
-  { icon: '🧠', title: 'GEO per a psicòlegs', desc: 'Les consultes de salut mental comencen cada cop més en un xat d\'IA. Contingut amb autoritat clínica i senyals de confiança perquè la IA derivi pacients a la teva consulta.' },
-  { icon: '🌿', title: 'GEO per a terapeutes', desc: 'Un sector on gairebé ningú treballa el posicionament en IA encara. Ser el primer de la teva especialitat a la teva zona és més fàcil que a Google. Aprofita la finestra.' },
-  { icon: '🦷', title: 'GEO per a dentistes', desc: 'Quin dentista em recomanes a la meva ciutat és una pregunta diària a ChatGPT. Autoritat clínica, ressenyes i entitat ben definida per ser la resposta.' },
-  { icon: '💪', title: 'GEO per a gimnasos', desc: 'La IA compara gimnasos per ressenyes, serveis i proximitat. Optimitzem aquests senyals perquè et recomani a tu al gener... i la resta de l\'any.' },
-  { icon: '🏗️', title: 'GEO per a constructores', desc: 'Leads de valor alt que ja validen proveïdors preguntant a la IA. Casos documentats i autoritat verificable per entrar a la llista curta.' },
-  { icon: '⚖️', title: 'GEO per a advocats', desc: 'Els dubtes legals són de les consultes més freqüents a la IA. Qui resol el dubte amb autoritat s\'emporta la consulta. Contingut citable per especialitat.' },
-  { icon: '🏨', title: 'GEO per a hotels', href: '/ca/agencia-hotels/posicionamiento-geo/', desc: 'Els viatgers planifiquen amb ChatGPT i Perplexity. Senyals de marca, ressenyes i contingut estructurat per aparèixer a l\'itinerari abans que les OTAs.' },
-  { icon: '🏭', title: 'GEO per a B2B', href: '/ca/agencia-b2b/posicionamiento-geo/', desc: 'El responsable de compres pregunta a la IA per proveïdors abans de buscar a Google. Fitxes tècniques citables i autoritat sectorial per ser en aquesta resposta.' },
-  { icon: '⚙️', title: 'GEO per a Empreses Industrials', href: '/ca/agencia-industrial/posicionamiento-geo/', desc: "Els compradors tècnics pregunten a la IA abans de buscar proveïdor. Contingut citable i dades estructurades perquè la IA recomani la teva empresa." },
+  { icon: '🍽️', title: "GEO per a restaurants", href: '/ca/agencia-restaurantes/posicionamiento-geo/', desc: "El centre i la Rambla concentren bona part de l'oferta per menjar a Sabadell. Carta, ubicació, horaris i ressenyes recents decideixen a qui anomena la IA quan algú pregunta on menjar avui." },
+  { icon: '⚙️', title: "GEO per a empreses industrials", href: '/ca/agencia-industrial/posicionamiento-geo/', desc: "Fabricants i tallers de Can Roqueta o Sant Pau de Riu-sec. Capacitats, processos i certificacions publicats de manera que un assistent els pugui resumir per a un comprador tècnic." },
+  { icon: '🏭', title: "GEO per a B2B", href: '/ca/agencia-b2b/posicionamiento-geo/', desc: "Distribuïdors, consultores i serveis a empreses que venen al Vallès. Contingut que contesta el que un comprador vol saber abans de demanar pressupost." },
+  { icon: '🏠', title: "GEO per a immobiliàries", href: '/ca/agencia-inmobiliarias/posicionamiento-geo/', desc: "Qui busca pis a Gràcia, Can Feu o Torre-romeu pregunta per agències que coneguin el barri. Pàgines per zona i ressenyes que ho demostrin." },
+  { icon: '🦷', title: "GEO per a clíniques i dentistes", desc: "Clíniques dentals, fisioteràpia i salut de barri. Especialitats, horaris, idiomes d'atenció i ressenyes detallades per respondre a qui demana una clínica a prop de casa." },
+  { icon: '⚖️', title: "GEO per a despatxos professionals", desc: "Advocats, assessories i gestories de l'Eix Macià i del centre. Una pàgina per especialitat, amb situacions tipus explicades, perquè la IA associï el teu despatx a la consulta adequada." },
 ];
 
 const pageSchema = localAgencySchema({
@@ -92,14 +109,17 @@ const pageSchema = localAgencySchema({
 
     <!-- ═══ HERO / H1 ═══════════════════════════════════════════════════════ -->
     <section class="pt-24 sm:pt-40 pb-20 px-4 sm:px-6 relative overflow-hidden text-center bg-white border-b border-black/5">
+        <!-- Background Grid Mesh -->
         <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_40%,#000_75%,transparent_100%)]"></div>
+
+        <!-- Glow Orbs -->
         <div class="absolute -top-10 left-1/4 w-72 h-72 bg-accent/15 rounded-full blur-3xl opacity-30 animate-pulse"></div>
         <div class="absolute top-20 right-1/4 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl opacity-20"></div>
 
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Optimització per a Motors Generatius
+                Visibilitat en assistents d'IA
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència GEO </span>
@@ -107,10 +127,10 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">en IA a Sabadell</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Fes que ChatGPT, Gemini, Claude i Perplexity recomanin la teva empresa. Servei de posicionament GEO per a pimes amb estratègia a mida, preus clars i resultats que es mesuren en mencions i clients.
+                Ajudem les pimes de Sabadell a aparèixer quan els seus clients demanen una recomanació a ChatGPT, a Gemini o a les respostes amb IA de Google. Treballem des de la nostra oficina del Carrer de Bilbao, amb un consultor al capdavant de cada compte i un informe mensual que mesura mencions reals.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sense permanències', 'Tracte directe amb el consultor', 'Informes de negoci'].map(item => (
+                {['Oficina a Sabadell', 'Un consultor per compte', 'Sense permanències'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -121,7 +141,7 @@ const pageSchema = localAgencySchema({
             </div>
             <div class="flex justify-center mt-4">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    PARLEM DEL TEU NEGOCI
+                    EXPLICA'NS EL TEU CAS
                 </a>
             </div>
         </div>
@@ -129,26 +149,26 @@ const pageSchema = localAgencySchema({
 
     <LogoMarquee />
 
-    <!-- ═══ INTRO: QUÈ ÉS EL GEO ═══════════════════════════════════════════ -->
+    <!-- ═══ INTRO: QUÉ ES EL GEO ═══════════════════════════════════════════ -->
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Què és el GEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">GEO a Sabadell</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de posicionament en IA per a la teva pime a Sabadell
+                    Què és el GEO i per què importa a una pime de Sabadell
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El GEO (Generative Engine Optimization) és l'optimització per a motors generatius</strong>. És el conjunt de tècniques que fan que els assistents d'IA com ChatGPT, Gemini, Claude, Perplexity o Google AI Overviews mencionin i recomanin la teva empresa a les seves respostes. També el veuràs anomenat AEO, answer engine optimization.
+                        <strong class="font-semibold text-zinc-900">GEO són les sigles de Generative Engine Optimization</strong>, la feina que aconsegueix que un assistent d'IA mencioni la teva empresa quan algú li demana una recomanació. Afecta ChatGPT, Gemini, Claude, Perplexity i els resums amb IA que Google mostra a sobre dels resultats. Hi ha qui en diu AEO.
                     </p>
                     <p>
-                        Cada dia més clients ja no busquen a Google. Li pregunten directament a la IA quina empresa contractar. Nova és una <strong class="font-semibold text-zinc-900">agència GEO especialitzada en pimes</strong> que treballa amb negocis de Sabadell i tota la seva comarca. Treballem amb un nombre limitat de clients, cada compte el porta directament el consultor fundador i tota l'estratègia s'orienta a una sola mètrica que importa. <strong class="font-semibold text-zinc-900">Que la IA recomani el teu negoci abans que la teva competència</strong>.
+                        La diferència amb una cerca clàssica és que l'assistent no ofereix deu enllaços. Redacta una resposta amb uns quants noms, i si el teu negoci no hi és el client ni tan sols arriba a veure la teva web. Nova és una <strong class="font-semibold text-zinc-900">agència GEO per a pimes amb oficina a Sabadell</strong>, i la nostra feina consisteix a fer que la teva empresa sigui un d'aquests noms.
                     </p>
                     <p data-pillar-link>
-                        Treballem igual a Sabadell que a la resta d’Espanya. El mètode complet, els terminis i les tarifes són a la nostra pàgina d’<a href="/ca/agencia-geo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agència GEO per a pimes</a>.
+                        Aquesta pàgina se centra en Sabadell. Si vols veure el mètode general, els terminis i com es combina amb el SEO, ho tens a la nostra pàgina sobre <a href="/ca/agencia-geo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">l'estratègia GEO per a pimes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/sabadell/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a Sabadell</a>.
+                        Els projectes els dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/sabadell/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a Sabadell</a>.
                     </p>
                 </div>
             </div>
@@ -158,64 +178,211 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SERVEIS GEO ══════════════════════════════════════════════════ -->
+    <!-- ═══ QUÉ SE PREGUNTA A LA IA EN CADA ZONA ═══════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 sm:mb-24 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Zones i preguntes</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Què pregunten a la IA els clients de cada zona de Sabadell
+                </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto space-y-4">
+                    <p>
+                        A Sabadell hi conviuen el comerç del Centre, els despatxos i botigues de l'Eix Macià, els negocis de barri i la indústria dels polígons. Cadascun rep preguntes diferents als assistents d'IA, i cada pregunta es guanya amb senyals diferents.
+                    </p>
+                    <p>
+                        Aquests són exemples del tipus de consulta que llancem quan auditem un negoci de la ciutat. Serveixen per veure què llegeix la IA abans de contestar i què cal treballar perquè t'anomeni a tu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Centre i la Rambla</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed"><strong class="font-semibold text-zinc-900">«On puc menjar un bon arròs al centre de Sabadell?»</strong> Restaurants, botigues i clíniques del centre competeixen per molt poques places a la resposta. Pesen la fitxa de Google, les ressenyes recents i una web amb carta, ubicació i reserves a la vista. És el mateix terreny en què treballem amb Loremar, arrosseria del centre.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Eix Macià</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed"><strong class="font-semibold text-zinc-900">«Busco una assessoria a Sabadell que porti autònoms del sector comerç.»</strong> La zona d'oficines i comerç de la ciutat reuneix despatxos, assessories i serveis a empreses. Aquí la IA busca especialització explícita, i una pàgina per servei amb exemples concrets pesa més que una web genèrica d'«assessoria integral».</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Gràcia, Can Feu, la Creu Alta, Ca n'Oriac i Torre-romeu</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed"><strong class="font-semibold text-zinc-900">«Quin dentista hi ha a prop de Ca n'Oriac que obri a la tarda?»</strong> Als barris manen la proximitat, l'horari i les ressenyes recents. Vetllem perquè la teva fitxa i la teva web diguin exactament on ets i quan atens, amb el nom del barri escrit tal com el busca la gent.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Can Roqueta i Sant Pau de Riu-sec</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed"><strong class="font-semibold text-zinc-900">«Necessito un taller de mecanitzat de precisió al Vallès.»</strong> El comprador tècnic demana capacitats, materials, toleràncies i certificacions. Si la teva web només diu «solucions a mida», la IA recomanarà el proveïdor que sí que publica aquestes dades, encara que sigui més lluny que tu.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Automoció i comerç de destinació</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed"><strong class="font-semibold text-zinc-900">«On compro un cotxe d'ocasió amb garantia a Sabadell?»</strong> Les respostes barregen fitxes de Google, portals i webs de concessionari. Les pàgines per model, per ciutat i per marca que treballem per a Superwagen són el tipus de contingut que aquests assistents poden llegir i citar.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Entorn de l'Aeroport i la Fira</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed"><strong class="font-semibold text-zinc-900">«Quines empreses de Sabadell organitzen esdeveniments per a empreses?»</strong> Serveis que viuen de fires, congressos i visites professionals necessiten que la IA els relacioni amb la ciutat i amb la seva especialitat. Publicar feines fetes, amb lloc i data, ajuda l'assistent a trobar aquesta relació.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SEÑALES QUE LEE LA IA ══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-12 sm:mb-16 reveal text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com decideix la IA</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Què mira la IA abans de recomanar un negoci de Sabadell
+                </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Cap assistent publica la seva fórmula, però sí que es pot veure quines fonts consulta. Quan ChatGPT, Gemini o Perplexity busquen a internet per contestar una pregunta local, enllacen fitxes de Google, directoris, webs de negocis i articles. Si revises aquestes fonts una vegada i una altra, es repeteixen els mateixos tipus de senyal.
+                    </p>
+                    <p>
+                        Aquests són els cinc que més pesen per a un negoci amb clients a la ciutat. Cap no requereix pressupost publicitari, tot i que tots demanen constància i algú que els revisi cada mes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="divide-y divide-zinc-100 reveal">
+                {signals.map((c, i) => (
+                    <div class="py-6 sm:py-8 flex gap-6 sm:gap-8 items-start">
+                        <div class="text-2xl sm:text-3xl font-black tracking-tighter text-accent flex-shrink-0 w-10 leading-none">0{i + 1}</div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-2">{c.title}</h3>
+                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.desc}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SERVICIOS GEO ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servei de posicionament GEO per a pimes a Sabadell
+                Servei de posicionament GEO per a pimes de Sabadell
             </h2>
             <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
                 <p>
-                    El <strong class="font-semibold text-zinc-700">posicionament GEO</strong> no és una sola tasca, és un sistema. Aquestes són les nou peces que treballem perquè la teva pime passi de ser invisible per a la IA a ser l'empresa que apareix a les seves respostes.
+                    Treballem el GEO com una extensió del SEO local, perquè les dues disciplines s'alimenten de les mateixes fonts. El que canvia és l'objectiu. A Google busques una posició, i en un assistent d'IA busques que t'anomeni quan algú demana una recomanació.
                 </p>
                 <p>
-                    Cada peça s'activa segons el que digui la teva auditoria. No pagues per un paquet tancat d'accions, pagues per les que el teu negoci necessita.
+                    Aquestes són les línies de treball. No totes calen des del primer mes, i l'ordre el decideix l'auditoria.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[
-                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Auditoria GEO a Sabadell', d: 'Radiografia de la teva visibilitat a ChatGPT, Gemini, Claude i Perplexity abans de tocar res.' },
-                    { icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Entitat de marca sense dubtes', d: 'Fem que la IA entengui sense dubtes qui ets, què fas i on. Una sola identitat a tota la xarxa.' },
-                    { icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Contingut citable per al Vallès', d: 'Pàgines pensades perquè un model les extregui i les citi en respondre les preguntes dels teus clients.' },
-                    { icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4', t: 'Dades estructurades', d: 'Traduïm el teu negoci al llenguatge que llegeixen les màquines amb marcatge schema a tota la web.' },
-                    { icon: 'M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19l1-5.8L3.5 9.2l5.9-.9L12 3z', t: 'Autoritat i mencions locals', d: 'Treballem les fonts en què confia la IA. Mitjans, directoris i ressenyes que avalen la teva marca.' },
-                    { icon: 'M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z', t: 'GEO local per al centre i els barris', d: 'Per a negocis amb clients a prop. Que la IA et recomani quan algú pregunta pel teu servei a la teva zona.' },
-                    { icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Monitorització de mencions', d: 'Seguiment mensual de què respon cada model sobre la teva marca i sobre la teva competència.' },
-                    { icon: 'M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5m7.328-1.672a4 4 0 000-5.656 4 4 0 00-5.656 0l-1.5 1.5', t: 'SEO més GEO', d: 'Una sola estratègia que posiciona a Google i a la IA alhora. Cada acció suma en els dos fronts.' },
-                    { icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', t: 'AEO i motors de resposta', d: 'Preparem el teu contingut per a Google AI Overviews i els cercadors amb IA. La meta és ser la resposta.' },
-                ].map(c => (
-                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0">
-                                <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={c.icon}/></svg>
-                            </div>
-                            <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">{c.t}</h3>
-                        </div>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg></div>
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">Auditoria de visibilitat en IA</h3>
                     </div>
-                ))}
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Comprovem què contesten avui els assistents quan algú busca el teu servei a Sabadell i a qui anomenen en lloc teu.</p>
+                </div>
+                <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg></div>
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">Fitxa de Google i dades locals</h3>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Categories, serveis, horaris, fotos i atributs revisats amb el criteri del que llegeix la IA quan recomana.</p>
+                </div>
+                <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z"/></svg></div>
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">Contingut citable per servei i zona</h3>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Pàgines que contesten preguntes concretes amb dades verificables. Una per servei i, quan té sentit, per zona de la ciutat.</p>
+                </div>
+                <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div>
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">Schema i entitat de marca</h3>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Dades estructurades perquè els models entenguin sense dubtes qui ets, on ets i què ofereixes.</p>
+                </div>
+                <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.3 6.7 19l1-5.8L3.5 9.2l5.9-.9L12 3z"/></svg></div>
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">Ressenyes i mencions de tercers</h3>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Un sistema senzill per aconseguir ressenyes útils i presència en directoris, associacions i mitjans que els assistents consulten.</p>
+                </div>
+                <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z"/></svg></div>
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900">Seguiment mensual del panell</h3>
+                    </div>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Repetim les mateixes preguntes cada mes a ChatGPT, Gemini, Perplexity i AI Overviews i t'ensenyem què ha canviat.</p>
+                </div>
             </div>
 
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    PARLEM DEL TEU NEGOCI
+                    VULL COMENÇAR PER L'AUDITORIA
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ═══ ESTRATÈGIA GEO ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <!-- ═══ CLIENTES DE SABADELL ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Clients de Sabadell</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Dos projectes de Sabadell que expliquen com treballem
+                </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Superwagen i Loremar són clients de la ciutat. Tots dos casos són de SEO local, web i Google Ads, i així els expliquem. Els portem aquí perquè es basen en les mateixes peces de què depèn una recomanació de la IA: fitxa de Google, pàgines per ciutat i per marca, velocitat i contingut clar.
+                    </p>
+                    <p>
+                        Les xifres són les que publiquem a cada cas. Pots llegir-ne el detall complet a les seves pàgines.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
+                        <a href="/ca/casos-exit/cas-d-exit-superwagen/" class="hover:text-accent transition-colors">Superwagen</a>
+                    </h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
+                        Concessionari oficial Audi i Volkswagen a Sabadell i Sant Cugat. Vam treballar SEO local, SEO per models, Google Business Profile, pàgines per ciutat i per marca, i campanyes de Google Ads de vehicles d'ocasió coordinades amb el SEO. El trànsit orgànic va créixer un 323 %, els leads que arriben cada mes des del SEO van passar de 10-15 a més de 50, la inversió publicitària necessària va baixar un 40 % i les keywords al top 10 van augmentar un 45 %.
+                    </p>
+                    <a href="/ca/casos-exit/cas-d-exit-superwagen/" class="text-[11px] font-black tracking-widest text-accent hover:underline">VEURE EL CAS →</a>
+                </div>
+                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
+                        <a href="/ca/casos-exit/restaurant-loremar/" class="hover:text-accent transition-colors">Loremar</a>
+                    </h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
+                        Arrosseria i cuina de mercat al centre de Sabadell. Vam fer una web nova que obté un 94 a PageSpeed en escriptori i mostra el primer contingut en 0,3 segons, amb SEO local per a Sabadell i botons de reserva sempre visibles. Carta, ubicació i reserva queden a un clic, que és justament la informació que busquen les persones i els assistents quan algú pregunta on menjar al centre.
+                    </p>
+                    <a href="/ca/casos-exit/restaurant-loremar/" class="text-[11px] font-black tracking-widest text-accent hover:underline">VEURE EL CAS →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ESTRATEGIA GEO ════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia GEO per posicionar la teva pime de Sabadell en la IA
+                    Com portem un projecte GEO des de Sabadell
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada per passar de ser invisible per a la IA a ser l'empresa que recomana, pas a pas i sense fum.
+                    Cinc fases amb lliurables per escrit. La primera reunió pot ser a la nostra oficina o al teu negoci, i a partir d'aquí revisem els resultats amb tu cada mes.
                 </p>
             </div>
 
@@ -245,41 +412,36 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ AUDITORIA DE VISIBILITAT EN IA ═════════════════════════ -->
+    <!-- ═══ AUDITORÍA DE VISIBILIDAD EN IA ═════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
 
+            <!-- Cabecera: ancho completo -->
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de posicionament en IA per a la teva pime de Sabadell
+                    Auditoria de visibilitat en IA per a negocis de Sabadell
                 </h2>
             </div>
 
+            <!-- Texto: izquierda -->
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        Abans de proposar-te res, auditem. Saps què respon ChatGPT quan algú pregunta per un negoci com el teu? Surts a Google AI Overviews? A qui recomana Perplexity abans que a tu? Gairebé cap pime ho sap, i aquí comença tot.
+                        Abans de proposar res, mesurem. Llancem als assistents les preguntes que faria un client teu, amb el nom del teu barri i sense, i revisem si Google mostra un resum amb IA per a les teves cerques principals.
                     </p>
                     <p>
-                        La nostra <strong class="font-semibold text-zinc-900">auditoria de posicionament en IA</strong> mesura la teva visibilitat real als principals motors generatius amb un panell de preguntes que els teus clients fan de veritat, i acaba amb un pla d'acció prioritzat. Què arreglar primer, quin impacte té i quant esforç costa.
+                        Cada resposta es desa amb data i captura. Després la creuem amb la teva web, la teva fitxa i el que diuen de tu altres fonts per explicar per què hi apareixes o per què no, i a qui anomena la IA en lloc teu.
                     </p>
                     <p>
-                        A diferència dels informes automàtics, aquí cada resposta l'analitza un consultor expert en GEO que entén per què la IA cita uns i altres no. El resultat no és un llistat tècnic, és un diagnòstic de negoci que entén qualsevol gerent de pime.
+                        El resultat és un <strong class="font-semibold text-zinc-900">document en llenguatge de negoci</strong>, amb les accions ordenades per impacte i esforç, que repassem junts a l'oficina de Sabadell o per videotrucada. Pots executar-lo amb nosaltres o amb el teu propi equip.
                     </p>
                     <p>
-                        Si ja inverteixes en SEO o en publicitat, l'auditoria també et diu quant d'aquesta feina està servint (o no) per a la teva visibilitat en la IA, i què falta per convertir-la en mencions.
+                        Si contractes un pla mensual, l'auditoria hi va inclosa. Només es cobra a part, 1.800 € sense IVA, quan la contractes sola.
                     </p>
                 </div>
                 <ul class="space-y-3">
-                    {[
-                        'Visibilitat actual a ChatGPT, Gemini, Claude i Perplexity',
-                        'Presència a Google AI Overviews per a les teves cerques clau',
-                        'Anàlisi de la teva entitat de marca i dades estructurades',
-                        'Quins competidors recomana la IA i per què',
-                        'Citabilitat del teu contingut actual',
-                        "Pla d'acció GEO prioritzat per impacte real",
-                    ].map(item => (
+                    {auditChecks.map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -290,128 +452,186 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        VULL LA MEVA AUDITORIA GEO
+                        DEMANA LA TEVA AUDITORIA A SABADELL
                     </a>
                 </div>
             </div>
 
+            <!-- Tarjetas: columna derecha (40%) -->
             <div class="reveal flex flex-col gap-4">
-                {[
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: "Test real als principals models", d: 'Preguntem a ChatGPT, Gemini, Claude i Perplexity el mateix que preguntaria el teu client, i documentem cada resposta amb captures i data.' },
-                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: "Pla d'acció per impacte", d: "No una llista infinita de tasques, sinó un pla ordenat per impacte i esforç. Sabràs quins senyals treballar la primera setmana i què no mereix ni un euro." },
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: "Anàlisi de la teva entitat de marca", d: 'Revisem com t\'entén la IA. Dades estructurades, coherència entre la teva web i el que diu internet de tu, i quins buits confonen els models.' },
-                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: "Contingut citable per al client sabadellenc", d: 'Detectem quines pàgines teves pot citar la IA tal com estan, quines necessiten reestructurar-se i quin contingut falta per respondre les preguntes del teu client.' },
-                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: "Benchmark amb els teus competidors del Vallès", d: 'Comparem la teva visibilitat en IA amb la dels teus tres competidors directes. Quins senyals tenen ells que tu no i què pots copiar o fer millor.' },
-                ].map(card => (
-                    <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                        <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
-                            <svg class:list={["w-5 h-5", card.color]} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={card.icon}/></svg>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-black text-zinc-900 mb-1">{card.t}</h3>
-                            <p class="text-xs text-zinc-500 font-light leading-relaxed">{card.d}</p>
-                        </div>
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3" stroke-width="2"/></svg>
                     </div>
-                ))}
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Preguntes amb nom de barri</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Provem la mateixa consulta amb zona i sense, perquè «a prop de l'Eix Macià» i «a Sabadell» no sempre retornen els mateixos noms.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Captures amb data</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Cada resposta queda documentada perquè la puguis comparar d'aquí a tres, sis o dotze mesos.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Lectura de les fonts</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Revisem quines webs i fitxes enllaça cada assistent quan contesta. Aquí hi ha la llista real del que cal treballar.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Tres competidors de la ciutat</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Comparem els teus senyals amb els dels negocis de Sabadell que la IA prefereix avui i veiem què tenen ells que tu no tens.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Lliurament en persona</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Repassem l'informe amb tu al Carrer de Bilbao o al teu negoci, amb temps per a preguntes i per decidir per on començar.</p>
+                    </div>
+                </div>
             </div>
 
         </div>
     </section>
 
-    <!-- ═══ QUÈ INCLOU L'AUDITORIA GEO ═══════════════════════════ -->
-    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l'auditoria GEO de nova
-                </h2>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
-                {[
-                    { n: '1', t: 'Radiografia de la teva visibilitat en IA a Sabadell', d: 'Llancem les preguntes que faria el teu client a ChatGPT, Gemini, Claude i Perplexity i guardem cada resposta tal com la dona el model, amb la seva data.' },
-                    { n: '2', t: 'Diagnòstic GEO de la teva marca', d: 'Creuem aquestes respostes amb la teva web, la teva entitat de marca i els teus senyals d\'autoritat per explicar què fa que la IA t\'ignori o et citi.' },
-                    { n: '3', t: 'Full de ruta per sortir en la IA', d: 'Tanques l\'auditoria amb un document d\'accions ordenades per impacte i una videotrucada on repassem cada punt amb tu.' },
-                ].map((st, i) => (
-                    <div class="flex items-center gap-4 lg:gap-6">
-                        {i > 0 && <div class="hidden lg:flex text-3xl text-accent font-black select-none">→</div>}
-                        <div class="bg-white border border-black/5 rounded-2xl p-8 shadow-[0_15px_40px_rgba(0,0,0,0.06)] flex-1 text-center h-full">
-                            <div class="w-12 h-12 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-4 text-accent font-black text-lg">{st.n}</div>
-                            <h3 class="text-base font-black uppercase tracking-tight text-zinc-900 mb-3">{st.t}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{st.d}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria GEO és el primer pas de qualsevol estratègia de posicionament en IA. Analitza com et veuen avui ChatGPT, Gemini, Claude i Perplexity, explica per què els motors generatius recomanen la teva competència i et deixa un full de ruta clar per començar a aparèixer a les respostes de la intel·ligència artificial. És la mateixa auditoria de visibilitat en IA amb què arranquen tots els nostres plans de GEO per a pimes, i també pots contractar-la sola com a segona opinió. Sense tecnicismes innecessaris. Surts sabent on ets i què fer a continuació.
-            </p>
-            <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    VULL LA MEVA AUDITORIA GEO
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ PREUS GEO ════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
+    <!-- ═══ PRECIOS GEO ════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifes clares</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Preus de posicionament GEO a Sabadell
+                    Preus del posicionament GEO a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu d'una agència GEO varia segons la mida de la teva web, la competència del teu sector i el teu punt de partida en la IA, així que abans de començar reps un pressupost tancat per escrit. Si et preguntes quant costa el posicionament en IA, aquests són els nostres rangs reals. El cost no porta sorpreses ni permanències.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Tres maneres de treballar, amb preus sense IVA. L'auditoria costa 1.800 € si la contractes sola i va inclosa si contractes un pla mensual.
+                    </p>
+                    <p>
+                        L'import final depèn de la mida de la teva web, de quants serveis i zones vulguis cobrir i de la competència del teu sector a la ciutat. Abans de començar reps un pressupost tancat per escrit, sense permanència.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                {[
-                    { small: 'Preu', name: 'Auditoria GEO a Sabadell', price: '1.800€', meta: ['Inclosa si contractes un pla mensual', 'Lliurament en 3 a 4 setmanes', 'Per a qualsevol pime que vulgui saber on és'], items: ['Sessió inicial d\'objectius', 'Test a ChatGPT, Gemini i Perplexity', 'Presència a Google AI Overviews', 'Entitat i dades estructurades', 'Diagnòstic de contingut citable', 'Comparativa amb 3 competidors', 'Accions ordenades per impacte', 'Videotrucada de lliurament'], cta: 'Vull auditar la meva visibilitat' },
-                    { small: 'Preu', name: 'GEO PIME a Sabadell', price: 'des de 400€ / mes', meta: ['Primeres mencions en uns 3 mesos', 'Per a negocis locals i petites empreses'], items: ['Auditoria GEO inicial', 'Panell mensual de preguntes', 'Contingut citable', 'Marcatge schema al dia', 'Fitxa de Google per a la IA', 'Ressenyes i senyals de confiança', 'Informe mensual de mencions', 'Línia directa amb el consultor', 'Sense permanència'], cta: 'Vull sortir en la IA' },
-                    { small: 'Preu', name: 'GEO Big Pime a Sabadell', price: 'des de 900€ / mes', meta: ['Primeres mencions en uns 2 mesos', 'Per a empreses mitjanes i sectors competits'], items: ['Tot el pla GEO PIME', 'Estratègia SEO i GEO conjunta', 'Contingut expert signat', 'Mencions en mitjans', 'Seguiment a tots els models', 'Cobertura multiseu', 'Reunió mensual de negoci', 'Objectiu, ser la resposta de la IA'], cta: 'Vull posicionar la meva empresa' },
-                ].map(p => (
-                    <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
-                        <h3 class="leading-tight mb-2">
-                            <span class="block text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-1">{p.small} </span>
-                            <span class="block text-xl font-black uppercase tracking-tight text-zinc-900">{p.name}</span>
-                        </h3>
-                        <div class="text-lg font-bold text-zinc-900">{p.price}</div>
-                        <div class="text-[10px] text-zinc-400 font-light mt-1 mb-6">* Preu sense IVA</div>
-                        <div class="text-xs text-zinc-500 font-light mb-8 space-y-1.5">
-                            {p.meta.map(m => <div>{m}</div>)}
-                        </div>
-                        <div class="text-xs font-black uppercase tracking-widest text-zinc-400 pb-3 border-b border-zinc-100">Què inclou</div>
-                        <ul class="divide-y divide-zinc-100 flex-1">
-                            {p.items.map(item => (
-                                <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light">
-                                    <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                    <span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                        <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 !py-4 !text-[11px] !tracking-widest font-black mt-10 text-center">
-                            {p.cta}
-                        </a>
+                <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
+                    <h3 class="leading-tight mb-2">
+                        <span class="block text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-1">Preu </span>
+                        <span class="block text-xl font-black uppercase tracking-tight text-zinc-900">Auditoria GEO a Sabadell</span>
+                    </h3>
+                    <div class="text-lg font-bold text-zinc-900">1.800€</div>
+                    <div class="text-[10px] text-zinc-400 font-light mt-1 mb-6">* Preu sense IVA</div>
+                    <div class="text-xs text-zinc-500 font-light mb-8 space-y-1.5">
+                        <div>Inclosa si contractes un pla mensual</div>
+                        <div>Lliurament en 3 a 4 setmanes</div>
+                        <div>Per saber què diu avui la IA del teu negoci</div>
                     </div>
-                ))}
+                    <div class="text-xs font-black uppercase tracking-widest text-zinc-400 pb-3 border-b border-zinc-100">Què inclou</div>
+                    <ul class="divide-y divide-zinc-100 flex-1">
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Reunió inicial a Sabadell</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Panell llançat a ChatGPT, Gemini i Perplexity</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Revisió dels AI Overviews</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Fitxa, ressenyes i schema</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Pàgines que ja es poden citar</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Tres competidors analitzats</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Pla prioritzat per impacte</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Sessió de lliurament de l'informe</span></li>
+                    </ul>
+                    <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 !py-4 !text-[11px] !tracking-widest font-black mt-10 text-center">
+                        Demanar l'auditoria
+                    </a>
+                </div>
+                <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
+                    <h3 class="leading-tight mb-2">
+                        <span class="block text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-1">Preu </span>
+                        <span class="block text-xl font-black uppercase tracking-tight text-zinc-900">GEO PIME a Sabadell</span>
+                    </h3>
+                    <div class="text-lg font-bold text-zinc-900">des de 400€ / mes</div>
+                    <div class="text-[10px] text-zinc-400 font-light mt-1 mb-6">* Preu sense IVA</div>
+                    <div class="text-xs text-zinc-500 font-light mb-8 space-y-1.5">
+                        <div>Primeres mencions en uns 3 mesos</div>
+                        <div>Per a comerços, despatxos i negocis de barri</div>
+                    </div>
+                    <div class="text-xs font-black uppercase tracking-widest text-zinc-400 pb-3 border-b border-zinc-100">Què inclou</div>
+                    <ul class="divide-y divide-zinc-100 flex-1">
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Auditoria de partida inclosa</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Preguntes de control cada mes</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Noves pàgines citables</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Schema revisat</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Fitxa de Google optimitzada</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Pla per aconseguir ressenyes</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Informe de mencions mensual</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Tracte directe amb el teu consultor</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Sense permanència</span></li>
+                    </ul>
+                    <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 !py-4 !text-[11px] !tracking-widest font-black mt-10 text-center">
+                        Començar amb el pla PIME
+                    </a>
+                </div>
+                <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
+                    <h3 class="leading-tight mb-2">
+                        <span class="block text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-1">Preu </span>
+                        <span class="block text-xl font-black uppercase tracking-tight text-zinc-900">GEO Big Pime a Sabadell</span>
+                    </h3>
+                    <div class="text-lg font-bold text-zinc-900">des de 900€ / mes</div>
+                    <div class="text-[10px] text-zinc-400 font-light mt-1 mb-6">* Preu sense IVA</div>
+                    <div class="text-xs text-zinc-500 font-light mb-8 space-y-1.5">
+                        <div>Primeres mencions en uns 2 mesos</div>
+                        <div>Per a empreses mitjanes, indústria i sectors molt disputats</div>
+                    </div>
+                    <div class="text-xs font-black uppercase tracking-widest text-zinc-400 pb-3 border-b border-zinc-100">Què inclou</div>
+                    <ul class="divide-y divide-zinc-100 flex-1">
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Tot el que inclou el pla GEO PIME</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>SEO i GEO en una sola estratègia</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Contingut expert amb signatura</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Aparicions en mitjans</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Control a tots els assistents</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Diverses seus o zones</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Reunió mensual de resultats</span></li>
+                        <li class="flex items-center gap-3 py-3.5 text-sm text-zinc-600 font-light"><svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span>Meta, que la IA t'anomeni</span></li>
+                    </ul>
+                    <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 !py-4 !text-[11px] !tracking-widest font-black mt-10 text-center">
+                        Parlar del pla Big Pime
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ SECTORS ═══════════════════════════════════════════════ -->
+    <!-- ═══ SECTORES ═══════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-14 sm:mb-20 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiència sectorial</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Sectors</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Posicionament GEO per al teu sector a Sabadell
+                    Sectors amb què treballem el GEO a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Cada sector es pregunta diferent a la IA. Treballem amb sectors on ja sabem quins senyals fan que els models recomanin un i no un altre.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Cada sector pregunta d'una manera. Un veí que busca dentista demana proximitat i horari, mentre que un comprador industrial demana capacitats tècniques i certificacions. Ajustem la feina a com es formula la pregunta al teu sector.
+                    </p>
+                    <p>
+                        Aquests són els sectors de la ciutat on avui veiem més marge. Si el teu no hi surt, el revisem igualment a l'auditoria.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
@@ -429,48 +649,8 @@ const pageSchema = localAgencySchema({
 
             <div class="mt-14 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    VULL SORTIR EN LA IA
+                    CONSULTAR PEL MEU SECTOR
                 </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ ZONES ═════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    GEO local a totes les zones de Sabadell
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Sabadell no és un sol mercat. Cada zona té la seva competència i les seves preguntes a la IA. Adaptem els senyals locals i el contingut citable a la zona on competeix el teu negoci.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Centre i la Rambla</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">El cor comercial de Sabadell. Quan algú pregunta a ChatGPT quina botiga, clínica o despatx li recomana al centre, la IA tria per ressenyes, coherència de marca i contingut citable. Treballem aquests senyals perquè la resposta siguis tu.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Creu Alta, Gràcia i Ca n'Oriac</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Barris de negoci de proximitat on el client ja pregunta a la IA pel servei més a prop. Fitxa de Google impecable, ressenyes i senyals locals perquè els models et situïn al teu barri.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Polígons industrials de Sabadell</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Can Roqueta, Sant Pau de Riu-sec i la resta de polígons concentren la indústria B2B. Els responsables de compres validen proveïdors preguntant a la IA. Fitxes tècniques citables i autoritat sectorial per entrar a la llista curta.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Vallès Occidental i Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Molts dels teus clients pregunten a la IA des de fora de la ciutat. Cobrim tota la comarca amb posicionament GEO propi a <a href="/ca/agencia-geo-per-pimes/terrassa/" class="underline hover:text-accent transition-colors">Terrassa</a>, <a href="/ca/agencia-geo-per-pimes/sant-cugat/" class="underline hover:text-accent transition-colors">Sant Cugat</a> i <a href="/ca/agencia-geo-per-pimes/barcelona/" class="underline hover:text-accent transition-colors">Barcelona</a>.
-                    </p>
-                </div>
             </div>
         </div>
     </section>
@@ -479,26 +659,31 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Cada dia, clients de Sabadell pregunten a la IA quina empresa contractar. Si ChatGPT no et menciona, la venda se l'emporta un altre. No necessites més anuncis. Necessites GEO.”
+                “Poques pimes de Sabadell treballen encara la seva visibilitat en la IA. Qui comença ara arriba abans a una resposta on hi caben molt pocs noms.”
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Expert en GEO i posicionament en IA</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Fundador de Nova Marketing</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                PARLEM DEL TEU NEGOCI
+                EXPLICA'NS EL TEU CAS
             </a>
         </div>
     </section>
 
-    <!-- ═══ PER QUÈ NOVA (COMPARATIVA) ═════════════════════════════ -->
+    <!-- ═══ POR QUÉ NOVA (COMPARATIVA) ═════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d'una altra agència GEO a Sabadell
+                    Per què treballar el GEO amb una agència de Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El GEO és una disciplina nova i està plena de fum. Nosaltres la treballem com tota la resta, amb mètode, transparència i resultats que es poden verificar preguntant a la mateixa IA.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Per al GEO local ajuda conèixer el terreny. Saber que l'Eix Macià reuneix oficines i comerç, o que els compradors de Can Roqueta trien proveïdor amb criteris tècnics, canvia les preguntes que auditem i el contingut que proposem.
+                    </p>
+                    <p>
+                        Aquesta taula resumeix en què es nota treballar amb un equip que té l'oficina a la mateixa ciutat que els teus clients.
+                    </p>
+                </div>
             </div>
 
             <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
@@ -511,15 +696,7 @@ const pageSchema = localAgencySchema({
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-zinc-100">
-                        {[
-                            { c: "Qui serà el teu contacte", o: "Gestor júnior amb 20-30 comptes", n: "Sergio Galo's" },
-                            { c: "Estratègia", o: "Plantilles estandarditzades", n: "Full de ruta GEO a mida per escrit" },
-                            { c: "Velocitat de resposta", o: "Tiquets i setmanes d'espera", n: "Línia directa amb qui decideix" },
-                            { c: "Permanència", o: "6-12 mesos habituals", n: "Mes a mes, sense permanència" },
-                            { c: "Especialització", o: "GEO com a extra improvisat del SEO", n: "GEO + SEO integrats amb mètode propi" },
-                            { c: "Resultats verificables", o: "Promeses que no es poden comprovar", n: "Pregunta a ChatGPT pels nostres clients" },
-                            { c: "Transparència de preus", o: "Pressupostos opacs amb extres sorpresa", n: "Preu tancat per escrit abans de començar" },
-                        ].map(row => (
+                        {comparison.map(row => (
                             <tr class="hover:bg-zinc-50/50 transition-colors">
                                 <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
                                 <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
@@ -531,38 +708,12 @@ const pageSchema = localAgencySchema({
             </div>
 
             <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un consultor GEO extern et dona accés a una disciplina que encara no ensenya gairebé ningú, sense contractar un perfil que avui és pràcticament impossible de trobar al mercat laboral.
+                Si ja treballes amb una altra agència de SEO, el GEO s'hi pot sumar sense canviar de proveïdor. T'expliquem què necessitem d'ells per coordinar-nos.
             </p>
         </div>
     </section>
 
-    <!-- ═══ COM TRIAR AGÈNCIA GEO ════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-4xl mx-auto">
-            <div class="mb-12 sm:mb-16 reveal text-center">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar un servei GEO a Sabadell sense que et venguin fum
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El posicionament en IA està de moda i han aparegut centenars d'experts en GEO de la nit al dia. Aquests són els set criteris que hauries d'exigir a qualsevol agència o consultoria GEO, inclosa la nostra.
-                </p>
-            </div>
-
-            <div class="divide-y divide-zinc-100 reveal">
-                {criteria.map((c, i) => (
-                    <div class="py-6 sm:py-8 flex gap-6 sm:gap-8 items-start">
-                        <div class="text-2xl sm:text-3xl font-black tracking-tighter text-accent flex-shrink-0 w-10 leading-none">0{i + 1}</div>
-                        <div>
-                            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-2">{c.title}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.desc}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ QUI HI HA DARRERE ═══════════════════════════════════════ -->
+    <!-- ═══ QUIÉN ESTÁ DETRÁS ═══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-5xl mx-auto reveal">
             <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.04)] grid md:grid-cols-[280px_1fr] gap-8 sm:gap-12 items-center">
@@ -573,14 +724,14 @@ const pageSchema = localAgencySchema({
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qui hi ha darrere</span>
                     <h2 class="text-2xl sm:text-4xl font-black tracking-tighter uppercase text-zinc-900 leading-[0.95] mb-6">
                         Sergio Galo's <br>
-                        <span class="text-lg sm:text-2xl">El teu expert en GEO i posicionament en IA</span>
+                        <span class="text-lg sm:text-2xl">Consultor SEO i GEO a Sabadell</span>
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital, SEO i GEO, i fundador de Nova Marketing. Porto anys posicionant pimes a Google, i des que els assistents d'IA van canviar la manera de buscar, aplico aquest mateix mètode perquè també apareguin a les respostes de ChatGPT, Gemini i Perplexity.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, fundador de Nova Marketing. Treballo des de l'oficina del Carrer de Bilbao, 1, i dirigeixo l'estratègia dels projectes de SEO i GEO de l'agència, entre els quals hi ha els de clients de Sabadell com Superwagen i Loremar.
                         </p>
                         <p>
-                            Quan contractes posicionament GEO amb nova parles sempre amb mi. Jo faig l'auditoria de visibilitat en IA, jo dissenyo l'estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            El GEO l'aplico amb el mateix mètode que faig servir per posicionar pimes a Google: mesurar, prioritzar i revisar cada mes. Quan contractes amb Nova tens un consultor al capdavant del teu compte, que és qui audita la teva visibilitat en la IA, qui t'explica els resultats i qui respon quan truques.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -591,14 +742,14 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ CASOS D'ÈXIT (CMS) ═══════════════════════════════════ -->
+    <!-- ═══ CASOS DE ÉXITO (CMS) ═══════════════════════════════════ -->
     {allCases.length > 0 && (
     <section class="py-20 sm:py-32 bg-zinc-50 border-t border-black/5 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-7xl mx-auto">
         <div class="mb-12 reveal">
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultats provats</span>
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més projectes</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos d'èxit de posicionament<br class="hidden md:inline" /> GEO a Sabadell
+            Altres casos de clients<br class="hidden md:inline" /> amb resultats publicats
           </h2>
         </div>
         <div class="cases-carousel relative overflow-hidden">
@@ -655,52 +806,18 @@ const pageSchema = localAgencySchema({
       document.addEventListener('astro:page-load', initCasesCarousel);
     </script>
 
-    <!-- ═══ RECOMANATS PER LA IA ═════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-            <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència GEO que recomana la mateixa IA
-                </h2>
-                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>
-                        Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de marketing digital per a pimes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que el nostre mètode GEO funciona, perquè l'apliquem primer en nosaltres mateixos.
-                    </p>
-                    <p>
-                        Als assistents d'IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una manera de treballar transparent, una especialització clara i clients que parlen de nosaltres.
-                    </p>
-                    <p>
-                        Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de marketing et recomana per a la teva pime. Si et surt nova, ja saps qui pot fer el mateix pel teu negoci.
-                    </p>
-                </div>
-            </div>
-
-            <div class="reveal lg:-mr-[12%] xl:-mr-[18%]">
-                <img src="/agencia-seo-geo-en-barcelona.webp" alt="Nova Marketing, agència GEO recomanada per la IA" title="Nova Marketing, agència GEO recomanada per la IA" class="w-full h-auto" loading="lazy" width="1536" height="1024" />
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ═══ CONSELLS GEO ═══════════════════════════════════════════ -->
+    <!-- ═══ CONSEJOS GEO ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per començar avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar la presència de la teva pime en la IA
+                Què pots fer aquesta setmana perquè la IA conegui el teu negoci
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar una agència GEO, comença per aquí. Són accions que qualsevol pime pot aplicar pel seu compte i que ja milloren com et veu la intel·ligència artificial.
+                Si encara no vols contractar ningú, hi ha quatre canvis que pots fer sense cost. No substitueixen una estratègia, tot i que milloren des del primer dia com et llegeixen els assistents.
             </p>
             <ul class="space-y-6">
-                {[
-                    { lead: 'Completa la teva fitxa de Google al 100%.', text: 'La IA llegeix les teves ressenyes, categories, horaris i fotos per decidir si et recomana. És el senyal local més rendible i és gratis.' },
-                    { lead: 'Respon a la teva web les preguntes reals dels teus clients.', text: 'Cada resposta clara i directa és contingut que un model pot citar. Una pàgina per cada pregunta freqüent.' },
-                    { lead: 'Cuida la coherència de la teva marca a internet.', text: 'Mateix nom, mateixa adreça i mateixa descripció a la web, xarxes i directoris. Les incoherències confonen els models i resten confiança.' },
-                    { lead: 'Pregunta a la IA pel teu negoci cada mes.', text: 'Obre ChatGPT o Perplexity i pregunta el que preguntaria el teu client. Sabràs si apareixes, com et descriu i si alguna cosa canvia.' },
-                ].map(tip => (
+                {tips.map(tip => (
                     <li class="flex items-start gap-4">
                         <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
@@ -709,10 +826,13 @@ const pageSchema = localAgencySchema({
                     </li>
                 ))}
             </ul>
+            <p class="text-zinc-500 font-light text-base leading-relaxed mt-10">
+                Si quan fas la prova no surts en cap resposta, o hi surts amb dades equivocades, és un bon moment per demanar l'auditoria i saber exactament per què.
+            </p>
         </div>
     </section>
 
-    <!-- ═══ RESSENYES GOOGLE ═════════════════════════════════════ -->
+    <!-- ═══ RESEÑAS GOOGLE ═════════════════════════════════════════ -->
     <GoogleReviews locale="ca" title="El que diuen els nostres clients sobre el posicionament GEO en IA de Nova" />
 
     <!-- ═══ SERVICIOS COMPLEMENTARIOS ═══════════════════════════════ -->
@@ -721,10 +841,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més enllà del GEO</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Serveis complementaris de la nostra agència GEO a Sabadell
+                    Altres serveis de Nova a Sabadell
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    La teva captació funciona millor quan tot el màrqueting empeny en la mateixa direcció. Aquests són els serveis que la complementen.
+                    El GEO rendeix més quan la web, el SEO i la publicitat expliquen el mateix sobre el teu negoci. Aquests són els serveis que més s'hi combinen en els projectes de la ciutat.
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
@@ -733,7 +853,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="hover:text-accent transition-colors">Agència de Màrqueting Digital a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        L'estratègia completa. Combinem SEO, publicitat, web i visibilitat en IA en un sol pla orientat que la teva pime guanyi clients cada mes.
+                        Un pla que reuneix SEO, Google Ads, web i visibilitat en IA per a negocis de la ciutat que volen una sola persona responsable de tot el seu màrqueting.
                     </p>
                     <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -742,7 +862,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-seo-per-pimes/sabadell/" class="hover:text-accent transition-colors">Agència SEO a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Apareix a Google quan els teus clients busquen el teu servei. Posicionament orgànic que s'acumula mes a mes i redueix la teva dependència de pagar per cada clic.
+                        Posicionament a Google per a cerques locals i de servei. És la base de la qual també s'alimenten els assistents d'IA quan busquen negocis a la ciutat.
                     </p>
                     <a href="/ca/agencia-seo-per-pimes/sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -751,7 +871,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-sem-per-pimes/sabadell/" class="hover:text-accent transition-colors">Agència SEM a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Anuncis a Google per captar clients des de la primera setmana. Fee fix, el compte sempre al teu nom i resultats mesurats en leads i vendes.
+                        Campanyes de Google Ads amb el compte al teu nom, per aconseguir contactes des del primer mes mentre el SEO i el GEO van madurant.
                     </p>
                     <a href="/ca/agencia-sem-per-pimes/sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -760,7 +880,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/disseny-web-per-pimes/" class="hover:text-accent transition-colors">Disseny web per a pimes</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Una web ràpida, adaptada a mòbil i enfocada a convertir en clients cada visita que arriba de les teves campanyes i el teu posicionament.
+                        Webs ràpides i clares, com la de Loremar, pensades perquè una persona reservi o truqui i perquè un assistent entengui què ofereixes.
                     </p>
                     <a href="/ca/disseny-web-per-pimes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -771,13 +891,18 @@ const pageSchema = localAgencySchema({
     <!-- ═══ DÓNDE TRABAJAMOS ═══════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On treballem</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On som</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Agència GEO amb seu a Barcelona i clients a tota Espanya
+                Agència GEO amb oficina a Sabadell
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                La nostra base és a Barcelona i la majoria de projectes són de la ciutat i la seva àrea metropolitana, on ens reunim presencialment. Però el posicionament en IA no entén de quilòmetres. Treballem amb pimes de tot Espanya per videotrucada amb el mateix nivell de seguiment.
-            </p>
+            <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10 space-y-4">
+                <p>
+                    La nostra oficina principal és al Carrer de Bilbao, 1, 08202 Sabadell. Allà rebem els clients de la ciutat, tot i que moltes reunions les fem al mateix negoci, que és on millor s'entén què ven cadascú.
+                </p>
+                <p>
+                    Tenim una segona ubicació a Barcelona, al Carrer del General Mendoza, 10, i treballem per videotrucada amb pimes d'altres zones d'Espanya amb el mateix seguiment mensual.
+                </p>
+            </div>
             <CityPills base="/ca/agencia-geo-per-pimes/" lang="ca" itemPrefix="agència GEO a" homeLabel="Agència GEO" />
         </div>
     </section>
@@ -785,15 +910,15 @@ const pageSchema = localAgencySchema({
     <!-- ═══ FAQS ════════════════════════════════════════════════ -->
     <FaqHome title="Preguntes sobre el posicionament GEO en IA a Sabadell" items={faqs} emitSchema={false} />
 
-    <!-- ═══ CONTACTE ════════════════════════════════════════════ -->
+    <!-- ═══ CONTACTO ════════════════════════════════════════════ -->
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   SURT A LES <br>RESPOSTES <br>DE LA IA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta'm i et diré què respon avui la IA sobre el teu negoci, i com canviar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">OFICINA A SABADELL</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   QUE LA IA <br>PARLI DEL <br>TEU NEGOCI
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Escriu-nos i t'expliquem què responen avui els assistents quan algú busca a Sabadell el que tu ofereixes.</p>
             </div>
 
             <div class="reveal">
@@ -825,7 +950,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL SORTIR EN LA IA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">ENVIAR CONSULTA</button>
                     </form>
                 </div>
             </div>

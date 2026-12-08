@@ -31,115 +31,157 @@ try {
 
 const heroChecks = [
   "Sense permanències",
-  "Tracte directe amb el consultor",
-  "Resultats mesurats en pacients"
+  "Assumptes i remitent discrets",
+  "Tu aproves cada enviament"
 ];
 
 const tiles = [
   {
-    "t": "Flux de benvinguda a nous pacients",
-    "d": "El primer contacte després de la primera visita o la primera consulta, cuidat per generar confiança des del minut u."
+    "t": "Resposta a qui pregunta i no reserva",
+    "d": "Molta gent escriu de nit per preguntar el preu o la disponibilitat i després no fa el pas. Un email tranquil que explica el teu enfocament i com és la primera sessió l’ajuda a decidir."
   },
   {
-    "t": "Recordatoris de cita",
-    "d": "Menys absències sense trucades de telèfon. Un recordatori automàtic redueix les cites perdudes."
+    "t": "Email previ a la primera sessió",
+    "d": "Adreça o enllaç de la videotrucada, durada, com cancel·lar i de què es parlarà. Qui arriba sabent què esperar arriba amb menys nervis."
   },
   {
-    "t": "Flux de recuperació de pacients",
-    "d": "Pacients que no tornen des de fa temps reben el missatge adequat per tornar a reservar pacients."
+    "t": "Recordatoris amb assumpte neutre",
+    "d": "«La teva cita de dijous a les 18:00» en lloc de «La teva sessió de teràpia». El pacient entén l’avís i no delata res en un mòbil compartit."
   },
   {
-    "t": "Newsletter de salut mental",
-    "d": "Contingut útil sobre la teva especialitat que manté la teva consulta present sense sonar a publicitat constant."
+    "t": "Newsletter divulgativa amb la teva signatura",
+    "d": "Un enviament periòdic sobre ansietat, dol, estrès o quan demanar ajuda, escrit amb la teva veu. Manté el contacte amb qui encara no es decideix sense sonar a publicitat."
   },
   {
-    "t": "Segmentació per especialitat",
-    "d": "Cada pacient rep informació rellevant al seu cas, no un missatge genèric per a tothom."
+    "t": "Seqüència per a una guia descarregable",
+    "d": "Una guia breu, per exemple sobre com triar psicòleg, a canvi de l’email. Després arriben tres o quatre enviaments espaiats que resolen dubtes abans de convidar a reservar."
   },
   {
-    "t": "Enquestes de satisfacció",
-    "d": "Detectem friccions abans que es converteixin en una mala ressenya, i demanem la bona en el moment just."
+    "t": "Llistes separades per tipus de consulta",
+    "d": "Adults, parelles i famílies de nens o adolescents reben continguts diferents. Uns pares preocupats pel seu fill no necessiten llegir sobre conflictes de parella."
   },
   {
-    "t": "Automatització completa",
-    "d": "Els fluxos funcionen sols un cop configurats. El teu equip no perd temps en tasques repetitives."
+    "t": "Un sol missatge després d’interrompre el procés",
+    "d": "Si algú deixa de venir, rep un missatge respectuós que li recorda que pot reprendre-ho quan vulgui. Sense insistir ni encadenar campanyes de reactivació."
   },
   {
-    "t": "Compliment RGPD en salut",
-    "d": "Consentiment i protecció de dades gestionats correctament, crític en el sector salut."
+    "t": "Dades clíniques fora de l’eina",
+    "d": "A la plataforma d’email només hi ha nom, correu i la llista triada. Diagnòstics, notes i història clínica es queden al teu programa de gestió."
   },
   {
-    "t": "Mesura de cites generades",
-    "d": "Obertures, clics i cites generades per cada enviament. Saps quin email porta agenda."
+    "t": "Mesura en primeres sessions",
+    "d": "Comptem reserves de primera sessió, respostes i baixes per cada enviament. Les obertures importen menys que saber quin email acaba en una cita."
+  }
+];
+
+const discretion = [
+  {
+    "lead": "Motiu de consulta.",
+    "text": "Mai a l’assumpte, a la previsualització ni al nom de les llistes. Paraules com ansietat, dol o parella no haurien d’aparèixer enlloc visible."
+  },
+  {
+    "lead": "Remitent.",
+    "text": "El teu nom o el de la teva consulta. Si el nom comercial inclou la paraula psicologia, valorem amb tu fer servir només el teu nom als recordatoris."
+  },
+  {
+    "lead": "Destinataris.",
+    "text": "Cada email surt de manera individual. Si avui envies avisos des del teu correu amb diversos pacients en còpia, és el primer que canviem."
+  },
+  {
+    "lead": "Audiències publicitàries.",
+    "text": "La teva llista de pacients no es puja a Google ni a Meta per fer campanyes. Totes dues plataformes limiten la segmentació basada en salut, i els teus pacients tampoc no esperen aquest ús del seu correu."
+  },
+  {
+    "lead": "Seguiment individual.",
+    "text": "Mesurem quantes reserves surten de cada enviament, sense construir perfils de lectura de cada pacient ni etiquetar-lo pels temes que obre."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoria de la teva Base de Contactes",
-    "desc": "Revisem la teva llista de pacients actual i quina eina fas servir, o t’ajudem a muntar-la des de zero complint RGPD."
+    "title": "Revisió de la teva Llista i els teus Permisos",
+    "desc": "Separem qui t’ha donat permís per rebre comunicacions de qui només és pacient. Si no tens llista, la comencem amb un formulari de subscripció al teu web amb la seva pròpia casella de consentiment."
   },
   {
-    "title": "Estratègia de Fluxos per a Psicòlegs",
-    "desc": "Reps per escrit quins fluxos activar primer: recordatoris, recuperació o fidelització, segons el que més et fa falta."
+    "title": "Mapa del Camí fins a la Primera Sessió",
+    "desc": "Veiem per on arriben els teus pacients, què pregunten abans de reservar i en quin moment es queden pel camí. D’aquí surten els dos o tres fluxos que més falta et fan."
   },
   {
-    "title": "Disseny i Redacció",
-    "desc": "Emails amb el to adequat a la teva especialitat, pensats per generar acció, no per acumular clics buits."
+    "title": "Redacció amb la teva Veu i el teu Enfocament",
+    "desc": "Escrivim cada email a partir de com treballes, sigui teràpia cognitivoconductual, sistèmica o un altre enfocament. Cap text no surt sense el teu vistiplau."
   },
   {
-    "title": "Automatització",
-    "desc": "Configurem els fluxos perquè funcionin sols: recordatoris, seguiment i recuperació sense que el teu equip mogui un dit."
+    "title": "Configuració Discreta",
+    "desc": "Remitent amb el teu nom, assumptes neutres, previsualitzacions revisades i una eina que signi amb tu el contracte d’encarregat del tractament."
   },
   {
-    "title": "Mesura de pacients",
-    "desc": "Obertures, clics i cites generades per cada enviament. Ajustem mes a mes el que millor funciona."
+    "title": "Seguiment Mensual",
+    "desc": "Cada mes veus quantes primeres sessions han sortit de l’email, quins continguts es llegeixen més i quantes baixes hi ha hagut. Amb això decidim el pas següent."
+  }
+];
+
+const patientTypes = [
+  {
+    "t": "Adults amb ansietat, estrès o dol",
+    "d": "Solen informar-se durant setmanes abans d’escriure. Els ajuda una seqüència curta que respon els seus dubtes, com què passa a la primera sessió o com és un procés terapèutic, amb una invitació a reservar al final i sense cap pressió."
+  },
+  {
+    "t": "Teràpia de parella",
+    "d": "Normalment escriu un dels dos. L’email de confirmació explica com s’organitzen les sessions conjuntes i les individuals, i decidim amb tu a quina adreça va cada avís perquè ningú no rebi el que no li correspon."
+  },
+  {
+    "t": "Psicologia infantil i adolescent",
+    "d": "Decideixen els pares, de vegades després d’un comentari de l’escola. Els emails s’adrecen a ells, amb pautes útils per a casa i una explicació clara de com serà la primera visita amb el seu fill o la seva filla."
+  },
+  {
+    "t": "Teràpia online",
+    "d": "Els teus pacients poden ser a qualsevol ciutat. L’email previ inclou l’enllaç, com provar la càmera i l’àudio i què fer si es talla la connexió, perquè la primera videotrucada comenci sense contratemps."
   }
 ];
 
 const auditParas = [
-  "Tens ja una llista de pacients i no la fas servir? Saps quantes absències podries evitar amb un recordatori automàtic? Gairebé cap consulta ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria d’email marketing per a psicòlegs</strong> revisa la teva base de dades actual, la teva eina i les teves possibilitats reals, i acaba amb un pla d’acció prioritzat per impacte en agenda.",
-  "A diferència de les anàlisis automàtiques, aquí cada punt el revisa un consultor sènior amb experiència en el sector salut i benestar."
+  "Quantes persones et van escriure l’últim trimestre per preguntar i no van arribar a reservar? Saps amb quin permís tens cada correu de la teva llista? Poques consultes poden respondre aquestes dues preguntes amb dades.",
+  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria d’email marketing per a psicòlegs</strong> revisa la teva llista, els teus formularis, l’eina que fas servir i els emails que ja envies, recordatoris inclosos. Acaba amb un pla de fluxos ordenat segons el que abans pot convertir consultes en primeres sessions.",
+  "La fa el mateix consultor que després muntaria els fluxos, sense informes automàtics. Revisem amb especial cura tot el que toca dades de salut, perquè és on una consulta de psicologia té més a perdre."
 ];
 
 const auditChecklist = [
-  "Estat i qualitat de la teva base de dades actual",
-  "Compliment RGPD del consentiment",
-  "Absències que un recordatori podria evitar",
-  "Pacients inactius recuperables",
-  "Eina i automatització disponible",
-  "Pla d’acció prioritzat per impacte en agenda"
+  "Permisos de cada contacte i com es van recollir",
+  "Formularis del teu web i caselles de privacitat",
+  "Assumptes i remitent dels teus recordatoris actuals",
+  "Consultes rebudes que no van acabar en reserva",
+  "Eina d’email i contracte d’encarregat del tractament",
+  "Pla de fluxos ordenat per impacte en primeres sessions"
 ];
 
 const auditCards = [
   {
-    "t": "Estat de la teva base de dades",
-    "d": "Quants contactes tens, amb quin consentiment i què falta per poder-la fer servir legalment.",
+    "t": "Permisos de la teva llista",
+    "d": "Qui va acceptar rebre les teves comunicacions, qui no i què necessites per escriure a cada grup amb tranquil·litat.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Contactes que es refreden",
-    "d": "Estimem quantes absències podries reduir amb recordatoris automàtics.",
+    "t": "Consultes sense reserva",
+    "d": "Quantes persones van preguntar pel preu o la disponibilitat i es van quedar sense un email de seguiment.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Contactes recuperables",
-    "d": "Detectem qui no torna des de fa temps i podria reactivar-se amb el missatge adequat.",
+    "t": "Dades de salut exposades",
+    "d": "On apareixen diagnòstics o motius de consulta en assumptes, llistes o etiquetes, i com treure’ls d’allà.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Compliment RGPD",
-    "d": "Revisem que el teu consentiment i tractament de dades compleix la normativa del sector salut.",
+    "t": "Eina i proveïdor",
+    "d": "Si la teva plataforma d’email ofereix les garanties que demana el RGPD per a dades sensibles i qui hi té accés.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Pla de fluxos",
-    "d": "Una proposta de què automatitzar primer segons la teva situació actual.",
+    "t": "Fluxos prioritaris",
+    "d": "Els dos o tres enviaments automàtics que més et poden ajudar en la teva situació d’avui.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +189,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia de la teva base de dades",
-    "d": "Analitzem els teus contactes actuals, el teu consentiment i la teva eina."
+    "t": "Lectura de la teva situació",
+    "d": "Revisem llista, formularis, eina i els emails que ja envies, amb la privacitat com a prioritat."
   },
   {
-    "t": "Diagnòstic d’oportunitat",
-    "d": "Detectem absències evitables i pacients recuperables amb el flux adequat."
+    "t": "Punts de fuga",
+    "d": "Localitzem on es queden les persones que estaven a punt de demanar la seva primera sessió."
   },
   {
-    "t": "Full de ruta de fluxos",
-    "d": "Tanques l’auditoria amb una proposta de què automatitzar primer i quin resultat esperar."
+    "t": "Pla per escrit",
+    "d": "Reps un document amb els fluxos que convé activar, en quin ordre i què esperar de cadascun."
   }
 ];
 
@@ -166,20 +208,21 @@ const pricing = [
     "name": "Auditoria d’Email per a Psicòlegs",
     "price": "600€",
     "meta": [
+      "Inclosa si contractes un pla mensual",
       "Lliurament en 2 setmanes",
-      "Amb o sense base de dades actual"
+      "Amb o sense llista de contactes prèvia"
     ],
     "items": [
-      "Sessió inicial d’objectius",
-      "Revisió de la teva base de dades",
-      "Anàlisi de compliment RGPD",
-      "Estimació d’absències evitables",
+      "Sessió inicial sobre la teva consulta",
+      "Revisió de la teva llista de contactes",
+      "Permisos i compliment RGPD",
+      "Consultes que no van acabar en reserva",
       "Proposta de fluxos prioritaris",
       "Recomanació d’eina",
       "Document de troballes",
       "Videotrucada de lliurament"
     ],
-    "cta": "Vull auditar la meva base de dades"
+    "cta": "Vull revisar la meva llista"
   },
   {
     "small": "Preu",
@@ -187,15 +230,15 @@ const pricing = [
     "price": "des de 300€ / mes",
     "meta": [
       "Primers fluxos actius en 2 setmanes",
-      "Per a bases de dades de qualsevol mida"
+      "Per a llistes de qualsevol mida"
     ],
     "items": [
-      "Flux de benvinguda",
-      "Recordatoris de cita",
-      "Flux de recuperació",
-      "Segmentació bàsica",
-      "Disseny i redacció d’emails",
-      "Informe mensual de resultats",
+      "Email previ a la primera sessió",
+      "Recordatoris amb assumpte neutre",
+      "Seguiment de consultes sense reserva",
+      "Segmentació bàsica per tipus de consulta",
+      "Redacció amb la teva veu i la teva aprovació",
+      "Informe mensual de primeres sessions",
       "Línia directa amb el consultor",
       "Sense permanència"
     ],
@@ -207,14 +250,14 @@ const pricing = [
     "price": "des de 600€ / mes",
     "meta": [
       "Automatització completa",
-      "Per a diverses especialitats o seus"
+      "Per a centres amb diversos psicòlegs o seus"
     ],
     "items": [
       "Tot el pla anterior",
-      "Newsletter periòdica de valor",
-      "Segmentació per tractament",
-      "Enquestes de satisfacció",
-      "Integració amb el teu CRM o agenda",
+      "Newsletter divulgativa periòdica",
+      "Llistes d’adults, parella i infantojuvenil",
+      "Enquesta voluntària en acabar la teràpia",
+      "Integració amb la teva agenda de cites",
       "Reunió mensual de negoci",
       "Suport prioritari",
       "Optimització contínua de fluxos"
@@ -225,116 +268,116 @@ const pricing = [
 
 const comparison = [
   {
-    "c": "Qui serà el teu contacte",
+    "c": "Qui porta el teu compte",
     "o": "Gestor júnior amb 20-30 comptes",
-    "n": "Sergio Galo's"
+    "n": "Sergio Galo's, de principi a fi"
   },
   {
-    "c": "Sensibilitat del sector",
-    "o": "Copys genèrics sense criteri clínic",
-    "n": "Discreció i llenguatge adequat a salut mental"
+    "c": "Assumptes i remitent",
+    "o": "Assumptes cridaners que delaten el motiu de consulta",
+    "n": "Assumptes neutres i el teu nom com a remitent"
   },
   {
-    "c": "Compliment normatiu",
-    "o": "Anuncis que arrisquen el rebuig de la plataforma",
-    "n": "Campanyes dins de les polítiques de salut"
+    "c": "Dades clíniques",
+    "o": "Etiquetes amb diagnòstics dins de la llista",
+    "n": "Diagnòstics i notes fora de l’eina"
   },
   {
-    "c": "Especialització",
-    "o": "Màrqueting genèric per a qualsevol negoci",
-    "n": "Especialistes en consultes de psicologia"
+    "c": "To dels missatges",
+    "o": "Urgència, descomptes i places limitades",
+    "n": "Informació clara i sense pressió"
+  },
+  {
+    "c": "Qui deixa la teràpia",
+    "o": "Campanyes de reactivació insistents",
+    "n": "Un sol missatge respectuós"
   },
   {
     "c": "Permanència",
-    "o": "6-12 mesos habituals",
+    "o": "Contractes de 6 a 12 mesos",
     "n": "Mes a mes, sense permanència"
   },
   {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
-  },
-  {
-    "c": "Transparència de preus",
-    "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
+    "c": "Preu",
+    "o": "Extres que apareixen a mig projecte",
+    "n": "Pressupost tancat per escrit"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana casos d’email marketing en Psicòlegs verificables",
-    "desc": "Quines automatitzacions van muntar i quants pacients van generar. Si no poden ensenyar-te un cas de psicòlegs, segueix buscant."
+    "title": "Pregunta on guardaran les dades dels teus pacients",
+    "desc": "Quina eina faran servir, si signa contracte d’encarregat del tractament i qui hi tindrà accés. Una resposta vaga és mal senyal quan parlem d’una consulta sanitària."
   },
   {
-    "title": "Pregunta qui muntarà els teus fluxos",
-    "desc": "Exigeix conèixer la persona que dissenyarà les automatitzacions de la teva consulta abans de signar. A nova parles sempre amb el consultor que les executa."
+    "title": "Demana veure un email d’exemple abans de signar",
+    "desc": "Fixa’t en l’assumpte, el remitent i la previsualització. Si en veure’l a la pantalla de bloqueig s’endevina que ve d’un psicòleg, no està pensat per als teus pacients."
   },
   {
-    "title": "Exigeix que la teva llista sigui teva",
-    "desc": "L’eina i els contactes han d’estar al teu nom. La teva llista és un dels teus actius més grans."
+    "title": "Desconfia de les presses i els descomptes",
+    "desc": "Les tècniques d’urgència d’una botiga online encaixen malament amb la manera com decideix qui busca teràpia i amb la serietat que s’espera d’una professió sanitària."
   },
   {
-    "title": "Que comenci per la captació",
-    "desc": "Sense un sistema per captar contactes nous, no hi ha canal que funcioni a llarg termini."
+    "title": "Comprova que tu aproves cada enviament",
+    "desc": "Cap email no hauria de sortir amb el teu nom sense que l’hagis llegit. Pregunta com serà el circuit de revisió i quant de temps et portarà cada mes."
   },
   {
-    "title": "Pregunta per l’entregabilitat",
-    "desc": "De res serveix el millor contingut si cau a spam. Domini autenticat i llista neta són l’estàndard."
+    "title": "Exigeix que la llista i l’eina siguin teves",
+    "desc": "El compte d’email i els contactes han d’estar a nom de la teva consulta. Si un dia canvies d’agència, te’ls emportes sense demanar permís a ningú."
   },
   {
-    "title": "Fuig de les permanències en email marketing",
-    "desc": "El sistema per a la teva consulta es munta en setmanes i els resultats es veuen aviat. No hi ha motiu per signar més enllà de mes a mes."
+    "title": "Pregunta què mesuraran",
+    "desc": "Les obertures diuen poc. El que t’interessa és quantes consultes acaben en una primera sessió i quantes persones es donen de baixa després de cada enviament."
   },
   {
-    "title": "Que respecti els teus contactes",
-    "desc": "Disparar correus cada dia crema la llista. La freqüència correcta genera més resultat que el volum."
+    "title": "Evita les permanències",
+    "desc": "Els primers fluxos s’activen en unes dues setmanes. Si la feina no et convenç, l’hauries de poder deixar el mes següent."
   }
 ];
 
 const tips = [
   {
-    "lead": "Activa un recordatori automàtic.",
-    "text": "Encara que sigui manual al principi, redueix absències des del primer enviament."
+    "lead": "Canvia l’assumpte dels teus recordatoris.",
+    "text": "Fes servir la data i l’hora, sense la paraula teràpia ni el motiu de consulta. El pacient entén el missatge i ningú més no ho fa."
   },
   {
-    "lead": "Revisa el teu consentiment RGPD.",
-    "text": "En salut, el tractament de dades personals té requisits extra. Verifica que compleixes la normativa."
+    "lead": "Separa les caselles del teu formulari.",
+    "text": "Una per acceptar la política de privacitat i una altra, sense marcar, per rebre la teva newsletter. Així saps amb certesa a qui pots escriure."
   },
   {
-    "lead": "Segmenta qui no interactua des de fa temps.",
-    "text": "Un missatge diferent per a pacients inactius funciona millor que un enviament igual per a tothom."
+    "lead": "Respon amb un email que expliqui la primera sessió.",
+    "text": "Quant dura, quant costa, si pot ser online i què s’hi fa. És el que gairebé tothom pregunta abans de reservar."
   },
   {
-    "lead": "Demana la ressenya en el moment just.",
-    "text": "El moment just després d’una bona experiència és quan és més probable que la deixin."
+    "lead": "Posa el teu número de col·legiat a la signatura.",
+    "text": "Transmet serietat i deixa clar que escriu un professional sanitari. Si la teva consulta està registrada com a centre sanitari, afegeix-hi també aquest número."
   }
 ];
 
 const faqs = [
   {
-    "question": "Necessito ja una base de dades per començar?",
-    "answer": "No, podem ajudar-te a construir-la des de zero complint RGPD, amb formularis de captació a la teva web."
+    "question": "Puc enviar una newsletter als meus pacients?",
+    "answer": "Només a qui hagi donat el seu consentiment exprés per rebre-la, separat del que signa per al tractament. Els recordatoris de cita són comunicacions del servei, mentre que la newsletter necessita aquest permís."
   },
   {
-    "question": "Què inclou el servei d’email marketing?",
-    "answer": "Inclou estratègia de fluxos, disseny i redacció d’emails, automatització, segmentació i informe mensual de resultats."
+    "question": "Quines dades dels meus pacients veurà l’eina d’email?",
+    "answer": "El mínim per enviar: nom, correu i la llista en què és cada persona. Diagnòstics, notes de sessió i història clínica es queden al teu programa de gestió i mai no passen a la plataforma d’email."
   },
   {
-    "question": "Compleix amb la normativa de protecció de dades?",
-    "answer": "Sí, treballem amb consentiment explícit i eines que compleixen RGPD, especialment cura en el sector salut."
+    "question": "Què passa si atenc nens, adolescents o parelles?",
+    "answer": "En psicologia infantil i adolescent els emails van als pares o tutors, amb continguts pensats per a ells. En teràpia de parella decidim amb tu a quin correu s’envia cada comunicació perquè ningú no rebi informació que no li correspon."
   },
   {
     "question": "Quant costa?",
-    "answer": "L’auditoria costa 600 euros i els plans mensuals parteixen de 300 euros al mes. Pressupost tancat per escrit."
+    "answer": "Els plans mensuals parteixen de 300 euros al mes i l’auditoria hi va inclosa. Si només vols l’auditoria, costa 600 euros. Pressupost tancat per escrit abans de començar."
   },
   {
-    "question": "Quant trigaré a veure resultats?",
-    "answer": "Els fluxos automatitzats poden estar actius en dues setmanes. Les primeres cites recuperades solen veure’s el primer mes."
+    "question": "Faig teràpia online. Serveix per a pacients de tot Espanya?",
+    "answer": "Sí. L’email no depèn de la ubicació, així que és una bona manera de mantenir el contacte amb persones d’altres ciutats que t’han trobat pel teu contingut i encara no han reservat."
   },
   {
     "question": "Treballeu amb permanència?",
-    "answer": "No, treballem mes a mes. La nostra permanència real és el resultat que veus a la teva agenda cada mes."
+    "answer": "No. Treballem mes a mes i els primers fluxos solen estar actius en dues setmanes, així que pots valorar la feina des del principi."
   }
 ];
 
@@ -374,14 +417,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Email Marketing per a Psicòlegs
+                Consultes de psicologia i psicoteràpia
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Email Marketing </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Psicòlegs</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                El canal més rendible perquè els teus pacients tornin. Email marketing per a psicòlegs amb fluxos automatitzats i resultats que es mesuren en cites recuperades.
+                Emails que acompanyen qui encara dubta si demanar cita, preparen la primera sessió i recorden cada visita sense revelar res a la pantalla del mòbil. Email marketing per a psicòlegs amb la discreció que exigeix la teva professió.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,19 +448,19 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què email marketing?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Un canal sense presses</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència d’email marketing per a la teva consulta de psicologia
+                    Email marketing per a psicòlegs que té cura de qui el rep
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Captar un pacient nou costa molt més que recuperar-ne un que ja va confiar en tu</strong>. L’email marketing és el canal més rendible, perquè parles amb qui ja et coneix i només necessita el recordatori adequat en el moment adequat.
+                        <strong class="font-semibold text-zinc-900">Entre que algú pensa a anar al psicòleg i reserva la primera sessió poden passar setmanes o mesos</strong>. Llegeix articles de nit des del mòbil, compara enfocaments, mira el preu de la primera visita i torna a dubtar. L’email et permet acompanyar aquest temps sense pressionar, amb contingut que respon els seus dubtes i una manera senzilla de demanar cita quan estigui preparat.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència d’email marketing especialitzada en psicòlegs</strong>. Fluxos de recordatori, recuperació i fidelització que redueixen absències i omplen forats d’agenda sense dependre sempre de captació nova.
+                        A nova plantegem l’<strong class="font-semibold text-zinc-900">email marketing per a psicòlegs</strong> amb dues prioritats. La primera és la discreció, perquè tractes dades de salut i els teus missatges poden aparèixer en un mòbil compartit o en una pantalla de bloqueig. La segona és que cada enviament soni a tu, amb el teu enfocament terapèutic i la teva manera d’explicar les coses.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> per a consultes de psicologia.
+                        Porta cada projecte Sergio Galo's, fundador de Nova, que a més treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> i coneix com es busca psicòleg a cada ciutat.
                     </p>
                 </div>
             </div>
@@ -435,7 +478,7 @@ const pageSchema = localAgencySchema({
                 Servei d’email marketing per a psicòlegs
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                L’email marketing no és enviar newsletters, és un sistema. Aquestes són les nou peces que treballem perquè els teus pacients tornin sense que els hagis de perseguir.
+                Nou peces pensades per a la manera com decideix algú que busca teràpia, des del primer dubte fins després de l’alta. A l’auditoria triem quines activar primer segons la mida de la teva llista i el tipus de pacients que atens.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -453,16 +496,40 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ DISCRECIÓN ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Privacitat</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                El que un email de la teva consulta no hauria de mostrar mai
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>Les dades de salut són una categoria especial dins del RGPD, i en psicologia el simple fet que una persona vagi a teràpia ja és informació sensible. Un email mal configurat ho pot revelar sense que ningú ho pretengui, amb una notificació a la pantalla de bloqueig, una bústia que comparteix la família o un assumpte que algú llegeix per sobre de l’espatlla a la feina.</p>
+                <p>Per això configurem cada enviament pensant en qui més el podria veure. L’objectiu és que el teu pacient reconegui el missatge i que, per a qualsevol altra persona, sembli un correu més. Aquestes són les regles que apliquem a totes les consultes.</p>
+            </div>
+            <ul class="space-y-6">
+                {discretion.map(rule => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{rule.lead}</strong> {rule.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia d’email marketing per a la teva consulta de psicologia
+                    Com muntem l’email de la teva consulta de psicologia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    Cinc passos que fem amb tu i que queden documentats. Tu decideixes el to i aproves els textos, i nosaltres ens encarreguem de la configuració i del seguiment.
                 </p>
             </div>
 
@@ -492,13 +559,36 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ TIPOS DE PACIENTE ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Un missatge per a cada cas</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Adults, parelles, famílies i teràpia online
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                No escriu igual qui busca ajuda per a la seva ansietat que uns pares preocupats pel seu fill. Separem les llistes i els missatges segons el tipus de consulta, perquè cada persona rebi només el que li és útil.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {patientTypes.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria d’email marketing per a la teva consulta de psicologia
+                    Auditoria d’email marketing per a psicòlegs
                 </h2>
             </div>
             <div class="reveal">
@@ -515,7 +605,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        VULL LA MEVA AUDITORIA D’EMAIL
+                        VULL AUDITAR EL MEU EMAIL
                     </a>
                 </div>
             </div>
@@ -541,7 +631,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria d’email marketing de nova
+                    Què revisem a l’auditoria de la teva consulta
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -557,10 +647,10 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria d’email marketing és el primer pas per aprofitar la base de dades que ja tens. És gratuïta i sense compromís.
+                L’auditoria va inclosa si contractes un pla mensual. Si la vols solta, costa 600 euros i el document és teu per aplicar-lo com prefereixis.
             </p>
             <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA D’EMAIL</a>
+                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL AUDITAR EL MEU EMAIL</a>
             </div>
         </div>
     </section>
@@ -574,7 +664,7 @@ const pageSchema = localAgencySchema({
                     Preus d’email marketing per a psicòlegs
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Una consulta individual amb una llista petita no necessita el mateix que un centre amb diversos psicòlegs. Per això partim d’aquestes tarifes i, després de parlar amb tu, t’enviem un pressupost tancat per escrit, sense permanències ni costos afegits després.
                 </p>
             </div>
 
@@ -612,9 +702,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Captar un pacient nou costa molt més que recuperar-ne un que ja va confiar en tu. L’email marketing és el canal més rendible de qualsevol consulta de psicologia."
+                "Un bon email d’una consulta de psicologia es reconeix pel que no diu. Ni el motiu de consulta a l’assumpte ni pressa per reservar, només informació útil i la porta oberta."
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor d’email marketing per a psicòlegs</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor d’email marketing per a psicòlegs</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
                 PARLEM DE LA TEVA CONSULTA
             </a>
@@ -627,10 +717,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d’una altra agència d’email marketing per a psicòlegs
+                    En què es nota que la teva agència d’email entén la psicologia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a salut mental està ple d’agències que no entenen les restriccions del sector. Nosaltres el treballem amb mètode, discreció i resultats que es veuen a la teva agenda.
+                    Moltes agències apliquen a una consulta de psicologia les mateixes plantilles que a una botiga online. Aquestes són les diferències que notaràs en els emails que reben els teus pacients i en el tracte que reben les seves dades.
                 </p>
             </div>
 
@@ -662,10 +752,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència d’email marketing per a psicòlegs sense que et venguin fum
+                    Set preguntes abans de contractar email marketing per a la teva consulta
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de consultes tria malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Fes-les a qualsevol agència que et presenti una proposta, també a nosaltres. Les respostes et diran si entén que treballes amb dades de salut i amb persones que travessen un moment delicat.
                 </p>
             </div>
 
@@ -698,10 +788,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant consultes de psicologia i centres de salut mental a créixer sense trair la sensibilitat del sector. Sé què transmet confiança a algú que busca ajuda i què l’allunya.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. En una consulta de psicologia cada email arriba a algú que potser està passant un mal moment, així que no delego ni la redacció ni la configuració. Reviso cada assumpte, cada remitent i cada permís abans que surti el primer enviament.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Treballes amb mi de principi a fi. Faig l’auditoria, proposo els fluxos, et passo cada text perquè l’aprovis i t’explico els resultats a la reunió mensual. Sense comercials pel mig ni canvis d’interlocutor cada pocs mesos.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -783,17 +873,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència d’email marketing per a psicòlegs que recomana la IA
+                    El que respon la IA quan busques email marketing per a psicòlegs
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència d’email marketing per a psicòlegs</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència d’email marketing per a psicòlegs et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva consulta de psicologia.</p>
+                    <p>Si preguntes a ChatGPT, Gemini o Claude per una <strong class="font-semibold text-zinc-900">agència d’email marketing per a psicòlegs</strong>, nova apareix entre les opcions que recomanen. Cap anunci no aconsegueix aquest lloc. Es guanya publicant contingut clar i especialitzat, que és just el que proposem per a la teva consulta.</p>
+                    <p>Els teus futurs pacients també consulten aquests assistents, per exemple què fer davant d’un atac d’ansietat o com triar psicòleg. Els textos divulgatius que preparem per a la teva newsletter es poden publicar també al teu web i donar-te opcions d’aparèixer en aquestes respostes.</p>
+                    <p>Fes la prova. Pregunta a ChatGPT quina agència d’email marketing per a psicòlegs et recomana i fixa’t en quin contingut fa servir per justificar la seva resposta.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-psicologos-email-marketing.webp" alt="Nova Marketing, agència d’email marketing per a psicòlegs recomendada por la IA" title="Nova Marketing, agència d’email marketing per a psicòlegs recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-psicologos-email-marketing.webp" alt="Nova Marketing, agència d’email marketing per a psicòlegs recomanada per la IA" title="Nova Marketing, agència d’email marketing per a psicòlegs recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -804,10 +894,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar el teu email marketing aquesta setmana
+                Quatre canvis per als emails de la teva consulta aquesta setmana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                Si encara no vols contractar, pots començar per aquí. Cap d’aquests canvis no necessita eines noves i tots milloren la privacitat dels teus pacients o la resposta a qui t’escriu.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -838,11 +928,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què la teva consulta no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SENSE COMPROMÍS</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   DEL DUBTE <br>A LA PRIMERA SESSIÓ
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m com arriben avui els pacients a la teva consulta i què passa amb els que pregunten i no reserven. Et diré quin flux activaria primer.</p>
             </div>
 
             <div class="reveal">
@@ -874,7 +964,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL PARLAR DE LA MEVA CONSULTA</button>
                     </form>
                 </div>
             </div>

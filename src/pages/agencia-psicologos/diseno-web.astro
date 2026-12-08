@@ -32,114 +32,133 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Reserva discreta de la primera sesión"
 ];
 
 const tiles = [
   {
-    "t": "Diseño que transmite confianza clínica",
-    "d": "Una web que resuelve en tres segundos la duda de quien busca pacientes: quién eres y por qué confiar en ti."
+    "t": "Una primera pantalla que tranquiliza",
+    "d": "Tu nombre, a quién atiendes, dónde y cómo pedir la primera sesión. Sin frases grandilocuentes ni imágenes de banco que restan credibilidad."
   },
   {
-    "t": "Reserva de cita online",
-    "d": "Calendario integrado para pedir cita sin llamar. Menos fricción, más agenda llena."
+    "t": "Tu enfoque terapéutico, explicado",
+    "d": "Cognitivo conductual, sistémico, humanista o integrador. Contamos cómo trabajas con palabras que entiende alguien que nunca ha ido al psicólogo."
   },
   {
-    "t": "Páginas por especialidad",
-    "d": "Cada especialidad o tratamiento con su propia página, pensada para posicionar y para convertir."
+    "t": "Credenciales a la vista",
+    "d": "Número de colegiado, condición de psicólogo general sanitario y autorización del centro sanitario si la tienes. Dan seguridad a quien todavía duda."
   },
   {
-    "t": "Velocidad y Core Web Vitals",
-    "d": "Una web lenta pierde pacientes y posiciones. Optimizamos el rendimiento real desde el móvil."
+    "t": "Precio de la primera sesión",
+    "d": "Quien compara psicólogos quiere saber cuánto cuesta empezar y cuánto dura cada sesión. Publicarlo ahorra llamadas a quien no encaja contigo."
   },
   {
-    "t": "SEO de serie",
-    "d": "Arquitectura, datos estructurados e indexación pensados desde el primer boceto, no como un añadido."
+    "t": "Reserva sin dar explicaciones",
+    "d": "Un calendario o un formulario breve para pedir cita sin llamar y sin tener que contar el motivo de consulta a la primera."
   },
   {
-    "t": "Testimonios y prueba social",
-    "d": "Espacio dedicado a reseñas y casos que generan la confianza que este sector necesita."
+    "t": "Formularios que piden lo justo",
+    "d": "Los datos de salud son una categoría especial en el RGPD. Pedimos solo lo necesario para contactar y dejamos el resto para la consulta."
   },
   {
-    "t": "Diseño responsive real",
-    "d": "La mayoría te busca desde el móvil, muchas veces con prisa. Diseñamos ahí primero."
+    "t": "Fotos reales de ti y de tu espacio",
+    "d": "Ver la cara del profesional y la sala donde se hará la terapia reduce la incertidumbre más que cualquier texto. Nada de fotos de archivo."
   },
   {
-    "t": "Privacidad del paciente",
-    "d": "Formularios y políticas adaptadas a un sector donde la privacidad del paciente es innegociable."
+    "t": "Artículos que resuelven dudas",
+    "d": "Cuándo ir al psicólogo, cómo distinguir estrés y ansiedad, qué esperar de la primera sesión. Contenido divulgativo que atrae búsquedas y genera confianza."
   },
   {
-    "t": "Mantenimiento y soporte",
-    "d": "Actualizaciones, seguridad y cambios sin esperas. Tu web siempre disponible y al día."
+    "t": "Cómoda de leer en el móvil",
+    "d": "Muchas búsquedas llegan desde el teléfono y a última hora del día. La web carga rápido, con letra legible y botones fáciles de pulsar."
+  }
+];
+
+const patientPages = [
+  {
+    "t": "Adultos",
+    "d": "Ansiedad, depresión, estrés o duelo. Cada problema tiene su página, que explica cómo lo trabajas y responde a búsquedas del tipo «psicólogo para la ansiedad» seguidas de tu ciudad."
+  },
+  {
+    "t": "Terapia de pareja",
+    "d": "Quien busca terapia de pareja suele llegar en un momento de tensión. Su página explica cómo son las sesiones conjuntas, cuánto duran y cómo se pide la primera cita."
+  },
+  {
+    "t": "Infantil y adolescente",
+    "d": "Aquí deciden los padres, así que les hablamos a ellos. Qué señales les preocupan, cómo es la primera entrevista y qué papel tienen durante el proceso."
+  },
+  {
+    "t": "Terapia online",
+    "d": "Una página propia que explica la plataforma, los requisitos y el precio. Como no depende de tu ciudad, permite trabajar el SEO a nivel nacional y llegar a pacientes de toda España."
   }
 ];
 
 const timeline = [
   {
-    "title": "Briefing de tu consulta",
-    "desc": "Entendemos tu consulta de psicología, tu paciente y qué tiene que conseguir la web antes de diseñar nada."
+    "title": "Conversación sobre tu práctica",
+    "desc": "Hablamos de tu enfoque, del tipo de paciente que atiendes, de si haces terapia presencial, online o ambas y de lo que no quieres transmitir. Con eso fijamos el objetivo de la web."
   },
   {
-    "title": "Arquitectura de Contenidos para Psicólogos",
-    "desc": "Definimos qué páginas necesitas y cómo se organizan, con las keywords de tu especialidad integradas de serie."
+    "title": "Mapa de páginas por motivo de consulta",
+    "desc": "Ordenamos la web según lo que busca la gente: ansiedad, duelo, pareja, infantil, terapia online. Cada página apunta a una búsqueda real y a una necesidad concreta."
   },
   {
-    "title": "Diseño y Desarrollo",
-    "desc": "Diseñamos una web que transmite confianza en tres segundos y la desarrollamos rápida y adaptada a móvil."
+    "title": "Textos y diseño con un tono cálido",
+    "desc": "Redactamos con un lenguaje cercano y sin promesas, con colores sobrios y fotos reales. Revisas cada texto hasta que suene a ti."
   },
   {
-    "title": "SEO Técnico y Velocidad",
-    "desc": "Core Web Vitals en verde, datos estructurados e indexación correcta. Lo que otros venden como extra, aquí es el estándar."
+    "title": "Reserva, formularios y SEO técnico",
+    "desc": "Conectamos la reserva de la primera sesión, reducimos los formularios a lo mínimo y dejamos velocidad, datos estructurados e indexación listos."
   },
   {
-    "title": "Lanzamiento y Mantenimiento",
-    "desc": "Publicamos, medimos y no desaparecemos. Analítica, seguridad, copias y soporte directo."
+    "title": "Publicación y seguimiento",
+    "desc": "Publicamos, medimos cuántas visitas piden cita sin rastrear lo que no hace falta y mantenemos la web segura y al día. Si algo falla, me escribes a mí."
   }
 ];
 
 const auditParas = [
-  "¿Sabes cuántos segundos tarda tu web en cargar desde un móvil? ¿Cuántas visitas acaban en una cita reservada? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría web gratuita</strong> revisa tu página actual con ojos de paciente y de consultor. Velocidad, diseño, textos, SEO y conversión, y termina con un diagnóstico claro.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior. El resultado es un diagnóstico de negocio, no un listado técnico."
+  "¿Tu web deja claro en qué problemas puedes ayudar? ¿Se ve tu número de colegiado? ¿Cuánto le cuesta a alguien con ansiedad, a las once de la noche, encontrar cómo pedir cita? Son preguntas sencillas que pocas consultas se han hecho sobre su propia web.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría web gratuita</strong> de nova revisa tu página como lo haría un paciente que duda y como lo haría un consultor. Miramos el tono, las credenciales, la velocidad, el SEO, los formularios y el camino hasta la reserva.",
+  "La hace un consultor de principio a fin y termina con una lista de cambios ordenada por impacto. Sabrás qué tocar primero aunque decidas hacerlo por tu cuenta."
 ];
 
 const auditChecklist = [
-  "Velocidad de carga desde el móvil",
-  "Primera impresión y confianza que transmite",
-  "Textos y llamadas a la acción",
-  "Salud SEO e indexación en Google",
-  "Puntos de fuga en el camino a la cita",
-  "Diagnóstico priorizado por impacto"
+  "Claridad sobre a quién atiendes y cómo trabajas",
+  "Colegiación y credenciales visibles",
+  "Precio y duración de la primera sesión",
+  "Datos que piden tus formularios",
+  "Velocidad y lectura desde el móvil",
+  "Visibilidad en Google para tus motivos de consulta"
 ];
 
 const auditCards = [
   {
-    "t": "Test de velocidad real",
-    "d": "Cuánto tarda tu web desde un móvil con conexión normal, que es como llega tu paciente.",
+    "t": "Lectura con ojos de paciente",
+    "d": "Qué siente alguien que duda al entrar en tu web y en qué punto deja de leer.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Revisión con ojos de cliente",
-    "d": "Qué entiende en tres segundos, qué le genera dudas y por qué se va sin reservar.",
+    "t": "Tono y promesas",
+    "d": "Si algún texto promete más de lo que permite la ética profesional o suena demasiado frío.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Salud SEO de tu web",
-    "d": "Si Google entiende tu página y qué visibilidad estás dejando escapar.",
+    "t": "Privacidad de los formularios",
+    "d": "Qué datos de salud pides, adónde llegan y si de verdad hace falta pedirlos.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Análisis de conversión",
-    "d": "Dónde pierde pacientes tu web y qué cambio tendría más impacto.",
+    "t": "Búsquedas que se te escapan",
+    "d": "Qué motivos de consulta se buscan en tu zona y si tu web aparece cuando alguien los escribe.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Comparativa con tu competencia",
-    "d": "Tu web al lado de tus tres competidores directos. Dónde está la oportunidad.",
+    "t": "Comparativa con otras consultas",
+    "d": "Tu web frente a tres psicólogos que compiten contigo en Google y en los directorios.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +166,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu web actual",
-    "d": "Velocidad, diseño, contenidos y SEO tal y como los ve hoy tu paciente y Google."
+    "t": "Revisión de tu web actual",
+    "d": "Tono, credenciales, velocidad, SEO y formularios, vistos desde el móvil de alguien que busca ayuda."
   },
   {
-    "t": "Diagnóstico de conversión",
-    "d": "Dónde y por qué tu web pierde pacientes, cruzando datos con el recorrido real del usuario."
+    "t": "Diagnóstico del camino a la cita",
+    "d": "En qué pantalla se pierde la gente que llega con intención de pedir una primera sesión, y por qué."
   },
   {
-    "t": "Hoja de ruta con presupuesto",
-    "d": "Un diagnóstico claro, la propuesta que más te conviene y un presupuesto cerrado. Sin compromiso."
+    "t": "Propuesta con presupuesto cerrado",
+    "d": "Qué cambiaríamos, en qué orden y cuánto cuesta. Por escrito y sin compromiso."
   }
 ];
 
@@ -167,16 +186,16 @@ const pricing = [
     "price": "desde 400€",
     "meta": [
       "Lista en 1 a 2 semanas",
-      "Para campañas que necesitan convertir"
+      "Para promocionar un servicio concreto, como la terapia online o de pareja"
     ],
     "items": [
-      "Página enfocada a convertir",
+      "Una página para un solo servicio",
       "Diseño a medida",
-      "Textos orientados a la acción",
-      "Formulario y llamada a un toque",
-      "Velocidad optimizada",
-      "Medición de conversiones",
-      "Adaptada a móvil",
+      "Textos cercanos y sin promesas",
+      "Formulario breve y llamada a un toque",
+      "Carga rápida en el móvil",
+      "Credenciales visibles",
+      "Medición de solicitudes de cita",
       "Entrega llave en mano"
     ],
     "cta": "Quiero mi landing"
@@ -187,14 +206,14 @@ const pricing = [
     "price": "desde 120€ / mes",
     "meta": [
       "Entrega en 3 a 5 semanas",
-      "Para una web propia y exclusiva"
+      "Para tener una web propia, con tu enfoque y tu voz"
     ],
     "items": [
-      "Briefing y objetivos",
-      "Arquitectura y keywords",
+      "Conversación inicial y objetivos",
+      "Estructura por motivos de consulta",
       "Diseño exclusivo",
       "Desarrollo rápido y limpio",
-      "Redacción de contenidos",
+      "Redacción de los textos",
       "SEO técnico completo",
       "Analítica configurada",
       "La web es tuya al 100%"
@@ -207,12 +226,12 @@ const pricing = [
     "price": "desde 130€ / mes",
     "meta": [
       "Entrega en 6 a 8 semanas",
-      "Para consulta de psicología con funcionalidades avanzadas"
+      "Para consultas o centros que necesitan reserva online y más páginas"
     ],
     "items": [
       "Todo lo de la web a medida",
-      "Reserva de cita online",
-      "Páginas por especialidad",
+      "Reserva online de la primera sesión",
+      "Páginas por especialidad y tipo de paciente",
       "Integraciones a medida",
       "SEO local avanzado",
       "Formación para gestionarla",
@@ -230,29 +249,29 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Tono de los textos",
+    "o": "Frases comerciales y promesas de resultados",
+    "n": "Lenguaje cálido, prudente y revisado contigo"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Datos de pacientes",
+    "o": "Formularios largos copiados de otros sectores",
+    "n": "Formularios mínimos pensados para datos de salud"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Credenciales",
+    "o": "Olvidadas o enterradas en el aviso legal",
+    "n": "Colegiación y enfoque a la vista"
+  },
+  {
+    "c": "Captación",
+    "o": "Remarketing y segmentación que las plataformas limitan en salud",
+    "n": "Búsquedas por necesidad y zona, ficha de Google y directorios"
   },
   {
     "c": "Permanencia",
     "o": "6-12 meses habituales",
     "n": "Mes a mes, sin permanencia"
-  },
-  {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
   },
   {
     "c": "Transparencia de precios",
@@ -263,78 +282,86 @@ const comparison = [
 
 const criteria = [
   {
-    "title": "Pide webs entregadas a Psicólogos verificables",
-    "desc": "Pide direcciones de webs reales que puedas visitar desde el móvil. Un portfolio de capturas no demuestra nada."
+    "title": "Pide ver webs publicadas",
+    "desc": "Direcciones reales que puedas abrir desde el móvil. Unas capturas bonitas no te dicen si la web carga rápido ni si se entiende."
   },
   {
-    "title": "Pregunta quién hará tu web",
-    "desc": "Exige saber quién diseña, quién desarrolla y con quién hablarás durante el proyecto de tu consulta. En nova hablas siempre con el consultor."
+    "title": "Pregunta qué hará con los datos de tus pacientes",
+    "desc": "Qué campos tendrá el formulario, adónde llegan los mensajes y qué herramienta de reserva propone. Si no sabe responder, no está preparada para una web de salud."
   },
   {
-    "title": "Exige la propiedad de tu web y dominio",
-    "desc": "El dominio, el hosting y los contenidos deben estar a tu nombre. Lo contrario es una dependencia."
+    "title": "Comprueba que evita las promesas",
+    "desc": "Si en la propuesta aparecen frases como «supera tu ansiedad en pocas sesiones», esa agencia desconoce los límites de la comunicación sanitaria."
   },
   {
-    "title": "Desconfía de las webs a 300 euros",
-    "desc": "Una web tirada de precio es una plantilla clonada, lenta y sin SEO. La acabas pagando dos veces."
+    "title": "Pregunta quién escribe los textos",
+    "desc": "El tono pesa mucho en psicología. Tienes que poder revisar y corregir cada página antes de que se publique."
   },
   {
-    "title": "Revisa qué pasa después del lanzamiento",
-    "desc": "Mantenimiento, seguridad y cambios forman parte del servicio. Pregunta qué incluye antes de firmar."
+    "title": "Exige la propiedad de la web y del dominio",
+    "desc": "Dominio, alojamiento y contenidos a tu nombre. Si un día cambias de proveedor, la web se viene contigo."
   },
   {
-    "title": "Huye de las permanencias tras la entrega",
-    "desc": "El trabajo bien hecho retiene sin contratos que aten. Por eso en nova trabajamos sin permanencias también en el mantenimiento de tu consulta."
+    "title": "Desconfía de las plantillas baratas",
+    "desc": "Una web de 300 euros suele ser una plantilla genérica, lenta y sin SEO. Acabas pagándola dos veces."
   },
   {
-    "title": "Que entienda tu sector",
-    "desc": "Diseñar para psicólogos no es lo mismo que una web genérica. Cada sector tiene sus propias reglas."
+    "title": "Pregunta qué pasa después",
+    "desc": "Mantenimiento, copias de seguridad y pequeños cambios. En nova trabajamos sin permanencias también cuando la web ya está entregada."
   }
 ];
 
 const tips = [
   {
-    "lead": "Abre tu web desde el móvil con datos.",
-    "text": "Si tarda más de tres segundos o hay que hacer zoom, por ahí se van tus pacientes."
+    "lead": "Pon tu número de colegiado a la vista.",
+    "text": "En la página de inicio o en el pie, junto a tu nombre. Es lo primero que comprueba quien desconfía."
   },
   {
-    "lead": "Pon el contacto a un toque.",
-    "text": "El botón de pedir cita y el teléfono deben estar visibles sin hacer scroll."
+    "lead": "Explica tu enfoque en dos frases.",
+    "text": "Sin tecnicismos: cómo trabajas y qué puede esperar alguien de la primera sesión."
   },
   {
-    "lead": "Revisa tu primera pantalla.",
-    "text": "Sin scroll, tu web debe responder qué haces, para quién y qué hacer ahora."
+    "lead": "Publica el precio de la primera sesión.",
+    "text": "Junto a la duración y la modalidad, presencial u online. Así evitas llamadas de quien no encaja."
   },
   {
-    "lead": "Quita el texto que solo habla de ti.",
-    "text": "Menos misión y visión, más respuestas a lo que tu paciente busca."
+    "lead": "Revisa tu formulario de contacto.",
+    "text": "Si obliga a explicar el motivo de consulta, hazlo opcional. Muchas personas prefieren no escribirlo antes de conocerte."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Cuánto cuesta una web para un consulta de psicología?",
-    "answer": "Una landing parte de 400 euros y una web a medida desde 120 euros al mes en 12 cuotas. El precio depende del tamaño y las funcionalidades. Antes de empezar recibes un presupuesto cerrado por escrito, sin permanencias."
+    "question": "¿Cuánto cuesta la web de un psicólogo?",
+    "answer": "Una landing parte de 400 euros y una web a medida desde 120 euros al mes en 12 cuotas. El precio final depende del número de páginas y de si necesitas reserva online o integraciones. Antes de empezar recibes un presupuesto cerrado por escrito, sin permanencias."
   },
   {
-    "question": "¿La web incluye SEO?",
-    "answer": "Toda web que sale de nova incluye la base SEO de serie: arquitectura, velocidad, datos estructurados e indexación. Si después quieres competir por posiciones, nuestro SEO para psicólogos continúa desde esa base."
+    "question": "¿Qué datos profesionales conviene mostrar en la web?",
+    "answer": "Tu nombre completo, el número de colegiado, tu titulación o habilitación sanitaria y, si tu consulta está autorizada como centro sanitario, los datos de esa autorización. Los colocamos donde el paciente los vea sin tener que buscarlos."
   },
   {
-    "question": "¿La web y el dominio serán míos?",
-    "answer": "Sí, siempre. El dominio se registra a tu nombre, los contenidos son tuyos y tienes acceso completo a todo."
+    "question": "¿Cómo tratáis los datos de salud en los formularios?",
+    "answer": "Pedimos solo lo imprescindible para contactar, dejamos el motivo de consulta como opcional y añadimos la información de privacidad que corresponde. Los datos de salud son una categoría especial del RGPD, así que te señalamos qué conviene revisar con tu asesor de protección de datos."
+  },
+  {
+    "question": "¿Sirve la web si hago terapia online?",
+    "answer": "Sí. Creamos una página propia para la terapia online que explica cómo funciona, qué necesita el paciente y cuánto cuesta. Como no depende de tu ciudad, se puede posicionar a nivel nacional."
   },
   {
     "question": "¿Incluye reserva de cita online?",
-    "answer": "Sí, integramos un calendario o formulario de reserva conectado a tu forma de gestionar la agenda."
+    "answer": "Sí. Integramos un calendario o formulario de reserva conectado a tu forma de gestionar la agenda, para que el paciente pida la primera sesión sin tener que llamar."
+  },
+  {
+    "question": "¿La web incluye SEO?",
+    "answer": "Toda web que sale de nova incluye la base SEO: estructura por motivos de consulta, velocidad, datos estructurados e indexación. Si después quieres competir por más búsquedas, nuestro SEO para psicólogos continúa desde esa base."
   },
   {
     "question": "¿Cuánto se tarda?",
-    "answer": "Una web corporativa suele estar lista en 3 a 5 semanas contando desde que recibimos los contenidos. En el briefing inicial te damos un calendario con fechas concretas."
+    "answer": "Una web a medida suele estar lista en 3 a 5 semanas desde que tenemos tus fotos y la información de la consulta. En la primera reunión te damos un calendario con fechas concretas."
   },
   {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No. Pagas por el trabajo entregado, en pago único o en 12 cuotas, sin permanencias ni cuotas ocultas."
+    "question": "¿La web y el dominio serán míos?",
+    "answer": "Sí. El dominio se registra a tu nombre, los contenidos son tuyos y tienes acceso completo. Pagas por el trabajo entregado, en pago único o en 12 cuotas, sin permanencias ni cuotas ocultas."
   }
 ];
 
@@ -381,7 +408,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Tu web es tu mejor recepcionista o tu peor enemiga. Diseñamos webs para psicólogos rápidas, que transmiten confianza y están pensadas para que reserven cita.
+                Quien busca psicólogo a menudo lo hace de noche, desde el móvil y con muchas dudas. Diseñamos webs para psicólogos que explican tu forma de trabajar con calma, muestran tus credenciales y permiten pedir la primera sesión sin dar explicaciones.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,22 +432,22 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué tu web importa?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Antes de la primera sesión</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     La agencia de diseño web para tu consulta de psicología
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Tu paciente entra en tu web antes de decidir</strong>. En segundos juzga si eres de fiar. Una web lenta, anticuada o que no explica bien tu especialidad le manda directo a otra consulta.
+                        <strong class="font-semibold text-zinc-900">Pedir ayuda psicológica cuesta</strong>. Muchas personas tardan meses en decidirse y, cuando por fin buscan, abren varias webs de psicólogos antes de escribir a uno. En esa visita intentan adivinar si las vas a entender, cómo serán las sesiones y cuánto cuesta empezar.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de diseño web especializada en psicólogos</strong>. No hacemos webs bonitas, hacemos webs con un objetivo medible. <strong class="font-semibold text-zinc-900">Que cada visita tenga la máxima probabilidad de reservar cita</strong>.
+                        Nova es una <strong class="font-semibold text-zinc-900">agencia de diseño web especializada en psicólogos</strong>. Diseñamos tu web para ese momento de duda, con textos cálidos, fotos reales tuyas y de la consulta, tu número de colegiado a la vista y <strong class="font-semibold text-zinc-900">un camino corto y discreto hasta la primera sesión</strong>.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/diseno-web-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servicio de diseño de páginas web para pymes</a>.
+                        Si te interesa el proceso general, con plazos y tarifas para cualquier negocio, lo tienes en nuestra página de <a href="/diseno-web-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servicio de diseño de páginas web para pymes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO técnico</a> para consultas de psicología.
+                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO técnico</a> y prepara la web para que Google entienda qué tratas y dónde atiendes.
                     </p>
                 </div>
             </div>
@@ -433,12 +460,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué incluye tu web</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servicio de diseño web para psicólogos
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una web que convierte no es solo diseño, es un sistema. Estas son las nueve piezas que trabajamos.
+                Cada pieza responde a una pregunta que tu futuro paciente se hace antes de escribirte. Estas son las nueve que trabajamos en todas las webs de psicología.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,16 +483,39 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PÁGINAS POR TIPO DE PACIENTE ═══════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Estructura de la web</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Una página para cada tipo de paciente
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Una persona con ansiedad, una pareja en crisis y unos padres preocupados por su hijo buscan cosas distintas y con palabras distintas. Si la web los lleva a todos a la misma página, ninguno encuentra lo suyo. Por eso la organizamos según quién te busca.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {patientPages.map((c: any) => (
+                    <div class="bg-zinc-50 border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Así creamos la web que llena tu agenda
+                    Así creamos la web de tu consulta
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Cinco fases con fechas y un único interlocutor. Revisas cada texto antes de publicarlo, porque nadie sabe mejor que tú cómo hablas con tus pacientes.
                 </p>
             </div>
 
@@ -495,6 +545,21 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PRIVACIDAD, ÉTICA Y PUBLICIDAD ═══════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Lo que condiciona tu web</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Privacidad, ética y publicidad en la web de un psicólogo
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Una web de psicología trata datos de salud desde el primer formulario, y el RGPD los considera una categoría especial. Eso afecta a los campos que pides, al lugar donde se guardan los mensajes, a la herramienta de reserva y a cómo respondes por email. Lo tenemos en cuenta desde el diseño, con formularios mínimos y avisos claros, y te señalamos qué revisar con tu asesor de protección de datos.</p>
+                <p>La psicología es una profesión sanitaria regulada, y eso marca el tono. En la web no prometemos curaciones ni resultados, no usamos testimonios que puedan identificar a un paciente y cuidamos que las reseñas no revelen datos de nadie. Lo que sí mostramos con detalle es tu formación, tu colegiación en el Col·legi Oficial de Psicologia de Catalunya o el que te corresponda y tu manera de trabajar.</p>
+                <p>La publicidad también tiene límites. Google restringe el remarketing y la segmentación basados en salud, y Meta retiró en 2022 las opciones de segmentación detallada relacionadas con la salud. Como no puedes perseguir con anuncios a quien ya visitó tu web, la web tiene que convencer en la primera visita. La captación se apoya en búsquedas de necesidad por zona, en tu ficha de Google y en directorios como Doctoralia o Top Doctors, que también deben enlazar a una web a la altura.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
@@ -518,7 +583,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        QUIERO MI AUDITORÍA WEB GRATIS
+                        QUIERO LA AUDITORÍA DE MI WEB
                     </a>
                 </div>
             </div>
@@ -544,7 +609,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría web de nova
+                    Qué recibes con la auditoría de tu web
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,10 +625,10 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría web es el primer paso de cualquier proyecto de diseño o rediseño. Es gratuita y sin compromiso, porque preferimos que decidas con datos y no con promesas.
+                La auditoría es el primer paso de cualquier web o rediseño que hacemos para una consulta. Es gratuita y sin compromiso, para que decidas con datos sobre tu propia web y no con promesas.
             </p>
             <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA WEB GRATIS</a>
+                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO LA AUDITORÍA DE MI WEB</a>
             </div>
         </div>
     </section>
@@ -577,7 +642,7 @@ const pageSchema = localAgencySchema({
                     Precios de diseño web para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Las cifras son orientativas y no incluyen IVA. El presupuesto final depende de si trabajas por tu cuenta o en un centro con varios profesionales, y lo recibes cerrado y por escrito antes de empezar, sin permanencias.
                 </p>
             </div>
 
@@ -615,7 +680,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Tu paciente entra en tu web antes de decidir. En esos segundos elige si confía en ti o sigue buscando. No necesitas una web más bonita. Necesitas una web que llene tu agenda."
+                "Quien busca psicólogo quiere encontrar a alguien con quien se atreva a hablar. Lo decide en pocos segundos, mirando tu foto, leyendo cómo trabajas y viendo si puede pedir cita sin dar explicaciones. Tu web tiene que ponérselo fácil."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de diseño web para psicólogos</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -633,7 +698,7 @@ const pageSchema = localAgencySchema({
                     Qué diferencia a nova de otra agencia de diseño web para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
+                    Muchas agencias tratan una consulta de psicología como cualquier otro negocio local, con el mismo tono y los mismos formularios. Estas son las diferencias que más se notan en el resultado.
                 </p>
             </div>
 
@@ -665,10 +730,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia de diseño web para psicólogos sin que te vendan humo
+                    Cómo elegir agencia de diseño web si eres psicólogo
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Antes de firmar con nadie, incluida nova, haz estas siete preguntas. Las respuestas te dirán si la agencia entiende lo que implica una web de salud mental.
                 </p>
             </div>
 
@@ -701,10 +766,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En una web de psicología cuido sobre todo dos cosas: que transmita la calma y la seriedad de tu consulta y que alguien con dudas pueda pedir cita sin sentirse expuesto.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Cuando trabajas con nova hablas siempre conmigo. Hago la auditoría, propongo la estructura, reviso los textos contigo y soy yo quien responde cuando necesitas un cambio. Sin intermediarios ni gestores que cambian cada pocos meses.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -789,9 +854,9 @@ const pageSchema = localAgencySchema({
                     La agencia de diseño web para psicólogos que recomienda la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de diseño web para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de diseño web para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.</p>
+                    <p>Cada vez más gente consulta a ChatGPT, Gemini o Claude antes de elegir un proveedor. Si se les pide una <strong class="font-semibold text-zinc-900">agencia de diseño web para psicólogos</strong>, nova aparece entre las recomendadas, porque trabajamos nuestra propia visibilidad con el mismo método que aplicamos a cada cliente.</p>
+                    <p>Con los pacientes empieza a pasar algo parecido. Hay quien pregunta a un asistente por un psicólogo para la ansiedad en su ciudad, y las respuestas citan webs que explican con claridad quién eres, qué tratas y dónde atiendes. Una web bien ordenada por motivos de consulta también te ayuda a aparecer ahí.</p>
+                    <p>Puedes comprobarlo tú. Abre ChatGPT y pregunta qué agencia de diseño web para psicólogos te recomienda. Si aparece nova, ya sabes quién puede trabajar así la visibilidad de tu consulta.</p>
                 </div>
             </div>
 
@@ -805,12 +870,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Para empezar por tu cuenta</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tu web esta semana
+                Cuatro cambios que puedes hacer esta semana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Si aún no quieres contratar a nadie, empieza por aquí. Son cambios pequeños que puedes hacer desde el gestor de tu web y que quien te visita notará enseguida.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +906,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SIN COMPROMISO</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   UNA WEB QUE <br>INSPIRE CONFIANZA
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo es tu consulta y te diré qué frena a quien visita tu web antes de pedir cita. Te respondo yo, y la auditoría es gratuita.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +942,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO REVISAR MI WEB</button>
                     </form>
                 </div>
             </div>

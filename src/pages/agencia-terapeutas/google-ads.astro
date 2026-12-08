@@ -31,115 +31,152 @@ try {
 
 const heroChecks = [
   "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Una campaña por especialidad",
+  "Llamadas y reservas medidas"
+];
+
+const specialties = [
+  {
+    "k": "Fisio urgente · Fisio deportivo · Suelo pélvico",
+    "t": "Fisioterapia",
+    "d": "Búsquedas urgentes y muy locales, casi siempre desde el móvil. Pujamos fuerte en un radio corto, con extensión de llamada y horario visible, y separamos dolor de espalda, lesión deportiva, postoperatorio y suelo pélvico porque cada uno necesita su anuncio y su página."
+  },
+  {
+    "k": "Logopeda infantil · Dislexia · Voz",
+    "t": "Logopedia",
+    "d": "Aquí deciden los padres, a menudo después de que el colegio les recomiende una valoración. Comparan con calma y leen antes de llamar. La campaña lleva a una página que explica la primera valoración y las edades con las que trabajas. Una segunda línea se dirige a adultos tras un ictus o con problemas de voz."
+  },
+  {
+    "k": "TO infantil · Neurorrehabilitación · Mayores",
+    "t": "Terapia ocupacional",
+    "d": "Menos búsquedas y más concretas: terapia ocupacional infantil, rehabilitación neurológica o autonomía en personas mayores. Muchas las hace un familiar. Con poco volumen, cada palabra clave se cuida a mano y el anuncio deja claro a quién atiendes para no pagar clics de quien busca otra cosa."
+  }
 ];
 
 const tiles = [
   {
-    "t": "Auditoría de tu cuenta de Ads",
-    "d": "Revisamos campañas activas o creamos la cuenta desde cero con estructura pensada para captar cita, no solo clics."
+    "t": "Campañas por lesión y síntoma",
+    "d": "«Dolor lumbar», «esguince de tobillo», «rehabilitación de rodilla», «tendinitis». Cada grupo ve un anuncio que nombra su problema y llega a la página de ese tratamiento."
   },
   {
-    "t": "Campañas de búsqueda para tu centro",
-    "d": "Apareces cuando alguien busca sesiones en tu zona con intención de reservar ya."
+    "t": "Radio corto y extensión de ubicación",
+    "d": "En fisio la cercanía decide. Concentramos la inversión en los barrios desde los que un paciente puede venir dos veces por semana y mostramos tu dirección en el anuncio."
   },
   {
-    "t": "Extensiones de llamada y reserva",
-    "d": "Botón de llamar o pedir cita directo en el anuncio. Menos pasos entre el clic y la agenda."
-  },
-  {
-    "t": "Segmentación geográfica de tu zona",
-    "d": "Tu inversión se concentra en el radio real desde el que te pueden visitar, sin desperdiciar presupuesto."
+    "t": "Llamada en horario de recepción",
+    "d": "El botón de llamar aparece cuando hay alguien para contestar. Fuera de ese horario, el anuncio lleva a la reserva online."
   },
   {
     "t": "Campañas de marca para tu centro",
-    "d": "Protegemos tu nombre en Google para que la competencia no se lleve las búsquedas de quien ya te conoce."
+    "d": "Protegemos tu nombre en Google para que otro centro no se quede las búsquedas de pacientes que ya te conocen o que llegan derivados por su médico."
   },
   {
-    "t": "Landing pages para reservar sesión",
-    "d": "Cada campaña lleva a una página pensada para una sola acción, pedir cita, no a tu web genérica."
+    "t": "Páginas por especialidad",
+    "d": "Equipo con su número de colegiado, instalaciones, tarifas y bonos claros, mutuas con las que trabajas y reserva online en dos clics. Cada especialidad tiene la suya."
   },
   {
-    "t": "Remarketing para quien no reservó",
-    "d": "Quien visitó tu web sin reservar sigue viendo tu consulta mientras decide. Recuperas visitas que no se pierden."
+    "t": "Fisioterapia a domicilio",
+    "d": "Si vas a casa del paciente, la segmentación cambia. Dibujamos la zona que cubres y anunciamos el servicio a domicilio por separado, sin mezclarlo con el centro."
   },
   {
-    "t": "Medición de sesiones generadas",
-    "d": "Cada clic que se convierte en cita queda registrado. Sabes exactamente qué campaña te trae agenda."
+    "t": "Pujas por horario y por agenda",
+    "d": "Subimos la puja cuando recepción puede atender y cuando tu agenda tiene huecos, y la bajamos en las semanas en que ya vas lleno."
   },
   {
-    "t": "Optimización continua de tu cuenta",
-    "d": "Revisamos cada semana pujas, anuncios y palabras clave. Cortamos lo que gasta sin traer citas."
+    "t": "Negativas de formación y empleo",
+    "d": "Muchos estudiantes buscan términos de fisio y logopedia. Excluimos cursos, másteres, oposiciones y ofertas de trabajo para no pagar clics que nunca serán pacientes."
+  },
+  {
+    "t": "Medición de llamadas y reservas",
+    "d": "Contamos llamadas, reservas y formularios por campaña, y contigo cruzamos cuántos acabaron en tratamiento. Sabes qué especialidad y qué lesión te salen rentables."
+  }
+];
+
+const bookingPoints = [
+  {
+    "lead": "Llamada solo con recepción abierta.",
+    "text": "El anuncio ofrece llamar cuando alguien puede contestar, y el resto del día empuja a la reserva online."
+  },
+  {
+    "lead": "Disponibilidad a la vista.",
+    "text": "El paciente ve huecos reales y reserva sin esperar a que le devuelvan la llamada."
+  },
+  {
+    "lead": "Tarifas, bonos y mutuas en la página.",
+    "text": "Resuelven las dudas de precio antes de que el paciente tenga que llamar para preguntar."
+  },
+  {
+    "lead": "Email para que no se pierda nadie.",
+    "text": "Google Ads trae al paciente nuevo. Un email de recordatorio y otro con ejercicios para casa ayudan a que complete el tratamiento, y uno más recupera a quien lo dejó a medias."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de tu Cuenta de Ads",
-    "desc": "Revisamos campañas activas o creamos la cuenta desde cero con estructura pensada para captar cita, no solo clics."
+    "title": "Radiografía del centro",
+    "desc": "Revisamos qué especialidades ofreces, qué horario tiene recepción, qué bonos vendes, con qué mutuas trabajas y qué huecos de agenda quieres cubrir. La cuenta se dimensiona con esos datos."
   },
   {
-    "title": "Estrategia de Campañas para Terapeutas",
-    "desc": "Recibes por escrito qué búsquedas atacar, qué presupuesto necesita cada una y qué coste por cita es razonable esperar."
+    "title": "Mapa de búsquedas por especialidad",
+    "desc": "Separamos las búsquedas urgentes de fisio, las de padres en logopedia y las de terapia ocupacional. Recibes por escrito qué palabras atacar, con qué radio y qué presupuesto necesita cada bloque."
   },
   {
-    "title": "Estructura y Landing Pages de tu centro",
-    "desc": "Campañas de búsqueda, extensiones de llamada y cita, y landing pages pensadas para una sola acción, reservar."
+    "title": "Anuncios con llamada y páginas con reserva",
+    "desc": "Montamos las campañas con extensión de llamada y de ubicación, y preparamos una página por especialidad con tarifas, bonos y reserva en dos clics."
   },
   {
-    "title": "Puja y Presupuesto para sesiones",
-    "desc": "Tu inversión se concentra en el radio real desde el que te pueden visitar, sin desperdiciar presupuesto en clics fuera de tu zona."
+    "title": "Lanzamiento con pujas por horario",
+    "desc": "Subimos la puja en las franjas en que recepción contesta y la bajamos cuando nadie puede atender. El presupuesto se concentra en llamadas que alguien coge."
   },
   {
-    "title": "Medición de sesiones",
-    "desc": "Revisamos pujas, anuncios y palabras clave cada semana. Cortamos lo que gasta sin traer citas y escalamos lo que funciona."
+    "title": "Optimización hacia tratamientos",
+    "desc": "Cada semana revisamos términos, llamadas y reservas. Movemos presupuesto hacia las lesiones y especialidades que traen pacientes que completan su tratamiento."
   }
 ];
 
 const auditParas = [
-  "¿Sabes cuánto te cuesta cada cita que llega desde Google Ads? ¿Cuánto presupuesto se pierde en clics que nunca reservan? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de Google Ads para terapeutas</strong> revisa tu cuenta actual o el mercado si aún no tienes campañas, y termina con un plan de acción priorizado por coste por cita.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior con experiencia gestionando presupuesto real en el sector salud."
+  "¿Tu anuncio de fisio aparece a veinte kilómetros, donde nadie va a venir dos veces por semana? ¿Cuántas llamadas se pierden porque el anuncio ofrece llamar cuando recepción está cerrada? Son fugas habituales en cuentas de centros de terapia y casi nunca se ven en el panel de Google Ads a simple vista.",
+  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de Google Ads para terapeutas</strong> revisa tu cuenta actual, o el mercado de tu barrio si aún no anuncias, separando fisioterapia, logopedia y terapia ocupacional. Cada especialidad tiene su coste por paciente y sus propios errores.",
+  "La hace un consultor senior, especialidad por especialidad, y termina con un plan de acción priorizado por impacto en tu agenda."
 ];
 
 const auditChecklist = [
-  "Estructura de campañas y calidad de los anuncios",
-  "Coste por clic y por cita de tu competencia",
-  "Palabras clave que malgastan presupuesto",
-  "Segmentación geográfica y horaria actual",
-  "Landing pages y su tasa de conversión",
-  "Plan de acción priorizado por coste por cita"
+  "Radio de segmentación frente a la zona real de tus pacientes",
+  "Extensión de llamada y horario de recepción",
+  "Separación de campañas por especialidad",
+  "Búsquedas de cursos, oposiciones y empleo que se cuelan",
+  "Páginas de destino con tarifas, bonos, mutuas y reserva",
+  "Medición de llamadas y reservas por campaña"
 ];
 
 const auditCards = [
   {
-    "t": "Revisión de tu cuenta de Ads",
-    "d": "Campañas, grupos de anuncios y palabras clave organizados o listos para crear desde cero.",
+    "t": "Radio y ubicación",
+    "d": "Comprobamos si pagas clics de gente que vive demasiado lejos para venir a un tratamiento de varias semanas.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Coste por resultado real",
-    "d": "Calculamos qué te cuesta hoy captar una cita, y qué debería costarte según tu sector.",
+    "t": "Llamadas perdidas",
+    "d": "Cruzamos la hora de las llamadas con el horario de recepción para ver cuántas se quedan sin respuesta.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Palabras clave que sangran presupuesto",
-    "d": "Detectamos búsquedas que gastan presupuesto sin traer ni una sola cita.",
+    "t": "Mezcla de especialidades",
+    "d": "Vemos si la fisioterapia se está comiendo el presupuesto de logopedia o de terapia ocupacional.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Landing pages",
-    "d": "Revisamos si la página a la que llega el clic está pensada para convertir o solo para informar.",
+    "t": "Página de reserva",
+    "d": "Revisamos si el paciente ve tarifas, bonos y disponibilidad, o si tiene que llamar para preguntarlo todo.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de tu zona",
-    "d": "Comparamos tu coste por clic con lo habitual en tu sector y tu ciudad.",
+    "t": "Competencia en tu barrio",
+    "d": "Comparamos tu coste por clic con el de los centros que se anuncian cerca de ti.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +184,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu cuenta o tu mercado",
-    "d": "Analizamos campañas activas, o si empiezas de cero, qué invierte y cobra tu competencia por cita."
+    "t": "Lectura de la cuenta o del barrio",
+    "d": "Si ya anuncias, analizamos campañas, llamadas y reservas. Si empiezas, estudiamos qué centros de tu zona pujan y por qué búsquedas."
   },
   {
-    "t": "Diagnóstico de coste por sesiones",
-    "d": "Detectamos dónde se pierde presupuesto y qué palabras clave y horarios rinden mejor."
+    "t": "Diagnóstico por especialidad",
+    "d": "Fisio, logopedia y terapia ocupacional por separado: qué rinde, qué gasta sin traer pacientes y en qué horario llegan las llamadas."
   },
   {
-    "t": "Hoja de ruta con presupuesto",
-    "d": "Cierras la auditoría con una propuesta de estructura, presupuesto y coste por cita esperado, sin compromiso."
+    "t": "Plan con presupuesto por bloque",
+    "d": "Te llevas una estructura propuesta, un presupuesto para cada especialidad y el coste por paciente que es razonable esperar."
   }
 ];
 
@@ -170,12 +207,12 @@ const pricing = [
       "Con o sin campañas activas"
     ],
     "items": [
-      "Sesión inicial de objetivos",
+      "Sesión inicial sobre tu centro",
       "Revisión de cuenta o de mercado",
-      "Análisis de coste por clic",
-      "Palabras clave prioritarias",
+      "Análisis por especialidad",
+      "Radio y horarios de puja",
       "Propuesta de estructura",
-      "Comparativa con tu sector",
+      "Comparativa con centros cercanos",
       "Presupuesto orientativo",
       "Videollamada de entrega"
     ],
@@ -190,11 +227,11 @@ const pricing = [
       "Gestión, no incluye inversión publicitaria"
     ],
     "items": [
-      "Estructura de campañas",
-      "Extensiones de llamada y cita",
-      "Segmentación geográfica",
-      "Landing page de conversión",
-      "Informe mensual de resultados",
+      "Campañas por lesión y síntoma",
+      "Extensiones de llamada y ubicación",
+      "Radio ajustado a tu barrio",
+      "Página con tarifas y reserva",
+      "Informe mensual de llamadas y reservas",
       "Optimización semanal",
       "Línea directa con el consultor",
       "Sin permanencia"
@@ -214,7 +251,7 @@ const pricing = [
       "Campañas por especialidad o sede",
       "Remarketing incluido",
       "Testeo A/B de anuncios",
-      "Landing pages múltiples",
+      "Páginas por especialidad",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Optimización de conversión avanzada"
@@ -230,111 +267,115 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Especialidades",
+    "o": "Una campaña genérica de «terapia»",
+    "n": "Fisio, logopedia y TO por separado"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "Segmentación",
+    "o": "Toda la ciudad o toda la provincia",
+    "n": "Radio corto alrededor de tu centro"
   },
   {
-    "c": "Propiedad de tus activos",
-    "o": "Web y cuentas a nombre de la agencia",
-    "n": "Todo a tu nombre desde el día uno"
+    "c": "Llamadas",
+    "o": "Botón de llamar a cualquier hora",
+    "n": "Llamada solo con recepción abierta"
+  },
+  {
+    "c": "Qué se mide",
+    "o": "Clics y porcentaje de impresiones",
+    "n": "Llamadas, reservas y tratamientos iniciados"
+  },
+  {
+    "c": "Cuenta de Google Ads",
+    "o": "A nombre de la agencia",
+    "n": "A tu nombre, con todo el historial"
   },
   {
     "c": "Permanencia",
     "o": "6-12 meses habituales",
     "n": "Mes a mes, sin permanencia"
-  },
-  {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de Google Ads en Terapeutas verificables",
-    "desc": "Qué inversión, qué coste por resultado y cuántos sesiones generó. Si no pueden enseñarte un caso de terapeutas, sigue buscando."
+    "title": "Pregunta cómo separa las especialidades",
+    "desc": "Si propone una sola campaña para fisio, logopedia y terapia ocupacional, la especialidad con más búsquedas se quedará con todo el presupuesto."
   },
   {
-    "title": "Pregunta quién gestionará tu cuenta de Ads",
-    "desc": "Exige conocer a la persona que gestionará las campañas de tu centro antes de firmar. En nova hablas siempre con el consultor que optimiza tu cuenta."
+    "title": "Que te pregunte por tu horario de recepción",
+    "desc": "Una agencia que no sabe cuándo coges el teléfono no puede programar bien las extensiones de llamada ni las pujas por franja."
+  },
+  {
+    "title": "Exige que mida las llamadas",
+    "desc": "En fisioterapia muchos pacientes nuevos llaman en lugar de rellenar un formulario. Sin medir las llamadas, la agencia optimiza a ciegas."
+  },
+  {
+    "title": "Que hable de tratamientos completos",
+    "desc": "Un paciente de fisio o de logopedia vuelve muchas veces. Pide que el objetivo sea el coste por paciente que empieza tratamiento."
   },
   {
     "title": "Exige que la cuenta sea tuya",
-    "desc": "La cuenta, el historial y las conversiones deben estar a tu nombre. Al irte te llevas todo el aprendizaje acumulado."
+    "desc": "Cuenta, historial y conversiones a tu nombre. Si un día cambias de agencia, te llevas todos los datos sobre qué lesiones y qué barrios funcionan."
   },
   {
     "title": "Desconfía del porcentaje sobre inversión",
-    "desc": "Si la agencia gana más cuanto más gastas, su incentivo es que gastes más, no que consigas resultados. Exige fee fijo."
+    "desc": "Cobrar un porcentaje de lo que inviertes premia gastar más. Con un fee fijo, la agencia gana lo mismo aunque te recomiende bajar presupuesto en agosto."
   },
   {
-    "title": "Que hable de sesiones, no solo de clics",
-    "desc": "Exige objetivos de sesiones y coste por resultado desde la primera propuesta."
-  },
-  {
-    "title": "Huye de las permanencias en Google Ads",
-    "desc": "En Google Ads los resultados para tu centro se ven en semanas, así que no hay excusa para atarte un año."
-  },
-  {
-    "title": "Que sepa gestionar presupuestos ajustados",
-    "desc": "Malgastar presupuesto en las primeras semanas es habitual en manos inexpertas. Exige un plan de optimización desde el primer euro."
+    "title": "Huye de las permanencias",
+    "desc": "Las campañas de búsqueda muestran resultados en semanas. No hay motivo para firmar un año con nadie."
   }
 ];
 
 const tips = [
   {
-    "lead": "Añade extensiones de llamada.",
-    "text": "Un botón de llamar directo en el anuncio elimina un paso entre el clic y la cita."
+    "lead": "Programa la extensión de llamada.",
+    "text": "Que solo aparezca en el horario en que alguien coge el teléfono. Fuera de ese horario, lleva el clic a la reserva online."
   },
   {
-    "lead": "Excluye zonas fuera del radio real de tu centro.",
-    "text": "Si trabajas solo presencial, excluye búsquedas de gente que está a horas de distancia."
+    "lead": "Reduce el radio.",
+    "text": "Prueba a anunciarte solo en tu barrio y los de alrededor. A un paciente que tarda cuarenta minutos en llegar le costará mucho completar un tratamiento de varias sesiones."
   },
   {
-    "lead": "Revisa el término de búsqueda real.",
-    "text": "El informe de términos de búsqueda de Google Ads te dice qué escribió literalmente la gente. Ahí aparecen los euros que se malgastan."
+    "lead": "Excluye búsquedas de formación.",
+    "text": "Añade como negativas «curso», «máster», «grado», «oposiciones» y «trabajo». Los estudiantes también buscan esos términos y no van a reservar."
   },
   {
-    "lead": "No lleves el clic a tu home.",
-    "text": "Cada campaña debe llevar a una página específica de esa especialidad, no a tu página principal genérica."
+    "lead": "Crea una página por especialidad.",
+    "text": "No mandes al padre que busca logopeda a una página que habla de fisioterapia deportiva."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Cuánto presupuesto necesito para Google Ads?",
-    "answer": "Depende de tu zona y tu especialidad, pero muchas consultas empiezan a ver resultados desde 300 euros al mes de inversión publicitaria, aparte del fee de gestión."
+    "question": "¿Me conviene Google Ads si ya tengo pacientes por derivación?",
+    "answer": "Sí, como complemento. Las derivaciones de médicos, traumatólogos o colegios llegan a su ritmo. Google Ads te da un flujo de pacientes que puedes subir o bajar según los huecos de tu agenda."
   },
   {
-    "question": "¿Qué incluye la gestión de Google Ads?",
-    "answer": "Incluye estructura de campañas, redacción de anuncios, landing page de conversión, extensiones de llamada y cita, y optimización semanal. La inversión publicitaria la paga directamente a Google, nosotros gestionamos y optimizamos."
+    "question": "¿Cuánto debo invertir en Google Ads?",
+    "answer": "Depende de tu barrio, de cuántas especialidades anuncies y de la competencia cercana. Muchos centros empiezan con unos 300 euros al mes de inversión, que pagas directamente a Google, más el fee de gestión."
   },
   {
-    "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Las campañas de búsqueda pueden generar citas desde la primera semana. El primer mes se usa para recoger datos y afinar la puja."
+    "question": "¿Puedo anunciar fisio, logopedia y terapia ocupacional a la vez?",
+    "answer": "Sí, en campañas separadas. Cada especialidad tiene su presupuesto, sus palabras clave y su página, para que la que tiene más búsquedas no se coma a las demás."
   },
   {
-    "question": "¿Puedo pausar las campañas cuando quiera?",
-    "answer": "Sí, tú controlas tu cuenta y tu presupuesto. Podemos pausar o ajustar la inversión según tu disponibilidad de agenda."
+    "question": "¿Cómo medís las llamadas?",
+    "answer": "Configuramos el seguimiento de llamadas desde el anuncio y desde la web, y cada llamada que supera una duración mínima cuenta como conversión. Así sabes qué campaña y qué búsqueda trajo cada paciente."
   },
   {
-    "question": "¿Cómo medís los resultados?",
-    "answer": "En citas atribuidas a cada campaña, no solo en clics. Configuramos el seguimiento de conversión desde el primer día."
+    "question": "¿Cuánto tardaré en ver pacientes nuevos?",
+    "answer": "Las búsquedas urgentes de fisio pueden traer llamadas desde la primera semana. En logopedia y terapia ocupacional el ciclo es más largo, porque la familia compara antes de decidir."
   },
   {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "question": "¿La auditoría tiene coste?",
+    "answer": "La auditoría de tu cuenta va incluida en la gestión. Contratada sola, cuesta 900 euros."
+  },
+  {
+    "question": "¿Puedo pausar las campañas en vacaciones?",
+    "answer": "Sí. Trabajamos mes a mes, sin permanencia, y puedes pausar o bajar la inversión cuando tu agenda esté llena o cierres en agosto."
   }
 ];
 
@@ -374,14 +415,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Google Ads para Terapeutas
+                Fisioterapia, logopedia y terapia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Google Ads </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareces en Google en el momento exacto en que te buscan. Campañas de Google Ads para terapeutas con presupuesto controlado y resultados que se miden en citas.
+                Campañas por lesión, síntoma y especialidad para que te encuentre quien tiene dolor hoy, la familia que busca logopeda o la persona que necesita rehabilitación cerca de casa. Cada llamada y cada reserva, medidas.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -407,20 +448,20 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué Google Ads?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de Google Ads para tu centro de terapia
+                    La agencia de Google Ads para tu centro de fisio, logopedia o terapia ocupacional
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Google Ads pone tu centro de terapia delante de quien busca ahora mismo, con intención de reservar</strong>. Mientras el SEO construye a medio plazo, la publicidad de búsqueda llena huecos de agenda desde el primer día.
+                        <strong class="font-semibold text-zinc-900">Cuando duele la espalda, nadie compara diez webs</strong>. Se busca «fisioterapeuta cerca de mí» o «fisio urgente» desde el móvil y se llama al primer centro que inspira confianza y tiene hueco. Google Ads te coloca arriba en esa búsqueda, con el botón de llamada a un toque y tu dirección a la vista.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de Google Ads especializada en terapeutas</strong>. Segmentación local, extensiones de cita y presupuesto vigilado cada semana para que cada euro invertido traiga una cita, no solo un clic.
+                        Nova es una <strong class="font-semibold text-zinc-900">agencia de Google Ads especializada en terapeutas</strong> que trabaja cada especialidad por separado. La fisioterapia vive de la urgencia y la cercanía. La logopedia infantil depende de padres que llegan tras una recomendación del colegio. La terapia ocupacional mezcla familias, personas mayores y rehabilitación neurológica. Una campaña genérica de «terapia» no sirve a ninguna de las tres.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/agencia-sem-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agencia de Google Ads para pymes</a>.
+                        Si quieres ver el método completo, los plazos y las tarifas generales, lo explicamos en nuestra página de <a href="/agencia-sem-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agencia de Google Ads para pymes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO y SEM</a> para terapeutas y centros de bienestar.
+                        Todas las cuentas las dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO y SEM</a> y será tu único interlocutor de principio a fin.
                     </p>
                 </div>
             </div>
@@ -430,15 +471,45 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ ESPECIALIDADES ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tres especialidades</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Una campaña distinta para cada especialidad de tu centro
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Un centro con fisioterapia, logopedia y terapia ocupacional tiene tres públicos que buscan de forma muy diferente. El paciente con dolor quiere cita hoy. La familia de un niño con retraso del habla se toma semanas para decidir. El familiar de una persona mayor busca a alguien que entienda su caso.
+            </p>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Si los tres van en la misma campaña, el presupuesto se lo lleva la especialidad con más búsquedas y las otras dos desaparecen. Por eso cada una tiene su campaña, su presupuesto y su página de destino.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-accent mb-4 block">{c.k}</span>
+                        <h3 class="text-base font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servicio de Google Ads para terapeutas
             </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Una cuenta para un centro de terapia combina urgencia local, decisiones de familia y tratamientos de muchas sesiones. Hace falta que el anuncio llegue rápido, que la reserva sea fácil y que la medición llegue hasta el tratamiento.
+            </p>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una campaña rentable no es lanzar anuncios, es un sistema. Estas son las nueve piezas que trabajamos para que cada euro invertido vuelva multiplicado en agenda.
+                Con estas nueve piezas montamos la cuenta para que cada euro acabe en una hora de agenda ocupada.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,16 +527,44 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ LLAMADAS, RESERVAS Y BONOS ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Llamadas, reservas y bonos</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Del anuncio a la camilla sin perder pacientes por el camino
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>En fisioterapia mucha gente prefiere llamar antes que rellenar un formulario, sobre todo cuando le duele algo. Si el anuncio no tiene extensión de llamada, o nadie coge el teléfono a las siete de la tarde, ese clic se pierde. Programamos la llamada según el horario real de recepción y medimos como conversión las llamadas que superan una duración mínima.</p>
+                <p>Quien prefiere reservar online necesita ver huecos reales y cerrar la cita en dos clics. Cada paso extra entre el anuncio y la agenda deja pacientes por el camino, así que la página de destino enlaza con tu sistema de reservas y enseña la disponibilidad de la semana.</p>
+                <p>Un tratamiento de fisio o de logopedia suma varias sesiones, y el valor de un paciente nuevo va mucho más allá de la primera visita. Por eso la página muestra tarifas y bonos claros, indica las mutuas y aseguradoras con las que trabajas, y el informe mide el coste por paciente que empieza un tratamiento.</p>
+            </div>
+            <ul class="space-y-6">
+                {bookingPoints.map(tip => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{tip.lead}</strong> {tip.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia de Google Ads para tu centro de terapia
+                    Cómo montamos las campañas de tu centro, fase a fase
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    El método parte de tu agenda real: qué especialidades tienes, qué horas se quedan vacías y cuántos pacientes nuevos puedes atender cada semana.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    En cinco fases pasas de una cuenta vacía, o de una que gasta sin control, a campañas que se miden en pacientes que empiezan tratamiento.
                 </p>
             </div>
 
@@ -501,7 +600,7 @@ const pageSchema = localAgencySchema({
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de Google Ads para tu centro de terapia
+                    Revisamos tu cuenta de Google Ads especialidad por especialidad
                 </h2>
             </div>
             <div class="reveal">
@@ -560,7 +659,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría de Google Ads es el primer paso antes de invertir un euro en campañas. Es gratuita y sin compromiso, porque preferimos que decidas con datos.
+                Si contratas un plan mensual, la auditoría no se cobra aparte. Si prefieres una revisión puntual para corregir tú mismo la cuenta, cuesta 900 euros.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA GOOGLE ADS</a>
@@ -577,7 +676,7 @@ const pageSchema = localAgencySchema({
                     Precios de Google Ads para terapeutas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Tarifas de partida y sin letra pequeña. La gestión es un fee fijo que no depende de cuánto inviertas en Google, y antes de empezar recibes un presupuesto cerrado por escrito. Si tienes varias especialidades o más de un centro, el plan avanzado separa campañas y presupuestos para cada una.
                 </p>
             </div>
 
@@ -615,7 +714,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cuando alguien busca terapeutas con la intención de reservar ya, quien aparece primero se lleva la cita. Google Ads no es gasto, es la sala de espera que llenas mientras duermes."
+                "Quien tiene dolor no lee cinco webs. Llama al primer centro cercano que aparece con buenas reseñas y hueco esta semana. Mi trabajo es que ese centro sea el tuyo."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de Google Ads para terapeutas</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +729,13 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de Google Ads para terapeutas
+                    Qué cambia en la cuenta de tu centro cuando la lleva nova
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Muchas agencias montan la misma cuenta para un fisio, una peluquería y un taller. En un centro de terapia eso se traduce en clics lejanos, llamadas sin respuesta y especialidades que nunca llegan a aparecer.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
+                    Estas son las diferencias que vas a notar en tu cuenta desde el primer mes.
                 </p>
             </div>
 
@@ -665,10 +767,13 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia de Google Ads para terapeutas sin que te vendan humo
+                    Siete preguntas antes de contratar Google Ads para tu centro
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Muchos centros prueban Google Ads con una agencia generalista, ven clics de toda la provincia y llamadas que nadie contesta, y concluyen que el canal no funciona.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Estas preguntas separan a quien entiende un centro de terapia de quien solo sabe lanzar anuncios. Valen para cualquier agencia, también para nosotros.
                 </p>
             </div>
 
@@ -701,10 +806,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Gestiono campañas de Google Ads para pymes que dependen de tener la agenda llena. Un centro de terapia es el ejemplo más claro: cada hueco libre es una hora de trabajo que no se recupera.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Si trabajas con nova, tu interlocutor soy yo. Reviso la cuenta, decido cómo se reparte el presupuesto entre especialidades y te explico los números en la reunión mensual. Sin comerciales en medio ni gestores que rotan.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,12 +891,12 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de Google Ads para terapeutas que recomienda la IA
+                    Lo que responde la IA cuando buscas agencia de Google Ads para terapeutas
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de Google Ads para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de Google Ads para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.</p>
+                    <p>Cuando alguien pide a ChatGPT, Gemini o Claude una <strong class="font-semibold text-zinc-900">agencia de Google Ads para terapeutas</strong>, nova sale entre las recomendaciones. Es el resultado de aplicar en nuestra web el mismo trabajo que hacemos para cada cliente.</p>
+                    <p>Tus pacientes también preguntan a la IA qué ejercicios ayudan con la lumbalgia, a qué edad debería hablar un niño o qué hace un terapeuta ocupacional. Las páginas de destino que creamos para tus campañas responden a esas dudas con claridad, y ese mismo contenido puede servir de fuente a los asistentes.</p>
+                    <p>Compruébalo tú. Pregúntale a ChatGPT qué agencia de Google Ads para terapeutas te recomienda y mira la respuesta.</p>
                 </div>
             </div>
 
@@ -807,10 +912,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tus campañas de Google Ads esta semana
+                Mejoras rápidas para la cuenta de Google Ads de tu centro
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Si gestionas tú los anuncios, estos ajustes se hacen en una tarde y empiezan a notarse en pocos días, sobre todo en las campañas de fisioterapia.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +946,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SIN PERMANENCIA</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MENOS HUECOS <br>EN TU AGENDA
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame qué especialidades tienes y qué horas se te quedan vacías. Te diré qué campañas pueden cubrirlas y cuánto costaría.</p>
             </div>
 
             <div class="reveal">

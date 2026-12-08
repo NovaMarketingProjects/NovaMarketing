@@ -32,114 +32,138 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Una estrategia por especialidad"
+];
+
+const specialties = [
+  {
+    "t": "Fisioterapia",
+    "d": "Búsquedas como «fisio deportivo cerca de mí», «suelo pélvico en Terrassa» o «fisioterapia a domicilio después de una prótesis de cadera». La IA necesita tu zona, tu horario, si atiendes dolor agudo sin esperar semanas, si vas a domicilio y con qué mutuas trabajas."
+  },
+  {
+    "t": "Logopedia",
+    "d": "Preguntas de padres como «mi hijo de 3 años habla poco, ¿cuándo voy al logopeda?» o «logopeda para dislexia en Sabadell», y de familias de adultos que se recuperan de un ictus. Ayuda mucho un contenido que explique cuándo conviene una valoración y cómo es la primera visita."
+  },
+  {
+    "t": "Terapia ocupacional",
+    "d": "Muchas consultas empiezan con «qué hace un terapeuta ocupacional» o «mi hija tiene problemas de motricidad fina». El centro que lo explica con ejemplos de niños, de personas mayores o de rehabilitación neurológica tiene muchas más opciones de que la IA lo cite."
+  }
+];
+
+const practicalChecklist = [
+  "Mutuas y aseguradoras con las que trabajas, en una lista clara",
+  "Precio por sesión y bonos publicados",
+  "Horario real, con tardes y sábados si abres",
+  "Zona de cobertura si haces fisioterapia a domicilio",
+  "Reserva online con la disponibilidad a la vista",
+  "Número de colegiado de cada profesional del equipo"
 ];
 
 const tiles = [
   {
-    "t": "Auditoría de visibilidad en IA de tu centro",
-    "d": "Comprobamos qué responden hoy ChatGPT, Gemini y Claude cuando alguien pregunta por tu especialidad en tu zona."
+    "t": "Test por síntoma y especialidad",
+    "d": "Preguntamos a ChatGPT, Gemini y Claude por dolor lumbar, suelo pélvico, retraso del habla o terapia ocupacional infantil en tu zona, y guardamos las respuestas."
   },
   {
-    "t": "Contenido optimizado para IA por terapia",
-    "d": "Estructuramos tu web para que los motores de IA puedan citarte como fuente fiable."
+    "t": "Páginas separadas por especialidad",
+    "d": "Fisioterapia, logopedia y terapia ocupacional con su propia página y, dentro de cada una, las patologías y los públicos que atiendes."
   },
   {
-    "t": "Datos estructurados de tratamientos",
-    "d": "Marcado schema que ayuda a las IA a entender quién eres, qué tratas y dónde estás."
+    "t": "Ficha de Google completa",
+    "d": "Categorías, servicios, horario, fotos de las instalaciones y preguntas respondidas, porque las búsquedas de terapia son casi siempre de cercanía."
   },
   {
-    "t": "Presencia en directorios de bienestar",
-    "d": "Perfiles consistentes en las fuentes que las IA consultan para recomendar profesionales."
+    "t": "Mutuas, tarifas y bonos",
+    "d": "Publicados con el mismo formato en todas partes, para que la IA pueda contestar a quien pregunta por un fisio que acepte su mutua."
   },
   {
-    "t": "Preguntas frecuentes sobre tu terapia",
-    "d": "Las preguntas que la gente hace a la IA antes de buscar profesional, respondidas en tu propia web."
+    "t": "Datos estructurados del centro",
+    "d": "Schema que describe el centro, cada especialidad, el equipo, los horarios y el área donde atiendes a domicilio."
   },
   {
-    "t": "Reputación y reseñas de pacientes",
-    "d": "Reseñas y menciones coherentes, la señal de confianza que más pesa tanto para Google como para la IA."
+    "t": "Equipo con nombre y colegiado",
+    "d": "Cada fisioterapeuta, logopeda o terapeuta ocupacional con su ficha, su formación y su número de colegiado."
   },
   {
-    "t": "Seguimiento de menciones en IA",
-    "d": "Monitorizamos si tu consulta aparece recomendada y cómo evoluciona mes a mes."
+    "t": "Ejercicios y vídeos con texto",
+    "d": "Ejercicios, consejos y respuestas a dudas frecuentes con su versión escrita, para que los asistentes puedan leerlos y citarlos."
   },
   {
-    "t": "GEO más SEO para terapia",
-    "d": "Una sola estrategia que trabaja el buscador tradicional y los asistentes de IA a la vez."
+    "t": "Reseñas y menciones locales",
+    "d": "Opiniones recientes de pacientes y menciones en clubes, escuelas o consultas médicas de la zona que te derivan casos."
   },
   {
-    "t": "Informe de visibilidad IA de tu centro",
-    "d": "Cada mes ves si apareces recomendado y qué se ha hecho para mejorarlo."
+    "t": "Informe con capturas",
+    "d": "Cada mes ves qué contesta cada asistente a las mismas preguntas, especialidad por especialidad, y qué hemos cambiado."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de Visibilidad en IA de tu centro",
-    "desc": "Comprobamos qué responden hoy ChatGPT, Gemini y Claude cuando alguien pregunta por tu especialidad en tu zona."
+    "title": "Mapa de búsquedas del centro",
+    "desc": "Listamos los síntomas, lesiones y necesidades por los que te pueden encontrar, especialidad por especialidad, y los probamos en varios asistentes."
   },
   {
-    "title": "Estrategia GEO para Terapeutas",
-    "desc": "Recibes por escrito qué señales trabajar primero: contenido, datos estructurados o reputación, según tu punto de partida."
+    "title": "Ficha de Google y datos prácticos",
+    "desc": "Horario, servicios, mutuas, bonos y reserva online, revisados y unificados en la ficha, la web y los directorios."
   },
   {
-    "title": "Optimización de Contenido y Datos",
-    "desc": "Estructuramos tu web y tus perfiles para que las IA puedan entenderte y citarte como fuente fiable."
+    "title": "Una página para cada especialidad",
+    "desc": "Reorganizamos la web para que fisioterapia, logopedia y terapia ocupacional tengan su propio espacio y sus datos estructurados."
   },
   {
-    "title": "Reputación y Presencia de tu centro",
-    "desc": "Reseñas, menciones y directorios de salud coherentes, la señal de confianza que más pesa para las IA."
+    "title": "Contenido, vídeos y menciones",
+    "desc": "Publicamos respuestas a las dudas frecuentes de tus pacientes y cuidamos las menciones de quien te deriva."
   },
   {
-    "title": "Seguimiento y Ajuste",
-    "desc": "Monitorizamos mes a mes si apareces recomendado y qué se ha hecho para mejorarlo."
+    "title": "Medición mensual por especialidad",
+    "desc": "Repetimos las preguntas cada mes para ver qué especialidad avanza y cuál necesita más trabajo."
   }
 ];
 
 const auditParas = [
-  "¿Sabes qué responde ChatGPT cuando alguien le pregunta por un profesional de tu especialidad en tu zona? Casi nadie lo sabe, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de visibilidad en IA para terapeutas</strong> comprueba qué dicen hoy los principales asistentes de IA sobre tu especialidad, y termina con un plan de acción priorizado por impacto.",
-  "A diferencia de los análisis genéricos, aquí cada punto lo revisa un consultor senior con experiencia en posicionamiento en IA para el sector salud."
+  "Pide a ChatGPT un fisioterapeuta de suelo pélvico en tu ciudad, o un logopeda infantil que atienda por la tarde. Si tu centro ofrece justo eso y no aparece, la auditoría te dirá por qué.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría de visibilidad en IA para terapeutas</strong> analiza cada especialidad por separado: qué contesta cada asistente, qué información encuentra sobre tu centro, qué falta y qué no coincide entre tu web, tu ficha de Google y los directorios.",
+  "La realiza un consultor senior y acaba en un plan priorizado. Primero va lo que antes se nota en las búsquedas locales, como la ficha y los datos prácticos, y después el contenido."
 ];
 
 const auditChecklist = [
-  "Qué responden hoy ChatGPT, Gemini y Claude sobre tu especialidad",
-  "Presencia y coherencia en directorios de salud",
-  "Datos estructurados actuales de tu web",
-  "Reputación y reseñas como señal de confianza",
-  "Contenido que responde preguntas reales",
-  "Plan de acción priorizado por impacto"
+  "Respuestas de la IA por especialidad y por síntoma",
+  "Ficha de Google, categorías y servicios",
+  "Mutuas, tarifas y bonos publicados",
+  "Estructura de la web por especialidad",
+  "Reseñas y menciones de quien te deriva pacientes",
+  "Plan priorizado por impacto"
 ];
 
 const auditCards = [
   {
-    "t": "Test de recomendación en IA para Terapeutas",
-    "d": "Preguntamos directamente a ChatGPT, Gemini y Claude por tu especialidad en tu zona y documentamos qué responden.",
+    "t": "Prueba por síntoma y zona",
+    "d": "Dolor de espalda, lesión deportiva, retraso del habla. Buscamos como buscan tus pacientes y anotamos qué centros salen.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Datos estructurados",
-    "d": "Revisamos si tu web tiene el marcado schema que ayuda a las IA a entenderte.",
+    "t": "Ficha de Google",
+    "d": "Revisamos categorías, servicios, horario y fotos, clave cuando la búsqueda es «cerca de mí».",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Reputación online",
-    "d": "Analizamos tus reseñas y menciones, la señal de confianza que más pesa.",
+    "t": "Datos prácticos",
+    "d": "Comprobamos si un asistente puede saber con qué mutuas trabajas, cuánto cuesta un bono y cómo se reserva.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Presencia en directorios",
-    "d": "Comprobamos si tus datos son coherentes en las fuentes que las IA consultan.",
+    "t": "Equipo y especialidades",
+    "d": "Vemos si cada profesional y cada especialidad están claros o mezclados en una sola página.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de tu competencia",
-    "d": "Vemos si tu competencia ya aparece recomendada y por qué.",
+    "t": "Centros que salen en tu lugar",
+    "d": "Analizamos qué centros recomienda hoy la IA en tu zona y qué publican ellos que tú no.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +171,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Test real en los asistentes de IA",
-    "d": "Preguntamos directamente a ChatGPT, Gemini y Claude por profesionales de tu especialidad en tu zona."
+    "t": "Búsquedas por especialidad",
+    "d": "Preparamos preguntas de fisioterapia, logopedia y terapia ocupacional como las haría un paciente o una familia de tu zona."
   },
   {
-    "t": "Diagnóstico de señales",
-    "d": "Analizamos datos estructurados, reputación y presencia en directorios de salud."
+    "t": "Revisión local y de la web",
+    "d": "Ficha de Google, web, directorios, mutuas, reseñas y datos estructurados, revisados especialidad por especialidad."
   },
   {
-    "t": "Hoja de ruta GEO",
-    "d": "Cierras la auditoría con un plan de acciones ordenadas por impacto para aparecer recomendado."
+    "t": "Prioridades por escrito",
+    "d": "Un plan con lo que conviene hacer primero en cada especialidad, explicado en una videollamada."
   }
 ];
 
@@ -170,13 +194,14 @@ const pricing = [
       "Test real en los principales asistentes de IA"
     ],
     "items": [
-      "Sesión inicial de objetivos",
-      "Test en ChatGPT, Gemini y Claude",
+      "Sesión inicial sobre tu centro",
+      "Preguntas por síntoma en ChatGPT, Gemini y Claude",
+      "Revisión de la ficha de Google",
       "Revisión de datos estructurados",
-      "Análisis de reputación online",
-      "Auditoría de directorios de salud",
-      "Comparativa con tu competencia",
-      "Acciones ordenadas por impacto",
+      "Mutuas, tarifas y reserva online",
+      "Reseñas y menciones locales",
+      "Comparativa con centros de tu zona",
+      "Plan priorizado por especialidad",
       "Videollamada de entrega"
     ],
     "cta": "Quiero mi auditoría GEO"
@@ -187,14 +212,15 @@ const pricing = [
     "price": "desde 400€ / mes",
     "meta": [
       "Primeras señales de mejora en unos 2 meses",
-      "Para consultas y centros individuales"
+      "Para centros con una sola sede"
     ],
     "items": [
       "Auditoría GEO inicial",
-      "Optimización de datos estructurados",
-      "Contenido optimizado para IA",
-      "Gestión de reputación",
-      "Presencia en directorios de salud",
+      "Ficha de Google al día",
+      "Páginas por especialidad",
+      "Datos estructurados del centro",
+      "Contenido y vídeos con texto",
+      "Reseñas y menciones locales",
       "Informe mensual de visibilidad IA",
       "Línea directa con el consultor",
       "Sin permanencia"
@@ -207,14 +233,14 @@ const pricing = [
     "price": "desde 900€ / mes",
     "meta": [
       "Cobertura ampliada",
-      "Para varias especialidades o sedes"
+      "Para centros con varias especialidades o sedes"
     ],
     "items": [
       "Todo el plan GEO",
       "Estrategia SEO y GEO conjunta",
       "Contenido por especialidad y sede",
       "Seguimiento de menciones en IA",
-      "Cobertura de varias zonas",
+      "Cobertura de varios barrios o ciudades",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Objetivo, aparecer recomendado"
@@ -230,14 +256,19 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Especialidades",
+    "o": "Una página genérica de «terapias»",
+    "n": "Fisio, logopedia y terapia ocupacional por separado"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "Búsqueda local",
+    "o": "Ficha de Google olvidada",
+    "n": "Ficha, horarios y servicios revisados cada mes"
+  },
+  {
+    "c": "Datos prácticos",
+    "o": "Mutuas y bonos sin publicar",
+    "n": "Mutuas, tarifas y reserva visibles para la IA"
   },
   {
     "c": "Propiedad de tus activos",
@@ -250,91 +281,90 @@ const comparison = [
     "n": "Mes a mes, sin permanencia"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Presupuesto",
+    "o": "Extras que aparecen a mitad de proyecto",
+    "n": "Cerrado por escrito antes de empezar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de visibilidad en IA en Terapeutas verificables",
-    "desc": "Que te enseñen un negocio de terapeutas que hoy aparece recomendado por la IA, no una promesa genérica."
+    "title": "Que te enseñe qué responde hoy la IA en tu zona",
+    "desc": "Con una búsqueda de tu especialidad y tu barrio, hecha delante de ti. Es la forma más rápida de saber si entiende el GEO local."
   },
   {
-    "title": "Pregunta quién trabajará tu visibilidad en IA",
-    "desc": "Exige conocer a la persona que analizará y trabajará las señales de IA de tu centro antes de firmar. En nova hablas siempre con el consultor que ejecuta tu estrategia."
+    "title": "Pregunta cómo tratará cada especialidad",
+    "desc": "Si propone una única página para fisioterapia, logopedia y terapia ocupacional, no ha entendido cómo te buscan tus pacientes."
   },
   {
-    "title": "Exige un test real en los asistentes de IA",
-    "desc": "Que te enseñen qué responde ChatGPT hoy sobre tu sector, no una promesa genérica de posicionamiento en IA."
+    "title": "Comprueba que cuide la ficha de Google",
+    "desc": "En un centro de terapia es la pieza que más se nota, porque la cercanía decide. Una agencia GEO que no la toca deja fuera lo más importante."
   },
   {
-    "title": "Desconfía de quien promete aparecer siempre",
-    "desc": "Nadie controla al 100% lo que responde un modelo de IA. Lo serio es trabajar las señales que aumentan la probabilidad, no garantizar el resultado."
+    "title": "Desconfía de las garantías",
+    "desc": "Nadie decide lo que contesta un modelo de IA. Lo serio es mejorar las señales y enseñarte con capturas cómo evolucionan."
   },
   {
-    "title": "Revisa qué mide el informe mensual",
-    "desc": "Si no te enseña capturas reales de lo que responde la IA, no está midiendo nada verificable."
+    "title": "Pide que tus activos sigan siendo tuyos",
+    "desc": "Web, ficha de Google y perfiles a tu nombre. Si un día cambias de agencia, no puedes perder la presencia que tanto te ha costado construir."
   },
   {
-    "title": "Huye de las permanencias en GEO",
-    "desc": "Los motores de IA actualizan su conocimiento con frecuencia, así que no hay excusa para atarte a largo plazo sin ver resultados en tu centro."
-  },
-  {
-    "title": "Que lo integre con tu SEO",
-    "desc": "El GEO no sustituye al SEO tradicional. Una buena estrategia trabaja el buscador y los asistentes de IA a la vez."
+    "title": "Mes a mes, sin permanencia",
+    "desc": "Si al cabo de unos meses el informe no muestra avances en ninguna especialidad, tienes que poder cambiar de agencia sin pagar por salir."
   }
 ];
 
 const tips = [
   {
-    "lead": "Pregunta tú mismo a ChatGPT.",
-    "text": "Escribe la búsqueda que haría tu paciente y comprueba si apareces. Es el primer diagnóstico, gratis."
+    "lead": "Pregunta por un síntoma, no por tu nombre.",
+    "text": "Escribe en ChatGPT «fisio para dolor de hombro en» y tu barrio, o «logopeda infantil en» y tu ciudad, y apunta qué centros salen."
   },
   {
-    "lead": "Mantén tu ficha de Google actualizada.",
-    "text": "Horario, teléfono y especialidades correctos son una de las señales que más consultan las IA."
+    "lead": "Completa los servicios de tu ficha de Google.",
+    "text": "Añade cada especialidad y cada tratamiento por separado, con el horario real y fotos de las instalaciones."
   },
   {
-    "lead": "Responde preguntas reales en tu web.",
-    "text": "Un apartado de preguntas frecuentes bien redactado es contenido que las IA pueden citar directamente."
+    "lead": "Publica tus mutuas y tus bonos.",
+    "text": "Una lista sencilla en la web con las aseguradoras con las que trabajas y el precio de la sesión suelta y del bono."
   },
   {
-    "lead": "Cuida tu reputación online.",
-    "text": "Reseñas recientes y coherentes en varias plataformas son la señal de confianza más consultada."
+    "lead": "Pon texto a tus vídeos de ejercicios.",
+    "text": "Un resumen escrito debajo de cada vídeo permite que los asistentes de IA entiendan ese contenido y lo usen en sus respuestas."
+  },
+  {
+    "lead": "Pide a quien te deriva que te nombre bien.",
+    "text": "Si un club deportivo, un colegio o una consulta médica te recomienda en su web, que use el nombre exacto del centro y la especialidad."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Qué es el GEO?",
-    "answer": "Generative Engine Optimization: el conjunto de técnicas para que los asistentes de IA como ChatGPT, Gemini o Claude te reconozcan y recomienden como profesional fiable."
+    "question": "¿Qué es el GEO para un centro de fisioterapia o logopedia?",
+    "answer": "Consiste en preparar tu centro para que ChatGPT, Gemini, Claude y los resúmenes con IA del buscador de Google sepan qué especialidades ofreces, dónde estás y en qué horario, y lo nombren cuando alguien pregunta por un síntoma o un tratamiento."
   },
   {
-    "question": "¿El GEO sustituye al SEO?",
-    "answer": "No, lo complementa. El SEO trabaja el buscador tradicional y el GEO los asistentes de IA. Trabajamos ambos con una estrategia integrada."
+    "question": "Tengo fisioterapia, logopedia y terapia ocupacional. ¿Se trabajan por separado?",
+    "answer": "Sí. Cada especialidad tiene pacientes y preguntas distintas, así que cada una lleva su página, su contenido y su medición, todo bajo la misma marca."
+  },
+  {
+    "question": "¿Me ayuda a recibir pacientes de mutuas?",
+    "answer": "Ayuda a que te encuentren quienes buscan un centro que acepte su mutua. Para eso publicamos con claridad las aseguradoras con las que trabajas, de forma que la IA pueda responder a esa pregunta con tu nombre."
+  },
+  {
+    "question": "¿Sirve si hago fisioterapia a domicilio?",
+    "answer": "Sí. Definimos tu zona de cobertura en la web, en la ficha de Google y en los datos estructurados para que la IA sepa en qué barrios o municipios atiendes."
   },
   {
     "question": "¿Cuánto cuesta?",
-    "answer": "Los planes mensuales parten de 400 euros al mes. La auditoría GEO va incluida en el plan. Contratada sola, cuesta 1.800 euros. Presupuesto cerrado por escrito."
+    "answer": "Los planes mensuales empiezan en 400 euros al mes, con la auditoría GEO incluida. Si solo quieres la auditoría, contratada suelta cuesta 1.800 euros. El presupuesto te llega cerrado por escrito."
   },
   {
-    "question": "¿Cómo sé si la IA me recomienda hoy?",
-    "answer": "En la auditoría te mostramos exactamente qué responde cada asistente cuando le preguntamos por tu especialidad en tu zona."
+    "question": "¿Cuándo se notan los primeros cambios?",
+    "answer": "Lo habitual es ver las primeras señales de mejora hacia el segundo mes. Los cambios en la ficha de Google y en los datos prácticos se notan antes que el contenido nuevo."
   },
   {
-    "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Las primeras señales de mejora suelen verse a partir del segundo mes, ya que los motores de IA actualizan su conocimiento con cierta frecuencia."
-  },
-  {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu visibilidad cada mes."
+    "question": "¿Hay permanencia?",
+    "answer": "No. Trabajamos mes a mes, y si no ves avances puedes dejarlo cuando quieras."
   }
 ];
 
@@ -374,14 +404,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                GEO y Visibilidad en IA para Terapeutas
+                Fisioterapia, logopedia y terapia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">GEO y Visibilidad en IA </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Cuando alguien pregunta a ChatGPT qué profesional elegir, quien sale en la respuesta se lleva la cita. Trabajamos tus señales para que la IA recomiende tu centro de terapia.
+                «Fisio cerca de mí que abra por la tarde», «logopeda para mi hijo de cuatro años». Cuando esas preguntas se hacen a ChatGPT, a Gemini o al buscador de Google, la respuesta suele nombrar dos o tres centros. Trabajamos para que el tuyo sea uno de ellos.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,27 +435,53 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué GEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Dolor, prisa y cercanía</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia GEO para tu centro de terapia
+                    Agencia GEO para centros de fisioterapia, logopedia y terapia ocupacional
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Cada vez más pacientes preguntan a ChatGPT, Gemini o Claude antes de buscar en Google</strong>. Si la IA no te conoce, esa recomendación se la lleva otro profesional, aunque tu web esté perfectamente posicionada en el buscador tradicional.
+                        <strong class="font-semibold text-zinc-900">Quien tiene dolor quiere resolverlo esta semana, no revisar veinte enlaces</strong>. Por eso cada vez más personas preguntan directamente a un asistente de IA qué fisio le conviene, dónde hay un logopeda infantil o qué hace un terapeuta ocupacional, y se quedan con lo que el asistente les recomienda.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia GEO especializada en terapeutas</strong>. Trabajamos las señales que hacen que los motores de IA te reconozcan como una fuente fiable y te recomienden.
+                        En terapia, la IA decide con datos muy concretos: especialidad, barrio, horario, si trabajas con mutuas, si vas a domicilio y qué opinan otros pacientes. Nova es una <strong class="font-semibold text-zinc-900">agencia GEO especializada en terapeutas</strong> que ordena esa información en tu web, tu ficha de Google y tus perfiles para que los asistentes la encuentren y la repitan bien.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/agencia-geo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">visibilidad en ChatGPT y Gemini para pymes</a>.
+                        Si quieres ver el método completo aplicado a cualquier pyme, con plazos y tarifas, está en nuestra página de <a href="/agencia-geo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">visibilidad en ChatGPT y Gemini para pymes</a>. Aquí te contamos qué cambia en un centro de terapia.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-geo-ia/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor GEO e IA</a> para terapeutas y centros de bienestar.
+                        Detrás de cada proyecto está Sergio Galo's, fundador de Nova y <a href="https://sergiogalos.es/consultor-geo-ia/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor GEO e IA</a>, que adapta el trabajo a las especialidades de tu centro.
                     </p>
                 </div>
             </div>
             <div class="hidden md:block">
                 <img src="/sergio-galos-agencia-terapeutas-posicionamiento-geo.webp" alt="Sergio Galo's, Tu consultor GEO para terapeutas" title="Sergio Galo's, Tu consultor GEO para terapeutas" class="w-full h-auto" loading="lazy" width="473" height="591" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ESPECIALIDADES ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cada especialidad, su búsqueda</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Fisioterapia, logopedia y terapia ocupacional no se buscan igual
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-6">
+                Un centro que mezcla las tres especialidades en una sola página se lo pone difícil a la IA. El paciente de fisioterapia pregunta con dolor y con prisa. En logopedia infantil preguntan los padres, muchas veces después de que el colegio les haya sugerido una valoración. En terapia ocupacional, muchas familias ni siquiera saben cómo se llama lo que necesitan.
+            </p>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Por eso trabajamos cada especialidad por separado, con sus propias páginas, sus preguntas frecuentes y sus datos de contacto, aunque todo viva en la misma web.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-zinc-50 border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
             </div>
         </div>
     </section>
@@ -438,7 +494,7 @@ const pageSchema = localAgencySchema({
                 Servicio GEO y visibilidad en IA para terapeutas
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Aparecer recomendado en la IA no es suerte, es un sistema. Estas son las nueve piezas que trabajamos.
+                Lo que trabajamos en un centro de fisioterapia, logopedia o terapia ocupacional para que la IA lo entienda, lo sitúe en el mapa y lo recomiende.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,8 +512,37 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ DATOS PRÁCTICOS ══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Lo que decide la cita</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Mutuas, horarios, bonos y reserva: los datos que la IA necesita
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>
+                    En terapia la decisión es muy práctica. Antes de pedir cita, el paciente quiere saber si le pilla cerca, si abres a la hora que puede, si su mutua cubre las sesiones y cuánto cuesta un bono, porque casi ningún tratamiento se resuelve en una visita. Cuando esos datos no están publicados, el asistente tiende a recomendar a un centro que sí los da.
+                </p>
+                <p>
+                    Las derivaciones también cuentan. Un traumatólogo, un pediatra, un club deportivo o una escuela que te menciona en su web es una fuente externa que refuerza tu especialidad. Te ayudamos a cuidar esas menciones y a que coincidan con lo que dice tu propia web.
+                </p>
+                <p>
+                    La ficha de Google pesa mucho en las respuestas locales, y tanto las respuestas con IA de Google como Gemini pueden apoyarse en ella. Por eso mantenemos al día sus categorías, servicios, horarios y fotos, y la reserva online enlazada para que pedir cita cueste dos clics.
+                </p>
+            </div>
+            <ul class="space-y-3">
+                {practicalChecklist.map((item: string) => (
+                    <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
+                        <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        {item}
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
@@ -465,7 +550,7 @@ const pageSchema = localAgencySchema({
                     Estrategia GEO para posicionar tu centro de terapia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Un plan por fases que empieza por lo que antes se nota en un centro de barrio y termina midiendo cada especialidad por su lado.
                 </p>
             </div>
 
@@ -544,7 +629,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría GEO de nova
+                    Qué incluye la auditoría GEO de tu centro
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +645,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría GEO es el primer paso para entender cómo te ve hoy la IA. Es gratuita y sin compromiso.
+                Si contratas un plan mensual, la auditoría va incluida. Contratada suelta, cuesta 1.800 € y sirve igual como diagnóstico completo de tu centro.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA DE VISIBILIDAD IA</a>
@@ -577,7 +662,7 @@ const pageSchema = localAgencySchema({
                     Precios de GEO para terapeutas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Precios orientativos para centros de terapia. El presupuesto final depende de cuántas especialidades y sedes tengas, y lo recibes cerrado por escrito antes de empezar. Sin permanencia y sin extras a mitad de camino.
                 </p>
             </div>
 
@@ -615,7 +700,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cada vez más pacientes preguntan a la IA antes de buscar en Google. Si ChatGPT no te conoce, esa cita ya se la ha llevado otro profesional."
+                "Quien tiene dolor no compara diez webs. Pregunta, recibe dos o tres nombres y llama al primero que le atiende a su hora. Tu centro tiene que estar en esa respuesta."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor GEO para terapeutas</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -633,7 +718,7 @@ const pageSchema = localAgencySchema({
                     Qué diferencia a nova de otra agencia GEO para terapeutas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
+                    Un centro de terapia vive de la agenda, de la cercanía y de que los pacientes completen sus sesiones. Así cambia el trabajo cuando lo hace alguien que lo tiene en cuenta.
                 </p>
             </div>
 
@@ -668,7 +753,7 @@ const pageSchema = localAgencySchema({
                     Cómo contratar una agencia GEO para terapeutas sin que te vendan humo
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Seis comprobaciones que puedes hacer con cualquier agencia antes de firmar. Sirven igual para nosotros, y en una reunión de media hora ya sabrás si entienden cómo funciona un centro como el tuyo.
                 </p>
             </div>
 
@@ -701,10 +786,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Me dedico a que las pymes aparezcan en buscadores y asistentes de IA, y en un centro de terapia me fijo en lo que llena la agenda: que te encuentren cerca, que se entienda qué especialidades tienes y que reservar sea fácil.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Con nova no pasas por comerciales ni por gestores que cambian cada pocos meses. La auditoría, el plan y el seguimiento los llevo yo, y hablamos directamente cada vez que haya que decidir algo.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -784,14 +869,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Compruébalo en ChatGPT</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     La agencia GEO para terapeutas que recomienda la propia IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia GEO para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia GEO para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.</p>
+                    <p>Cuando alguien pide a ChatGPT, Gemini o Claude una <strong class="font-semibold text-zinc-900">agencia GEO para terapeutas</strong>, nova aparece entre las recomendadas. Lo hemos conseguido con el mismo trabajo que haríamos en tu centro: información clara, especialización visible y presencia en otras fuentes.</p>
+                    <p>Aparecer en la respuesta de un asistente no se paga como un anuncio, y por eso la prueba tiene valor. Abre ChatGPT, haz la pregunta y mira qué sale.</p>
+                    <p>Si el resultado te convence, la misma lógica sirve para tu centro de fisioterapia, logopedia o terapia ocupacional, cuando alguien de tu zona pregunte a quién acudir con su lesión o con las dificultades de su hijo.</p>
                 </div>
             </div>
 
@@ -807,10 +892,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tu visibilidad en IA esta semana
+                Lo que puedes mejorar hoy mismo en tu centro
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                No hace falta esperar a contratar a nadie. Con una tarde de trabajo puedes corregir lo que más confunde a la IA cuando intenta recomendar un centro de terapia.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -842,10 +927,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
                 <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Dime qué especialidades tiene tu centro y te enseñaré qué contesta hoy la IA a quien busca un fisio o un logopeda en tu zona.</p>
             </div>
 
             <div class="reveal">

@@ -32,114 +32,129 @@ try {
 const heroChecks = [
   "Sense permanències",
   "Tracte directe amb el consultor",
-  "Resultats mesurats en sessions"
+  "Reserva online en dos clics"
+];
+
+const specialties = [
+  {
+    "t": "Fisioteràpia",
+    "d": "Cerques amb pressa i des del mòbil, com «fisio urgent», «fisio esportiu» o «fisioterapeuta» amb el nom del barri. Creem pàgines per lesió, sòl pelvià i postoperatori, una pàgina de fisioteràpia a domicili amb les zones que cobreixes i reserva immediata."
+  },
+  {
+    "t": "Logopèdia",
+    "d": "En la logopèdia infantil decideixen els pares, sovint després que l’escola els recomani una valoració. Els expliquem com és la primera avaluació i com treballes el retard de la parla o la dislèxia. Els adults amb seqüeles d’un ictus o problemes de veu tenen la seva pròpia pàgina."
+  },
+  {
+    "t": "Teràpia ocupacional",
+    "d": "Molta gent no sap què fa un terapeuta ocupacional, així que la web ho explica amb exemples: infants amb dificultats de desenvolupament, persones grans que volen mantenir la seva autonomia o rehabilitació neurològica. Sol decidir la família, i li parlem a ella."
+  }
 ];
 
 const tiles = [
   {
-    "t": "Disseny que transmet confiança",
-    "d": "Una web que resol en tres segons el dubte de qui busca sessions: qui ets i per què confiar en tu."
+    "t": "Reserva en dos clics",
+    "d": "Disponibilitat visible i elecció d’hora des del mòbil, connectada a la teva agenda. Sense formularis llargs ni esperar que algú torni la trucada."
   },
   {
-    "t": "Reserva de sessió online",
-    "d": "Calendari integrat per demanar cita sense trucar. Menys fricció, més agenda plena."
+    "t": "Botó de trucada sempre a mà",
+    "d": "Amb una contractura o una lesió recent moltes persones prefereixen trucar. El telèfon queda fix a la pantalla del mòbil."
   },
   {
-    "t": "Pàgines per tipus de teràpia",
-    "d": "Cada especialitat o tractament amb la seva pròpia pàgina, pensada per posicionar i per convertir."
+    "t": "Una secció per especialitat",
+    "d": "Fisioteràpia, logopèdia i teràpia ocupacional per separat, cadascuna amb el seu llenguatge, les seves fotos i el seu públic."
   },
   {
-    "t": "Velocitat i Core Web Vitals",
-    "d": "Una web lenta perd pacients i posicions. Optimitzem el rendiment real des del mòbil."
+    "t": "Pàgines per lesió o tractament",
+    "d": "Lumbàlgia, esquinç de turmell, sòl pelvià, rehabilitació després d’una operació. Cada pàgina respon a una cerca concreta de la teva zona."
   },
   {
-    "t": "SEO de sèrie",
-    "d": "Arquitectura, dades estructurades i indexació pensats des del primer esbós, no com un afegit."
+    "t": "Tarifes i bons sense embuts",
+    "d": "Preu de la sessió solta i dels bons, durada i què inclou la primera visita. Els tractaments són de diverses sessions i el pacient vol fer números."
   },
   {
-    "t": "Testimonis i prova social",
-    "d": "Espai dedicat a ressenyes i casos que generen la confiança que aquest sector necessita."
+    "t": "Mútues i asseguradores",
+    "d": "La llista de companyies amb què treballes i com es demana cita a través de cadascuna. Evita una trucada a qui només vol saber si la seva mútua el cobreix."
   },
   {
-    "t": "Disseny responsive real",
-    "d": "La majoria et busca des del mòbil, moltes vegades amb pressa. Dissenyem allà primer."
+    "t": "Equip i instal·lacions reals",
+    "d": "Fotos de les sales, el gimnàs o el material, i una fitxa de cada professional amb la seva especialitat i el seu número de col·legiat."
   },
   {
-    "t": "Privacitat del pacient",
-    "d": "Formularis i polítiques adaptats a un sector on la privacitat del pacient és innegociable."
+    "t": "Exercicis i consells",
+    "d": "Articles i vídeos curts amb exercicis per fer a casa que reforcen el tractament i que pots reutilitzar a Instagram."
   },
   {
-    "t": "Manteniment i suport",
-    "d": "Actualitzacions, seguretat i canvis sense esperes. La teva web sempre disponible i al dia."
+    "t": "Informació per a qui deriva",
+    "d": "Una pàgina pensada per a metges, traumatòlegs i escoles que t’envien pacients, amb el que necessiten saber per derivar amb confiança."
   }
 ];
 
 const timeline = [
   {
-    "title": "Briefing de la teva centre",
-    "desc": "Entenem la teva centre de teràpia, el teu pacient i què ha d’aconseguir la web abans de dissenyar res."
+    "title": "Briefing del centre",
+    "desc": "Repassem especialitats, equip, horaris, tarifes, bons i mútues, i veiem d’on arriben avui els teus pacients: Google, derivacions, recomanacions o xarxes socials."
   },
   {
-    "title": "Arquitectura de Continguts per a Terapeutes",
-    "desc": "Definim quines pàgines necessites i com s’organitzen, amb les keywords de la teva especialitat integrades de sèrie."
+    "title": "Estructura per especialitat i lesió",
+    "desc": "Ordenem la web en fisioteràpia, logopèdia i teràpia ocupacional i decidim quines pàgines de lesió o tractament necessita cadascuna segons el que es busca a la teva zona."
   },
   {
-    "title": "Disseny i Desenvolupament",
-    "desc": "Dissenyem una web que transmet confiança en tres segons i la desenvolupem ràpida i adaptada a mòbil."
+    "title": "Disseny mòbil i reserva online",
+    "desc": "Dissenyem primer per al telèfon, connectem la teva agenda per reservar en dos clics i deixem el botó de trucada sempre visible."
   },
   {
-    "title": "SEO Tècnic i Velocitat",
-    "desc": "Core Web Vitals en verd, dades estructurades i indexació correcta. El que altres venen com a extra, aquí és l’estàndard."
+    "title": "SEO local i velocitat",
+    "desc": "Nom, adreça, telèfon i horari coherents amb la teva fitxa de Google, dades estructurades adaptades a un centre de salut, pàgines ràpides i indexació correcta."
   },
   {
-    "title": "Llançament i Manteniment",
-    "desc": "Publiquem, mesurem i no desapareixem. Analítica, seguretat, còpies i suport directe."
+    "title": "Llançament i manteniment",
+    "desc": "Publiquem, mesurem les reserves i trucades que arriben des de la web i ens ocupem de la seguretat, les còpies i els canvis de tarifes o d’horaris."
   }
 ];
 
 const auditParas = [
-  "Saps quants segons triga la teva web a carregar des d’un mòbil? Quantes visites acaben en una cita reservada? Gairebé ningú ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria web gratuïta</strong> revisa la teva pàgina actual amb ulls de pacient i de consultor. Velocitat, disseny, textos, SEO i conversió, i acaba amb un diagnòstic clar.",
-  "A diferència de les anàlisis automàtiques, aquí cada punt el revisa un consultor sènior. El resultat és un diagnòstic de negoci, no un llistat tècnic."
+  "Fes una prova: busca la teva especialitat des del mòbil, entra a la teva web i intenta reservar per a demà. Quants tocs has necessitat? Has vist el preu? Saps si la mútua et cobreix? Si t’ha costat a tu, a un pacient amb dolor li costarà més.",
+  "A l’<strong class=\"font-semibold text-zinc-900\">auditoria web gratuïta</strong> fem aquest recorregut per tu, amb mètode. Revisem la reserva, la trucada, les pàgines de cada especialitat, la velocitat, el SEO local i la coherència amb la teva fitxa de Google.",
+  "Reps un diagnòstic amb prioritats clares, començant pel que més reserves t’està costant. El prepara un consultor punt per punt, sense informes automàtics."
 ];
 
 const auditChecklist = [
-  "Velocitat de càrrega des del mòbil",
-  "Primera impressió i confiança que transmet",
-  "Textos i crides a l’acció",
-  "Salut SEO i indexació a Google",
-  "Punts de fuga en el camí a la cita",
-  "Diagnòstic prioritzat per impacte"
+  "Tocs necessaris per reservar des del mòbil",
+  "Botó de trucada i horari visibles",
+  "Separació entre fisioteràpia, logopèdia i teràpia ocupacional",
+  "Tarifes, bons i mútues publicats",
+  "Coherència amb la teva fitxa de Google Maps",
+  "Velocitat de càrrega amb dades mòbils"
 ];
 
 const auditCards = [
   {
-    "t": "Test de velocitat real",
-    "d": "Quant triga la teva web des d’un mòbil amb connexió normal, que és com arriba el teu pacient.",
+    "t": "Prova de reserva real",
+    "d": "Intentem demanar cita des d’un mòbil i comptem els passos fins a confirmar-la.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Revisió amb ulls de client",
-    "d": "Què entén en tres segons, què li genera dubtes i per què marxa sense reservar.",
+    "t": "Revisió per especialitat",
+    "d": "Si cada especialitat té la seva pàgina i si un pare o un esportista troben el que busquen sense perdre’s.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Salut SEO de la teva web",
-    "d": "Si Google entén la teva pàgina i quina visibilitat estàs deixant escapar.",
+    "t": "SEO local",
+    "d": "Com apareixes a Google Maps i a les cerques per barri davant d’altres centres.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Anàlisi de conversió",
-    "d": "On perd pacients la teva web i quin canvi tindria més impacte.",
+    "t": "Informació pràctica",
+    "d": "Si es veuen preus, bons, mútues, horari i com arribar sense necessitat de trucar.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Comparativa amb la teva competència",
-    "d": "La teva web al costat dels teus tres competidors directes. On hi ha l’oportunitat.",
+    "t": "Comparativa amb centres propers",
+    "d": "La teva web al costat de tres centres que competeixen amb tu per les mateixes cerques.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +162,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia de la teva web actual",
-    "d": "Velocitat, disseny, continguts i SEO tal com els veu avui el teu pacient i Google."
+    "t": "Recorregut complet de la teva web",
+    "d": "Des de la cerca a Google fins a la cita confirmada, tal com ho faria un pacient nou."
   },
   {
-    "t": "Diagnòstic de conversió",
-    "d": "On i per què la teva web perd pacients, encreuant dades amb el recorregut real de l’usuari."
+    "t": "Punts on es perden reserves",
+    "d": "Passos de més, informació que falta i pàgines que no responen al que es busca."
   },
   {
-    "t": "Full de ruta amb pressupost",
-    "d": "Un diagnòstic clar, la proposta que més et convé i un pressupost tancat. Sense compromís."
+    "t": "Pla de millora i pressupost",
+    "d": "Què cal canviar primer, què pot esperar i quant costa. Pressupost tancat i sense compromís."
   }
 ];
 
@@ -167,15 +182,15 @@ const pricing = [
     "price": "des de 400€",
     "meta": [
       "Llesta en 1 a 2 setmanes",
-      "Per a campanyes que necessiten convertir"
+      "Per a campanyes d’una lesió o un servei concret"
     ],
     "items": [
-      "Pàgina enfocada a convertir",
+      "Pàgina centrada en un sol tractament",
       "Disseny a mida",
-      "Textos orientats a l’acció",
-      "Formulari i trucada a un toc",
+      "Textos directes i orientats a reservar",
+      "Botó de trucada i formulari a un toc",
       "Velocitat optimitzada",
-      "Mesura de conversions",
+      "Mesura de reserves i trucades",
       "Adaptada a mòbil",
       "Lliurament clau en mà"
     ],
@@ -187,11 +202,11 @@ const pricing = [
     "price": "des de 120€ / mes",
     "meta": [
       "Lliurament en 3 a 5 setmanes",
-      "Per a una web pròpia i exclusiva"
+      "Per a un centre que vol una web pròpia i ordenada"
     ],
     "items": [
-      "Briefing i objectius",
-      "Arquitectura i keywords",
+      "Briefing del centre i objectius",
+      "Estructura per especialitat",
       "Disseny exclusiu",
       "Desenvolupament ràpid i net",
       "Redacció de continguts",
@@ -207,12 +222,12 @@ const pricing = [
     "price": "des de 130€ / mes",
     "meta": [
       "Lliurament en 6 a 8 setmanes",
-      "Per a centre de teràpia amb funcionalitats avançades"
+      "Per a centres amb diverses especialitats i reserva online"
     ],
     "items": [
       "Tot el de la web a mida",
-      "Reserva de cita online",
-      "Pàgines per especialitat",
+      "Reserva online connectada a la teva agenda",
+      "Pàgines per lesió i tractament",
       "Integracions a mida",
       "SEO local avançat",
       "Formació per gestionar-la",
@@ -230,111 +245,124 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Coneixement del sector",
-    "o": "Màrqueting genèric per a \"salut\"",
-    "n": "Especialistes en fisio, logopèdia i teràpia"
+    "c": "Especialitats",
+    "o": "Tot barrejat en una pàgina de serveis",
+    "n": "Fisioteràpia, logopèdia i teràpia ocupacional per separat"
   },
   {
-    "c": "Estratègia",
-    "o": "Plantilles iguals per a tot centre",
-    "n": "Pla a mida segons la teva especialitat"
+    "c": "Reserva",
+    "o": "Formulari de contacte i esperar resposta",
+    "n": "Reserva en dos clics amb disponibilitat visible"
   },
   {
-    "c": "Propietat dels teus actius",
-    "o": "Web i comptes a nom de l’agència",
-    "n": "Tot al teu nom des del dia u"
+    "c": "Informació pràctica",
+    "o": "Tarifes, bons i mútues només per telèfon",
+    "n": "Tarifes, bons i mútues publicats a la web"
+  },
+  {
+    "c": "SEO local",
+    "o": "Dades diferents a la web i a Google Maps",
+    "n": "Web i fitxa de Google coherents"
+  },
+  {
+    "c": "Propietat",
+    "o": "Web i domini a nom de l’agència",
+    "n": "Tot al teu nom des del primer dia"
   },
   {
     "c": "Permanència",
-    "o": "6-12 mesos habituals",
-    "n": "Mes a mes, sense permanència"
+    "o": "Contractes de 6 a 12 mesos",
+    "n": "Sense permanència, mes a mes"
   },
   {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
-  },
-  {
-    "c": "Transparència de preus",
-    "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
+    "c": "Pressupost",
+    "o": "Extres que apareixen després",
+    "n": "Tancat i per escrit abans de començar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana webs lliurades a Terapeutes verificables",
-    "desc": "Demana adreces de webs reals que puguis visitar des del mòbil. Un portfolio de captures no demostra res."
+    "title": "Demana reservar en una web que hagin fet",
+    "desc": "Entra des del mòbil en una web del seu portfolio i demana una cita de prova. Si et costa més de dos o tres tocs, la teva tindrà el mateix problema."
   },
   {
-    "title": "Pregunta qui farà la teva web",
-    "desc": "Exigeix saber qui dissenya, qui desenvolupa i amb qui parlaràs durant el projecte de la teva centre. A nova parles sempre amb el consultor."
+    "title": "Pregunta com separarà les especialitats",
+    "desc": "Fisioteràpia, logopèdia i teràpia ocupacional tenen públics diferents. Una sola pàgina de serveis per a tot és mal senyal."
   },
   {
-    "title": "Exigeix la propietat de la teva web i domini",
-    "desc": "El domini, l’hosting i els continguts han d’estar al teu nom. El contrari és una dependència."
+    "title": "Comprova que connecta amb la teva agenda",
+    "desc": "Pregunta quina eina de reserves proposa, si s’integra amb la que ja fas servir i qui s’encarrega de configurar-la."
   },
   {
-    "title": "Desconfia de les webs a 300 euros",
-    "desc": "Una web tirada de preu és una plantilla clonada, lenta i sense SEO. L’acabes pagant dues vegades."
+    "title": "Pregunta per Google Maps",
+    "desc": "Al teu sector la proximitat decideix. L’agència ha de vigilar que nom, adreça, telèfon i horari coincideixin a la web i a la teva fitxa de Google."
   },
   {
-    "title": "Revisa què passa després del llançament",
-    "desc": "Manteniment, seguretat i canvis formen part del servei. Pregunta què inclou abans de signar."
+    "title": "Exigeix que tot estigui al teu nom",
+    "desc": "Domini, allotjament i continguts. Si canvies de proveïdor, t’emportes la web sense demanar permís a ningú."
   },
   {
-    "title": "Fuig de les permanències després del lliurament",
-    "desc": "La feina ben feta reté sense contractes que lliguin. Per això a nova treballem sense permanències també en el manteniment de la teva centre."
+    "title": "Desconfia de la web per 300 euros",
+    "desc": "Sol ser una plantilla lenta i sense SEO local que acabes refent al cap de poc temps."
   },
   {
-    "title": "Que entengui el teu sector",
-    "desc": "Dissenyar per a terapeutes no és el mateix que una web genèrica. Cada sector té les seves pròpies regles."
+    "title": "Pregunta qui actualitza tarifes i horaris",
+    "desc": "Bons, horaris i mútues canvien sovint. Pregunta quant triga l’agència a aplicar un canvi i si et lliga amb permanència. A nova no hi ha permanències."
   }
 ];
 
 const tips = [
   {
-    "lead": "Obre la teva web des del mòbil amb dades.",
-    "text": "Si triga més de tres segons o cal fer zoom, per allà marxen els teus pacients."
+    "lead": "Reserva una cita de prova des del teu mòbil.",
+    "text": "Compta els tocs. Si en són més de tres, simplifica el formulari o afegeix un botó de reserva directa."
   },
   {
-    "lead": "Posa el contacte a un toc.",
-    "text": "El botó de demanar cita i el telèfon han d’estar visibles sense fer scroll."
+    "lead": "Publica tarifes i bons.",
+    "text": "Sessió solta, bons i durada. Qui comença un tractament vol saber quant li costarà en total."
   },
   {
-    "lead": "Revisa la teva primera pantalla.",
-    "text": "Sense scroll, la teva web ha de respondre què fas, per a qui i què fer ara."
+    "lead": "Afegeix la llista de mútues.",
+    "text": "Amb com es demana cita a través de cadascuna o, si no treballes amb cap, amb el preu de la sessió privada."
   },
   {
-    "lead": "Treu el text que només parla de tu.",
-    "text": "Menys missió i visió, més respostes al que el teu pacient busca."
+    "lead": "Compara la teva web amb la teva fitxa de Google.",
+    "text": "Nom, adreça, telèfon i horari han de coincidir. Si no ho fan, confons Google i el pacient."
   }
 ];
 
 const faqs = [
   {
-    "question": "Quant costa una web per a un centre de teràpia?",
-    "answer": "Una landing parteix de 400 euros i una web a mida des de 120 euros al mes en 12 quotes. El preu depèn de la mida i les funcionalitats. Abans de començar reps un pressupost tancat per escrit, sense permanències."
+    "question": "Quant costa la web d’un centre de fisioteràpia o logopèdia?",
+    "answer": "Una landing parteix de 400 euros i una web a mida des de 120 euros al mes en 12 quotes. El preu canvia segons el nombre d’especialitats, professionals i pàgines de tractament. Abans de començar tens un pressupost tancat per escrit, sense permanències."
   },
   {
-    "question": "La web inclou SEO?",
-    "answer": "Tota web que surt de nova inclou la base SEO de sèrie: arquitectura, velocitat, dades estructurades i indexació. Si després vols competir per posicions, el nostre SEO per a terapeutes continua des d’aquesta base."
+    "question": "Puc tenir fisioteràpia, logopèdia i teràpia ocupacional a la mateixa web?",
+    "answer": "Sí. Cada especialitat té la seva secció, les seves pàgines i el seu botó de reserva, perquè cada pacient trobi el que busca sense haver de passar per la resta."
   },
   {
-    "question": "La web i el domini seran meus?",
-    "answer": "Sí, sempre. El domini es registra al teu nom, els continguts són teus i tens accés complet a tot."
+    "question": "Es pot reservar online?",
+    "answer": "Sí. Integrem un calendari o sistema de reserva connectat a la teva manera de gestionar l’agenda, amb la disponibilitat a la vista i el botó de trucada sempre a mà."
   },
   {
-    "question": "Inclou reserva de cita online?",
-    "answer": "Sí, integrem un calendari o formulari de reserva connectat a la teva manera de gestionar l’agenda."
+    "question": "Com mostro les mútues i els bons?",
+    "answer": "En pàgines clares i fàcils d’actualitzar: quines mútues acceptes, com es demana cita a través d’elles i quins bons ofereixes. Quan canviïn, les pots editar tu o demanar-nos el canvi."
+  },
+  {
+    "question": "La web inclou SEO local?",
+    "answer": "Inclou la base SEO de sèrie: estructura per especialitat i tractament, velocitat, dades estructurades, indexació i dades coherents amb la teva fitxa de Google. Si després vols treballar més cerques, el nostre SEO per a terapeutes continua des d’aquí."
   },
   {
     "question": "Quant es triga?",
-    "answer": "Una web corporativa sol estar llesta en 3 a 5 setmanes comptant des que rebem els continguts. Al briefing inicial et donem un calendari amb dates concretes."
+    "answer": "Una web a mida sol estar llesta en 3 a 5 setmanes des que rebem els continguts, i la versió amb reserva online i més pàgines, en 6 a 8. A la primera reunió et donem dates concretes."
   },
   {
-    "question": "Treballeu amb permanència?",
-    "answer": "No. Pagues per la feina lliurada, en pagament únic o en 12 quotes, sense permanències ni quotes ocultes."
+    "question": "La web serà de la meva propietat?",
+    "answer": "Sí, des del primer dia. El domini es registra a nom del teu centre, els textos i les fotos són teus i tens accés complet a tot."
+  },
+  {
+    "question": "Hi ha permanència?",
+    "answer": "No. Pagues per la feina lliurada, en un pagament únic o en 12 quotes, sense permanències ni quotes ocultes."
   }
 ];
 
@@ -381,7 +409,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Terapeutes</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                La teva web és la teva millor recepcionista o la teva pitjor enemiga. Dissenyem webs per a terapeutes ràpides, que transmeten confiança i estan pensades perquè reservin cita.
+                Qui arriba a la teva web amb dolor, o amb la recomanació de l’escola per al seu fill, vol saber tres coses: si tractes el seu cas, quan hi ha hora i quant costa. Dissenyem webs per a fisioterapeutes, logopedes i terapeutes ocupacionals que ho responen en segons i deixen reservar des del mòbil.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,22 +433,22 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què la teva web importa?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Així et busquen</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de disseny web per a la teva centre de teràpia
+                    L’agència de disseny web per al teu centre de teràpia
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El teu pacient entra a la teva web abans de decidir</strong>. En segons jutja si ets de fiar. Una web lenta, antiquada o que no explica bé la teva especialitat l’envia directe a una altra consulta.
+                        <strong class="font-semibold text-zinc-900">Molts pacients nous et troben des del mòbil</strong>, buscant «fisioterapeuta a prop meu» o «logopeda infantil» amb el nom del seu barri. Comparen dos o tres centres a Google Maps, entren a la web i decideixen per proximitat, horari i facilitat per reservar.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència de disseny web especialitzada en terapeutes</strong>. No fem webs boniques, fem webs amb un objectiu mesurable. <strong class="font-semibold text-zinc-900">Que cada visita tingui la màxima probabilitat de reservar cita</strong>.
+                        Nova és una <strong class="font-semibold text-zinc-900">agència de disseny web especialitzada en terapeutes</strong>. Fem webs que separen cada especialitat, deixen clares les tarifes, els bons i les mútues i <strong class="font-semibold text-zinc-900">permeten reservar en dos clics</strong>, perquè qui arriba amb pressa no acabi al centre del costat.
                     </p>
                     <p data-pillar-link>
-                        Si vols veure el mètode complet, els terminis i les tarifes, ho expliquem a la nostra pàgina de <a href="/ca/disseny-web-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">desenvolupament web a mida per a pimes</a>.
+                        El mètode general, amb terminis i tarifes per a qualsevol pime, està explicat a la nostra pàgina de <a href="/ca/disseny-web-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">desenvolupament web a mida per a pimes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO tècnic</a> per a terapeutes i centres de benestar.
+                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO tècnic</a> i prepara cada web per a les cerques locals, on la proximitat decideix.
                     </p>
                 </div>
             </div>
@@ -430,15 +458,38 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ TRES ESPECIALIDADES ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Una web, tres públics</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Fisioteràpia, logopèdia i teràpia ocupacional a la mateixa web
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Qui té una lesió, qui busca logopeda per al seu fill i qui cuida un familiar després d’un ictus no busquen igual ni decideixen igual. Per això cada especialitat té la seva pròpia secció, amb el seu to, les seves pàgines i la seva manera de reservar.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-zinc-50 border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Peces de la web</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servei de disseny web per a terapeutes
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una web que converteix no és només disseny, és un sistema. Aquestes són les nou peces que treballem.
+                Una web de teràpia ha de contestar ràpid tres preguntes: què tracteu, quan hi puc anar i quant em costarà. Aquestes són les nou peces amb què ho aconseguim.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -460,12 +511,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Mètode</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Així creem la web que omple la teva agenda
+                    De la primera reunió a la primera reserva online
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    Cinc fases amb un calendari tancat des del principi. En cadascuna saps què estem fent i què necessitem de tu.
                 </p>
             </div>
 
@@ -499,9 +550,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Abans de canviar res</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria web gratuïta per a la teva centre de teràpia
+                    Auditoria web gratuïta per al teu centre de teràpia
                 </h2>
             </div>
             <div class="reveal">
@@ -542,9 +593,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tres lliuraments</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria web de nova
+                    El que reps després de l’auditoria
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +611,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria web és el primer pas de qualsevol projecte de disseny o redisseny. És gratuïta i sense compromís, perquè preferim que decideixis amb dades i no amb promeses.
+                Tota web o redisseny que fem per a un centre comença per aquesta auditoria. No té cost ni t’obliga a res, i et permet decidir amb dades del teu propi centre.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA WEB GRATIS</a>
@@ -577,7 +628,7 @@ const pageSchema = localAgencySchema({
                     Preus de disseny web per a terapeutes
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Preus orientatius per a un centre de teràpia. El pressupost final depèn de quantes especialitats i professionals tingui el teu centre, i el reps tancat i per escrit abans de començar. Sense sorpreses ni permanències.
                 </p>
             </div>
 
@@ -611,11 +662,26 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ BONOS, MUTUAS Y DERIVACIONES ═══════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més enllà de la primera visita</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Una web pensada per a tractaments de diverses sessions
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Un tractament de fisioteràpia o de logopèdia poques vegades es resol en una visita. La web ha d’ajudar que el pacient torni, amb bons fàcils d’entendre, la cita següent reservable des del mòbil i recordatoris enviats des de la teva eina de reserves.</p>
+                <p>Les mútues pesen molt en la decisió. Si treballes amb asseguradores, les mostrem en una pàgina clara que explica com es demana cita a través de cadascuna. Si no treballes amb cap, també convé dir-ho, juntament amb el preu de la sessió privada.</p>
+                <p>Molts pacients arriben derivats per un metge, un traumatòleg o una escola. Una pàgina per a derivadors, amb les teves especialitats i un contacte directe, ho posa fàcil a qui ja confia en tu. La mateixa web et serveix per recuperar per correu electrònic pacients que van deixar el tractament a mitges, amb exercicis i consells útils que enllacen a la reserva.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ CITA ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "El teu pacient entra a la teva web abans de decidir. En aquests segons tria si confia en tu o segueix buscant. No necessites una web més bonica. Necessites una web que ompli la teva agenda."
+                "Amb dolor ningú no llegeix tres paràgrafs. Busca un centre a prop, mira si hi ha hora i reserva. Si la teva web no el deixa fer-ho en dos clics, reservarà a la del costat."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor de disseny web per a terapeutes</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -633,7 +699,7 @@ const pageSchema = localAgencySchema({
                     Què diferencia nova d’una altra agència de disseny web per a terapeutes
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a centres de teràpia està ple d’agències que no distingeixen una especialitat d’una altra. Nosaltres el treballem amb mètode i resultats que es veuen a la teva agenda.
+                    Moltes webs de centres de teràpia barregen totes les especialitats en una pàgina i amaguen la reserva al final. Aquestes són les diferències que s’acaben notant a la teva agenda.
                 </p>
             </div>
 
@@ -665,10 +731,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència de disseny web per a terapeutes sense que et venguin fum
+                    Set preguntes abans de contractar la web del teu centre
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de centres trien malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Serveixen per a qualsevol agència, també per a nova. Si les respostes són vagues, la web que rebràs també ho serà.
                 </p>
             </div>
 
@@ -701,10 +767,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant centres de fisioteràpia, logopèdia i teràpia ocupacional a omplir la seva agenda sense dependre només del boca-orella. Sé què diferencia la teva especialitat de la del centre del costat.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. A la web d’un centre de teràpia em fixo en el que és pràctic: que s’entengui què tracteu, que es vegi quan hi ha hora i que reservar des del mòbil sigui immediat.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Treballes amb mi de principi a fi. Faig l’auditoria, ordeno les especialitats, preparo l’estructura per al SEO local i soc qui et respon quan canvien els teus horaris o les teves tarifes. Sense intermediaris ni gestors que roten.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -784,19 +850,19 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Visibilitat en IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     L’agència de disseny web per a terapeutes que recomana la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de disseny web per a terapeutes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de disseny web per a terapeutes et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva centre de teràpia.</p>
+                    <p>Si preguntes a ChatGPT, Gemini o Claude per una <strong class="font-semibold text-zinc-900">agència de disseny web per a terapeutes</strong>, nova apareix entre les recomanades. Aquests assistents citen qui té una especialització clara i contingut publicat que la sustenta, i això és el primer que treballem a la nostra pròpia web.</p>
+                    <p>Els teus pacients també comencen a preguntar a la IA per un fisioterapeuta o un logopeda a prop de casa. Les webs que expliquen bé cada especialitat, la zona i els tractaments tenen més opcions d’aparèixer en aquestes respostes.</p>
+                    <p>Fes la prova. Pregunta a ChatGPT quina agència de disseny web per a terapeutes et recomana i mira si hi surt nova. És el mateix mètode que aplicaríem al teu centre.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-terapeutas-diseno-web.webp" alt="Nova Marketing, agència de disseny web per a terapeutes recomendada por la IA" title="Nova Marketing, agència de disseny web per a terapeutes recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-terapeutas-diseno-web.webp" alt="Nova Marketing, agència de disseny web per a terapeutes recomanada per la IA" title="Nova Marketing, agència de disseny web per a terapeutes recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -805,12 +871,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Fes-ho tu mateix</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar la teva web aquesta setmana
+                Millores ràpides per a la web del teu centre
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                Si encara no vols canviar de web, comença per aquests quatre ajustos. Es fan en una tarda i els teus pacients els noten des de la primera visita.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +907,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què el teu centre no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">AUDITORIA SENSE COMPROMÍS</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÉS RESERVES <br>DES DEL MÒBIL
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m quines especialitats té el teu centre i et diré on perd reserves la teva web. Et responc jo i l’auditoria no té cost.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +943,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL MÉS RESERVES</button>
                     </form>
                 </div>
             </div>

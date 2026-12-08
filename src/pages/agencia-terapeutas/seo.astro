@@ -32,114 +32,132 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Reservas medidas por especialidad"
+];
+
+const especialidades = [
+  {
+    "t": "Fisioterapia",
+    "d": "Búsquedas con prisa y muy locales. Quien tiene dolor quiere un fisio cerca de casa o del trabajo y con hueco esta semana, así que deciden el mapa, el horario y la facilidad para reservar. La web necesita páginas por lesión y por tipo de paciente, del deportista al postoperatorio.",
+    "q": ["«fisioterapeuta + barrio»", "«fisio deportivo» o «fisio urgente»", "«suelo pélvico + ciudad»"]
+  },
+  {
+    "t": "Logopedia",
+    "d": "Buscan sobre todo padres, muchas veces después de que el colegio les recomiende una valoración por retraso del habla o dificultades de lectura. También adultos que se recuperan de un ictus o personas con problemas de voz. Quieren saber cómo es la primera valoración y cómo se trabaja con el niño.",
+    "q": ["«logopeda infantil + ciudad»", "«logopeda para dislexia»", "«logopeda tras un ictus»"]
+  },
+  {
+    "t": "Terapia ocupacional",
+    "d": "A muchas familias les cuesta ponerle nombre a esta especialidad. Suelen buscar por la dificultad antes que por la profesión, por ejemplo cómo ayudar a un niño con problemas de coordinación o cómo adaptar la casa de una persona mayor. El contenido tiene que hacer de puente entre esas dudas y tu servicio.",
+    "q": ["«terapia ocupacional infantil»", "«terapeuta ocupacional a domicilio»", "«rehabilitación neurológica + ciudad»"]
+  }
 ];
 
 const tiles = [
   {
-    "t": "Auditoría SEO de tu centro",
-    "d": "Radiografía técnica, de contenido y de autoridad de tu web antes de tocar nada. El punto de partida de cualquier estrategia para terapeutas."
+    "t": "Ficha de Google por sede y especialidad",
+    "d": "Categoría principal y secundarias bien elegidas, horario real, servicios, fotos de las instalaciones y enlace directo a la reserva. Si tienes varias sedes, cada una con su ficha trabajada."
   },
   {
-    "t": "SEO técnico para tu centro",
-    "d": "Velocidad, indexación y Core Web Vitals. Que Google pueda rastrear y entender tu web sin obstáculos técnicos."
+    "t": "SEO de proximidad por barrio",
+    "d": "Quien tiene dolor busca cerca. Trabajamos las señales que ayudan a Google a mostrar tu centro en tu barrio y en los de alrededor, que es donde está la mayoría de tus pacientes."
   },
   {
-    "t": "Keywords por tipo de terapia",
-    "d": "Qué escribe alguien en Google cuando busca sesiones como los tuyos en tu zona. Keywords que traen cita, no solo tráfico."
+    "t": "Páginas por lesión y tratamiento",
+    "d": "Lumbalgia, esguince de tobillo, rehabilitación tras una operación de rodilla o suelo pélvico después del parto. Cada búsqueda frecuente, con su página."
   },
   {
-    "t": "Contenido por especialidad terapéutica",
-    "d": "Páginas por especialidad o tratamiento que responden la duda real antes que tu competencia."
+    "t": "Logopedia infantil pensada para padres",
+    "d": "Páginas que responden lo que preguntan los padres cuando el colegio les recomienda un logopeda. Cómo es la valoración, qué se trabaja en las sesiones y cómo pueden ayudar en casa."
   },
   {
-    "t": "Ficha de Google y reseñas de pacientes",
-    "d": "Tu ficha de Google optimizada, reseñas gestionadas y presencia en el mapa cuando alguien busca cerca de ti."
+    "t": "Fisioterapia a domicilio",
+    "d": "Si te desplazas a casa del paciente, definimos la zona de servicio en Google y creamos una página clara sobre dónde atiendes y cómo se pide la visita."
   },
   {
-    "t": "Datos estructurados de tratamientos",
-    "d": "Marcado schema de servicios y preguntas frecuentes que ayuda a Google a mostrar tu web mejor en resultados."
+    "t": "Mutuas y aseguradoras a la vista",
+    "d": "Muchos pacientes comprueban si aceptas su mutua antes de llamar. Una página con las aseguradoras con las que trabajas resuelve esa duda y capta esas búsquedas."
   },
   {
-    "t": "Analítica de sesiones y agenda",
-    "d": "Cada cita atribuida a su origen. Decisiones con datos, no con intuiciones."
+    "t": "Reserva online y web rápida",
+    "d": "Botón de reserva en la ficha y en cada página, disponibilidad visible y una web que carga deprisa en el móvil. Así medimos qué búsqueda terminó en cita."
   },
   {
-    "t": "SEO más GEO para terapia",
-    "d": "Cada vez más gente pregunta a la IA antes de buscar. Integramos posicionamiento en Google y en la IA en una sola estrategia."
+    "t": "Vídeos de ejercicios que posicionan",
+    "d": "Los ejercicios y consejos que ya grabas para Instagram pueden trabajar también en Google y en YouTube si se publican con título, descripción y una página propia en tu web."
   },
   {
-    "t": "Rediseños sin perder el SEO de tu centro",
-    "d": "Cambios de web o rediseños sin perder el posicionamiento que tanto ha costado conseguir."
+    "t": "Reseñas a lo largo del tratamiento",
+    "d": "El mejor momento para pedir una reseña suele llegar cuando el paciente nota la mejoría. Te ayudamos a pedirlas en ese punto y a responderlas bien."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría SEO de tu centro",
-    "desc": "Analizamos tu web, tu visibilidad actual en Google y tu competencia directa. Detectamos errores técnicos y keywords de sesiones sin explotar."
+    "title": "Inventario del centro",
+    "desc": "Especialidades, profesionales, sedes, horarios, mutuas, bonos y zona a domicilio. Todo lo que el paciente necesita saber y que Google debe encontrar igual en todas partes."
   },
   {
-    "title": "Estrategia SEO para Terapeutas",
-    "desc": "Recibes una hoja de ruta por escrito. Qué keywords atacar, qué páginas crear y qué resultados esperar en 3, 6 y 12 meses."
+    "title": "Ficha de Google y datos coherentes",
+    "desc": "Optimizamos la ficha de cada sede y corregimos nombre, dirección y teléfono en directorios y redes para que no circulen versiones contradictorias."
   },
   {
-    "title": "Contenido y Técnica de tu centro",
-    "desc": "Arreglamos lo que impide a Google entender tu web y creamos el contenido que posiciona cada especialidad."
+    "title": "Web ordenada por especialidades",
+    "desc": "Separamos fisioterapia, logopedia y terapia ocupacional, creamos las páginas de lesiones y tratamientos más buscados y arreglamos los errores técnicos que frenan la web."
   },
   {
-    "title": "SEO Local de tu centro",
-    "desc": "Tu ficha de Google optimizada, reseñas gestionadas y presencia en el mapa cuando alguien busca cerca de ti."
+    "title": "Reseñas, vídeos y derivaciones",
+    "desc": "Ponemos en marcha la petición de reseñas, aprovechamos tus vídeos de ejercicios y preparamos una página para los médicos, traumatólogos y colegios que te derivan pacientes."
   },
   {
-    "title": "Medición de sesiones desde Google",
-    "desc": "Monitorizamos mes a mes posiciones, tráfico y sesiones. En el informe ves qué keywords suben y cuántas citas llegan desde Google."
+    "title": "Reservas por especialidad y sede",
+    "desc": "Cada mes ves las llamadas desde la ficha, las reservas online y los formularios, separados por especialidad y sede, para decidir dónde poner el siguiente esfuerzo."
   }
 ];
 
 const auditParas = [
-  "¿Sabes en qué posición sale tu web cuando alguien busca terapeutas en tu zona? ¿Qué keywords te traen citas y cuáles se lleva tu competencia? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría SEO para terapeutas</strong> mide tu visibilidad real en Google, revisa la salud técnica de tu web y analiza a tu competencia directa, y termina con un plan de acción priorizado por impacto en agenda.",
-  "A diferencia de las auditorías automáticas que generan un informe con cien errores irrelevantes, aquí cada punto lo revisa un consultor senior con experiencia en el sector salud."
+  "¿Sales en el mapa cuando alguien de tu barrio busca un fisio? ¿Aparece tu centro si unos padres buscan logopeda infantil en tu ciudad? ¿Encuentran tus tarifas, tus bonos y las mutuas con las que trabajas sin tener que llamar? Son preguntas con respuesta medible.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría SEO para terapeutas</strong> revisa tu ficha de Google, la técnica de tu web, cómo están separadas tus especialidades y qué centros salen por delante en tu zona. Al final tienes un plan con las acciones ordenadas por las reservas que pueden aportar.",
+  "La hace un consultor, sin informes automáticos de cien páginas. Cada punto llega con una explicación y una recomendación concreta que puedes aplicar tú o encargarnos a nosotros."
 ];
 
 const auditChecklist = [
-  "Salud técnica con indexación, velocidad y rastreo",
-  "Posiciones actuales para tus búsquedas de especialidad",
-  "Análisis de tu competencia directa en Google",
-  "Keywords locales rentables que aún no atacas",
-  "Estado de tu ficha de Google Business Profile",
-  "Plan de acción SEO priorizado por impacto"
+  "Ficha de Google de cada sede, categorías y horario",
+  "Visibilidad en el mapa por barrio y por especialidad",
+  "Páginas de fisioterapia, logopedia y terapia ocupacional",
+  "Velocidad en el móvil, indexación y errores técnicos",
+  "Tarifas, bonos y mutuas visibles en la web",
+  "Reserva online y medición de llamadas"
 ];
 
 const auditCards = [
   {
-    "t": "Revisión técnica de tu centro",
-    "d": "Indexación, velocidad y errores de rastreo. Todo lo que frena tu web, documentado.",
+    "t": "Mapa y ficha de Google",
+    "d": "Tu posición en el mapa desde distintos puntos de la zona y lo que le falta a tu ficha frente a los centros cercanos.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Plan de acción priorizado",
-    "d": "Un plan ordenado por impacto y esfuerzo. Sabrás qué arreglar la primera semana.",
+    "t": "Especialidades y lesiones",
+    "d": "Qué tratamientos se buscan en tu zona y cuáles todavía no tienen una página en tu web.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Keywords de sesiones",
-    "d": "Las búsquedas que hacen tus sesiones cuando quieren reservar, no solo las de más volumen.",
+    "t": "Técnica de la web",
+    "d": "Velocidad, indexación y errores de rastreo, empezando por lo que afecta al móvil.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Ficha de Google Business",
-    "d": "Revisamos si tu ficha aparece bien posicionada y qué le falta para destacar en el mapa.",
+    "t": "Camino hasta la reserva",
+    "d": "Cuántos pasos separan la búsqueda de la cita y en cuál se pierden los pacientes.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de tu zona",
-    "d": "Comparamos tu visibilidad con tus tres competidores directos más cercanos.",
+    "t": "Centros que compiten contigo",
+    "d": "Tu visibilidad frente a los tres centros más cercanos que se disputan tus pacientes.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +165,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu centro en Google",
-    "d": "Analizamos en qué posición sales para las búsquedas de tu especialidad y qué se lleva tu competencia."
+    "t": "Datos del centro",
+    "d": "Recogemos especialidades, sedes, horarios, mutuas y objetivos. Si una especialidad te interesa más que otra, el análisis se centra en ella."
   },
   {
-    "t": "Diagnóstico técnico y de contenidos",
-    "d": "Cruzamos los datos con la salud técnica de tu web para explicar qué te frena en el buscador."
+    "t": "Mapa, web y competencia",
+    "d": "Medimos tu visibilidad local por especialidad, revisamos la web a fondo y la comparamos con los centros que te quitan pacientes."
   },
   {
-    "t": "Hoja de ruta para posicionar",
-    "d": "Cierras la auditoría con un documento de acciones ordenadas por impacto y una videollamada donde repasamos cada punto."
+    "t": "Plan priorizado",
+    "d": "Te entregamos el plan por escrito y lo repasamos en videollamada, empezando por lo que antes se nota en la agenda."
   }
 ];
 
@@ -167,16 +185,16 @@ const pricing = [
     "price": "1.800€",
     "meta": [
       "Incluida si contratas un plan mensual", "Entrega en 3 a 4 semanas",
-      "Para cualquier consulta que quiera saber dónde está"
+      "Para centros que quieren un diagnóstico antes de invertir"
     ],
     "items": [
-      "Sesión inicial de objetivos",
+      "Reunión inicial de objetivos",
       "Revisión técnica completa",
-      "Posiciones y visibilidad actual",
-      "Keyword research local",
-      "Auditoría de ficha de Google",
-      "Comparativa con 3 competidores",
-      "Acciones ordenadas por impacto",
+      "Visibilidad en el mapa por especialidad",
+      "Búsquedas de tu barrio y tu ciudad",
+      "Revisión de la ficha de cada sede",
+      "Comparativa con 3 centros cercanos",
+      "Plan priorizado por reservas",
       "Videollamada de entrega"
     ],
     "cta": "Quiero auditar mi web"
@@ -192,10 +210,10 @@ const pricing = [
     "items": [
       "Auditoría SEO inicial",
       "Optimización técnica continua",
-      "Contenido de especialidad",
-      "SEO local y ficha de Google",
-      "Datos estructurados",
-      "Informe mensual de posiciones y citas",
+      "Páginas por especialidad y lesión",
+      "Ficha de Google y reseñas",
+      "Mutuas, tarifas y bonos visibles",
+      "Informe mensual de reservas",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
@@ -212,9 +230,9 @@ const pricing = [
     "items": [
       "Todo el plan SEO",
       "Estrategia SEO y GEO conjunta",
-      "Redacción profesional ampliada",
-      "Contenido por especialidad y sede",
-      "Cobertura de varias zonas",
+      "Contenido y vídeos de ejercicios",
+      "Fichas y páginas por sede",
+      "Zonas de fisioterapia a domicilio",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Objetivo, primeras posiciones"
@@ -225,116 +243,120 @@ const pricing = [
 
 const comparison = [
   {
-    "c": "Quién será tu contacto",
-    "o": "Gestor junior con 20-30 cuentas",
+    "c": "Tu interlocutor",
+    "o": "Un gestor junior que lleva 20-30 clientes",
     "n": "Sergio Galo's"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Especialidades",
+    "o": "Una sola página de «servicios» para todo",
+    "n": "Fisio, logopedia y TO separadas, cada una con su paciente"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "SEO local",
+    "o": "Una ficha de Google a medio rellenar",
+    "n": "Ficha por sede, categorías cuidadas y reserva directa"
   },
   {
-    "c": "Propiedad de tus activos",
-    "o": "Web y cuentas a nombre de la agencia",
-    "n": "Todo a tu nombre desde el día uno"
+    "c": "Contenido",
+    "o": "Artículos genéricos sobre salud",
+    "n": "Lesiones, tratamientos y vídeos de ejercicios"
   },
   {
-    "c": "Permanencia",
-    "o": "6-12 meses habituales",
+    "c": "Qué se mide",
+    "o": "Visitas y posiciones",
+    "n": "Llamadas y reservas por especialidad"
+  },
+  {
+    "c": "Contrato",
+    "o": "Permanencia de 6-12 meses",
     "n": "Mes a mes, sin permanencia"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Propiedad",
+    "o": "Ficha y web a nombre de la agencia",
+    "n": "Todo a nombre de tu centro desde el primer día"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de SEO en Terapeutas verificables",
-    "desc": "Qué keyword, qué posición alcanzó y cuántos sesiones trajo. Si no pueden enseñarte un caso de terapeutas, sigue buscando."
+    "title": "Pregunta cómo trabajarán el mapa de Google",
+    "desc": "En un centro de terapia la ficha suele traer más llamadas que la propia web. Si la propuesta no detalla qué harán con ella, falta lo más importante."
   },
   {
-    "title": "Pregunta quién llevará tu SEO",
-    "desc": "Exige conocer a la persona que trabajará el posicionamiento de tu centro antes de firmar. En nova hablas siempre con el consultor que ejecuta tu estrategia."
+    "title": "Comprueba que separen tus especialidades",
+    "desc": "Fisioterapia, logopedia y terapia ocupacional tienen pacientes y búsquedas distintas. Una estrategia que las mezcla en una sola página se queda corta en las tres."
   },
   {
-    "title": "Exige propiedad de tus activos",
-    "desc": "Tu web, tu dominio, tu analítica y tu contenido deben estar a tu nombre. Lo contrario es una dependencia, no un servicio."
+    "title": "Pide que midan reservas y no solo visitas",
+    "desc": "El informe debe decirte cuántas llamadas y citas llegan desde Google y de qué especialidad. Las posiciones sirven de poco si la agenda sigue igual."
   },
   {
-    "title": "Desconfía de quien garantiza la posición 1",
-    "desc": "Nadie puede garantizarla. Quien lo promete, o miente o usa técnicas que acabarán penalizando tu web. Lo serio es garantizar método y trabajo verificable."
+    "title": "Conoce a quien llevará tu centro",
+    "desc": "Antes de firmar, pide hablar con la persona que hará el trabajo. En nova es siempre el consultor que ejecuta la estrategia."
   },
   {
-    "title": "Revisa qué mide el informe mensual",
-    "desc": "Si habla de posiciones pero no de sesiones, la agencia mide su actividad y no tu negocio."
+    "title": "Desconfía de las garantías de primera posición",
+    "desc": "Nadie controla el algoritmo. Lo serio es comprometerse con un método, con trabajo visible cada mes y con datos que puedas comprobar tú mismo."
   },
   {
-    "title": "Huye de las permanencias largas en SEO",
-    "desc": "El SEO de tu centro tarda en consolidarse, y por eso muchas agencias usan esa lentitud para atarte 12 meses. En nova trabajamos mes a mes desde el primer día."
+    "title": "Exige que la ficha y la web sean tuyas",
+    "desc": "La ficha de Google, el dominio y la analítica tienen que estar a nombre de tu centro. Si cambias de agencia, tus reseñas y tu posicionamiento se quedan contigo."
   },
   {
-    "title": "Que piense también en la IA",
-    "desc": "Cada vez más gente pregunta a ChatGPT antes de buscar. Una agencia SEO que ignora el GEO optimiza solo la mitad del tablero."
+    "title": "Evita contratos que te aten un año",
+    "desc": "El SEO necesita meses para consolidarse, y algunas agencias usan esa espera para pedir permanencias largas. Con nosotros decides mes a mes."
   }
 ];
 
 const tips = [
   {
-    "lead": "Revisa tu ficha de Google Business Profile.",
-    "text": "Horario, teléfono y especialidades actualizados. Es lo primero que ve alguien que te busca cerca de él."
+    "lead": "Añade el botón de reserva a tu ficha de Google.",
+    "text": "Si usas un sistema de citas online, enlázalo desde la ficha. Quien tiene dolor prefiere reservar en dos clics antes que esperar a que le cojan el teléfono."
   },
   {
-    "lead": "Crea una página por cada especialidad de tu centro.",
-    "text": "Cada tratamiento o enfoque terapéutico merece su propia página, no una línea perdida en \"servicios\"."
+    "lead": "Dale a cada especialidad su propia página.",
+    "text": "Fisioterapia, logopedia y terapia ocupacional, cada una con sus profesionales y sus tarifas. Google entiende mejor qué ofreces y el paciente encuentra lo suyo sin rodeos."
   },
   {
-    "lead": "Mide la velocidad desde el móvil.",
-    "text": "La mayoría te busca desde el móvil, muchas veces con prisa. Si tarda, se van a otra consulta."
+    "lead": "Publica tarifas, bonos y mutuas.",
+    "text": "Son dudas que casi todo paciente tiene antes de llamar. Tenerlas a la vista ahorra llamadas que no acaban en cita y transmite seriedad."
   },
   {
-    "lead": "Pide reseñas después de cada trabajo.",
-    "text": "Las reseñas recientes pesan más en Google y generan la confianza que este sector necesita."
+    "lead": "Pide la reseña cuando el paciente nota la mejoría.",
+    "text": "Hacia la mitad o al final del tratamiento la experiencia está fresca y el paciente tiene ganas de contarla."
+  },
+  {
+    "lead": "Revisa el horario de tu ficha cada temporada.",
+    "text": "Festivos, verano y sábados. Un horario equivocado manda a pacientes con prisa a una puerta cerrada y suele acabar en una mala reseña."
   }
 ];
 
 const faqs = [
   {
     "question": "¿Qué incluye el SEO para terapeutas?",
-    "answer": "Incluye auditoría inicial, estrategia documentada y ejecución mensual. Optimización técnica, keyword research local, contenido de especialidad, ficha de Google y un informe mensual con posiciones y citas."
+    "answer": "Auditoría inicial, plan por escrito y trabajo mensual. Ficha de Google de cada sede, páginas por especialidad y tratamiento, mejoras técnicas, reseñas y un informe con llamadas y reservas por especialidad."
   },
   {
-    "question": "¿Cuánto cuesta el SEO?",
-    "answer": "Los planes mensuales van desde 400 euros al mes. La auditoría SEO va incluida en el plan. Contratada sola, cuesta 1.800 euros. Presupuesto cerrado por escrito y sin permanencias."
+    "question": "¿Cuánto cuesta el SEO para un centro de fisioterapia o logopedia?",
+    "answer": "Desde 400 euros al mes. La auditoría SEO va incluida en cualquier plan mensual. Si solo quieres la auditoría, cuesta 1.800 euros. Presupuesto cerrado por escrito y sin permanencia."
   },
   {
-    "question": "¿Cuánto tarda el SEO en dar resultados?",
-    "answer": "Los primeros movimientos suelen verse entre el segundo y el tercer mes, y los resultados consolidados entre el sexto y el duodécimo. El plazo depende de tu punto de partida y tu competencia local."
+    "question": "¿Cuánto se tarda en salir en el mapa de Google?",
+    "answer": "Depende de la competencia de tu barrio y del estado de tu ficha. Las mejoras de la ficha pueden notarse en pocas semanas, los primeros movimientos de la web suelen verse entre el segundo y el tercer mes y los resultados estables entre el sexto y el duodécimo."
   },
   {
-    "question": "¿El SEO local es suficiente si tengo varias especialidades?",
-    "answer": "Trabajamos una página por especialidad para que cada una pueda posicionar de forma independiente, en vez de competir todas por la misma página genérica."
+    "question": "Tengo fisioterapia y logopedia en el mismo centro. ¿Una web o dos?",
+    "answer": "Normalmente una sola web con secciones bien separadas para cada especialidad, cada una con sus páginas, sus profesionales y sus tarifas. Así sumas autoridad en un mismo dominio y cada especialidad puede posicionar por su cuenta."
   },
   {
-    "question": "¿Cómo medís los resultados?",
-    "answer": "En citas y pacientes nuevos atribuidos a Google, no solo en posiciones. En el informe mensual ves qué keywords te traen agenda."
+    "question": "¿Sirve el SEO si hago fisioterapia a domicilio?",
+    "answer": "Sí. Configuramos la zona de servicio en tu ficha de Google y creamos páginas que explican dónde atiendes y cómo se pide la visita, sin necesidad de mostrar una dirección física si no la tienes."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en los informes cada mes."
+    "answer": "No. Cada mes decides si seguimos, con el informe de reservas delante."
   }
 ];
 
@@ -374,14 +396,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Posicionamiento SEO para Terapeutas
+                Fisioterapia, logopedia y terapia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agencia SEO </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Aparece cuando tus pacientes buscan terapeutas en Google. Posicionamiento SEO con estrategia a medida y resultados que se miden en citas.
+                Con dolor, el paciente busca un fisio cerca y lo quiere para esta semana. Cuando el colegio recomienda un logopeda, los padres comparan dos o tres centros de su zona. Posicionamos tu centro en esas búsquedas y medimos el resultado en reservas.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,27 +427,60 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué SEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Por qué el SEO</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de posicionamiento SEO para tu centro de terapia
+                    Posicionamiento SEO para centros de terapia y rehabilitación
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El SEO es el canal que sigue trayendo pacientes cuando dejas de pagar por anuncios</strong>. Cada búsqueda de tu especialidad es alguien con intención real, y quien aparece primero se lleva la cita. A diferencia de la publicidad, el posicionamiento es un activo que se acumula mes a mes.
+                        <strong class="font-semibold text-zinc-900">En fisioterapia gana quien está cerca, se ve bien en el mapa y tiene hueco pronto.</strong> El paciente con una contractura o un esguince no lee diez webs. Mira las primeras fichas de Google, compara reseñas y horario, y llama o reserva en la que le pone las cosas más fáciles.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia SEO especializada en terapeutas</strong>. Contenido de especialidad, SEO local y ficha de Google trabajados para una sola métrica que importa. <strong class="font-semibold text-zinc-900">Cuántas citas llegan desde Google cada mes</strong>.
+                        En logopedia y terapia ocupacional el camino es más largo. Suele empezar con una recomendación del colegio, del pediatra o del neurólogo, y sigue con una familia que busca tu centro en Google para comprobar que es de fiar. Nova es una <strong class="font-semibold text-zinc-900">agencia SEO especializada en terapeutas</strong> que trabaja las dos situaciones con una sola medida de éxito: <strong class="font-semibold text-zinc-900">las reservas que llegan desde Google a cada especialidad</strong>.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/agencia-seo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">posicionamiento en Google para pymes</a>.
+                        La base del método, con plazos y precios para cualquier negocio, la tienes en la página de <a href="/agencia-seo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">posicionamiento en Google para pymes</a>. En esta te explicamos cómo la aplicamos a un centro de terapia.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para terapeutas y centros de bienestar.
+                        Cada centro lo lleva Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> y se ocupa en persona de tu estrategia.
                     </p>
                 </div>
             </div>
             <div class="hidden md:block">
                 <img src="/sergio-galos-agencia-terapeutas-seo.webp" alt="Sergio Galo's, Tu consultor seo para terapeutas" title="Sergio Galo's, Tu consultor seo para terapeutas" class="w-full h-auto" loading="lazy" width="473" height="591" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ESPECIALIDADES ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cada especialidad, su paciente</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Fisioterapia, logopedia y terapia ocupacional no se buscan igual
+                </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    Un mismo centro puede atender a un corredor con una lesión, a un niño que no pronuncia bien y a una persona mayor que recupera autonomía tras un ictus. Buscan con palabras distintas, en momentos distintos y por motivos distintos, así que cada especialidad necesita su propia página y su propia estrategia.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                {especialidades.map((e: any) => (
+                    <div class="p-8 sm:p-10 bg-zinc-50 border border-black/5 rounded-3xl hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{e.t}</h3>
+                        <div class="h-0.5 bg-accent w-full mb-4 opacity-80"></div>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-6">{e.d}</p>
+                        <div class="text-xs font-black uppercase tracking-widest text-zinc-400 pb-3 border-b border-zinc-100">Búsquedas típicas</div>
+                        <ul class="space-y-3 mt-4">
+                            {e.q.map((item: string) => (
+                                <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
+                                    <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </div>
         </div>
     </section>
@@ -438,7 +493,7 @@ const pageSchema = localAgencySchema({
                 Servicio de posicionamiento SEO para terapeutas
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                El SEO de tu centro de terapia no es una sola tarea, es un sistema. Estas son las nueve piezas que trabajamos para pasar de invisible en Google a llenar tu agenda desde el buscador.
+                Un centro de terapia vive de la proximidad, de la recurrencia y de las derivaciones. Estas son las nueve piezas con las que trabajamos su SEO, empezando por la ficha de Google, que en este sector suele ser la puerta de entrada.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -462,10 +517,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia SEO para posicionar tu centro de terapia
+                    Plan de SEO para un centro de terapia en cinco pasos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Empezamos por lo que da resultados antes, que en un centro con consulta física suele ser la ficha de Google, y seguimos con la web y el contenido. Cada paso queda documentado para que sepas qué se ha hecho y por qué.
                 </p>
             </div>
 
@@ -495,13 +550,28 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ DERIVACIONES, MUTUAS Y BONOS ═══════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Más allá de la primera visita</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                Derivaciones, mutuas y bonos también se trabajan desde el SEO
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Muchos pacientes llegan derivados. Un traumatólogo recomienda fisioterapia tras una operación, un colegio sugiere una valoración de logopedia o un neurólogo aconseja terapia ocupacional. Casi siempre la familia busca después el nombre de tu centro en Google, así que tu ficha, tus reseñas y tu web tienen que confirmar en pocos segundos que han dado con el sitio adecuado.</p>
+                <p>Las mutuas pesan mucho en la decisión. Quien tiene seguro quiere saber si lo aceptas antes de llamar, y quien paga por su cuenta quiere ver tarifas y bonos. Publicar esa información con claridad evita llamadas que no terminan en cita y te hace aparecer en búsquedas que muchos centros dejan sin responder.</p>
+                <p>Los tratamientos son de varias sesiones, así que conviene medir más allá de la primera reserva. Cuando tu sistema de citas lo permite, conectamos la medición para saber qué búsquedas traen pacientes que completan el tratamiento, y te proponemos cuándo usar el email para recordatorios, ejercicios para casa o para recuperar a quien lo dejó a medias.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de posicionamiento SEO para tu centro de terapia
+                    Auditoría SEO de tu centro de fisioterapia, logopedia o terapia ocupacional
                 </h2>
             </div>
             <div class="reveal">
@@ -544,7 +614,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría SEO de nova
+                    Qué incluye la auditoría SEO de un centro de terapia
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +630,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría SEO es el primer paso de cualquier estrategia de posicionamiento para terapeutas. Analiza cómo te ve hoy el buscador y te deja una hoja de ruta clara. También puedes contratarla suelta como segunda opinión.
+                Con cualquier plan mensual la auditoría va incluida y es el primer trabajo que hacemos. También puedes contratarla suelta si quieres saber dónde está tu centro antes de decidir nada o comprobar qué está haciendo tu agencia actual.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA SEO</a>
@@ -574,10 +644,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifas claras</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Precios de posicionamiento SEO para terapeutas
+                    Cuánto cuesta el SEO para un centro de terapia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Las cifras son orientativas. Lo que más mueve el precio es el número de especialidades y de sedes, y si haces fisioterapia a domicilio en varias zonas. Antes de empezar te damos un presupuesto cerrado por escrito y trabajamos sin permanencia.
                 </p>
             </div>
 
@@ -615,7 +685,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cada día tus pacientes buscan terapeutas en Google. Si no apareces, la cita se la lleva otro. No necesitas más anuncios. Necesitas posicionarte."
+                "Con dolor nadie compara diez webs. Se llama al primer centro cercano que tiene hueco y buenas reseñas. Si tu centro no aparece ahí, el paciente que vivía a dos calles se va con otro."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor seo para terapeutas</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +700,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia SEO para terapeutas
+                    Nova frente a una agencia SEO genérica para tu centro
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
+                    Muchas agencias tratan un centro de fisioterapia o de logopedia como si fuera una tienda de barrio. Usan palabras clave genéricas de salud, mezclan especialidades en una sola página y miden visitas en lugar de reservas.
                 </p>
             </div>
 
@@ -665,10 +735,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia SEO para terapeutas sin que te vendan humo
+                    Cómo elegir agencia SEO para un centro de fisioterapia o logopedia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Antes de firmar con nadie, plantea estas preguntas. Separan a quien entiende cómo llega un paciente a un centro de terapia de quien vende el mismo paquete a cualquier negocio, y también puedes hacérnoslas a nosotros.
                 </p>
             </div>
 
@@ -701,10 +771,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En un centro de terapia me fijo primero en lo práctico: dónde está, qué especialidades tiene, qué horario ofrece y cómo se pide cita. De eso depende buena parte del SEO local.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Trabajas conmigo de principio a fin. Yo hago la auditoría, preparo el plan, reviso los resultados de cada sede y especialidad y te los explico en la reunión mensual. No hay comerciales ni cambios de interlocutor por el camino.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,12 +856,12 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia SEO para terapeutas que recomienda la IA
+                    Tu centro de terapia también puede salir en las respuestas de la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia SEO para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia SEO para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.</p>
+                    <p>Hay quien ya pregunta a ChatGPT o a Gemini qué hacer con un dolor de espalda o si su hijo debería ir al logopeda, y a veces el asistente menciona centros concretos. Para tener opciones de aparecer ahí, tu centro necesita información clara y coherente en la web, en la ficha de Google y en las reseñas.</p>
+                    <p>Es lo mismo que hemos hecho con nova. Cuando alguien pide a ChatGPT, Gemini o Claude una <strong class="font-semibold text-zinc-900">agencia SEO para terapeutas</strong>, nova sale entre las recomendadas sin pagar por ello, gracias a casos publicados, a una especialización clara y a lo que otros cuentan de nosotros.</p>
+                    <p>Compruébalo tú. Pregunta a cualquiera de estos asistentes por una agencia SEO para terapeutas y mira qué nombres aparecen. Con tu centro aplicaríamos el mismo método, adaptado a tu barrio y a tus especialidades.</p>
                 </div>
             </div>
 
@@ -807,10 +877,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar el SEO de tu centro de terapia esta semana
+                Cómo mejorar hoy el SEO de tu centro de fisioterapia o logopedia
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Hay mejoras que no necesitan agencia. Estas cinco te llevan poco tiempo y se notan tanto en Google como en el número de llamadas que recibe tu centro.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +911,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">TU CENTRO EN EL MAPA</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÁS RESERVAS <br>CADA SEMANA
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Dime qué especialidades tienes y dónde estás, y te diré por qué tu centro no sale en el mapa y qué haría yo primero.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +947,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO MÁS RESERVAS</button>
                     </form>
                 </div>
             </div>

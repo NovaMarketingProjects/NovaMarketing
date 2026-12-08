@@ -32,114 +32,129 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Reserva online en dos clics"
+];
+
+const specialties = [
+  {
+    "t": "Fisioterapia",
+    "d": "Búsquedas con prisa y desde el móvil, como «fisio urgente», «fisio deportivo» o «fisioterapeuta» con el nombre del barrio. Creamos páginas por lesión, suelo pélvico y postoperatorio, una página de fisioterapia a domicilio con las zonas que cubres y reserva inmediata."
+  },
+  {
+    "t": "Logopedia",
+    "d": "En la logopedia infantil deciden los padres, a menudo después de que el colegio les recomiende una valoración. Les explicamos cómo es la primera evaluación y cómo trabajas el retraso del habla o la dislexia. Los adultos con secuelas de un ictus o problemas de voz tienen su propia página."
+  },
+  {
+    "t": "Terapia ocupacional",
+    "d": "Mucha gente no sabe qué hace un terapeuta ocupacional, así que la web lo cuenta con ejemplos: niños con dificultades de desarrollo, personas mayores que quieren mantener su autonomía o rehabilitación neurológica. Suele decidir la familia, y le hablamos a ella."
+  }
 ];
 
 const tiles = [
   {
-    "t": "Diseño que transmite confianza",
-    "d": "Una web que resuelve en tres segundos la duda de quien busca sesiones: quién eres y por qué confiar en ti."
+    "t": "Reserva en dos clics",
+    "d": "Disponibilidad visible y elección de hora desde el móvil, conectada a tu agenda. Sin formularios largos ni esperar a que alguien devuelva la llamada."
   },
   {
-    "t": "Reserva de sesión online",
-    "d": "Calendario integrado para pedir cita sin llamar. Menos fricción, más agenda llena."
+    "t": "Botón de llamada siempre a mano",
+    "d": "Con una contractura o una lesión reciente muchas personas prefieren llamar. El teléfono queda fijo en la pantalla del móvil."
   },
   {
-    "t": "Páginas por tipo de terapia",
-    "d": "Cada especialidad o tratamiento con su propia página, pensada para posicionar y para convertir."
+    "t": "Una sección por especialidad",
+    "d": "Fisioterapia, logopedia y terapia ocupacional por separado, cada una con su lenguaje, sus fotos y su público."
   },
   {
-    "t": "Velocidad y Core Web Vitals",
-    "d": "Una web lenta pierde pacientes y posiciones. Optimizamos el rendimiento real desde el móvil."
+    "t": "Páginas por lesión o tratamiento",
+    "d": "Lumbalgia, esguince de tobillo, suelo pélvico, rehabilitación tras una operación. Cada página responde a una búsqueda concreta de tu zona."
   },
   {
-    "t": "SEO de serie",
-    "d": "Arquitectura, datos estructurados e indexación pensados desde el primer boceto, no como un añadido."
+    "t": "Tarifas y bonos sin rodeos",
+    "d": "Precio de la sesión suelta y de los bonos, duración y qué incluye la primera visita. Los tratamientos son de varias sesiones y el paciente quiere hacer cuentas."
   },
   {
-    "t": "Testimonios y prueba social",
-    "d": "Espacio dedicado a reseñas y casos que generan la confianza que este sector necesita."
+    "t": "Mutuas y aseguradoras",
+    "d": "La lista de compañías con las que trabajas y cómo se pide cita a través de ellas. Evita una llamada a quien solo quiere saber si le cubre su mutua."
   },
   {
-    "t": "Diseño responsive real",
-    "d": "La mayoría te busca desde el móvil, muchas veces con prisa. Diseñamos ahí primero."
+    "t": "Equipo e instalaciones reales",
+    "d": "Fotos de las salas, el gimnasio o el material, y una ficha de cada profesional con su especialidad y su número de colegiado."
   },
   {
-    "t": "Privacidad del paciente",
-    "d": "Formularios y políticas adaptadas a un sector donde la privacidad del paciente es innegociable."
+    "t": "Ejercicios y consejos",
+    "d": "Artículos y vídeos cortos con ejercicios para casa que refuerzan el tratamiento y que puedes reutilizar en Instagram."
   },
   {
-    "t": "Mantenimiento y soporte",
-    "d": "Actualizaciones, seguridad y cambios sin esperas. Tu web siempre disponible y al día."
+    "t": "Información para quien deriva",
+    "d": "Una página pensada para médicos, traumatólogos y colegios que te envían pacientes, con lo que necesitan saber para derivar con confianza."
   }
 ];
 
 const timeline = [
   {
-    "title": "Briefing de tu centro",
-    "desc": "Entendemos tu centro de terapia, tu paciente y qué tiene que conseguir la web antes de diseñar nada."
+    "title": "Briefing del centro",
+    "desc": "Repasamos especialidades, equipo, horarios, tarifas, bonos y mutuas, y vemos de dónde llegan hoy tus pacientes: Google, derivaciones, recomendaciones o redes sociales."
   },
   {
-    "title": "Arquitectura de Contenidos para Terapeutas",
-    "desc": "Definimos qué páginas necesitas y cómo se organizan, con las keywords de tu especialidad integradas de serie."
+    "title": "Estructura por especialidad y lesión",
+    "desc": "Ordenamos la web en fisioterapia, logopedia y terapia ocupacional y decidimos qué páginas de lesión o tratamiento necesita cada una según lo que se busca en tu zona."
   },
   {
-    "title": "Diseño y Desarrollo",
-    "desc": "Diseñamos una web que transmite confianza en tres segundos y la desarrollamos rápida y adaptada a móvil."
+    "title": "Diseño móvil y reserva online",
+    "desc": "Diseñamos primero para el teléfono, conectamos tu agenda para reservar en dos clics y dejamos el botón de llamada siempre visible."
   },
   {
-    "title": "SEO Técnico y Velocidad",
-    "desc": "Core Web Vitals en verde, datos estructurados e indexación correcta. Lo que otros venden como extra, aquí es el estándar."
+    "title": "SEO local y velocidad",
+    "desc": "Nombre, dirección, teléfono y horario coherentes con tu ficha de Google, datos estructurados adaptados a un centro de salud, páginas rápidas e indexación correcta."
   },
   {
-    "title": "Lanzamiento y Mantenimiento",
-    "desc": "Publicamos, medimos y no desaparecemos. Analítica, seguridad, copias y soporte directo."
+    "title": "Lanzamiento y mantenimiento",
+    "desc": "Publicamos, medimos las reservas y llamadas que llegan desde la web y nos ocupamos de la seguridad, las copias y los cambios de tarifas u horarios."
   }
 ];
 
 const auditParas = [
-  "¿Sabes cuántos segundos tarda tu web en cargar desde un móvil? ¿Cuántas visitas acaban en una cita reservada? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría web gratuita</strong> revisa tu página actual con ojos de paciente y de consultor. Velocidad, diseño, textos, SEO y conversión, y termina con un diagnóstico claro.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior. El resultado es un diagnóstico de negocio, no un listado técnico."
+  "Haz una prueba: busca tu especialidad desde el móvil, entra en tu web e intenta reservar para mañana. ¿Cuántos toques has necesitado? ¿Has visto el precio? ¿Sabes si te cubre la mutua? Si te ha costado a ti, a un paciente con dolor le costará más.",
+  "En la <strong class=\"font-semibold text-zinc-900\">auditoría web gratuita</strong> hacemos ese recorrido por ti, con método. Revisamos la reserva, la llamada, las páginas de cada especialidad, la velocidad, el SEO local y la coherencia con tu ficha de Google.",
+  "Recibes un diagnóstico con prioridades claras, empezando por lo que más reservas te está costando. Lo prepara un consultor punto por punto, sin informes automáticos."
 ];
 
 const auditChecklist = [
-  "Velocidad de carga desde el móvil",
-  "Primera impresión y confianza que transmite",
-  "Textos y llamadas a la acción",
-  "Salud SEO e indexación en Google",
-  "Puntos de fuga en el camino a la cita",
-  "Diagnóstico priorizado por impacto"
+  "Toques necesarios para reservar desde el móvil",
+  "Botón de llamada y horario visibles",
+  "Separación entre fisioterapia, logopedia y terapia ocupacional",
+  "Tarifas, bonos y mutuas publicados",
+  "Coherencia con tu ficha de Google Maps",
+  "Velocidad de carga con datos móviles"
 ];
 
 const auditCards = [
   {
-    "t": "Test de velocidad real",
-    "d": "Cuánto tarda tu web desde un móvil con conexión normal, que es como llega tu paciente.",
+    "t": "Prueba de reserva real",
+    "d": "Intentamos pedir cita desde un móvil y contamos los pasos hasta confirmarla.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Revisión con ojos de cliente",
-    "d": "Qué entiende en tres segundos, qué le genera dudas y por qué se va sin reservar.",
+    "t": "Revisión por especialidad",
+    "d": "Si cada especialidad tiene su página y si un padre o un deportista encuentran lo suyo sin perderse.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Salud SEO de tu web",
-    "d": "Si Google entiende tu página y qué visibilidad estás dejando escapar.",
+    "t": "SEO local",
+    "d": "Cómo apareces en Google Maps y en las búsquedas por barrio frente a otros centros.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Análisis de conversión",
-    "d": "Dónde pierde pacientes tu web y qué cambio tendría más impacto.",
+    "t": "Información práctica",
+    "d": "Si se ven precios, bonos, mutuas, horario y cómo llegar sin necesidad de llamar.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Comparativa con tu competencia",
-    "d": "Tu web al lado de tus tres competidores directos. Dónde está la oportunidad.",
+    "t": "Comparativa con centros cercanos",
+    "d": "Tu web al lado de tres centros que compiten contigo por las mismas búsquedas.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +162,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu web actual",
-    "d": "Velocidad, diseño, contenidos y SEO tal y como los ve hoy tu paciente y Google."
+    "t": "Recorrido completo de tu web",
+    "d": "Desde la búsqueda en Google hasta la cita confirmada, tal como lo haría un paciente nuevo."
   },
   {
-    "t": "Diagnóstico de conversión",
-    "d": "Dónde y por qué tu web pierde pacientes, cruzando datos con el recorrido real del usuario."
+    "t": "Puntos donde se pierden reservas",
+    "d": "Pasos de más, información que falta y páginas que no responden a lo que se busca."
   },
   {
-    "t": "Hoja de ruta con presupuesto",
-    "d": "Un diagnóstico claro, la propuesta que más te conviene y un presupuesto cerrado. Sin compromiso."
+    "t": "Plan de mejora y presupuesto",
+    "d": "Qué cambiar primero, qué puede esperar y cuánto cuesta. Presupuesto cerrado y sin compromiso."
   }
 ];
 
@@ -167,15 +182,15 @@ const pricing = [
     "price": "desde 400€",
     "meta": [
       "Lista en 1 a 2 semanas",
-      "Para campañas que necesitan convertir"
+      "Para campañas de una lesión o un servicio concreto"
     ],
     "items": [
-      "Página enfocada a convertir",
+      "Página centrada en un solo tratamiento",
       "Diseño a medida",
-      "Textos orientados a la acción",
-      "Formulario y llamada a un toque",
+      "Textos directos y orientados a reservar",
+      "Botón de llamada y formulario a un toque",
       "Velocidad optimizada",
-      "Medición de conversiones",
+      "Medición de reservas y llamadas",
       "Adaptada a móvil",
       "Entrega llave en mano"
     ],
@@ -187,11 +202,11 @@ const pricing = [
     "price": "desde 120€ / mes",
     "meta": [
       "Entrega en 3 a 5 semanas",
-      "Para una web propia y exclusiva"
+      "Para un centro que quiere una web propia y ordenada"
     ],
     "items": [
-      "Briefing y objetivos",
-      "Arquitectura y keywords",
+      "Briefing del centro y objetivos",
+      "Estructura por especialidad",
       "Diseño exclusivo",
       "Desarrollo rápido y limpio",
       "Redacción de contenidos",
@@ -207,12 +222,12 @@ const pricing = [
     "price": "desde 130€ / mes",
     "meta": [
       "Entrega en 6 a 8 semanas",
-      "Para centro de terapia con funcionalidades avanzadas"
+      "Para centros con varias especialidades y reserva online"
     ],
     "items": [
       "Todo lo de la web a medida",
-      "Reserva de cita online",
-      "Páginas por especialidad",
+      "Reserva online conectada a tu agenda",
+      "Páginas por lesión y tratamiento",
       "Integraciones a medida",
       "SEO local avanzado",
       "Formación para gestionarla",
@@ -230,111 +245,124 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Especialidades",
+    "o": "Todo mezclado en una página de servicios",
+    "n": "Fisioterapia, logopedia y terapia ocupacional por separado"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "Reserva",
+    "o": "Formulario de contacto y esperar respuesta",
+    "n": "Reserva en dos clics con disponibilidad visible"
   },
   {
-    "c": "Propiedad de tus activos",
-    "o": "Web y cuentas a nombre de la agencia",
-    "n": "Todo a tu nombre desde el día uno"
+    "c": "Información práctica",
+    "o": "Tarifas, bonos y mutuas solo por teléfono",
+    "n": "Tarifas, bonos y mutuas publicados en la web"
+  },
+  {
+    "c": "SEO local",
+    "o": "Datos distintos en la web y en Google Maps",
+    "n": "Web y ficha de Google coherentes"
+  },
+  {
+    "c": "Propiedad",
+    "o": "Web y dominio a nombre de la agencia",
+    "n": "Todo a tu nombre desde el primer día"
   },
   {
     "c": "Permanencia",
-    "o": "6-12 meses habituales",
-    "n": "Mes a mes, sin permanencia"
+    "o": "Contratos de 6 a 12 meses",
+    "n": "Sin permanencia, mes a mes"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Presupuesto",
+    "o": "Extras que aparecen después",
+    "n": "Cerrado y por escrito antes de empezar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide webs entregadas a Terapeutas verificables",
-    "desc": "Pide direcciones de webs reales que puedas visitar desde el móvil. Un portfolio de capturas no demuestra nada."
+    "title": "Pide reservar en una web que hayan hecho",
+    "desc": "Entra desde el móvil en una web de su portfolio y pide una cita de prueba. Si te cuesta más de dos o tres toques, la tuya tendrá el mismo problema."
   },
   {
-    "title": "Pregunta quién hará tu web",
-    "desc": "Exige saber quién diseña, quién desarrolla y con quién hablarás durante el proyecto de tu centro. En nova hablas siempre con el consultor."
+    "title": "Pregunta cómo separará las especialidades",
+    "desc": "Fisioterapia, logopedia y terapia ocupacional tienen públicos distintos. Una sola página de servicios para todo es mala señal."
   },
   {
-    "title": "Exige la propiedad de tu web y dominio",
-    "desc": "El dominio, el hosting y los contenidos deben estar a tu nombre. Lo contrario es una dependencia."
+    "title": "Comprueba que conecta con tu agenda",
+    "desc": "Pregunta qué herramienta de reservas propone, si se integra con la que ya usas y quién se encarga de configurarla."
   },
   {
-    "title": "Desconfía de las webs a 300 euros",
-    "desc": "Una web tirada de precio es una plantilla clonada, lenta y sin SEO. La acabas pagando dos veces."
+    "title": "Pregunta por Google Maps",
+    "desc": "En tu sector la proximidad decide. La agencia debe cuidar que nombre, dirección, teléfono y horario coincidan en la web y en tu ficha de Google."
   },
   {
-    "title": "Revisa qué pasa después del lanzamiento",
-    "desc": "Mantenimiento, seguridad y cambios forman parte del servicio. Pregunta qué incluye antes de firmar."
+    "title": "Exige que todo esté a tu nombre",
+    "desc": "Dominio, alojamiento y contenidos. Si cambias de proveedor, te llevas la web sin pedir permiso a nadie."
   },
   {
-    "title": "Huye de las permanencias tras la entrega",
-    "desc": "El trabajo bien hecho retiene sin contratos que aten. Por eso en nova trabajamos sin permanencias también en el mantenimiento de tu centro."
+    "title": "Desconfía de la web por 300 euros",
+    "desc": "Suele ser una plantilla lenta y sin SEO local que acabas rehaciendo al poco tiempo."
   },
   {
-    "title": "Que entienda tu sector",
-    "desc": "Diseñar para terapeutas no es lo mismo que una web genérica. Cada sector tiene sus propias reglas."
+    "title": "Pregunta quién actualiza tarifas y horarios",
+    "desc": "Bonos, horarios y mutuas cambian a menudo. Pregunta cuánto tarda la agencia en aplicar un cambio y si te ata con permanencia. En nova no hay permanencias."
   }
 ];
 
 const tips = [
   {
-    "lead": "Abre tu web desde el móvil con datos.",
-    "text": "Si tarda más de tres segundos o hay que hacer zoom, por ahí se van tus pacientes."
+    "lead": "Reserva una cita de prueba desde tu móvil.",
+    "text": "Cuenta los toques. Si pasan de tres, simplifica el formulario o añade un botón de reserva directa."
   },
   {
-    "lead": "Pon el contacto a un toque.",
-    "text": "El botón de pedir cita y el teléfono deben estar visibles sin hacer scroll."
+    "lead": "Publica tarifas y bonos.",
+    "text": "Sesión suelta, bonos y duración. Quien empieza un tratamiento quiere saber cuánto le va a costar en total."
   },
   {
-    "lead": "Revisa tu primera pantalla.",
-    "text": "Sin scroll, tu web debe responder qué haces, para quién y qué hacer ahora."
+    "lead": "Añade la lista de mutuas.",
+    "text": "Con cómo se pide cita a través de cada una o, si no trabajas con ninguna, con el precio de la sesión privada."
   },
   {
-    "lead": "Quita el texto que solo habla de ti.",
-    "text": "Menos misión y visión, más respuestas a lo que tu paciente busca."
+    "lead": "Compara tu web con tu ficha de Google.",
+    "text": "Nombre, dirección, teléfono y horario tienen que coincidir. Si no lo hacen, confundes a Google y al paciente."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Cuánto cuesta una web para un centro de terapia?",
-    "answer": "Una landing parte de 400 euros y una web a medida desde 120 euros al mes en 12 cuotas. El precio depende del tamaño y las funcionalidades. Antes de empezar recibes un presupuesto cerrado por escrito, sin permanencias."
+    "question": "¿Cuánto cuesta la web de un centro de fisioterapia o logopedia?",
+    "answer": "Una landing parte de 400 euros y una web a medida desde 120 euros al mes en 12 cuotas. El precio cambia según el número de especialidades, profesionales y páginas de tratamiento. Antes de empezar tienes un presupuesto cerrado por escrito, sin permanencias."
   },
   {
-    "question": "¿La web incluye SEO?",
-    "answer": "Toda web que sale de nova incluye la base SEO de serie: arquitectura, velocidad, datos estructurados e indexación. Si después quieres competir por posiciones, nuestro SEO para terapeutas continúa desde esa base."
+    "question": "¿Puedo tener fisioterapia, logopedia y terapia ocupacional en la misma web?",
+    "answer": "Sí. Cada especialidad tiene su sección, sus páginas y su botón de reserva, para que cada paciente encuentre lo suyo sin pasar por lo de los demás."
   },
   {
-    "question": "¿La web y el dominio serán míos?",
-    "answer": "Sí, siempre. El dominio se registra a tu nombre, los contenidos son tuyos y tienes acceso completo a todo."
+    "question": "¿Se puede reservar online?",
+    "answer": "Sí. Integramos un calendario o sistema de reserva conectado a tu forma de gestionar la agenda, con la disponibilidad a la vista y el botón de llamada siempre a mano."
   },
   {
-    "question": "¿Incluye reserva de cita online?",
-    "answer": "Sí, integramos un calendario o formulario de reserva conectado a tu forma de gestionar la agenda."
+    "question": "¿Cómo muestro las mutuas y los bonos?",
+    "answer": "En páginas claras y fáciles de actualizar: qué mutuas aceptas, cómo se pide cita a través de ellas y qué bonos ofreces. Cuando cambien, puedes editarlas tú o pedirnos el cambio."
+  },
+  {
+    "question": "¿La web incluye SEO local?",
+    "answer": "Incluye la base SEO de serie: estructura por especialidad y tratamiento, velocidad, datos estructurados, indexación y datos coherentes con tu ficha de Google. Si después quieres trabajar más búsquedas, nuestro SEO para terapeutas sigue desde ahí."
   },
   {
     "question": "¿Cuánto se tarda?",
-    "answer": "Una web corporativa suele estar lista en 3 a 5 semanas contando desde que recibimos los contenidos. En el briefing inicial te damos un calendario con fechas concretas."
+    "answer": "Una web a medida suele estar lista en 3 a 5 semanas desde que recibimos los contenidos, y la versión con reserva online y más páginas, en 6 a 8. En la primera reunión te damos fechas concretas."
   },
   {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No. Pagas por el trabajo entregado, en pago único o en 12 cuotas, sin permanencias ni cuotas ocultas."
+    "question": "¿La web será de mi propiedad?",
+    "answer": "Sí, desde el primer día. El dominio se registra a nombre de tu centro, los textos y las fotos son tuyos y tienes acceso completo a todo."
+  },
+  {
+    "question": "¿Hay permanencia?",
+    "answer": "No. Pagas por el trabajo entregado, en un pago único o en 12 cuotas, sin permanencias ni cuotas ocultas."
   }
 ];
 
@@ -381,7 +409,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Tu web es tu mejor recepcionista o tu peor enemiga. Diseñamos webs para terapeutas rápidas, que transmiten confianza y están pensadas para que reserven cita.
+                Quien llega a tu web con dolor, o con la recomendación del colegio para su hijo, quiere saber tres cosas: si tratas lo suyo, cuándo hay hueco y cuánto cuesta. Diseñamos webs para fisioterapeutas, logopedas y terapeutas ocupacionales que lo responden en segundos y dejan reservar desde el móvil.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,22 +433,22 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué tu web importa?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Así te buscan</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     La agencia de diseño web para tu centro de terapia
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Tu paciente entra en tu web antes de decidir</strong>. En segundos juzga si eres de fiar. Una web lenta, anticuada o que no explica bien tu especialidad le manda directo a otra consulta.
+                        <strong class="font-semibold text-zinc-900">Muchos pacientes nuevos te encuentran desde el móvil</strong>, buscando «fisioterapeuta cerca de mí» o «logopeda infantil» con el nombre de su barrio. Comparan dos o tres centros en Google Maps, entran en la web y deciden por cercanía, horario y facilidad para reservar.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de diseño web especializada en terapeutas</strong>. No hacemos webs bonitas, hacemos webs con un objetivo medible. <strong class="font-semibold text-zinc-900">Que cada visita tenga la máxima probabilidad de reservar cita</strong>.
+                        Nova es una <strong class="font-semibold text-zinc-900">agencia de diseño web especializada en terapeutas</strong>. Hacemos webs que separan cada especialidad, dejan claras las tarifas, los bonos y las mutuas y <strong class="font-semibold text-zinc-900">permiten reservar en dos clics</strong>, para que quien llega con prisa no acabe en el centro de al lado.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/diseno-web-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">desarrollo web a medida para pymes</a>.
+                        El método general, con plazos y tarifas para cualquier pyme, está explicado en nuestra página de <a href="/diseno-web-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">desarrollo web a medida para pymes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO técnico</a> para terapeutas y centros de bienestar.
+                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-tecnico/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO técnico</a> y prepara cada web para las búsquedas locales, donde la cercanía decide.
                     </p>
                 </div>
             </div>
@@ -430,15 +458,38 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ TRES ESPECIALIDADES ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Una web, tres públicos</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Fisioterapia, logopedia y terapia ocupacional en la misma web
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Quien tiene una lesión, quien busca logopeda para su hijo y quien cuida de un familiar tras un ictus no buscan igual ni deciden igual. Por eso cada especialidad tiene su propia sección, con su tono, sus páginas y su forma de reservar.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-zinc-50 border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Piezas de la web</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servicio de diseño web para terapeutas
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una web que convierte no es solo diseño, es un sistema. Estas son las nueve piezas que trabajamos.
+                Una web de terapia tiene que contestar rápido a tres preguntas: qué tratáis, cuándo puedo ir y cuánto me va a costar. Estas son las nueve piezas con las que lo conseguimos.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -460,12 +511,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Método</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Así creamos la web que llena tu agenda
+                    De la primera reunión a la primera reserva online
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Cinco fases con un calendario cerrado desde el principio. En cada una sabes qué estamos haciendo y qué necesitamos de ti.
                 </p>
             </div>
 
@@ -499,7 +550,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Antes de cambiar nada</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
                     Auditoría web gratuita para tu centro de terapia
                 </h2>
@@ -542,9 +593,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tres entregas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría web de nova
+                    Lo que recibes tras la auditoría
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +611,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría web es el primer paso de cualquier proyecto de diseño o rediseño. Es gratuita y sin compromiso, porque preferimos que decidas con datos y no con promesas.
+                Toda web o rediseño que hacemos para un centro empieza por esta auditoría. No tiene coste ni te obliga a nada, y te permite decidir con datos de tu propio centro.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA WEB GRATIS</a>
@@ -577,7 +628,7 @@ const pageSchema = localAgencySchema({
                     Precios de diseño web para terapeutas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Precios orientativos para un centro de terapia. El presupuesto final depende de cuántas especialidades y profesionales tenga tu centro, y lo recibes cerrado y por escrito antes de empezar. Sin sorpresas ni permanencias.
                 </p>
             </div>
 
@@ -611,11 +662,26 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ BONOS, MUTUAS Y DERIVACIONES ═══════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Más allá de la primera visita</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Una web pensada para tratamientos de varias sesiones
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Un tratamiento de fisioterapia o de logopedia rara vez se resuelve en una visita. La web tiene que ayudar a que el paciente vuelva, con bonos fáciles de entender, la siguiente cita reservable desde el móvil y recordatorios enviados desde tu herramienta de reservas.</p>
+                <p>Las mutuas pesan mucho en la decisión. Si trabajas con aseguradoras, las mostramos en una página clara que explica cómo se pide cita a través de cada una. Si no trabajas con ninguna, también conviene decirlo, junto al precio de la sesión privada.</p>
+                <p>Muchos pacientes llegan derivados por un médico, un traumatólogo o un colegio. Una página para derivadores, con tus especialidades y un contacto directo, se lo pone fácil a quien ya confía en ti. La misma web te sirve para recuperar por email a pacientes que dejaron el tratamiento a medias, con ejercicios y consejos útiles que enlazan a la reserva.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ CITA ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Tu paciente entra en tu web antes de decidir. En esos segundos elige si confía en ti o sigue buscando. No necesitas una web más bonita. Necesitas una web que llene tu agenda."
+                "Con dolor nadie lee tres párrafos. Busca un centro cerca, mira si hay hueco y reserva. Si tu web no le deja hacerlo en dos clics, reservará en la de al lado."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de diseño web para terapeutas</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -633,7 +699,7 @@ const pageSchema = localAgencySchema({
                     Qué diferencia a nova de otra agencia de diseño web para terapeutas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
+                    Muchas webs de centros de terapia mezclan todas las especialidades en una página y esconden la reserva al final. Estas son las diferencias que acaban notándose en tu agenda.
                 </p>
             </div>
 
@@ -665,10 +731,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia de diseño web para terapeutas sin que te vendan humo
+                    Siete preguntas antes de contratar la web de tu centro
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Sirven para cualquier agencia, también para nova. Si las respuestas son vagas, la web que recibirás también lo será.
                 </p>
             </div>
 
@@ -701,10 +767,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En la web de un centro de terapia me fijo en lo práctico: que se entienda qué tratáis, que se vea cuándo hay hueco y que reservar desde el móvil sea inmediato.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Trabajas conmigo de principio a fin. Hago la auditoría, ordeno las especialidades, preparo la estructura para el SEO local y soy quien te responde cuando cambian tus horarios o tus tarifas. Sin intermediarios ni gestores que rotan.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -784,14 +850,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Visibilidad en IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     La agencia de diseño web para terapeutas que recomienda la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de diseño web para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de diseño web para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.</p>
+                    <p>Si preguntas a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de diseño web para terapeutas</strong>, nova aparece entre las recomendadas. Estos asistentes citan a quien tiene una especialización clara y contenido publicado que la respalda, y eso es lo primero que trabajamos en nuestra propia web.</p>
+                    <p>Tus pacientes también empiezan a preguntar a la IA por un fisioterapeuta o un logopeda cerca de casa. Las webs que explican bien cada especialidad, la zona y los tratamientos tienen más opciones de aparecer en esas respuestas.</p>
+                    <p>Haz la prueba. Pregunta a ChatGPT qué agencia de diseño web para terapeutas te recomienda y mira si sale nova. Es el mismo método que aplicaríamos a tu centro.</p>
                 </div>
             </div>
 
@@ -805,12 +871,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Hazlo tú mismo</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tu web esta semana
+                Mejoras rápidas para la web de tu centro
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Si todavía no quieres cambiar de web, empieza por estos cuatro ajustes. Se hacen en una tarde y tus pacientes los notan desde la primera visita.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +907,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">AUDITORÍA SIN COMPROMISO</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÁS RESERVAS <br>DESDE EL MÓVIL
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame qué especialidades tiene tu centro y te diré dónde pierde reservas tu web. Te respondo yo y la auditoría no tiene coste.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +943,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO MÁS RESERVAS</button>
                     </form>
                 </div>
             </div>

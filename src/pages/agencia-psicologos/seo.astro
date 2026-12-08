@@ -32,114 +32,131 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Medimos primeras sesiones"
 ];
 
 const tiles = [
   {
-    "t": "Auditoría SEO de tu consulta",
-    "d": "Radiografía técnica, de contenido y de autoridad de tu web antes de tocar nada. El punto de partida de cualquier estrategia para psicólogos."
+    "t": "Búsquedas por motivo de consulta",
+    "d": "Ansiedad, depresión, estrés, duelo o pareja. Estudiamos cómo se busca cada problema en tu zona y asignamos a cada búsqueda una página propia que explica cómo lo trabajas, escrita con tu criterio clínico."
   },
   {
-    "t": "SEO técnico para tu consulta",
-    "d": "Velocidad, indexación y Core Web Vitals. Que Google pueda rastrear y entender tu web sin obstáculos técnicos."
+    "t": "Psicología infantil escrita para los padres",
+    "d": "Cuando el paciente es un niño o un adolescente, quien busca y decide son sus padres. Sus dudas son otras, su forma de buscar también, y la página tiene que hablarles a ellos."
   },
   {
-    "t": "Keywords de pacientes potenciales",
-    "d": "Qué escribe alguien en Google cuando busca pacientes como los tuyos en tu zona. Keywords que traen cita, no solo tráfico."
+    "t": "SEO local para la consulta presencial",
+    "d": "Ficha de Google completa, dirección idéntica en toda la red y presencia en el mapa cuando alguien busca psicólogo cerca de casa o del trabajo."
   },
   {
-    "t": "Contenido por especialidad clínica",
-    "d": "Páginas por especialidad o tratamiento que responden la duda real antes que tu competencia."
+    "t": "SEO nacional para la terapia online",
+    "d": "Si atiendes por videollamada, tu mercado deja de ser tu barrio. Planteamos una estrategia aparte para competir en búsquedas de toda España."
   },
   {
-    "t": "Ficha de Google y reseñas de pacientes",
-    "d": "Tu ficha de Google optimizada, reseñas gestionadas y presencia en el mapa cuando alguien busca cerca de ti."
+    "t": "Artículos que resuelven dudas reales",
+    "d": "Cuándo ir al psicólogo, cómo es la primera sesión o qué diferencia hay entre psicólogo y psiquiatra. Contenido divulgativo para quien todavía se lo está pensando."
   },
   {
-    "t": "Datos estructurados de servicios",
-    "d": "Marcado schema de servicios y preguntas frecuentes que ayuda a Google a mostrar tu web mejor en resultados."
+    "t": "Reseñas sin exponer a tus pacientes",
+    "d": "Cómo pedirlas sin presionar y cómo responderlas sin confirmar que alguien es paciente tuyo ni mencionar nada de su proceso."
   },
   {
-    "t": "Analítica de citas y contactos",
-    "d": "Cada cita atribuida a su origen. Decisiones con datos, no con intuiciones."
+    "t": "Doctoralia, Top Doctors y otros directorios",
+    "d": "Estos directorios ocupan muchas primeras posiciones. Alineamos tus perfiles con tu web para que sumen visibilidad en lugar de quedarse con tus reservas."
   },
   {
-    "t": "SEO más GEO para salud mental",
-    "d": "Cada vez más gente pregunta a la IA antes de buscar. Integramos posicionamiento en Google y en la IA en una sola estrategia."
+    "t": "Autoría y credenciales a la vista",
+    "d": "Google pide más a las webs de salud. Tu nombre, tu número de colegiado, tu formación y tu enfoque bien visibles ayudan a que el buscador y el paciente confíen."
   },
   {
-    "t": "Rediseños sin perder el SEO de tu consulta",
-    "d": "Cambios de web o rediseños sin perder el posicionamiento que tanto ha costado conseguir."
+    "t": "Una web cómoda de leer de noche en el móvil",
+    "d": "Carga rápida, texto legible, reserva siempre a mano y nada de ventanas emergentes. Corregimos la parte técnica para que Google rastree bien tu web y nadie se vaya a mitad de lectura."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría SEO de tu consulta",
-    "desc": "Analizamos tu web, tu visibilidad actual en Google y tu competencia directa. Detectamos errores técnicos y keywords de pacientes sin explotar."
+    "title": "Conocer tu forma de trabajar",
+    "desc": "Hablamos de tu enfoque terapéutico, de los problemas que más tratas, de si atiendes en consulta, online o de las dos formas, y de lo que nunca dirías en tu web. Con eso fijamos el tono."
   },
   {
-    "title": "Estrategia SEO para Psicólogos",
-    "desc": "Recibes una hoja de ruta por escrito. Qué keywords atacar, qué páginas crear y qué resultados esperar en 3, 6 y 12 meses."
+    "title": "Mapa de búsquedas y competencia",
+    "desc": "Analizamos qué buscan los pacientes de tu zona, y de todo el país si haces terapia online, quién sale hoy en esas búsquedas y cuánto espacio ocupan los directorios."
   },
   {
-    "title": "Contenido y Técnica de tu consulta",
-    "desc": "Arreglamos lo que impide a Google entender tu web y creamos el contenido que posiciona cada especialidad."
+    "title": "Web técnica y páginas con tu firma",
+    "desc": "Corregimos los errores técnicos y creamos o reescribimos las páginas por motivo de consulta, firmadas por ti y con tu número de colegiado visible."
   },
   {
-    "title": "SEO Local de tu consulta",
-    "desc": "Tu ficha de Google optimizada, reseñas gestionadas y presencia en el mapa cuando alguien busca cerca de ti."
+    "title": "Ficha, directorios y reseñas",
+    "desc": "Ficha de Google optimizada, datos coherentes en Doctoralia, Top Doctors y otros perfiles, y una forma discreta de pedir reseñas que respeta la intimidad de cada paciente."
   },
   {
-    "title": "Medición de pacientes desde Google",
-    "desc": "Monitorizamos mes a mes posiciones, tráfico y pacientes. En el informe ves qué keywords suben y cuántas citas llegan desde Google."
+    "title": "Divulgación y primeras sesiones",
+    "desc": "Cada mes publicamos contenido que responde dudas frecuentes y te enviamos un informe con las búsquedas que suben y las primeras sesiones que llegan desde Google."
+  }
+];
+
+const modalidades = [
+  {
+    "t": "Consulta presencial",
+    "p": [
+      "Compites en tu ciudad, a veces en tu propio barrio. La mayoría de pacientes prefiere no cruzar media ciudad cada semana, así que el mapa de Google y búsquedas como «psicólogo + ciudad» o «psicólogo cerca de mí» deciden buena parte de las citas.",
+      "Aquí pesan la ficha de Google, la proximidad, las fotos reales de la consulta y unas reseñas recientes. La web tiene que confirmar lo que la ficha promete y facilitar una reserva discreta."
+    ]
+  },
+  {
+    "t": "Terapia online",
+    "p": [
+      "Quien busca «psicólogo online» puede elegir a cualquier profesional de España. En esas búsquedas compites con plataformas grandes y con directorios que tienen mucha más autoridad que una consulta individual.",
+      "Para hacerte un hueco necesitas páginas muy concretas por problema y por tipo de paciente, contenido divulgativo que otros quieran enlazar y una marca personal reconocible. El plazo suele ser más largo, el alcance también."
+    ]
   }
 ];
 
 const auditParas = [
-  "¿Sabes en qué posición sale tu web cuando alguien busca psicólogos en tu zona? ¿Qué keywords te traen citas y cuáles se lleva tu competencia? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría SEO para psicólogos</strong> mide tu visibilidad real en Google, revisa la salud técnica de tu web y analiza a tu competencia directa, y termina con un plan de acción priorizado por impacto en agenda.",
-  "A diferencia de las auditorías automáticas que generan un informe con cien errores irrelevantes, aquí cada punto lo revisa un consultor senior con experiencia en el sector salud."
+  "Antes de proponerte nada queremos ver lo mismo que ve alguien que busca ayuda. Si apareces cuando escribe «psicólogo para la ansiedad» y el nombre de tu ciudad, qué encuentra al entrar en tu web y cuántos pasos le separan de reservar una primera sesión.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría SEO para psicólogos</strong> revisa la técnica de tu web, el contenido de cada página, tu ficha de Google, tus perfiles en directorios y las consultas que salen por delante en tus búsquedas. Termina con un plan ordenado según el efecto que cada acción puede tener en tu agenda.",
+  "Revisamos también lo que una herramienta automática pasa por alto. Promesas que conviene quitar, datos de salud que se piden sin necesidad, reseñas mal respondidas y páginas que hablan de técnicas cuando deberían hablar de las personas a las que quieres atender."
 ];
 
 const auditChecklist = [
-  "Salud técnica con indexación, velocidad y rastreo",
-  "Posiciones actuales para tus búsquedas de especialidad",
-  "Análisis de tu competencia directa en Google",
-  "Keywords locales rentables que aún no atacas",
-  "Estado de tu ficha de Google Business Profile",
-  "Plan de acción SEO priorizado por impacto"
+  "Errores técnicos, velocidad en el móvil e indexación",
+  "Posición en búsquedas por problema, tipo de paciente y zona",
+  "Peso de Doctoralia, Top Doctors y otros directorios",
+  "Autoría, formación y número de colegiado visibles",
+  "Formularios, analítica y tratamiento de datos de salud",
+  "Ficha de Google, reseñas y forma de responderlas"
 ];
 
 const auditCards = [
   {
-    "t": "Revisión técnica de tu consulta",
-    "d": "Indexación, velocidad y errores de rastreo. Todo lo que frena tu web, documentado.",
+    "t": "Técnica y móvil",
+    "d": "Velocidad, indexación y errores de rastreo, revisados desde el móvil, que es donde te busca la mayoría.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Plan de acción priorizado",
-    "d": "Un plan ordenado por impacto y esfuerzo. Sabrás qué arreglar la primera semana.",
+    "t": "Motivos de consulta",
+    "d": "Qué problemas se buscan en tu zona, cuáles ya trabajas en tu web y cuáles te faltan.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Keywords de pacientes",
-    "d": "Las búsquedas que hacen tus pacientes cuando quieren reservar, no solo las de más volumen.",
+    "t": "Directorios y competencia",
+    "d": "Quién sale delante de ti, cuánto ocupan los directorios y dónde queda sitio para tu propia web.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Ficha de Google Business",
-    "d": "Revisamos si tu ficha aparece bien posicionada y qué le falta para destacar en el mapa.",
+    "t": "Confianza antes de reservar",
+    "d": "Si se entiende quién eres, cómo trabajas y cuánto cuesta la primera sesión antes de pedir cita.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de tu zona",
-    "d": "Comparamos tu visibilidad con tus tres competidores directos más cercanos.",
+    "t": "Privacidad del paciente",
+    "d": "Formularios, analítica y reseñas revisados con el cuidado que exigen los datos de salud.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +164,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu consulta en Google",
-    "d": "Analizamos en qué posición sales para las búsquedas de tu especialidad y qué se lleva tu competencia."
+    "t": "Llamada inicial",
+    "d": "Me cuentas cómo trabajas, a quién atiendes y qué tipo de pacientes te gustaría recibir más. Con eso enfoco el análisis."
   },
   {
-    "t": "Diagnóstico técnico y de contenidos",
-    "d": "Cruzamos los datos con la salud técnica de tu web para explicar qué te frena en el buscador."
+    "t": "Búsquedas, web y directorios",
+    "d": "Reviso la técnica, el contenido, tu ficha y tus perfiles, y comparo tu visibilidad con la de tres consultas que compiten contigo."
   },
   {
-    "t": "Hoja de ruta para posicionar",
-    "d": "Cierras la auditoría con un documento de acciones ordenadas por impacto y una videollamada donde repasamos cada punto."
+    "t": "Plan y videollamada",
+    "d": "Recibes un documento con las acciones ordenadas por impacto y lo repasamos juntos para que sepas qué hacer primero."
   }
 ];
 
@@ -167,16 +184,16 @@ const pricing = [
     "price": "1.800€",
     "meta": [
       "Incluida si contratas un plan mensual", "Entrega en 3 a 4 semanas",
-      "Para cualquier consulta que quiera saber dónde está"
+      "Para saber dónde está tu consulta antes de invertir"
     ],
     "items": [
-      "Sesión inicial de objetivos",
+      "Llamada inicial sobre tu práctica",
       "Revisión técnica completa",
-      "Posiciones y visibilidad actual",
-      "Keyword research local",
-      "Auditoría de ficha de Google",
-      "Comparativa con 3 competidores",
-      "Acciones ordenadas por impacto",
+      "Visibilidad por motivo de consulta",
+      "Búsquedas locales y online",
+      "Ficha de Google y reseñas",
+      "Comparativa con 3 consultas",
+      "Revisión de formularios y analítica",
       "Videollamada de entrega"
     ],
     "cta": "Quiero auditar mi web"
@@ -191,11 +208,11 @@ const pricing = [
     ],
     "items": [
       "Auditoría SEO inicial",
-      "Optimización técnica continua",
-      "Contenido de especialidad",
-      "SEO local y ficha de Google",
-      "Datos estructurados",
-      "Informe mensual de posiciones y citas",
+      "Mejoras técnicas continuas",
+      "Páginas por motivo de consulta",
+      "Ficha de Google y reseñas",
+      "Perfiles de directorios alineados",
+      "Informe mensual de primeras sesiones",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
@@ -212,9 +229,9 @@ const pricing = [
     "items": [
       "Todo el plan SEO",
       "Estrategia SEO y GEO conjunta",
-      "Redacción profesional ampliada",
-      "Contenido por especialidad y sede",
-      "Cobertura de varias zonas",
+      "Redacción divulgativa ampliada",
+      "Páginas por profesional y especialidad",
+      "Estrategia nacional de terapia online",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Objetivo, primeras posiciones"
@@ -225,24 +242,29 @@ const pricing = [
 
 const comparison = [
   {
-    "c": "Quién será tu contacto",
-    "o": "Gestor junior con 20-30 cuentas",
+    "c": "Quién lleva tu cuenta",
+    "o": "Un gestor junior con 20-30 cuentas",
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Tono de los textos",
+    "o": "Lenguaje comercial y con prisa",
+    "n": "Textos cálidos y prudentes, sin promesas de curación"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Palabras clave",
+    "o": "Las de más volumen, sin matices",
+    "n": "Búsquedas por problema, tipo de paciente y modalidad"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Reseñas",
+    "o": "Campañas masivas para pedir estrellas",
+    "n": "Petición discreta y respuestas que no exponen a nadie"
+  },
+  {
+    "c": "Datos de salud",
+    "o": "Formularios largos y analítica sin revisar",
+    "n": "Formularios mínimos y medición sin datos sensibles"
   },
   {
     "c": "Permanencia",
@@ -251,90 +273,93 @@ const comparison = [
   },
   {
     "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "o": "Solo Google",
+    "n": "SEO y GEO en la misma estrategia"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de SEO en Psicólogos verificables",
-    "desc": "Qué keyword, qué posición alcanzó y cuántos pacientes trajo. Si no pueden enseñarte un caso de psicólogos, sigue buscando."
+    "title": "Pregunta cómo tratarán los datos de tus pacientes",
+    "desc": "Formularios, correos y analítica tocan información de salud. Una agencia seria te explica qué datos recoge tu web, dónde se guardan y qué llega a las herramientas de medición."
   },
   {
-    "title": "Pregunta quién llevará tu SEO",
-    "desc": "Exige conocer a la persona que trabajará el posicionamiento de tu consulta antes de firmar. En nova hablas siempre con el consultor que ejecuta tu estrategia."
+    "title": "Pide leer los textos antes de que se publiquen",
+    "desc": "Nada debería salir en tu web sin que lo hayas revisado. Eres tú quien responde ante tu colegio profesional y quien sabe hasta dónde se puede prometer."
   },
   {
-    "title": "Exige propiedad de tus activos",
-    "desc": "Tu web, tu dominio, tu analítica y tu contenido deben estar a tu nombre. Lo contrario es una dependencia, no un servicio."
+    "title": "Comprueba que distinga consulta presencial y online",
+    "desc": "Si atiendes por videollamada y la propuesta solo habla de tu ciudad, o al revés, el plan parte de un diagnóstico incompleto."
   },
   {
-    "title": "Desconfía de quien garantiza la posición 1",
-    "desc": "Nadie puede garantizarla. Quien lo promete, o miente o usa técnicas que acabarán penalizando tu web. Lo serio es garantizar método y trabajo verificable."
+    "title": "Conoce a quien hará el trabajo",
+    "desc": "Antes de firmar, pide hablar con la persona que llevará el SEO de tu consulta. En nova es siempre el consultor que ejecuta la estrategia."
   },
   {
-    "title": "Revisa qué mide el informe mensual",
-    "desc": "Si habla de posiciones pero no de pacientes, la agencia mide su actividad y no tu negocio."
+    "title": "Desconfía de quien garantiza la primera posición",
+    "desc": "Nadie controla el algoritmo de Google. Lo que sí se puede garantizar es un método claro, trabajo comprobable cada mes y un informe que hable de primeras sesiones."
   },
   {
-    "title": "Huye de las permanencias largas en SEO",
-    "desc": "El SEO de tu consulta tarda en consolidarse, y por eso muchas agencias usan esa lentitud para atarte 12 meses. En nova trabajamos mes a mes desde el primer día."
+    "title": "Exige que todo quede a tu nombre",
+    "desc": "Dominio, web, ficha de Google, analítica y textos tienen que ser tuyos. Si un día cambias de agencia, tu posicionamiento se queda contigo."
   },
   {
-    "title": "Que piense también en la IA",
-    "desc": "Cada vez más gente pregunta a ChatGPT antes de buscar. Una agencia SEO que ignora el GEO optimiza solo la mitad del tablero."
+    "title": "Evita las permanencias largas",
+    "desc": "El SEO tarda meses en consolidarse y algunas agencias aprovechan esa espera para atarte un año. Nosotros trabajamos mes a mes desde el primer día."
   }
 ];
 
 const tips = [
   {
-    "lead": "Revisa tu ficha de Google Business Profile.",
-    "text": "Horario, teléfono y especialidades actualizados. Es lo primero que ve alguien que te busca cerca de él."
+    "lead": "Pon tu número de colegiado donde se vea.",
+    "text": "En la página de inicio y en la de presentación. A quien duda le tranquiliza, y Google valora que una web de salud muestre quién la firma."
   },
   {
-    "lead": "Crea una página por cada especialidad de tu consulta.",
-    "text": "Cada tratamiento o enfoque terapéutico merece su propia página, no una línea perdida en \"servicios\"."
+    "lead": "Publica el precio de la primera sesión.",
+    "text": "Es una de las dudas que más frena a quien busca psicólogo. Si no lo encuentra, es fácil que acabe en otra web que sí lo diga."
   },
   {
-    "lead": "Mide la velocidad desde el móvil.",
-    "text": "La mayoría te busca desde el móvil, muchas veces con prisa. Si tarda, se van a otra consulta."
+    "lead": "Escribe una página para cada problema que más tratas.",
+    "text": "Una página sobre ansiedad y otra sobre duelo posicionan mejor que una lista de servicios y responden mejor a lo que la persona está buscando."
   },
   {
-    "lead": "Pide reseñas después de cada trabajo.",
-    "text": "Las reseñas recientes pesan más en Google y generan la confianza que este sector necesita."
+    "lead": "Simplifica tu formulario de contacto.",
+    "text": "Pide nombre, una forma de contacto y la franja horaria que prefiere. El motivo de consulta puede esperar a la primera llamada."
+  },
+  {
+    "lead": "Completa tu ficha de Google.",
+    "text": "Horario, si atiendes en consulta u online, fotos reales del despacho y una descripción de tu enfoque. Es lo primero que ve quien busca cerca."
   }
 ];
 
 const faqs = [
   {
     "question": "¿Qué incluye el SEO para psicólogos?",
-    "answer": "Incluye auditoría inicial, estrategia documentada y ejecución mensual. Optimización técnica, keyword research local, contenido de especialidad, ficha de Google y un informe mensual con posiciones y citas."
+    "answer": "Auditoría inicial, estrategia por escrito y trabajo mensual. Mejoras técnicas, páginas por motivo de consulta, ficha de Google, perfiles en directorios, contenido divulgativo y un informe mensual con posiciones y primeras sesiones."
   },
   {
-    "question": "¿Cuánto cuesta el SEO?",
-    "answer": "Los planes mensuales van desde 400 euros al mes. La auditoría SEO va incluida en el plan. Contratada sola, cuesta 1.800 euros. Presupuesto cerrado por escrito y sin permanencias."
+    "question": "¿Cuánto cuesta el SEO para una consulta de psicología?",
+    "answer": "Los planes mensuales empiezan en 400 euros al mes. La auditoría SEO va incluida en el plan. Si la contratas suelta, cuesta 1.800 euros. Siempre con presupuesto cerrado por escrito y sin permanencia."
   },
   {
-    "question": "¿Cuánto tarda el SEO en dar resultados?",
-    "answer": "Los primeros movimientos suelen verse entre el segundo y el tercer mes, y los resultados consolidados entre el sexto y el duodécimo. El plazo depende de tu punto de partida y tu competencia local."
+    "question": "¿Cuánto tarda en notarse?",
+    "answer": "Los primeros movimientos suelen verse entre el segundo y el tercer mes, y los resultados más estables entre el sexto y el duodécimo. En terapia online, donde la competencia es nacional, el plazo suele alargarse respecto a una consulta presencial."
   },
   {
-    "question": "¿El SEO local es suficiente si tengo varias especialidades?",
-    "answer": "Trabajamos una página por especialidad para que cada una pueda posicionar de forma independiente, en vez de competir todas por la misma página genérica."
+    "question": "¿Me conviene seguir en Doctoralia o Top Doctors si hago SEO?",
+    "answer": "Pueden convivir. Los directorios ocupan muchas primeras posiciones y algunos pacientes reservan desde ahí. Lo importante es que tus datos coincidan con los de tu web y tu ficha, y que tu web tenga páginas propias para no depender solo de ellos."
   },
   {
-    "question": "¿Cómo medís los resultados?",
-    "answer": "En citas y pacientes nuevos atribuidos a Google, no solo en posiciones. En el informe mensual ves qué keywords te traen agenda."
+    "question": "¿Puedo pedir reseñas a mis pacientes?",
+    "answer": "Sí, con cuidado. Puedes invitar a dejar una opinión sin insistir y sin condicionar nada a cambio. Al responder, no confirmes que la persona es paciente ni comentes su proceso, aunque ella misma lo haya contado."
+  },
+  {
+    "question": "¿Funciona el SEO si solo hago terapia online?",
+    "answer": "Sí, aunque la estrategia cambia. Compites con profesionales y plataformas de toda España, así que trabajamos páginas muy concretas por problema y por tipo de paciente, contenido divulgativo y una marca personal clara."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en los informes cada mes."
+    "answer": "No. Trabajamos mes a mes y cada informe te enseña qué se ha hecho y qué ha cambiado, para que decidas con datos si seguimos."
   }
 ];
 
@@ -374,14 +399,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Posicionamiento SEO para Psicólogos
+                SEO para psicólogos y psicoterapeutas
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agencia SEO </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Aparece cuando tus pacientes buscan psicólogos en Google. Posicionamiento SEO con estrategia a medida y resultados que se miden en citas.
+                Quien busca psicólogo suele hacerlo de noche, desde el móvil y después de pensarlo mucho. Trabajamos tu web para que te encuentre en ese momento y encuentre también la confianza que necesita para escribirte.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,22 +430,22 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué SEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Antes de la primera sesión</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de posicionamiento SEO para tu consulta de psicología
+                    SEO para que te encuentren cuando deciden pedir ayuda
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El SEO es el canal que sigue trayendo pacientes cuando dejas de pagar por anuncios</strong>. Cada búsqueda de tu especialidad es alguien con intención real, y quien aparece primero se lleva la cita. A diferencia de la publicidad, el posicionamiento es un activo que se acumula mes a mes.
+                        <strong class="font-semibold text-zinc-900">Pedir cita con un psicólogo cuesta.</strong> Muchas personas pasan semanas leyendo sobre ansiedad, insomnio o duelo antes de escribir a nadie, casi siempre desde el móvil y fuera del horario de consulta. En ese tiempo comparan enfoques, leen reseñas y miran cuánto cuesta la primera sesión.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia SEO especializada en psicólogos</strong>. Contenido de especialidad, SEO local y ficha de Google trabajados para una sola métrica que importa. <strong class="font-semibold text-zinc-900">Cuántas citas llegan desde Google cada mes</strong>.
+                        Nova es una <strong class="font-semibold text-zinc-900">agencia SEO especializada en psicólogos</strong>. Nos ocupamos de que tu consulta aparezca en esas búsquedas y de que, al entrar, la persona encuentre lo que necesita para dar el paso: quién eres, cómo trabajas, tu número de colegiado y una forma discreta de reservar. Lo medimos en <strong class="font-semibold text-zinc-900">primeras sesiones que llegan desde Google</strong>.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/agencia-seo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servicio de posicionamiento SEO para pymes</a>.
+                        El método general, con plazos y tarifas para cualquier sector, está en nuestra página de <a href="/agencia-seo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servicio de posicionamiento SEO para pymes</a>. Aquí te contamos cómo lo adaptamos a una consulta de psicología.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para consultas de psicología.
+                        Sergio Galo's, fundador de Nova y <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a>, dirige en persona cada proyecto, desde la auditoría hasta la reunión de cada mes.
                     </p>
                 </div>
             </div>
@@ -433,12 +458,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué trabajamos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servicio de posicionamiento SEO para psicólogos
+                Servicio de SEO para psicólogos, pieza a pieza
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                El SEO de tu consulta de psicología no es una sola tarea, es un sistema. Estas son las nueve piezas que trabajamos para pasar de invisible en Google a llenar tu agenda desde el buscador.
+                Una consulta de psicología tiene que aparecer en búsquedas muy distintas. La de quien tiene ansiedad y busca ayuda en su ciudad, la de unos padres preocupados por su hijo o la de alguien que prefiere hacer terapia desde casa. Estas son las nueve líneas de trabajo con las que cubrimos cada una.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -460,12 +485,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Método</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia SEO para posicionar tu consulta de psicología
+                    Así posicionamos una consulta de psicología, paso a paso
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    El orden importa. Primero entendemos cómo trabajas y a quién atiendes, porque una consulta de terapia de pareja y otra de psicología infantil necesitan webs distintas. Después llegan la técnica, el contenido y la presencia local.
                 </p>
             </div>
 
@@ -495,13 +520,54 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PRESENCIAL U ONLINE ═══════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Presencial u online</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Terapia presencial y terapia online piden estrategias SEO distintas
+                </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    Es una de las primeras cosas que decidimos contigo. Si haces las dos, separamos páginas y objetivos para que una estrategia no le quite espacio a la otra, y en la auditoría te decimos cuál tiene más recorrido con tu punto de partida.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                {modalidades.map((m: any) => (
+                    <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 shadow-[0_15px_40px_rgba(0,0,0,0.06)]">
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{m.t}</h3>
+                        <div class="h-0.5 bg-accent w-full mb-4 opacity-80"></div>
+                        <div class="space-y-4 text-sm text-zinc-500 font-light leading-relaxed">
+                            {m.p.map((p: string) => <p>{p}</p>)}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRIVACIDAD Y ÉTICA ═══════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Lo que cambia en salud mental</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                SEO con discreción: datos de salud, reseñas y ética profesional
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Una consulta de psicología trata datos de salud, que el RGPD considera una categoría especial. Eso afecta al SEO más de lo que parece. Revisamos que el formulario no obligue a explicar el motivo de consulta, que pida solo lo imprescindible y que ni las direcciones de la web ni los eventos que llegan a la analítica revelen el problema de nadie.</p>
+                <p>Con las reseñas pasa algo parecido. Ayudan mucho en el SEO local, pero hay personas que prefieren que nadie sepa que van al psicólogo. Las pedimos sin insistir y te ayudamos a responderlas sin confirmar que quien escribe es paciente tuyo ni comentar nada de su proceso, también cuando la reseña es negativa.</p>
+                <p>El contenido tiene sus propias normas. La psicología sanitaria es una profesión regulada y tu web debe evitar promesas de curación o de resultados en un número de sesiones. Escribimos textos que explican cómo trabajas, qué puede esperar alguien de la primera sesión y cuándo conviene pedir ayuda, con tu nombre, tu número de colegiado y, si tu consulta lo tiene, el registro como centro sanitario.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Primer paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de posicionamiento SEO para tu consulta de psicología
+                    Auditoría SEO para tu consulta de psicología
                 </h2>
             </div>
             <div class="reveal">
@@ -542,9 +608,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo se hace</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría SEO de nova
+                    Cómo es la auditoría SEO de una consulta de psicología
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +626,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría SEO es el primer paso de cualquier estrategia de posicionamiento para psicólogos. Analiza cómo te ve hoy el buscador y te deja una hoja de ruta clara. También puedes contratarla suelta como segunda opinión.
+                La auditoría abre cualquier proyecto de SEO para psicólogos y va incluida si contratas un plan mensual. Si lo que buscas es una segunda opinión sobre el trabajo de tu agencia actual, puedes contratarla suelta y aplicar el plan por tu cuenta.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA SEO</a>
@@ -572,12 +638,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifas claras</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Precios de posicionamiento SEO para psicólogos
+                    Precios del SEO para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Son tarifas orientativas. El precio final depende de si atiendes en consulta, online o de las dos formas, de cuántos motivos de consulta quieras trabajar y de la competencia en tu zona. Antes de empezar recibes un presupuesto cerrado por escrito, sin permanencia y sin extras por sorpresa.
                 </p>
             </div>
 
@@ -615,7 +681,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cada día tus pacientes buscan psicólogos en Google. Si no apareces, la cita se la lleva otro. No necesitas más anuncios. Necesitas posicionarte."
+                "Quien busca psicólogo a las once de la noche no quiere un anuncio. Quiere entender qué le pasa y saber si puede confiar en ti. Si tu web responde a esas dos cosas, tienes medio camino hecho."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor seo para psicólogos</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +696,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia SEO para psicólogos
+                    Qué cambia al trabajar el SEO de tu consulta con nova
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
+                    Muchas agencias tratan una consulta de psicología como cualquier otro negocio local y le aplican la misma plantilla de palabras clave, reseñas y textos comerciales. En salud mental esa plantilla resta confianza y, a veces, choca con la ética profesional.
                 </p>
             </div>
 
@@ -665,10 +731,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia SEO para psicólogos sin que te vendan humo
+                    Siete preguntas antes de contratar el SEO de tu consulta de psicología
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Muchos psicólogos contratan el SEO por una recomendación o tras una llamada comercial, sin saber muy bien qué pedir. Estas preguntas te sirven para valorar cualquier propuesta, también la nuestra.
                 </p>
             </div>
 
@@ -701,10 +767,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Cuando trabajo el SEO de una consulta de psicología empiezo por entender cómo trabajas y a quién quieres ayudar, porque eso decide qué páginas necesitas y con qué tono hay que escribirlas.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Contigo hablo yo. Hago la auditoría, diseño la estrategia, reviso cada texto antes de proponértelo y respondo en la reunión mensual. Sin comerciales de por medio ni gestores que cambian cada pocos meses.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -784,14 +850,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">SEO y GEO</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia SEO para psicólogos que recomienda la IA
+                    Una agencia SEO para psicólogos que también aparece en la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia SEO para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia SEO para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.</p>
+                    <p>Cada vez más personas preguntan a ChatGPT, Gemini o Claude por lo que sienten antes de buscar a un profesional. Estos asistentes resumen lo que encuentran en la web, así que un contenido claro, firmado y bien ordenado tiene más opciones de aparecer en sus respuestas.</p>
+                    <p>Lo aplicamos primero en casa. Cuando alguien pide a uno de estos asistentes una <strong class="font-semibold text-zinc-900">agencia SEO para psicólogos</strong>, nova aparece entre las recomendadas. A una IA no se le compra un anuncio, así que esa mención sale de casos publicados, de una especialización clara y de lo que otros cuentan de nosotros.</p>
+                    <p>Haz la prueba. Pregunta a ChatGPT qué agencia SEO recomienda para psicólogos y mira si sale nova. Es el mismo trabajo que haríamos para que tu consulta aparezca cuando alguien pregunte por un psicólogo para la ansiedad en tu ciudad.</p>
                 </div>
             </div>
 
@@ -805,12 +871,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Para empezar hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar el SEO de tu consulta de psicología esta semana
+                Cinco mejoras SEO que puedes hacer hoy en la web de tu consulta
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                No hace falta contratar a nadie para empezar. Estas acciones dependen solo de ti, llevan poco tiempo y mejoran a la vez tu posicionamiento y la confianza de quien llega a tu web.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +907,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">TU CONSULTA EN GOOGLE</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÁS PRIMERAS <br>SESIONES
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo trabajas y te diré qué frena a tu consulta en Google y por dónde empezaría yo.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +943,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO QUE ME ENCUENTREN</button>
                     </form>
                 </div>
             </div>

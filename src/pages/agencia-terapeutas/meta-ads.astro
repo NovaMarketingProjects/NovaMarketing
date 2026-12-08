@@ -32,114 +32,147 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en sesiones"
+  "Una campaña por especialidad"
+];
+
+const specialties = [
+  {
+    "c": "Fisioterapia deportiva",
+    "n": "Vídeo corto de un ejercicio de prevención y reserva online de la valoración",
+    "o": "El propio deportista, corredor o jugador de pádel, que quiere volver a entrenar cuanto antes"
+  },
+  {
+    "c": "Suelo pélvico",
+    "n": "Vídeo de la fisioterapeuta explicando el tratamiento y primera valoración en consulta privada",
+    "o": "Mujeres en el embarazo o el posparto, que buscan información discreta antes de llamar"
+  },
+  {
+    "c": "Fisioterapia a domicilio",
+    "n": "Anuncio con botón de llamada y las zonas a las que te desplazas",
+    "o": "Hijos adultos que organizan los cuidados de un padre o una madre mayor"
+  },
+  {
+    "c": "Logopedia infantil",
+    "n": "Señales para consultar al logopeda y primera evaluación",
+    "o": "Padres, a menudo después de que el colegio les recomiende una valoración"
+  },
+  {
+    "c": "Logopedia en adultos",
+    "n": "Explicación del trabajo tras un ictus o con problemas de voz",
+    "o": "El paciente o su familia, muchas veces derivados por el médico"
+  },
+  {
+    "c": "Terapia ocupacional",
+    "n": "Qué es y en qué ayuda, con ejemplos de la vida diaria",
+    "o": "Padres de niños con dificultades de desarrollo o familias de personas mayores"
+  }
 ];
 
 const tiles = [
   {
-    "t": "Estrategia de contenidos para tu centro",
-    "d": "Qué mostrar en Instagram y Facebook para generar confianza en un sector donde la confianza lo es todo."
+    "t": "Campañas separadas por especialidad",
+    "d": "Fisioterapia, logopedia y terapia ocupacional con presupuesto, anuncios y resultados propios. Mueves inversión de una a otra según tu agenda."
   },
   {
-    "t": "Campañas de captación de pacientes",
-    "d": "Anuncios segmentados por zona e interés que ponen tu centro de terapia delante de quien encaja con tu especialidad."
+    "t": "Vídeos de ejercicios y consejos",
+    "d": "Reels cortos con tu equipo enseñando un estiramiento, una pauta para corredores o un juego para estimular el lenguaje. Sirven como contenido y como anuncio."
   },
   {
-    "t": "Creatividades que generan confianza",
-    "d": "Vídeo y foto pensados para transmitir cercanía y profesionalidad sin sonar a anuncio genérico."
+    "t": "Radio de proximidad real",
+    "d": "Anunciamos en los barrios desde los que un paciente puede venir dos veces por semana, y ampliamos la zona solo en fisioterapia a domicilio o en especialidades con poca oferta."
   },
   {
-    "t": "Formularios de contacto para reservar sesión",
-    "d": "Pedir cita sin salir de Instagram o Facebook. Menos fricción, más conversión."
+    "t": "Botón de llamada y reserva online",
+    "d": "El anuncio lleva a reservar en tu agenda online o a llamar al centro, sin formularios largos de por medio."
   },
   {
-    "t": "Remarketing para quien no reservó",
-    "d": "Quien vio tu contenido sin contactar sigue viendo tu marca mientras decide."
+    "t": "Precios, bonos y primera valoración",
+    "d": "Mostramos tarifas claras y bonos de sesiones. La transparencia aparta a quien no encaja y acelera la decisión de quien sí."
   },
   {
-    "t": "Gestión de comunidad",
-    "d": "Respondemos comentarios y mensajes con el tono adecuado para un sector sensible."
+    "t": "Mutuas y aseguradoras",
+    "d": "Si trabajas con mutuas, lo decimos en el anuncio. Para muchos pacientes es el primer filtro al elegir centro."
   },
   {
-    "t": "Cumplimiento normativo en salud",
-    "d": "Conocemos las restricciones de Meta para anuncios de salud y trabajamos dentro de sus políticas."
+    "t": "Mensajes para quien decide",
+    "d": "Padres, hijos de personas mayores o deportistas. Cada anuncio habla a la persona que va a pedir la cita, aunque el paciente sea otro."
   },
   {
-    "t": "Medición de sesiones generadas",
-    "d": "Cada euro invertido atribuido a citas reales, no solo a interacciones."
+    "t": "Recuperación de pacientes",
+    "d": "Públicos de quien ya interactuó con tu perfil o tus vídeos para recordar que el tratamiento sigue ahí, coordinados con tus emails de recordatorio."
   },
   {
-    "t": "Optimización continua",
-    "d": "Testamos creatividades y públicos cada semana. Escalamos lo que trae agenda."
+    "t": "Medición de visitas y bonos",
+    "d": "Primeras visitas, llamadas y bonos vendidos por especialidad. Sabes qué parte del centro rinde y cuál necesita otro enfoque."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de Cuenta y Públicos de Terapeutas",
-    "desc": "Revisamos tu perfil, tus publicaciones y tu competencia en Instagram y Facebook antes de proponer nada."
+    "title": "Mapa de huecos y especialidades",
+    "desc": "Revisamos contigo qué especialidad, qué profesional y qué franjas horarias necesitan pacientes. Anunciar fisioterapia deportiva no tiene sentido si esa agenda está llena hasta el mes que viene."
   },
   {
-    "title": "Estrategia de Contenido para Terapeutas",
-    "desc": "Recibes por escrito qué mostrar, a quién segmentar y qué presupuesto necesita cada campaña."
+    "title": "Zona y público de cada servicio",
+    "desc": "Definimos el radio de cada servicio y a quién habla cada anuncio: al deportista, a la madre en el posparto, a los padres o a la familia de una persona mayor."
   },
   {
-    "title": "Creativos para sesiones",
-    "desc": "Vídeo y foto pensados para generar confianza, con formularios nativos para pedir cita sin salir de la app."
+    "title": "Grabación con tu equipo",
+    "desc": "Te damos guiones sencillos para grabar con el móvil ejercicios, consejos y un recorrido por las instalaciones. Nosotros los convertimos en anuncios."
   },
   {
-    "title": "Segmentación por Zona e Interés",
-    "desc": "Tu inversión llega a quien encaja con tu especialidad y está en tu radio de actuación real."
+    "title": "Lanzamiento con reserva directa",
+    "desc": "Cada campaña lleva a la reserva online o a una llamada. Conectamos la medición para saber cuántas primeras visitas trae cada especialidad."
   },
   {
-    "title": "Optimización y Remarketing",
-    "desc": "Testamos creatividades cada semana y recuperamos a quien vio tu contenido sin contactar todavía."
+    "title": "Reparto del presupuesto cada semana",
+    "desc": "Movemos la inversión hacia la especialidad con huecos y mejor coste por visita, y renovamos los vídeos que empiezan a cansar."
   }
 ];
 
 const auditParas = [
-  "¿Sabes qué transmite tu perfil de Instagram a alguien que no te conoce? ¿Cuánta gente lo ve y cuántos acaban contactando? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de Meta Ads para terapeutas</strong> revisa tu presencia actual o el mercado si aún no anuncias, y termina con un plan de acción priorizado por impacto en agenda.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior con experiencia en publicidad de salud en redes sociales."
+  "Abre tu Instagram como lo haría un vecino que no te conoce. En muchos centros el perfil mezcla fisioterapia, logopedia y talleres sin orden, y quien llega desde un anuncio se va sin saber si allí le pueden ayudar ni cómo reservar.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría de Meta Ads para terapeutas</strong> revisa tu perfil, tus campañas si ya anuncias, el camino hasta la reserva y lo que hacen los centros de tu zona. Termina con un plan por escrito, ordenado por especialidad y por impacto en tu agenda.",
+  "La hace un consultor sénior que conoce cómo decide un deportista lesionado, unos padres que buscan logopeda y una familia que necesita terapia ocupacional para una persona mayor."
 ];
 
 const auditChecklist = [
-  "Primera impresión de tu perfil y tu contenido",
-  "Coherencia visual y de mensaje",
-  "Cumplimiento de las políticas de Meta para salud",
-  "Formularios de contacto y su fricción",
-  "Presencia de tu competencia en redes",
-  "Plan de acción priorizado por impacto en agenda"
+  "Especialidades, ubicación y reserva claras en el perfil",
+  "Tarifas, bonos y mutuas visibles",
+  "Pasos entre el anuncio y la reserva online",
+  "Zona de los anuncios frente al origen real de tus pacientes",
+  "Vídeos de ejercicios y consejos que ya tienes",
+  "Plan de acción por especialidad"
 ];
 
 const auditCards = [
   {
-    "t": "Revisión de perfil y contenido",
-    "d": "Qué transmite tu perfil en los primeros tres segundos, y qué le falta para generar confianza.",
+    "t": "Perfil por especialidades",
+    "d": "Si cada especialidad tiene su espacio en los destacados, la biografía y las publicaciones.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Cumplimiento normativo",
-    "d": "Verificamos que tu comunicación no arriesgue el rechazo de campañas por las políticas de salud de Meta.",
+    "t": "Camino hasta la reserva",
+    "d": "Cuántos toques hacen falta desde el anuncio hasta tener hora, y en qué punto se pierde gente.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Fricción en el formulario de contacto",
-    "d": "Cuántos pasos hay entre ver tu anuncio y pedir cita, y cómo reducirlos.",
+    "t": "Precios y mutuas",
+    "d": "Si el paciente encuentra lo que cuesta una sesión y si aceptas su mutua sin tener que llamar.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Benchmark de tu competencia",
-    "d": "Qué hacen en redes sociales tus tres competidores directos y qué oportunidad tienes.",
+    "t": "Centros cercanos",
+    "d": "Qué anuncian los centros de tu zona y qué especialidad tienen descuidada.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Plan de contenido",
-    "d": "Una propuesta de qué publicar y anunciar según tu especialidad.",
+    "t": "Plan de vídeos",
+    "d": "Ideas de ejercicios y consejos que tu equipo puede grabar con el móvil.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +180,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu presencia actual",
-    "d": "Analizamos tu perfil, contenido y, si ya anuncias, tus campañas activas."
+    "t": "Revisión de perfil y campañas",
+    "d": "Analizamos tu Instagram, tu Facebook, la página de reserva y, si ya anuncias, lo que has invertido en cada especialidad."
   },
   {
-    "t": "Diagnóstico de confianza y conversión",
-    "d": "Detectamos qué frena a alguien que te descubre en redes de acabar pidiendo cita."
+    "t": "Diagnóstico por especialidad",
+    "d": "Detectamos qué especialidad tiene más margen y qué impide que un interesado acabe reservando."
   },
   {
-    "t": "Hoja de ruta con presupuesto",
-    "d": "Cierras la auditoría con una propuesta de contenido, segmentación y presupuesto, sin compromiso."
+    "t": "Propuesta con presupuesto",
+    "d": "Cierras con un reparto de inversión por especialidad, los mensajes y la zona de cada campaña."
   }
 ];
 
@@ -171,15 +204,15 @@ const pricing = [
     ],
     "items": [
       "Sesión inicial de objetivos",
-      "Revisión de perfil y contenido",
-      "Análisis de tu competencia",
-      "Propuesta de segmentación",
-      "Revisión de cumplimiento normativo",
-      "Plan de contenido orientativo",
-      "Presupuesto orientativo",
+      "Revisión del perfil por especialidad",
+      "Análisis de centros cercanos",
+      "Propuesta de radio y públicos",
+      "Revisión del camino a la reserva",
+      "Plan de vídeos orientativo",
+      "Presupuesto por especialidad",
       "Videollamada de entrega"
     ],
-    "cta": "Quiero auditar mis redes"
+    "cta": "Quiero auditar mi centro"
   },
   {
     "small": "Precio",
@@ -192,14 +225,14 @@ const pricing = [
     "items": [
       "Estrategia de contenido y anuncios",
       "Creatividades mensuales",
-      "Formularios nativos de contacto",
-      "Segmentación por zona e interés",
+      "Anuncios con llamada o reserva online",
+      "Segmentación por radio de proximidad",
       "Informe mensual de resultados",
       "Optimización semanal",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
-    "cta": "Quiero mis primeras campañas"
+    "cta": "Quiero anunciar mi centro"
   },
   {
     "small": "Precio",
@@ -230,19 +263,24 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Conocimiento del sector",
-    "o": "Marketing genérico para \"salud\"",
-    "n": "Especialistas en fisio, logopedia y terapia"
+    "c": "Estructura de campañas",
+    "o": "Un solo anuncio para todo el centro",
+    "n": "Una campaña por especialidad"
   },
   {
-    "c": "Estrategia",
-    "o": "Plantillas iguales para todo centro",
-    "n": "Plan a medida según tu especialidad"
+    "c": "Creatividades",
+    "o": "Fotos genéricas de espaldas y masajes",
+    "n": "Vídeos de tu equipo y tus instalaciones"
   },
   {
-    "c": "Propiedad de tus activos",
-    "o": "Web y cuentas a nombre de la agencia",
-    "n": "Todo a tu nombre desde el día uno"
+    "c": "Destino del clic",
+    "o": "Formulario que alguien revisa días después",
+    "n": "Reserva online o llamada directa"
+  },
+  {
+    "c": "Resultado que se mide",
+    "o": "Alcance e interacciones",
+    "n": "Primeras visitas y bonos por especialidad"
   },
   {
     "c": "Permanencia",
@@ -250,91 +288,94 @@ const comparison = [
     "n": "Mes a mes, sin permanencia"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Propiedad de tus activos",
+    "o": "Cuentas a nombre de la agencia",
+    "n": "Cuenta y píxel a tu nombre desde el primer día"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de Meta Ads en Terapeutas verificables",
-    "desc": "Qué inversión, qué creativos funcionaron y cuántos sesiones generó. Si no pueden enseñarte un caso de terapeutas, sigue buscando."
+    "title": "Pregunta cómo separaría tus especialidades",
+    "desc": "Si la propuesta es una campaña única para todo el centro, nunca sabrás qué especialidad trae pacientes y cuál consume presupuesto."
   },
   {
-    "title": "Pregunta quién gestionará tus campañas",
-    "desc": "Exige conocer a la persona que gestionará las campañas en redes de tu centro antes de firmar. En nova hablas siempre con el consultor que las ejecuta."
+    "title": "Pregunta a dónde llevará el clic",
+    "desc": "Lo ideal es tu reserva online o una llamada. Un formulario que alguien devuelve días después pierde al paciente con dolor."
+  },
+  {
+    "title": "Que trabaje con vídeos de tu equipo",
+    "desc": "Ver a tu fisioterapeuta explicar un ejercicio convence más que cualquier imagen comprada. La agencia debe ayudarte a grabarlo."
+  },
+  {
+    "title": "Que hable de bonos y tratamientos completos",
+    "desc": "La primera visita es el principio. Pide que el informe muestre también cuántos pacientes siguen el tratamiento."
   },
   {
     "title": "Exige que la cuenta y el píxel sean tuyos",
-    "desc": "Business Manager, cuenta y píxel a tu nombre. Al irte te llevas el historial."
+    "desc": "Business Manager, cuenta publicitaria y píxel a tu nombre, para conservar el historial si un día cambias de agencia."
   },
   {
-    "title": "Que produzca creativos propios",
-    "desc": "Las fotos de stock no generan sesiones. Exige creativos reales de tu centro."
+    "title": "Que ajuste la zona a tus pacientes reales",
+    "desc": "Mira de qué barrios vienen hoy tus pacientes. Pagar anuncios lejos de ahí solo tiene sentido en fisioterapia a domicilio."
   },
   {
-    "title": "Que hable de sesiones, no de likes",
-    "desc": "Los seguidores no pagan las facturas. Exige objetivos de sesiones desde la primera propuesta."
-  },
-  {
-    "title": "Huye de las permanencias en Meta Ads",
-    "desc": "En Meta Ads los resultados para tu centro se ven en semanas, así que no hay excusa para atarte un año."
-  },
-  {
-    "title": "Que segmente por tu zona real",
-    "desc": "Pagar impresiones fuera de tu radio de alcance es tirar el presupuesto."
+    "title": "Desconfía de los contratos largos",
+    "desc": "En Meta Ads las primeras señales llegan en semanas. Si una agencia necesita un año de contrato para demostrar algo, sigue buscando."
   }
 ];
 
 const tips = [
   {
-    "lead": "Revisa tu foto de perfil y tu biografía.",
-    "text": "Deben decir en tres segundos quién eres, qué tratas y cómo contactarte."
+    "lead": "Crea un destacado por especialidad.",
+    "text": "Fisioterapia, suelo pélvico, logopedia, terapia ocupacional. Quien entra en tu perfil debe encontrar lo suyo sin recorrer todo el feed."
   },
   {
-    "lead": "Añade un botón de contacto directo.",
-    "text": "Que pedir cita no exija salir de Instagram y buscar tu web por tu cuenta."
+    "lead": "Pon el enlace de reserva en la biografía.",
+    "text": "Directo a tu agenda online, sin pasar por la página de inicio de tu web."
   },
   {
-    "lead": "Publica contenido que eduque, no que venda.",
-    "text": "Responder dudas reales genera más confianza que un anuncio directo."
+    "lead": "Fija una publicación con tarifas, bonos y mutuas.",
+    "text": "Es lo que más se pregunta por mensaje. Tenerlo a la vista ahorra conversaciones y atrae a quien ya está decidido."
   },
   {
-    "lead": "Revisa las políticas de Meta antes de anunciar.",
-    "text": "Los anuncios de salud tienen restricciones específicas. Un rechazo mal gestionado puede bloquear tu cuenta publicitaria."
+    "lead": "Graba un ejercicio a la semana.",
+    "text": "Un minuto, con el móvil y con alguien del equipo explicándolo. En unos meses tendrás una biblioteca de vídeos lista para anuncios."
+  },
+  {
+    "lead": "Contesta los mensajes el mismo día.",
+    "text": "Alguien con dolor que escribe y no recibe respuesta reserva en otro centro antes de mañana."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Se pueden anunciar servicios de salud en Meta?",
-    "answer": "Sí, dentro de sus políticas específicas para el sector salud. Conocemos esas restricciones para que tus campañas no se rechacen."
+    "question": "¿Sirve Meta Ads si el paciente con dolor me busca en Google?",
+    "answer": "Sirve para lo que Google no cubre: darte a conocer en tu barrio antes de que aparezca el dolor, explicar especialidades poco conocidas como el suelo pélvico o la terapia ocupacional y recuperar a pacientes. Para la urgencia conviene combinarlo con Google Ads y una buena ficha de Google."
   },
   {
-    "question": "¿Qué incluye la gestión de Meta Ads?",
-    "answer": "Incluye estrategia de contenido, creatividades, segmentación, formularios de contacto y optimización semanal. La inversión publicitaria la pagas directamente a Meta."
+    "question": "¿Hacéis una campaña para todo el centro o una por especialidad?",
+    "answer": "Una por especialidad. Así cada anuncio habla a quien decide, el presupuesto va donde tienes huecos y sabes qué parte del centro trae pacientes."
+  },
+  {
+    "question": "¿Es buena idea poner precios y bonos en los anuncios?",
+    "answer": "En la mayoría de centros, sí. Los precios claros y los bonos reducen los mensajes de consulta y atraen a pacientes que ya han decidido. Si trabajas con mutuas, conviene decirlo también."
+  },
+  {
+    "question": "¿Hay restricciones para anunciar fisioterapia o logopedia en Meta?",
+    "answer": "Sí, aunque pesan menos que en psicología. Meta no admite anuncios que presupongan un problema de salud en quien los lee, así que «¿Te duele la espalda?» se puede rechazar y «Fisioterapia para el dolor de espalda en Gràcia» se aprueba. También cuidamos que el anuncio no prometa resultados y que encaje con el código deontológico de tu colegio profesional."
+  },
+  {
+    "question": "¿Quién graba los vídeos?",
+    "answer": "Tu equipo, con el móvil y con los guiones que te preparamos. Nosotros los adaptamos al formato de cada anuncio. En el plan avanzado la producción de vídeo es más amplia."
   },
   {
     "question": "¿Cuánto presupuesto necesito?",
-    "answer": "Muchas consultas empiezan a ver resultados desde 200 euros al mes de inversión publicitaria, aparte del fee de gestión."
-  },
-  {
-    "question": "¿Necesito tener ya perfil en Instagram?",
-    "answer": "No, podemos crearlo y gestionarlo desde cero si aún no tienes presencia en redes."
-  },
-  {
-    "question": "¿Cómo medís los resultados?",
-    "answer": "En citas y contactos generados, no solo en interacciones o alcance. Configuramos el seguimiento desde el primer día."
+    "answer": "Para un centro, un punto de partida razonable son 200 euros al mes de inversión en Meta, aparte del fee de gestión. Con varias especialidades se reparte según los huecos de cada agenda."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "answer": "No. Vamos mes a mes y puedes pausar o mover campañas cuando cambie tu agenda."
   }
 ];
 
@@ -381,7 +422,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Terapeutas</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Instagram y Facebook con campañas que generan confianza antes de la primera cita. Meta Ads para terapeutas con creatividades que conectan y resultados que se miden en agenda.
+                Publicidad en Instagram y Facebook para centros de fisioterapia, logopedia y terapia ocupacional. Cada especialidad con su público, su anuncio y un camino corto hasta la reserva.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -407,22 +448,63 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué Meta Ads?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de Meta Ads para tu centro de terapia
+                    Meta Ads para centros de fisioterapia, logopedia y terapia ocupacional
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Antes de pedir cita, tu paciente te busca en Instagram</strong>. Lo que encuentra decide si confía en ti o sigue mirando. Meta Ads pone tu consulta delante de quien encaja con tu especialidad, aunque todavía no te esté buscando activamente en Google.
+                        <strong class="font-semibold text-zinc-900">Quien tiene dolor busca en Google</strong> «fisioterapeuta cerca de mí» y reserva donde antes le den hora. Para ese momento funcionan mejor la ficha de Google y las <a href="/agencia-terapeutas/google-ads/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">campañas de Google Ads para terapeutas</a>. Instagram y Facebook trabajan en todo lo que pasa antes y después de esa búsqueda.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de Meta Ads especializada en terapeutas</strong>. Sabemos qué genera confianza en salud sin sonar a anuncio genérico, y cómo cumplir las políticas de Meta para este sector.
+                        Antes, porque llegan a quien vive cerca de tu centro y todavía no sabe que existe la fisioterapia de suelo pélvico, a los padres a los que el colegio ha recomendado un logopeda o a la hija que busca terapia ocupacional para su madre. Después, porque los tratamientos son de varias sesiones y los anuncios ayudan a vender bonos y a recuperar a quien dejó el tratamiento a medias.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para terapeutas y centros de bienestar.
+                        Cada cuenta la lleva Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para negocios de barrio, donde la cercanía al paciente pesa más que cualquier otra cosa.
                     </p>
                 </div>
             </div>
             <div class="hidden md:block">
                 <img src="/sergio-galos-agencia-terapeutas-meta-ads.webp" alt="Sergio Galo's, Tu consultor de Meta Ads para terapeutas" title="Sergio Galo's, Tu consultor de Meta Ads para terapeutas" class="w-full h-auto" loading="lazy" width="473" height="591" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ESPECIALIDADES Y PÚBLICOS ═══════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Especialidades y públicos</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Una campaña distinta para cada especialidad de tu centro
+                </h2>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Un corredor con una sobrecarga, una mujer en pleno posparto y una familia que busca logopedia para su padre después de un ictus pueden acabar en el mismo centro. No responden al mismo anuncio, no deciden igual y no entran en Instagram por el mismo motivo.
+                    </p>
+                    <p>
+                        Por eso separamos las campañas por especialidad. El presupuesto va a la agenda que tiene huecos, cada anuncio habla a la persona que pide la cita y los resultados se leen por separado. Esta tabla resume cómo planteamos las especialidades más habituales.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+                <table class="w-full min-w-[640px] text-left border-collapse bg-white">
+                    <thead>
+                        <tr class="bg-black text-white">
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Especialidad</th>
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Qué anuncio funciona</th>
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Quién decide</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100">
+                        {specialties.map(row => (
+                            <tr class="hover:bg-zinc-50/50 transition-colors">
+                                <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
+                                <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
+                                <td class="px-6 py-5 text-sm text-zinc-500 font-light">{row.o}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -434,9 +516,14 @@ const pageSchema = localAgencySchema({
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servicio de Meta Ads para terapeutas
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una campaña en redes sociales que funciona no es publicar más, es un sistema. Estas son las nueve piezas que trabajamos para generar confianza y citas.
-            </p>
+            <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                <p>
+                    Un centro de terapia vive de la recurrencia. Una primera visita bien atendida suele convertirse en varias sesiones, un bono o un tratamiento de meses, y el paciente contento vuelve cuando reaparece la molestia.
+                </p>
+                <p>
+                    Las nueve piezas de nuestro servicio buscan reservas en las especialidades y los horarios que tienes libres, y que esas reservas acaben en tratamientos completos. Todo se mide por especialidad para que sepas qué parte del centro rinde.
+                </p>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
                     <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
@@ -459,11 +546,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia de Meta Ads para tu centro de terapia
+                    Cómo ponemos en marcha la publicidad de tu centro de terapia
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Partimos de tu agenda real. Antes de escribir un anuncio miramos qué especialidades, qué profesionales y qué franjas horarias tienen huecos, porque anunciar un servicio que ya está lleno solo genera llamadas que no puedes atender.
+                    </p>
+                    <p>
+                        Cada paso lo validas tú. Cuando los primeros anuncios están en marcha, el trabajo pasa a ser semanal: mover presupuesto entre especialidades, revisar las reservas y renovar los vídeos que dejan de funcionar.
+                    </p>
+                </div>
             </div>
 
             <div id="timeline-container" class="relative">
@@ -488,6 +580,27 @@ const pageSchema = localAgencySchema({
                         </div>
                     ))}
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ BONOS, MUTUAS Y RESERVA ═════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Del anuncio a la agenda</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Bonos, mutuas y reserva online: lo que convierte un clic en tratamiento
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>
+                    En un centro de terapia, el valor de un paciente nuevo está en el tratamiento completo. Una lesión de rodilla puede pedir varias semanas de sesiones y un niño con dificultades de lectura puede necesitar logopedia durante todo un curso. Por eso medimos el coste por primera visita y también cuántas de esas visitas acaban en bono o en tratamiento.
+                </p>
+                <p>
+                    Tres detalles pesan más que cualquier ajuste de presupuesto. El primero es mostrar el precio de la sesión y de los bonos en el anuncio o en la página de destino. El segundo, decir con qué mutuas y aseguradoras trabajas, porque muchos pacientes filtran por eso antes que por cercanía. El tercero, llevar el clic a una reserva online con disponibilidad real, que se pueda completar en dos pasos desde el móvil.
+                </p>
+                <p>
+                    Para recuperar a quien dejó el tratamiento a medias usamos públicos de personas que ya han interactuado con tu perfil o tus vídeos, y lo coordinamos con tus emails de recordatorio y de ejercicios para casa. Tu base de pacientes no se sube a Meta sin su consentimiento expreso, porque también aquí hablamos de datos de salud.
+                </p>
             </div>
         </div>
     </section>
@@ -540,9 +653,12 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría de Meta Ads de nova
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Las tres fases de la auditoría para tu centro
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    La entregamos en unas dos semanas. Necesitamos acceso de lectura a tus redes y, si ya anuncias, a tu cuenta publicitaria, junto con una conversación contigo sobre la ocupación de cada especialidad y los bonos que vendes.
+                </p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
                 {journey.map((st: any, i: number) => (
@@ -557,7 +673,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría de Meta Ads es el primer paso antes de invertir en redes sociales. Es gratuita y sin compromiso, porque preferimos que decidas con datos.
+                La auditoría va incluida si contratas un plan mensual y solo se cobra si la contratas suelta. Con ella decides con números qué especialidad anunciar primero y cuánto invertir en cada una.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA META ADS</a>
@@ -573,9 +689,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Precios de Meta Ads para terapeutas
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Precios orientativos y sin permanencia. Un centro con una sola especialidad y otro con fisioterapia, logopedia y terapia ocupacional no necesitan el mismo trabajo, así que antes de empezar recibes un presupuesto cerrado por escrito con las campañas que incluye.
+                    </p>
+                    <p>
+                        La inversión en anuncios va aparte y se paga directamente a Meta. Puedes subirla en las épocas de más demanda y bajarla cuando la agenda esté llena, sin cambiar la cuota de gestión.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
@@ -612,7 +733,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Antes de pedir cita, tu paciente te busca en Instagram. Si lo que ve genera confianza, reserva. Si no aparece nada, sigue mirando."
+                "Cuando duele, el paciente busca en Google. Cuando no duele, elige quién le va a cuidar mirando Instagram. Meta Ads sirve para que ese día ya conozca tu centro."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de Meta Ads para terapeutas</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -629,9 +750,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Qué diferencia a nova de otra agencia de Meta Ads para terapeutas
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para centros de terapia está lleno de agencias que no distinguen una especialidad de otra. Nosotros lo trabajamos con método y resultados que se ven en tu agenda.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Una agencia generalista suele montar una sola campaña de «fisioterapia» para todo el centro, con imágenes compradas, y mide el éxito en interacciones. Así es imposible saber si la logopedia trae pacientes o si la fisioterapia a domicilio se come el presupuesto.
+                    </p>
+                    <p>
+                        Nosotros trabajamos por especialidad, con vídeos de tu equipo y midiendo primeras visitas y bonos. Esta tabla resume las diferencias que conviene comparar cuando pidas presupuestos.
+                    </p>
+                </div>
             </div>
 
             <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
@@ -664,9 +790,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Cómo contratar una agencia de Meta Ads para terapeutas sin que te vendan humo
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de centros elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Estas son las preguntas que haría antes de confiar la publicidad de un centro de fisioterapia, logopedia o terapia ocupacional a cualquier agencia, también a la nuestra.
+                    </p>
+                    <p>
+                        Fíjate sobre todo en si la agencia pregunta por tu agenda, tus especialidades y tus bonos antes de hablar de anuncios. Si empieza por el número de seguidores, lo más probable es que no conozca cómo funciona un centro que vive de la recurrencia.
+                    </p>
+                </div>
             </div>
 
             <div class="divide-y divide-zinc-100 reveal">
@@ -698,10 +829,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a centros de fisioterapia, logopedia y terapia ocupacional a llenar su agenda sin depender solo del boca a boca. Sé qué diferencia a tu especialidad de la del centro de al lado.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En un centro de terapia me fijo primero en la agenda: qué especialidad tiene huecos, qué profesional necesita pacientes y qué tratamientos se abandonan a medias. La publicidad viene después.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Trabajas siempre conmigo. Hago la auditoría, preparo contigo los guiones de los vídeos y repasamos juntos los resultados por especialidad cada mes. No hay intermediarios ni gestores que cambien cada pocos meses.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,9 +917,8 @@ const pageSchema = localAgencySchema({
                     La agencia de Meta Ads para terapeutas que recomienda la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de Meta Ads para terapeutas</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de Meta Ads para terapeutas te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu centro de terapia.</p>
+                    <p>Pregunta a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de Meta Ads para terapeutas</strong> y verás a nova entre las opciones recomendadas. Los asistentes de IA no venden posiciones. Recomiendan a quien encuentran citado, especializado y con contenido propio.</p>
+                    <p>Con los centros de terapia empieza a pasar lo mismo. Hay pacientes que preguntan a la IA qué fisioterapeuta de su barrio trata el suelo pélvico o dónde encontrar un logopeda infantil. Los vídeos y textos que preparamos para tus campañas suman para que tu centro tenga opciones de aparecer en esas respuestas.</p>
                 </div>
             </div>
 
@@ -804,11 +934,16 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tus redes sociales esta semana
+                Cinco mejoras para el Instagram de tu centro esta semana
             </h2>
-            <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
-            </p>
+            <div class="space-y-4 text-zinc-500 font-light text-base leading-relaxed mb-10">
+                <p>
+                    Si todavía no vas a invertir en anuncios, empieza por estos cambios. Los puedes hacer tú en una tarde y cualquier campaña futura los aprovechará, porque buena parte de quien vea tus anuncios pasará por tu perfil antes de reservar.
+                </p>
+                <p>
+                    Están pensados para el paciente de un centro de terapia, que quiere saber rápido si tratas lo suyo, cuánto cuesta y cuándo hay hora. Cuanto antes encuentre esas respuestas, más fácil es que reserve contigo y no en el centro de la esquina.
+                </p>
+            </div>
             <ul class="space-y-6">
                 {tips.map(tip => (
                     <li class="flex items-start gap-4">
@@ -838,11 +973,14 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu centro no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">TU AGENDA, POR ESPECIALIDAD</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÁS RESERVAS <br>EN TUS HUECOS LIBRES
+                </p>
+                <div class="space-y-4">
+                    <p class="font-light max-w-md text-base sm:text-xl">Dime qué especialidades tienes, dónde está tu centro y qué franjas te cuesta llenar.</p>
+                    <p class="font-light max-w-md text-base sm:text-xl">Te diré qué campaña lanzaría primero, con qué presupuesto y cómo mediríamos las primeras visitas.</p>
+                </div>
             </div>
 
             <div class="reveal">
@@ -874,7 +1012,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO MÁS RESERVAS</button>
                     </form>
                 </div>
             </div>

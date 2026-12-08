@@ -32,114 +32,147 @@ try {
 const heroChecks = [
   "Sin permanencias",
   "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Anuncios sobrios y sin promesas"
+];
+
+const adExamples = [
+  {
+    "c": "Titular del anuncio",
+    "n": "Psicóloga sanitaria en Sabadell. Terapia para la ansiedad en consulta y online",
+    "o": "¿Sufres ansiedad? Te ayudo a superarla"
+  },
+  {
+    "c": "Promesa",
+    "n": "Primera sesión para conocernos y valorar cómo puedo ayudarte",
+    "o": "Vuelve a estar bien en ocho sesiones"
+  },
+  {
+    "c": "Imagen",
+    "n": "Tu foto real en la consulta o un vídeo corto hablando a cámara",
+    "o": "Foto de banco de imágenes de alguien llorando"
+  },
+  {
+    "c": "Formulario",
+    "n": "Nombre, teléfono y franja horaria para llamarte",
+    "o": "Preguntar qué le pasa o qué diagnóstico tiene"
+  },
+  {
+    "c": "Remarketing",
+    "n": "Volver a mostrar tus vídeos divulgativos a quien ya los vio",
+    "o": "Perseguir a quien visitó tu página sobre la depresión"
+  },
+  {
+    "c": "Comentarios",
+    "n": "Ocultar el comentario y seguir la conversación en privado",
+    "o": "Responder en público a quien cuenta su problema"
+  }
 ];
 
 const tiles = [
   {
-    "t": "Estrategia de contenidos para tu consulta",
-    "d": "Qué mostrar en Instagram y Facebook para generar confianza en un sector donde la confianza lo es todo."
+    "t": "Campañas por motivo de consulta",
+    "d": "Ansiedad, terapia de pareja, psicología infantil o terapia online tienen públicos y mensajes distintos. Cada motivo lleva su anuncio y su página de destino, sin mezclarlo todo en una campaña genérica."
   },
   {
-    "t": "Campañas de captación de pacientes",
-    "d": "Anuncios segmentados por zona e interés que ponen tu consulta de psicología delante de quien encaja con tu especialidad."
+    "t": "Vídeo con tu cara y tu voz",
+    "d": "Un vídeo de un minuto en el que explicas cómo es la primera sesión quita más miedo que cualquier diseño. Te damos el guion y lo adaptamos al formato de anuncio."
   },
   {
-    "t": "Creatividades que generan confianza",
-    "d": "Vídeo y foto pensados para transmitir cercanía y profesionalidad sin sonar a anuncio genérico."
+    "t": "Mensajes por WhatsApp o Instagram",
+    "d": "Muchos pacientes prefieren escribir antes que llamar. Configuramos anuncios que abren una conversación y una respuesta automática que indica cuándo vas a contestar."
   },
   {
-    "t": "Formularios de contacto para pedir cita",
-    "d": "Pedir cita sin salir de Instagram o Facebook. Menos fricción, más conversión."
+    "t": "Formularios sin datos de salud",
+    "d": "Si usas el formulario de Meta, pedimos solo lo imprescindible para llamarte. Los datos de salud son categoría especial en el RGPD y no deben viajar en un formulario publicitario."
   },
   {
-    "t": "Remarketing para quien no reservó",
-    "d": "Quien vio tu contenido sin contactar sigue viendo tu marca mientras decide."
+    "t": "Terapia online en toda España",
+    "d": "Si atiendes por videollamada, tu mercado deja de ser el barrio. Ajustamos zona, horarios e idioma, y destacamos lo que te diferencia de las plataformas de terapia online."
   },
   {
-    "t": "Gestión de comunidad",
-    "d": "Respondemos comentarios y mensajes con el tono adecuado para un sector sensible."
+    "t": "Psicología infantil y adolescente",
+    "d": "Aquí deciden los padres. Los anuncios les hablan a ellos, con un tono que no señala al menor y con información práctica sobre la primera visita."
   },
   {
-    "t": "Cumplimiento normativo en salud",
-    "d": "Conocemos las restricciones de Meta para anuncios de salud y trabajamos dentro de sus políticas."
+    "t": "Revisión de políticas antes de publicar",
+    "d": "Cada texto e imagen pasa por la norma de atributos personales y las reglas de salud de Meta antes de subirlo. Los rechazos repetidos pueden acabar limitando tu cuenta publicitaria."
   },
   {
-    "t": "Medición de citas generadas",
-    "d": "Cada euro invertido atribuido a citas reales, no solo a interacciones."
+    "t": "Moderación de comentarios",
+    "d": "En anuncios de salud mental hay quien comenta su caso en público. Ocultamos esos comentarios, respondemos en privado y protegemos la intimidad de quien escribió."
   },
   {
-    "t": "Optimización continua",
-    "d": "Testamos creatividades y públicos cada semana. Escalamos lo que trae agenda."
+    "t": "Medición hasta la primera sesión",
+    "d": "Contamos mensajes, llamadas y primeras sesiones reservadas, sin enviar a Meta información sobre qué problema consultó cada persona en tu web."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de Cuenta y Públicos de Psicólogos",
-    "desc": "Revisamos tu perfil, tus publicaciones y tu competencia en Instagram y Facebook antes de proponer nada."
+    "title": "Revisión de tu perfil y tu consulta",
+    "desc": "Miramos tu Instagram, tu web y tu ficha de Google como los vería un paciente: si se entiende tu enfoque, si aparece tu número de colegiado y si queda claro cuánto cuesta la primera sesión."
   },
   {
-    "title": "Estrategia de Contenido para Psicólogos",
-    "desc": "Recibes por escrito qué mostrar, a quién segmentar y qué presupuesto necesita cada campaña."
+    "title": "Motivos de consulta que quieres anunciar",
+    "desc": "Eliges qué quieres potenciar y qué no. Hay psicólogos que buscan más terapia de pareja y menos casos fuera de su especialidad, y la campaña tiene que reflejarlo."
   },
   {
-    "title": "Creativos para pacientes",
-    "desc": "Vídeo y foto pensados para generar confianza, con formularios nativos para pedir cita sin salir de la app."
+    "title": "Contenido y anuncios con tu tono",
+    "desc": "Preparamos guiones de vídeo, textos y piezas divulgativas sobre dudas reales, como cuándo ir al psicólogo o qué pasa en la primera sesión. Todo pasa la revisión de políticas antes de publicarse."
   },
   {
-    "title": "Segmentación por Zona e Interés",
-    "desc": "Tu inversión llega a quien encaja con tu especialidad y está en tu radio de actuación real."
+    "title": "Lanzamiento por zona o en toda España",
+    "desc": "Si atiendes en consulta, anunciamos en tu radio real de desplazamiento. Si haces terapia online, ampliamos al ámbito nacional. Empezamos con un presupuesto prudente y medimos el coste por primera sesión."
   },
   {
-    "title": "Optimización y Remarketing",
-    "desc": "Testamos creatividades cada semana y recuperamos a quien vio tu contenido sin contactar todavía."
+    "title": "Ajuste semanal y públicos propios",
+    "desc": "Cambiamos los mensajes que no funcionan y volvemos a impactar a quien ya vio tus vídeos o interactuó con tu perfil. Nunca a partir de la página de un problema concreto."
   }
 ];
 
 const auditParas = [
-  "¿Sabes qué transmite tu perfil de Instagram a alguien que no te conoce? ¿Cuánta gente lo ve y cuántos acaban contactando? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de Meta Ads para psicólogos</strong> revisa tu presencia actual o el mercado si aún no anuncias, y termina con un plan de acción priorizado por impacto en agenda.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior con experiencia en publicidad de salud en redes sociales."
+  "Un paciente que te descubre en Instagram se hace tres preguntas antes de escribirte: si le vas a entender, si eres un profesional colegiado y cuánto le va a costar. Si tu perfil no responde a las tres, el anuncio lleva gente a una puerta cerrada.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría de Meta Ads para psicólogos</strong> revisa tu perfil, tus anuncios si ya los tienes y cómo se presentan otras consultas de tu zona. Acaba con un plan por escrito con lo que cambiaríamos primero.",
+  "La hace un consultor sénior que conoce las normas de Meta para salud y lo que exige la comunicación de una profesión sanitaria. Sin informes automáticos ni plantillas."
 ];
 
 const auditChecklist = [
-  "Primera impresión de tu perfil y tu contenido",
-  "Coherencia visual y de mensaje",
-  "Cumplimiento de las políticas de Meta para salud",
-  "Formularios de contacto y su fricción",
-  "Presencia de tu competencia en redes",
-  "Plan de acción priorizado por impacto en agenda"
+  "Qué entiende un desconocido de tu perfil en tres segundos",
+  "Número de colegiado, enfoque y precio de la primera sesión visibles",
+  "Anuncios actuales frente a la norma de atributos personales",
+  "Formularios y mensajes: qué datos pides y dónde acaban",
+  "Cómo se anuncian otras consultas de tu zona",
+  "Plan de acción ordenado por impacto en primeras sesiones"
 ];
 
 const auditCards = [
   {
-    "t": "Revisión de perfil y contenido",
-    "d": "Qué transmite tu perfil en los primeros tres segundos, y qué le falta para generar confianza.",
+    "t": "Perfil y biografía",
+    "d": "Si la biografía dice qué tratas, a quién atiendes y cómo pedir cita, o si obliga a buscarlo.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Cumplimiento normativo",
-    "d": "Verificamos que tu comunicación no arriesgue el rechazo de campañas por las políticas de salud de Meta.",
+    "t": "Anuncios en riesgo de rechazo",
+    "d": "Textos e imágenes que Meta puede rechazar por aludir a la salud de quien los ve.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Fricción en el formulario de contacto",
-    "d": "Cuántos pasos hay entre ver tu anuncio y pedir cita, y cómo reducirlos.",
+    "t": "Datos de pacientes",
+    "d": "Qué recogen tus formularios, quién los recibe y si el píxel envía a Meta más de lo necesario.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Benchmark de tu competencia",
-    "d": "Qué hacen en redes sociales tus tres competidores directos y qué oportunidad tienes.",
+    "t": "Otras consultas de tu zona",
+    "d": "Qué anuncian, con qué tono y qué hueco deja su comunicación para la tuya.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
     "t": "Plan de contenido",
-    "d": "Una propuesta de qué publicar y anunciar según tu especialidad.",
+    "d": "Temas divulgativos y anuncios que encajan con tu enfoque terapéutico.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +180,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu presencia actual",
-    "d": "Analizamos tu perfil, contenido y, si ya anuncias, tus campañas activas."
+    "t": "Lo que ve el paciente",
+    "d": "Perfil, contenido, web de destino y, si ya anuncias, las campañas activas y los anuncios rechazados."
   },
   {
-    "t": "Diagnóstico de confianza y conversión",
-    "d": "Detectamos qué frena a alguien que te descubre en redes de acabar pidiendo cita."
+    "t": "Diagnóstico de confianza",
+    "d": "Qué frena a alguien que te ha descubierto de dar el paso y pedir la primera sesión."
   },
   {
-    "t": "Hoja de ruta con presupuesto",
-    "d": "Cierras la auditoría con una propuesta de contenido, segmentación y presupuesto, sin compromiso."
+    "t": "Plan con presupuesto",
+    "d": "Recibes los motivos de consulta que conviene anunciar, los mensajes, la zona y el presupuesto recomendado."
   }
 ];
 
@@ -171,11 +204,11 @@ const pricing = [
     ],
     "items": [
       "Sesión inicial de objetivos",
-      "Revisión de perfil y contenido",
-      "Análisis de tu competencia",
-      "Propuesta de segmentación",
-      "Revisión de cumplimiento normativo",
-      "Plan de contenido orientativo",
+      "Revisión de perfil y biografía",
+      "Análisis de consultas de tu zona",
+      "Propuesta de público y zona",
+      "Revisión de las políticas de salud de Meta",
+      "Temas de contenido divulgativo",
       "Presupuesto orientativo",
       "Videollamada de entrega"
     ],
@@ -192,8 +225,8 @@ const pricing = [
     "items": [
       "Estrategia de contenido y anuncios",
       "Creatividades mensuales",
-      "Formularios nativos de contacto",
-      "Segmentación por zona e interés",
+      "Mensajes y formularios sin datos de salud",
+      "Segmentación local o nacional",
       "Informe mensual de resultados",
       "Optimización semanal",
       "Línea directa con el consultor",
@@ -211,13 +244,13 @@ const pricing = [
     ],
     "items": [
       "Todo el plan anterior",
-      "Campañas por especialidad o sede",
-      "Remarketing incluido",
+      "Campañas por motivo de consulta o sede",
+      "Remarketing sobre tus vídeos",
       "Producción de vídeo ampliada",
       "Testeo A/B de creatividades",
       "Reunión mensual de negocio",
       "Soporte prioritario",
-      "Gestión de comunidad"
+      "Moderación de comentarios"
     ],
     "cta": "Quiero escalar mis campañas"
   }
@@ -230,29 +263,29 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Tono de los anuncios",
+    "o": "Urgencia, descuentos y frases de autoayuda",
+    "n": "Sobrio, sin promesas de curación ni plazos"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Normas de Meta",
+    "o": "Anuncios rechazados y cuenta en riesgo",
+    "n": "Revisión de atributos personales antes de publicar"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Datos de pacientes",
+    "o": "Formularios largos que preguntan el problema",
+    "n": "Formularios mínimos y píxel sin datos de salud"
+  },
+  {
+    "c": "Qué se mide",
+    "o": "Alcance, me gusta y seguidores",
+    "n": "Mensajes, llamadas y primeras sesiones"
   },
   {
     "c": "Permanencia",
     "o": "6-12 meses habituales",
     "n": "Mes a mes, sin permanencia"
-  },
-  {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
   },
   {
     "c": "Transparencia de precios",
@@ -263,78 +296,82 @@ const comparison = [
 
 const criteria = [
   {
-    "title": "Pide casos de Meta Ads en Psicólogos verificables",
-    "desc": "Qué inversión, qué creativos funcionaron y cuántos pacientes generó. Si no pueden enseñarte un caso de psicólogos, sigue buscando."
+    "title": "Pregúntale cómo escribiría tu anuncio",
+    "desc": "Pide un ejemplo de titular para terapia de ansiedad. Si empieza por «¿Sufres…?», esa agencia no conoce la norma de atributos personales de Meta."
   },
   {
-    "title": "Pregunta quién gestionará tus campañas",
-    "desc": "Exige conocer a la persona que gestionará las campañas en redes de tu consulta antes de firmar. En nova hablas siempre con el consultor que las ejecuta."
+    "title": "Pregunta qué datos recogerá el formulario",
+    "desc": "Si propone preguntar al paciente por su problema en un formulario publicitario, va a tratar datos de salud sin ninguna necesidad."
   },
   {
     "title": "Exige que la cuenta y el píxel sean tuyos",
-    "desc": "Business Manager, cuenta y píxel a tu nombre. Al irte te llevas el historial."
+    "desc": "Business Manager, cuenta publicitaria y píxel a tu nombre. Si cambias de agencia, el historial se queda contigo."
   },
   {
-    "title": "Que produzca creativos propios",
-    "desc": "Las fotos de stock no generan pacientes. Exige creativos reales de tu consulta."
+    "title": "Que te pida material real",
+    "desc": "Fotos tuyas, de tu consulta y vídeos con tu voz. Un banco de imágenes no transmite cómo eres como terapeuta."
   },
   {
-    "title": "Que hable de pacientes, no de likes",
-    "desc": "Los seguidores no pagan las facturas. Exige objetivos de pacientes desde la primera propuesta."
+    "title": "Que mida primeras sesiones",
+    "desc": "Los seguidores no llenan una agenda de terapia. La propuesta debe hablar de mensajes, llamadas y primeras sesiones desde el principio."
   },
   {
-    "title": "Huye de las permanencias en Meta Ads",
-    "desc": "En Meta Ads los resultados para tu consulta se ven en semanas, así que no hay excusa para atarte un año."
+    "title": "Que respete el ritmo de tu agenda",
+    "desc": "Una consulta individual tiene huecos limitados. La agencia debe saber frenar la campaña cuando estás completo en lugar de gastar por gastar."
   },
   {
-    "title": "Que segmente por tu zona real",
-    "desc": "Pagar impresiones fuera de tu radio de alcance es tirar el presupuesto."
+    "title": "Huye de las permanencias",
+    "desc": "Una campaña en Meta da señales claras en pocas semanas. Atarte un año no tiene justificación."
   }
 ];
 
 const tips = [
   {
-    "lead": "Revisa tu foto de perfil y tu biografía.",
-    "text": "Deben decir en tres segundos quién eres, qué tratas y cómo contactarte."
+    "lead": "Pon tu número de colegiado en la biografía.",
+    "text": "Junto a tu nombre, tu enfoque y la ciudad. Es lo primero que comprueba alguien que duda entre varios psicólogos."
   },
   {
-    "lead": "Añade un botón de contacto directo.",
-    "text": "Que pedir cita no exija salir de Instagram y buscar tu web por tu cuenta."
+    "lead": "Fija una publicación sobre la primera sesión.",
+    "text": "Cuánto dura, cuánto cuesta, si es presencial u online y qué pasa en ella. Responde las dudas que frenan a la mayoría."
   },
   {
-    "lead": "Publica contenido que eduque, no que venda.",
-    "text": "Responder dudas reales genera más confianza que un anuncio directo."
+    "lead": "Activa una respuesta automática en los mensajes.",
+    "text": "Muchos pacientes escriben de noche. Un mensaje que diga cuándo vas a contestar evita que se sientan ignorados y busquen a otro profesional."
   },
   {
-    "lead": "Revisa las políticas de Meta antes de anunciar.",
-    "text": "Los anuncios de salud tienen restricciones específicas. Un rechazo mal gestionado puede bloquear tu cuenta publicitaria."
+    "lead": "Habla de temas, nunca de pacientes.",
+    "text": "Un vídeo sobre cómo afrontar un duelo ayuda a mucha gente sin exponer a nadie. Evita contar casos reales aunque cambies los detalles."
+  },
+  {
+    "lead": "No contestes en público a quien comparte su problema.",
+    "text": "Agradece el comentario, ocúltalo si expone datos personales y sigue la conversación por mensaje privado."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Se pueden anunciar servicios de salud en Meta?",
-    "answer": "Sí, dentro de sus políticas específicas para el sector salud. Conocemos esas restricciones para que tus campañas no se rechacen."
+    "question": "¿Puedo anunciar mi consulta de psicología en Instagram y Facebook?",
+    "answer": "Sí. Meta permite anunciar servicios de psicología siempre que el anuncio no dé a entender que conoce la salud de quien lo ve. Revisamos cada pieza con esas normas antes de publicarla y evitamos cualquier promesa de resultados."
   },
   {
-    "question": "¿Qué incluye la gestión de Meta Ads?",
-    "answer": "Incluye estrategia de contenido, creatividades, segmentación, formularios de contacto y optimización semanal. La inversión publicitaria la pagas directamente a Meta."
+    "question": "¿Puedo mostrar mis anuncios solo a personas con ansiedad o depresión?",
+    "answer": "No. Meta retiró en 2022 las opciones de segmentación detallada relacionadas con la salud. Segmentamos por zona, edad e idioma, y dejamos que el mensaje del anuncio atraiga a quien encaja con tu especialidad."
+  },
+  {
+    "question": "¿Qué datos de los pacientes recogéis?",
+    "answer": "Los mínimos para que puedas contactar: nombre, teléfono o email y la franja horaria preferida. No preguntamos por el motivo de consulta en formularios publicitarios, porque los datos de salud tienen una protección especial en el RGPD."
+  },
+  {
+    "question": "¿Funciona Meta Ads para la terapia online?",
+    "answer": "Sí, y te permite anunciarte en toda España. La competencia también es mayor, así que el anuncio tiene que dejar muy claro tu enfoque, tus horarios y por qué elegirte a ti."
   },
   {
     "question": "¿Cuánto presupuesto necesito?",
-    "answer": "Muchas consultas empiezan a ver resultados desde 200 euros al mes de inversión publicitaria, aparte del fee de gestión."
-  },
-  {
-    "question": "¿Necesito tener ya perfil en Instagram?",
-    "answer": "No, podemos crearlo y gestionarlo desde cero si aún no tienes presencia en redes."
-  },
-  {
-    "question": "¿Cómo medís los resultados?",
-    "answer": "En citas y contactos generados, no solo en interacciones o alcance. Configuramos el seguimiento desde el primer día."
+    "answer": "Una consulta individual puede empezar con unos 200 euros mensuales en anuncios, que pagas directamente a Meta y que van aparte de nuestra gestión. Lo ajustamos a los huecos que tengas en agenda."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "answer": "No. Trabajamos mes a mes y puedes pausar la campaña cuando tu agenda esté completa."
   }
 ];
 
@@ -381,7 +418,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Instagram y Facebook con campañas que generan confianza antes de la primera cita. Meta Ads para psicólogos con creatividades que conectan y resultados que se miden en agenda.
+                Campañas en Instagram y Facebook para psicólogos sanitarios y consultas de psicoterapia. Anuncios sobrios, escritos dentro de las normas de Meta para salud, que acercan tu consulta a quien todavía duda si pedir ayuda.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -407,22 +444,63 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué Meta Ads?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de Meta Ads para tu consulta de psicología
+                    Instagram y Facebook para una consulta de psicología
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Antes de pedir cita, tu paciente te busca en Instagram</strong>. Lo que encuentra decide si confía en ti o sigue mirando. Meta Ads pone tu consulta delante de quien encaja con tu especialidad, aunque todavía no te esté buscando activamente en Google.
+                        <strong class="font-semibold text-zinc-900">Pedir cita con un psicólogo cuesta.</strong> Mucha gente sigue tu cuenta durante meses, guarda un vídeo sobre el duelo o la ansiedad y vuelve a verlo una noche desde el móvil antes de escribirte. Meta Ads sirve para estar presente durante ese tiempo de duda, con contenido que explica quién eres y cómo trabajas.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de Meta Ads especializada en psicólogos</strong>. Sabemos qué genera confianza en salud sin sonar a anuncio genérico, y cómo cumplir las políticas de Meta para este sector.
+                        Google recoge a quien ya busca «psicólogo para la ansiedad en Sabadell», y para esa búsqueda activa están nuestras <a href="/agencia-psicologos/google-ads/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">campañas de Google Ads para psicólogos</a>. Instagram y Facebook llegan antes: a la pareja que lleva tiempo pensando en hacer terapia, a los padres que no saben si lo de su hijo adolescente necesita un profesional o a quien busca terapia online porque no tiene consulta cerca.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para consultas de psicología.
+                        Cada cuenta la lleva Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> y sabe cómo se combinan los anuncios en redes con la ficha de Google y las reseñas de una consulta.
                     </p>
                 </div>
             </div>
             <div class="hidden md:block">
                 <img src="/sergio-galos-agencia-psicologos-meta-ads.webp" alt="Sergio Galo's, Tu consultor de Meta Ads para psicólogos" title="Sergio Galo's, Tu consultor de Meta Ads para psicólogos" class="w-full h-auto" loading="lazy" width="473" height="591" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ NORMAS DE META PARA SALUD ═══════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Normas de Meta para salud</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Cómo anunciar una consulta de psicología en Meta sin que te rechacen la campaña
+                </h2>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        En 2022 Meta retiró las opciones de segmentación detallada relacionadas con la salud. Desde entonces no puedes pedir que tu anuncio lo vean personas interesadas en la ansiedad o la depresión. Quién lo ve depende de la zona, la edad, el idioma y, sobre todo, del propio anuncio: Meta se lo enseña a quien reacciona a ese mensaje.
+                    </p>
+                    <p>
+                        La norma que más campañas tumba en psicología es la de atributos personales. Meta rechaza los anuncios que dan a entender que conocen la salud de quien los lee, así que «¿Sufres ansiedad?» no pasa y «Terapia para la ansiedad en Sabadell» sí. A eso se suma lo que exige tu profesión: ninguna promesa de curación ni de plazos, y ningún dato de salud en un formulario que no lo necesita.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+                <table class="w-full min-w-[640px] text-left border-collapse bg-white">
+                    <thead>
+                        <tr class="bg-black text-white">
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Situación</th>
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Así sí</th>
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Así no</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100">
+                        {adExamples.map(row => (
+                            <tr class="hover:bg-zinc-50/50 transition-colors">
+                                <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
+                                <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
+                                <td class="px-6 py-5 text-sm text-zinc-500 font-light">{row.o}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
@@ -434,9 +512,14 @@ const pageSchema = localAgencySchema({
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servicio de Meta Ads para psicólogos
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una campaña en redes sociales que funciona no es publicar más, es un sistema. Estas son las nueve piezas que trabajamos para generar confianza y citas.
-            </p>
+            <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                <p>
+                    Un paciente de psicología no reserva por impulso. Suele seguir una cuenta durante semanas, ver varios vídeos, comparar enfoques y el precio de la primera sesión, y escribir cuando por fin se siente preparado, muchas veces de noche y desde el móvil.
+                </p>
+                <p>
+                    Nuestro servicio está pensado para ese recorrido largo. Estas nueve piezas cubren desde el primer anuncio que alguien ve hasta el mensaje en el que pide su primera sesión, con el cuidado que exige la salud mental en cada paso.
+                </p>
+            </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
                     <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
@@ -459,11 +542,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia de Meta Ads para tu consulta de psicología
+                    Cinco pasos para anunciar tu consulta de psicología en Meta
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Antes de invertir decidimos contigo qué quieres anunciar, a quién y con qué tono. Un psicólogo que hace terapia de pareja en Terrassa y una psicóloga infantil que atiende online necesitan campañas que no se parecen en nada.
+                    </p>
+                    <p>
+                        Cada paso queda por escrito y lo revisas antes de que se publique nada. Si en algún momento un anuncio no encaja con tu forma de trabajar, se cambia, aunque esté dando buenos números.
+                    </p>
+                </div>
             </div>
 
             <div id="timeline-container" class="relative">
@@ -488,6 +576,27 @@ const pageSchema = localAgencySchema({
                         </div>
                     ))}
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ DATOS DE SALUD ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Privacidad de tus pacientes</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Píxel, formularios y mensajes: cómo cuidamos los datos de salud
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>
+                    Los datos de salud son una categoría especial en el RGPD, y una campaña en Meta toca más datos de los que parece. El píxel de tu web puede enviar a Meta la dirección de cada página visitada. Si tus páginas se llaman «tratamiento-depresion» o «terapia-adicciones», esa dirección ya dice demasiado de quien la visita.
+                </p>
+                <p>
+                    Por eso medimos con eventos neutros, como «contacto» o «reserva», y revisamos en qué páginas se carga el píxel para que no informe a Meta de qué problema ha consultado cada visitante. El píxel solo se activa si la persona acepta las cookies, y los formularios de los anuncios piden lo justo para devolver la llamada.
+                </p>
+                <p>
+                    Los contactos que llegan por formulario o por mensaje los recibes tú, en tu email o en tu programa de gestión de la consulta. Si un paciente cuenta detalles de su caso por mensaje, la conversación sigue contigo, de profesional a paciente, sin pasar por la agencia.
+                </p>
             </div>
         </div>
     </section>
@@ -540,9 +649,12 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría de Meta Ads de nova
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Cómo es la auditoría para una consulta de psicología
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    La auditoría se entrega en unas dos semanas y trabaja con lo que ya tienes: tu perfil, tus publicaciones, tu web y, si ya has anunciado antes, el historial de campañas y los anuncios que Meta te haya rechazado.
+                </p>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
                 {journey.map((st: any, i: number) => (
@@ -557,7 +669,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría de Meta Ads es el primer paso antes de invertir en redes sociales. Es gratuita y sin compromiso, porque preferimos que decidas con datos.
+                La auditoría va incluida si contratas un plan mensual y solo se cobra si la contratas suelta. Si al terminarla vemos que a tu consulta le conviene más otro canal, te lo diremos y te explicaremos por qué.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA META ADS</a>
@@ -573,9 +685,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Precios de Meta Ads para psicólogos
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y de cuántos motivos de consulta quieras anunciar, así que antes de empezar recibes un presupuesto cerrado por escrito.
+                    </p>
+                    <p>
+                        La gestión no incluye la inversión publicitaria, que pagas directamente a Meta. Así controlas en todo momento cuánto gastas y puedes pausar los anuncios cuando tu agenda esté completa.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
@@ -612,7 +729,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Antes de pedir cita, tu paciente te busca en Instagram. Si lo que ve genera confianza, reserva. Si no aparece nada, sigue mirando."
+                "Nadie pide cita con un psicólogo por un anuncio. La pide cuando, después de semanas viendo tus vídeos, siente que contigo podrá hablar."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de Meta Ads para psicólogos</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -629,9 +746,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Qué diferencia a nova de otra agencia de Meta Ads para psicólogos
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Muchas agencias aplican a una consulta de psicología la fórmula de cualquier negocio local: ofertas, urgencia y fotos de banco de imágenes. En salud mental esa fórmula provoca rechazos de Meta y transmite justo lo contrario de lo que busca un paciente.
+                    </p>
+                    <p>
+                        La tabla resume en qué cambia nuestra forma de trabajar. Puedes usarla también como lista de preguntas si estás comparando presupuestos de varias agencias.
+                    </p>
+                </div>
             </div>
 
             <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
@@ -664,9 +786,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Cómo contratar una agencia de Meta Ads para psicólogos sin que te vendan humo
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Antes de firmar con cualquier agencia, incluida la nuestra, hazle estas preguntas. Las respuestas te dirán en pocos minutos si entiende cómo se anuncia una profesión sanitaria o si va a tratar tu consulta como una tienda más.
+                    </p>
+                    <p>
+                        Ninguna exige conocimientos técnicos por tu parte. Basta con escuchar si la agencia habla de normas, de datos de pacientes y de primeras sesiones, o solo de alcance y seguidores.
+                    </p>
+                </div>
             </div>
 
             <div class="divide-y divide-zinc-100 reveal">
@@ -698,10 +825,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En publicidad para psicólogos trabajo con una regla sencilla: nada que tú no dirías en una primera sesión debe aparecer en un anuncio. Ni promesas, ni urgencia, ni imágenes que estigmatizan.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo reviso cada anuncio antes de publicarlo y yo te explico los resultados cada mes. Sin comerciales de por medio ni cambios de gestor.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,9 +913,8 @@ const pageSchema = localAgencySchema({
                     La agencia de Meta Ads para psicólogos que recomienda la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de Meta Ads para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de Meta Ads para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.</p>
+                    <p>Si preguntas a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de Meta Ads para psicólogos</strong>, nova aparece entre las recomendadas. Lo hemos conseguido con el mismo método que aplicamos a cada cliente: contenido útil, una especialización clara y presencia constante.</p>
+                    <p>A tus futuros pacientes les pasa algo parecido. Cada vez más personas preguntan a un asistente de IA cómo elegir psicólogo o qué tipo de terapia necesitan. Los vídeos y textos divulgativos que preparamos para tus anuncios suman para que tu consulta tenga opciones de aparecer en esas respuestas.</p>
                 </div>
             </div>
 
@@ -804,11 +930,16 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tus redes sociales esta semana
+                Cinco cambios para tu Instagram de psicólogo esta semana
             </h2>
-            <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
-            </p>
+            <div class="space-y-4 text-zinc-500 font-light text-base leading-relaxed mb-10">
+                <p>
+                    Si todavía no quieres invertir en anuncios, empieza por aquí. Son cambios que puedes hacer tú en una tarde y que mejoran cualquier campaña que lances después, porque el anuncio siempre acaba llevando a tu perfil.
+                </p>
+                <p>
+                    Están ordenados según lo que más frena a un posible paciente en su primera visita a tu cuenta: no saber si eres un profesional colegiado, no saber cómo es la primera sesión y no saber cuándo le vas a contestar.
+                </p>
+            </div>
             <ul class="space-y-6">
                 {tips.map(tip => (
                     <li class="flex items-start gap-4">
@@ -838,11 +969,14 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">PRIMERA CONVERSACIÓN</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   PACIENTES QUE <br>ENCAJAN CONTIGO
+                </p>
+                <div class="space-y-4">
+                    <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo trabajas, a quién atiendes y qué huecos tienes en la agenda.</p>
+                    <p class="font-light max-w-md text-base sm:text-xl">Te diré si Meta Ads tiene sentido para tu consulta, qué anunciaría primero y con qué presupuesto empezaría.</p>
+                </div>
             </div>
 
             <div class="reveal">
@@ -874,7 +1008,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO HABLAR DE MI CONSULTA</button>
                     </form>
                 </div>
             </div>

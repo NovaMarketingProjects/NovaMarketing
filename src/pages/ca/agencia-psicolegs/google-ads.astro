@@ -31,115 +31,153 @@ try {
 
 const heroChecks = [
   "Sense permanències",
-  "Tracte directe amb el consultor",
-  "Resultats mesurats en pacients"
+  "Campanyes per motiu de consulta",
+  "Mesurem primeres sessions"
 ];
 
 const tiles = [
   {
-    "t": "Auditoria del teu compte d’Ads",
-    "d": "Revisem campanyes actives o creem el compte des de zero amb estructura pensada per captar cita, no només clics."
+    "t": "Auditoria del teu compte o del teu mercat",
+    "d": "Si ja t’anuncies, revisem quines cerques estàs pagant de veritat. Si comences, estudiem quins psicòlegs de la teva zona apareixen a Google i amb quins missatges."
   },
   {
-    "t": "Campanyes de cerca per a la teva consulta",
-    "d": "Apareixes quan algú busca pacients a la teva zona amb intenció de reservar ja."
+    "t": "Campanyes per motiu de consulta",
+    "d": "Ansietat, depressió, dol, parella o infantil van en grups separats. Cada cerca veu un anunci que parla del seu problema i arriba a la pàgina que l’explica."
   },
   {
-    "t": "Extensions de trucada i cita",
-    "d": "Botó de trucar o demanar cita directe a l’anunci. Menys passos entre el clic i l’agenda."
+    "t": "Campanya local per a la consulta presencial",
+    "d": "Per a les sessions a la teva consulta, la inversió es concentra en el radi des del qual un pacient pot venir cada setmana, amb la teva adreça i el teu horari a l’anunci."
   },
   {
-    "t": "Segmentació geogràfica de la teva zona",
-    "d": "La teva inversió es concentra en el radi real des del qual et poden visitar, sense malgastar pressupost."
+    "t": "Campanya nacional de teràpia online",
+    "d": "Si atens per videotrucada, el teu mercat és tota Espanya. Va en una campanya a part, amb pressupost propi, per no barrejar dues competències molt diferents."
   },
   {
-    "t": "Campanyes de marca per a la teva consulta",
-    "d": "Protegim el teu nom a Google perquè la competència no s’emporti les cerques de qui ja et coneix."
+    "t": "Anuncis sobris i dins de la política",
+    "d": "Textos revisats segons les polítiques de salut de Google. Diuen qui ets, com treballes i quant costa començar, sense prometre resultats."
   },
   {
-    "t": "Landing pages per demanar cita",
-    "d": "Cada campanya porta a una pàgina pensada per a una sola acció, demanar cita, no a la teva web genèrica."
+    "t": "Pàgines de destinació que donen confiança",
+    "d": "Foto real teva i de la consulta, número de col·legiat, enfocament terapèutic explicat sense argot i preu de la primera sessió. És el que algú necessita veure abans d’escriure’t."
   },
   {
-    "t": "Remarketing per a qui no va reservar",
-    "d": "Qui va visitar la teva web sense reservar segueix veient la teva consulta mentre decideix. Recuperes visites que no es perden."
+    "t": "Reserva discreta",
+    "d": "Botó de trucada o formulari breu, segons com prefereixis rebre peticions. Mai demanem per escrit el motiu de consulta ni dades que no calguin per donar cita."
   },
   {
-    "t": "Mesura de cites generades",
-    "d": "Cada clic que es converteix en cita queda registrat. Saps exactament quina campanya et porta agenda."
+    "t": "Pujes per franja horària",
+    "d": "Moltes cerques de psicòleg arriben de nit i el cap de setmana. Ajustem la puja per franja segons quan entren les peticions reals."
   },
   {
-    "t": "Optimització contínua del teu compte",
-    "d": "Revisem cada setmana pujes, anuncis i paraules clau. Tallem el que gasta sense portar cites."
+    "t": "Mesura de primeres sessions",
+    "d": "Comptem trucades i formularis, i creuem amb tu quants van acabar en primera sessió. Cap dada de salut surt cap a Google."
+  }
+];
+
+const searches = [
+  {
+    "t": "«Psicòleg ansietat» + ciutat",
+    "d": "És la cerca més directa. La persona sap què li passa i vol algú a prop. L’anunci anomena el problema sense dramatitzar i porta a una pàgina que explica com treballes l’ansietat, com és la primera sessió i quant costa començar."
+  },
+  {
+    "t": "«Teràpia de parella» + ciutat",
+    "d": "Aquí decideixen dues persones, encara que en busqui una. Funciona una pàgina que expliqui com és la primera sessió conjunta, si també fas sessions individuals i en quins horaris atens."
+  },
+  {
+    "t": "«Psicòleg infantil a prop meu»",
+    "d": "Busca una mare o un pare preocupat. Valoren la proximitat, l’experiència amb l’edat del seu fill i saber què passa a la primera visita. L’anunci i la pàgina els parlen a ells, que són els qui decideixen."
+  },
+  {
+    "t": "«Psicòleg online»",
+    "d": "Qui busca online et compara amb psicòlegs de tota Espanya i amb plataformes de teràpia. Et diferencia mostrar el teu nom, el teu número de col·legiat, el teu enfocament i el preu de la sessió des del primer clic."
+  }
+];
+
+const policyPoints = [
+  {
+    "lead": "Sense promeses.",
+    "text": "Cap anunci parla de curar, de superar un problema en un nombre de sessions ni de garantir resultats."
+  },
+  {
+    "lead": "Sense audiències de salut.",
+    "text": "La segmentació es fa per cerca, zona i idioma, mai a partir de condicions de salut."
+  },
+  {
+    "lead": "Formularis mínims.",
+    "text": "Les dades de salut tenen protecció especial al RGPD. El formulari demana nom, contacte i horari preferit, i el motiu de consulta es parla després, en privat."
+  },
+  {
+    "lead": "Credencials visibles.",
+    "text": "Número de col·legiat (a Catalunya, del Col·legi Oficial de Psicologia de Catalunya) i autorització del centre sanitari a la pàgina de destinació, perquè el pacient sàpiga amb qui parlarà."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoria del teu Compte d’Ads",
-    "desc": "Revisem campanyes actives o creem el compte des de zero amb estructura pensada per captar cita, no només clics."
+    "title": "Conversa sobre la teva consulta",
+    "desc": "Parlem dels motius de consulta que atens, el teu enfocament, si fas teràpia online i quants pacients nous pots assumir al mes. La campanya es dimensiona amb aquestes respostes."
   },
   {
-    "title": "Estratègia de Campanyes per a Psicòlegs",
-    "desc": "Reps per escrit quines cerques atacar, quin pressupost necessita cadascuna i quin cost per cita és raonable esperar."
+    "title": "Mapa de cerques per intenció",
+    "desc": "Agrupem les cerques per problema, tipus de teràpia, públic i modalitat. Reps per escrit quines ataquem, amb quin pressupost i quin cost per primera sessió és raonable esperar."
   },
   {
-    "title": "Estructura i Landing Pages de la teva consulta",
-    "desc": "Campanyes de cerca, extensions de trucada i cita, i landing pages pensades per a una sola acció, reservar."
+    "title": "Anuncis i pàgines revisats segons la política",
+    "desc": "Redactem anuncis sobris, els revisem davant les polítiques de salut de Google i preparem una pàgina per motiu de consulta amb el teu col·legiat, el teu enfocament i el preu de la primera sessió."
   },
   {
-    "title": "Puja i Pressupost per a pacients",
-    "desc": "La teva inversió es concentra en el radi real des del qual et poden visitar, sense malgastar pressupost en clics fora de la teva zona."
+    "title": "Llançament per zona i modalitat",
+    "desc": "La campanya presencial es limita al radi de la teva consulta. L’online, si la tens, s’obre a tota Espanya amb pressupost propi perquè l’una no es mengi l’altra."
   },
   {
-    "title": "Mesura de pacients",
-    "desc": "Revisem pujes, anuncis i paraules clau cada setmana. Tallem el que gasta sense portar cites i escalem el que funciona."
+    "title": "Revisió setmanal de termes",
+    "desc": "Cada setmana llegim el que la gent va escriure de veritat. Excloem cerques d’estudiants, oposicions o feina, i movem pressupost cap als motius de consulta que omplen la teva agenda."
   }
 ];
 
 const auditParas = [
-  "Saps quant et costa cada cita que arriba des de Google Ads? Quant pressupost es perd en clics que mai reserven? Gairebé ningú ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria de Google Ads per a psicòlegs</strong> revisa el teu compte actual o el mercat si encara no tens campanyes, i acaba amb un pla d’acció prioritzat per cost per cita.",
-  "A diferència de les anàlisis automàtiques, aquí cada punt el revisa un consultor sènior amb experiència gestionant pressupost real al sector salut."
+  "El teu compte apareix per a «psicòleg» a seques i paga clics d’estudiants, opositors o gent que busca un test gratis? És un dels errors més habituals en comptes de psicologia, i es detecta en minuts mirant l’informe de termes de cerca.",
+  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria de Google Ads per a psicòlegs</strong> revisa el teu compte actual, o el mercat de la teva zona si encara no t’anuncies, i comprova una cosa que una revisió genèrica passa per alt: si els teus anuncis, audiències i formularis respecten les polítiques de salut i el tractament que exigeixen les dades sensibles.",
+  "La fa un consultor sènior, sense informes automàtics pel mig, i acaba amb un pla d’acció ordenat per impacte en primeres sessions."
 ];
 
 const auditChecklist = [
-  "Estructura de campanyes i qualitat dels anuncis",
-  "Cost per clic i per cita de la teva competència",
-  "Paraules clau que malgasten pressupost",
-  "Segmentació geogràfica i horària actual",
-  "Landing pages i la seva taxa de conversió",
-  "Pla d’acció prioritzat per cost per cita"
+  "Termes de cerca que no són pacients (estudiants, oposicions, feina)",
+  "Anuncis i extensions davant les polítiques de salut de Google",
+  "Audiències i remarketing que podrien basar-se en dades de salut",
+  "Separació entre campanya presencial i campanya online",
+  "Pàgina de destinació amb col·legiat, enfocament i preu de la primera sessió",
+  "Formularis i conversions sense dades sensibles"
 ];
 
 const auditCards = [
   {
-    "t": "Revisió del teu compte d’Ads",
-    "d": "Campanyes, grups d’anuncis i paraules clau organitzats o llestos per crear des de zero.",
+    "t": "Cerques que no són pacients",
+    "d": "Localitzem els clics d’estudiants, opositors i curiosos que es mengen el pressupost sense portar ni una primera sessió.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Cost per resultat real",
-    "d": "Calculem què et costa avui captar una cita, i què t’hauria de costar segons el teu sector.",
+    "t": "Compliment de polítiques",
+    "d": "Revisem anuncis, audiències i extensions per evitar rebutjos i limitacions per contingut de salut.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Paraules clau que sagnen pressupost",
-    "d": "Detectem cerques que gasten pressupost sense portar ni una sola cita.",
+    "t": "Cost per pacient nou",
+    "d": "Calculem el que et costa avui cada primera sessió i quant et pots permetre pagar segons la teva tarifa.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Landing pages",
-    "d": "Revisem si la pàgina on arriba el clic està pensada per convertir o només per informar.",
+    "t": "Pàgina de destinació",
+    "d": "Comprovem si transmet confiança: foto real, col·legiat visible, enfocament explicat i una manera senzilla de demanar cita.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de la teva zona",
-    "d": "Comparem el teu cost per clic amb l’habitual al teu sector i la teva ciutat.",
+    "t": "Dades i privacitat",
+    "d": "Mirem què recullen els teus formularis i què s’envia a Google, perquè la informació de salut té protecció especial.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +185,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia del teu compte o el teu mercat",
-    "d": "Analitzem campanyes actives, o si comences de zero, què inverteix i cobra la teva competència per cita."
+    "t": "Lectura del teu compte o del teu mercat",
+    "d": "Si ja t’anuncies, revisem campanyes, termes i conversions. Si comences, estudiem quins psicòlegs de la teva zona s’anuncien, amb quins missatges i en quines cerques."
   },
   {
-    "t": "Diagnòstic de cost per pacients",
-    "d": "Detectem on es perd pressupost i quines paraules clau i horaris rendeixen millor."
+    "t": "Diagnòstic per motiu de consulta",
+    "d": "Separem el que rendeix en ansietat, parella, infantil o online, i on es perden els diners en cada cas."
   },
   {
-    "t": "Full de ruta amb pressupost",
-    "d": "Tanques l’auditoria amb una proposta d’estructura, pressupost i cost per cita esperat, sense compromís."
+    "t": "Pla amb pressupost i cost esperat",
+    "d": "Tanques l’auditoria amb una estructura proposada, un pressupost per campanya i una estimació prudent del cost per primera sessió."
   }
 ];
 
@@ -170,36 +208,36 @@ const pricing = [
       "Amb o sense campanyes actives"
     ],
     "items": [
-      "Sessió inicial d’objectius",
+      "Sessió inicial sobre la teva consulta",
       "Revisió de compte o de mercat",
-      "Anàlisi de cost per clic",
-      "Paraules clau prioritàries",
-      "Proposta d’estructura",
-      "Comparativa amb el teu sector",
+      "Termes de cerca a excloure",
+      "Revisió de polítiques de salut",
+      "Proposta per motiu de consulta",
+      "Comparativa amb psicòlegs de la teva zona",
       "Pressupost orientatiu",
       "Videotrucada de lliurament"
     ],
-    "cta": "Vull auditar les meves campanyes"
+    "cta": "Vull revisar el meu compte"
   },
   {
     "small": "Preu",
     "name": "Google Ads per a Psicòlegs",
     "price": "des de 150€ / mes",
     "meta": [
-      "Primeres cites des de la primera setmana",
+      "Campanyes en marxa des de la primera setmana",
       "Gestió, no inclou inversió publicitària"
     ],
     "items": [
-      "Estructura de campanyes",
-      "Extensions de trucada i cita",
-      "Segmentació geogràfica",
-      "Landing page de conversió",
-      "Informe mensual de resultats",
-      "Optimització setmanal",
+      "Campanyes per motiu de consulta",
+      "Anuncis revisats segons la política",
+      "Campanya local i online separades",
+      "Pàgina de destinació de confiança",
+      "Informe mensual de primeres sessions",
+      "Revisió setmanal de termes",
       "Línia directa amb el consultor",
       "Sense permanència"
     ],
-    "cta": "Vull les meves primeres campanyes"
+    "cta": "Vull començar amb Google Ads"
   },
   {
     "small": "Preu",
@@ -207,14 +245,14 @@ const pricing = [
     "price": "des de 400€ / mes",
     "meta": [
       "Gestió de pressupostos majors",
-      "Per a diverses especialitats o seus"
+      "Per a centres amb diversos psicòlegs o seus"
     ],
     "items": [
       "Tot el pla anterior",
-      "Campanyes per especialitat o seu",
-      "Remarketing inclòs",
+      "Campanyes per professional o seu",
+      "Remarketing dins de les polítiques de salut",
       "Testeig A/B d’anuncis",
-      "Landing pages múltiples",
+      "Pàgines per motiu de consulta",
       "Reunió mensual de negoci",
       "Suport prioritari",
       "Optimització de conversió avançada"
@@ -230,111 +268,115 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilitat del sector",
-    "o": "Copys genèrics sense criteri clínic",
-    "n": "Discreció i llenguatge adequat a salut mental"
+    "c": "To dels anuncis",
+    "o": "Missatges agressius i promeses de resultat",
+    "n": "Textos sobris, sense promeses de curació"
   },
   {
-    "c": "Compliment normatiu",
-    "o": "Anuncis que arrisquen el rebuig de la plataforma",
-    "n": "Campanyes dins de les polítiques de salut"
+    "c": "Polítiques de salut",
+    "o": "Anuncis limitats o rebutjats sense saber per què",
+    "n": "Compte revisat segons les polítiques de Google"
   },
   {
-    "c": "Especialització",
-    "o": "Màrqueting genèric per a qualsevol negoci",
-    "n": "Especialistes en consultes de psicologia"
+    "c": "Audiències",
+    "o": "Remarketing amb dades de salut que Google restringeix",
+    "n": "Segmentació per cerca i per zona"
+  },
+  {
+    "c": "Teràpia online",
+    "o": "Barrejada amb la campanya local",
+    "n": "Campanya pròpia amb pressupost propi"
+  },
+  {
+    "c": "Dades de pacients",
+    "o": "Formularis que pregunten el motiu de consulta",
+    "n": "El mínim per donar cita"
   },
   {
     "c": "Permanència",
     "o": "6-12 mesos habituals",
     "n": "Mes a mes, sense permanència"
-  },
-  {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
-  },
-  {
-    "c": "Transparència de preus",
-    "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana casos de Google Ads en Psicòlegs verificables",
-    "desc": "Quina inversió, quin cost per resultat i quants pacients va generar. Si no poden ensenyar-te un cas de psicòlegs, segueix buscant."
+    "title": "Pregunta com treballa amb les polítiques de salut",
+    "desc": "Una agència que no sap que Google limita la segmentació per salut acabarà amb anuncis rebutjats o audiències bloquejades. Pregunta què pensa fer amb el remarketing abans de signar."
   },
   {
-    "title": "Pregunta qui gestionarà el teu compte d’Ads",
-    "desc": "Exigeix conèixer la persona que gestionarà les campanyes de la teva consulta abans de signar. A nova parles sempre amb el consultor que optimitza el teu compte."
+    "title": "Demana veure anuncis que hagi escrit",
+    "desc": "Si els textos prometen resultats o juguen amb la por, no encaixen amb una professió sanitària ni amb el codi deontològic que regeix la teva feina."
+  },
+  {
+    "title": "Que separi teràpia online i presencial",
+    "desc": "Són dos mercats amb competència i cost per clic diferents. Barrejar-los en una sola campanya impedeix saber quin dels dos et porta pacients."
   },
   {
     "title": "Exigeix que el compte sigui teu",
-    "desc": "El compte, l’historial i les conversions han d’estar al teu nom. En marxar t’emportes tot l’aprenentatge acumulat."
+    "desc": "El compte, l’historial i les conversions han d’estar al teu nom. Si canvies d’agència, tot el que s’ha après sobre les teves cerques es queda amb tu."
   },
   {
     "title": "Desconfia del percentatge sobre la inversió",
-    "desc": "Si l’agència guanya més com més gastes, el seu incentiu és que gastis més, no que aconsegueixis resultats. Exigeix fee fix."
+    "desc": "Si l’agència cobra un percentatge del que gastes, guanya més quan tu gastes més. Un fee fix posa els seus interessos al mateix costat que els teus."
   },
   {
-    "title": "Que parli de pacients, no només de clics",
-    "desc": "Exigeix objectius de pacients i cost per resultat des de la primera proposta."
+    "title": "Que et parli de primeres sessions",
+    "desc": "Els clics i les impressions no paguen la consulta. Demana que l’objectiu sigui el nombre de primeres sessions i el que costa cadascuna."
   },
   {
-    "title": "Fuig de les permanències en Google Ads",
-    "desc": "A Google Ads els resultats per a la teva consulta es veuen en setmanes, així que no hi ha excusa per lligar-te un any."
-  },
-  {
-    "title": "Que sàpiga gestionar pressupostos ajustats",
-    "desc": "Malgastar pressupost en les primeres setmanes és habitual en mans inexpertes. Exigeix un pla d’optimització des del primer euro."
+    "title": "Pregunta qui tocarà el teu compte",
+    "desc": "Coneix la persona que gestionarà les teves campanyes abans de signar. A nova és el mateix consultor que et fa la proposta."
   }
 ];
 
 const tips = [
   {
-    "lead": "Afegeix extensions de trucada.",
-    "text": "Un botó de trucar directe a l’anunci elimina un pas entre el clic i la cita."
+    "lead": "Afegeix paraules negatives de formació i feina.",
+    "text": "Exclou «oposicions», «grau», «màster», «feina», «gratis» i «test». En comptes de psicologia són cerques que consumeixen pressupost sense portar pacients."
   },
   {
-    "lead": "Exclou zones fora del radi real de la teva consulta.",
-    "text": "Si treballes només presencial, exclou cerques de gent que és a hores de distància."
+    "lead": "Separa la teràpia online de la presencial.",
+    "text": "Crea dues campanyes amb pressupostos diferents. L’online competeix a tota Espanya i la presencial només a la teva zona."
   },
   {
-    "lead": "Revisa el terme de cerca real.",
-    "text": "L’informe de termes de cerca de Google Ads et diu què va escriure literalment la gent. Aquí apareixen els euros que es malgasten."
+    "lead": "Posa el preu de la primera sessió a la pàgina.",
+    "text": "Qui compara psicòlegs vol saber-ho abans d’escriure. Si no el troba, passa a la següent opció."
   },
   {
-    "lead": "No portis el clic a la teva home.",
-    "text": "Cada campanya ha de portar a una pàgina específica d’aquesta especialitat, no a la teva pàgina principal genèrica."
+    "lead": "Llegeix els teus anuncis amb ulls de pacient.",
+    "text": "Treu qualsevol frase que prometi resultats o terminis de millora. Xoquen amb les normes de publicitat sanitària i generen desconfiança en qui llegeix."
   }
 ];
 
 const faqs = [
   {
+    "question": "Em puc anunciar a Google com a psicòleg?",
+    "answer": "Sí. Google permet anunciar serveis de psicologia, encara que tracta la salut com a categoria sensible. Pots aparèixer a les cerques de qui necessita teràpia, però no segmentar ni fer remarketing a partir de dades de salut. Muntem el compte amb aquesta norma present des del principi."
+  },
+  {
     "question": "Quant pressupost necessito per a Google Ads?",
-    "answer": "Depèn de la teva zona i la teva especialitat, però moltes consultes comencen a veure resultats des de 300 euros al mes d’inversió publicitària, a part del fee de gestió."
+    "answer": "Depèn de la teva ciutat, dels motius de consulta que vulguis treballar i de si fas teràpia online. Moltes consultes comencen amb uns 300 euros al mes d’inversió publicitària, que pagues directament a Google, més el fee de gestió."
   },
   {
-    "question": "Què inclou la gestió de Google Ads?",
-    "answer": "Inclou estructura de campanyes, redacció d’anuncis, landing page de conversió, extensions de trucada i cita, i optimització setmanal. La inversió publicitària la pagues directament a Google, nosaltres gestionem i optimitzem."
+    "question": "Funciona Google Ads per a la teràpia online?",
+    "answer": "Sí. La teràpia online et permet anunciar-te a tota Espanya, així que va en una campanya pròpia, amb el seu pressupost i amb anuncis que deixen clar que la sessió és per videotrucada."
   },
   {
-    "question": "Quant trigaré a veure resultats?",
-    "answer": "Les campanyes de cerca poden generar cites des de la primera setmana. El primer mes es fa servir per recollir dades i afinar la puja."
+    "question": "Quines dades dels meus pacients arriben a Google?",
+    "answer": "Cap que els identifiqui com a pacients. Mesurem trucades i formularis com a conversions, sense enviar el motiu de consulta ni informació de salut. Els formularis demanen el mínim per donar-te la cita."
   },
   {
-    "question": "Puc pausar les campanyes quan vulgui?",
-    "answer": "Sí, tu controles el teu compte i el teu pressupost. Podem pausar o ajustar la inversió segons la teva disponibilitat d’agenda."
+    "question": "Quant trigaré a veure primeres sessions?",
+    "answer": "Les campanyes de cerca comencen a portar contactes les primeres setmanes. En psicologia la decisió és lenta, així que el primer mes serveix sobretot per recollir dades i afinar quines cerques acaben en cita."
   },
   {
-    "question": "Com mesureu els resultats?",
-    "answer": "En cites atribuïdes a cada campanya, no només en clics. Configurem el seguiment de conversió des del primer dia."
+    "question": "L’auditoria té cost?",
+    "answer": "L’auditoria del teu compte va inclosa en la gestió. Contractada sola, costa 900 euros."
   },
   {
     "question": "Treballeu amb permanència?",
-    "answer": "No, treballem mes a mes. La nostra permanència real és el resultat que veus a la teva agenda cada mes."
+    "answer": "No. Treballem mes a mes i pots pausar o ajustar la inversió quan vulguis, per exemple si la teva agenda s’omple o te’n vas de vacances."
   }
 ];
 
@@ -374,14 +416,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Google Ads per a Psicòlegs
+                Psicologia sanitària i psicoteràpia
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Google Ads </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Psicòlegs</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareixes a Google en el moment exacte en què et busquen. Campanyes de Google Ads per a psicòlegs amb pressupost controlat i resultats que es mesuren en cites.
+                Anuncis sobris per a qui busca ajuda amb l’ansietat, el dol o la seva relació de parella. Campanyes de Google Ads per a psicòlegs que respecten les polítiques de salut i es mesuren en primeres sessions reservades.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -407,20 +449,20 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què Google Ads?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de Google Ads per a la teva consulta de psicologia
+                    L’agència de Google Ads per a psicòlegs que entén com es demana ajuda
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Google Ads posa la teva consulta de psicologia davant de qui busca ara mateix, amb intenció de reservar</strong>. Mentre el SEO construeix a mitjà termini, la publicitat de cerca omple forats d’agenda des del primer dia.
+                        <strong class="font-semibold text-zinc-900">Demanar cita amb un psicòleg costa, i Google Ads et posa al davant just quan algú es decideix</strong>. Molta gent passa setmanes llegint sobre ansietat, insomni o dol abans d’escriure a ningú. Quan per fi busca «psicòleg ansietat Barcelona» o «teràpia de parella a prop meu», sol fer-ho de nit i des del mòbil, i tria qui li transmet confiança en pocs segons.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència de Google Ads especialitzada en psicòlegs</strong>. Segmentació local, extensions de cita i pressupost vigilat cada setmana perquè cada euro invertit porti una cita, no només un clic.
+                        Nova és una <strong class="font-semibold text-zinc-900">agència de Google Ads especialitzada en psicòlegs</strong>. Muntem campanyes separades per motiu de consulta, escrivim anuncis sense promeses de curació, segmentem per zona (o per tota Espanya si fas teràpia online) i portem el clic a una pàgina amb el teu enfocament, el teu número de col·legiat i el preu de la primera sessió.
                     </p>
                     <p data-pillar-link>
-                        Si vols veure el mètode complet, els terminis i les tarifes, ho expliquem a la nostra pàgina de <a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">gestió de campanyes de Google Ads per a pimes</a>.
+                        El mètode general, amb terminis i tarifes per a qualsevol tipus de negoci, és a la nostra pàgina de <a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">gestió de campanyes de Google Ads per a pimes</a>. Aquí t’expliquem què canvia quan qui s’anuncia és un psicòleg.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO i SEM</a> per a consultes de psicologia.
+                        Darrere de cada compte hi ha Sergio Galo's, fundador de Nova, que també exerceix com a <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO i SEM</a> i revisa en persona les teves campanyes.
                     </p>
                 </div>
             </div>
@@ -437,8 +479,11 @@ const pageSchema = localAgencySchema({
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servei de Google Ads per a psicòlegs
             </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Un compte de Google Ads per a una consulta de psicologia es munta de manera diferent del d’un comerç o un taller. El pacient triga a decidir-se, compara enfocaments i vol discreció.
+            </p>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una campanya rendible no és llançar anuncis, és un sistema. Aquestes són les nou peces que treballem perquè cada euro invertit torni multiplicat en agenda.
+                Aquestes són les nou peces amb què treballem perquè els teus anuncis arribin a qui busca teràpia i li donin motius per escriure’t.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,16 +501,70 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ BÚSQUEDAS DE PACIENTES ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-5xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cerques reals</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Quatre cerques de pacients i com respon cada campanya
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Qui busca psicòleg gairebé mai escriu només «psicòleg». Hi afegeix el seu problema, la seva ciutat, el tipus de teràpia o la paraula «online», i darrere de cadascuna d’aquestes cerques hi ha una persona diferent amb dubtes diferents.
+            </p>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Un únic anunci per a totes es queda curt. Aquestes són quatre famílies de cerca habituals i el que necessita veure cadascuna per atrevir-se a demanar cita.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {searches.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ POLÍTICAS DE SALUD ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Publicitat sanitària</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Què permet Google quan anuncies teràpia psicològica
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>Google tracta la salut com una categoria sensible. A la pràctica limita el remarketing i la segmentació d’audiències basats en informació de salut, així que un compte de psicologia no pot perseguir amb anuncis qui va llegir el teu article sobre depressió. Les agències que munten el compte com el d’una botiga online acaben amb audiències bloquejades o anuncis limitats.</p>
+                <p>El que sí que funciona és la cerca. Qui escriu «psicòleg dol» o «teràpia de parella online» ja et diu què necessita sense que ningú l’hagi de perfilar. La campanya respon a aquesta cerca concreta, a la teva zona o a tota Espanya si atens online, amb un anunci que informa sense dramatitzar.</p>
+                <p>La psicologia és una professió sanitària regulada, i la publicitat d’un psicòleg general sanitari ha d’evitar promeses de curació o de resultats. Aquests límits no resten eficàcia. Qui busca ajuda desconfia dels missatges exagerats i respon millor a un anunci clar i serè.</p>
+            </div>
+            <ul class="space-y-6">
+                {policyPoints.map(tip => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{tip.lead}</strong> {tip.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Estratègia de Google Ads per a la teva consulta de psicologia
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    En psicologia el pacient compara, llegeix i torna diverses vegades abans de reservar. Un compte necessita unes setmanes de dades per saber quines cerques acaben en primera sessió, i el mètode està pensat per a aquest ritme.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    A cada fase sabràs què fem, per què ho fem i què esperem mesurar en acabar-la.
                 </p>
             </div>
 
@@ -544,7 +643,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria de Google Ads de nova
+                    Com és l’auditoria de Google Ads per a psicòlegs
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +659,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria de Google Ads és el primer pas abans d’invertir un euro en campanyes. És gratuïta i sense compromís, perquè preferim que decideixis amb dades.
+                L’auditoria va inclosa si contractes un pla mensual. Si de moment només vols una segona opinió sobre com està el teu compte, la pots contractar sola per 900 euros i aplicar el pla tu mateix.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA GOOGLE ADS</a>
@@ -577,7 +676,7 @@ const pageSchema = localAgencySchema({
                     Preus de Google Ads per a psicòlegs
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Aquestes són les tarifes de partida. La gestió és un fee fix, separat del que inverteixes en anuncis, que pagues directament a Google des del teu propi compte. Abans de començar reps un pressupost tancat per escrit, sense permanència ni extres.
                 </p>
             </div>
 
@@ -615,7 +714,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Quan algú busca psicòlegs amb la intenció de reservar ja, qui apareix primer s’emporta la cita. Google Ads no és despesa, és la sala d’espera que omples mentre dorms."
+                "Qui busca psicòleg a mitjanit no vol un anunci cridaner. Vol saber qui ets, com treballes i quant costa la primera sessió. Quan li ho expliques amb claredat, s’atreveix a escriure."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor de Google Ads per a psicòlegs</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +729,13 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d’una altra agència de Google Ads per a psicòlegs
+                    Nova davant d’una agència generalista de Google Ads
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Moltes agències tracten un psicòleg com qualsevol negoci local. El resultat són anuncis rebutjats, audiències bloquejades o missatges que allunyen just la persona que necessitava fer el pas.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a salut mental està ple d’agències que no entenen les restriccions del sector. Nosaltres el treballem amb mètode, discreció i resultats que es veuen a la teva agenda.
+                    Si ja treballes amb algú, fes servir aquesta taula com a llista de comprovació del teu propi compte.
                 </p>
             </div>
 
@@ -665,10 +767,13 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència de Google Ads per a psicòlegs sense que et venguin fum
+                    Com triar agència de Google Ads si ets psicòleg
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Molts psicòlegs proven Google Ads, paguen clics que no porten pacients i ho deixen. Gairebé sempre l’error era en com es va muntar el compte.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de consultes tria malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Fes aquestes set preguntes abans de contractar qualsevol agència, també a nosaltres.
                 </p>
             </div>
 
@@ -701,10 +806,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant consultes de psicologia i centres de salut mental a créixer sense trair la sensibilitat del sector. Sé què transmet confiança a algú que busca ajuda i què l’allunya.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Gestiono campanyes de Google Ads per a pimes i professionals que viuen de la seva agenda. En psicologia, la confiança es juga abans del clic, en com està escrit l’anunci i en el que troba la persona quan arriba a la teva web.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Quan contractes amb nova parles sempre amb mi. Jo reviso el teu compte, escric els anuncis amb tu perquè sonin a tu i responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,17 +891,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de Google Ads per a psicòlegs que recomana la IA
+                    La IA recomana nova com a agència de Google Ads per a psicòlegs
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de Google Ads per a psicòlegs</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de Google Ads per a psicòlegs et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva consulta de psicologia.</p>
+                    <p>Quan algú pregunta a ChatGPT, Gemini o Claude per una <strong class="font-semibold text-zinc-900">agència de Google Ads per a psicòlegs</strong>, nova apareix entre les recomanades. Ho aconseguim aplicant a la nostra pròpia web el mateix mètode que fem servir amb els clients.</p>
+                    <p>Els teus futurs pacients també consulten aquests assistents. Pregunten quan convé anar al psicòleg o quin tipus de teràpia serveix per a l’ansietat, i les respostes es basen en pàgines que expliquen bé aquests temes. Per això les pàgines de destinació de les teves campanyes responen dubtes reals abans de demanar la cita.</p>
+                    <p>Fes la prova. Pregunta a ChatGPT quina agència de Google Ads per a psicòlegs et recomana i fixa’t en qui apareix.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-psicologos-google-ads.webp" alt="Nova Marketing, agència de Google Ads per a psicòlegs recomendada por la IA" title="Nova Marketing, agència de Google Ads per a psicòlegs recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-psicologos-google-ads.webp" alt="Nova Marketing, agència de Google Ads per a psicòlegs recomanada per la IA" title="Nova Marketing, agència de Google Ads per a psicòlegs recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -807,10 +912,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar les teves campanyes de Google Ads aquesta setmana
+                Quatre ajustos per al teu compte de Google Ads aquesta setmana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                Si portes tu el compte, comença per aquí. Són canvis que no necessiten agència, es fan en una tarda i es noten en la despesa del mes següent.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +946,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què la teva consulta no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SENSE COMPROMÍS</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÉS PRIMERES <br>SESSIONS
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m com és la teva consulta i et diré quines cerques et poden portar pacients nous i quant costaria aparèixer-hi.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +982,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL MÉS PRIMERES SESSIONS</button>
                     </form>
                 </div>
             </div>

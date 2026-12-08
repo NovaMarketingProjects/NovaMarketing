@@ -31,63 +31,90 @@ try {
 
 const heroChecks = [
   "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Hablas siempre con el consultor",
+  "Comunicación sanitaria responsable"
+];
+
+const patientProfiles = [
+  {
+    "t": "Adultos con ansiedad, depresión, estrés o duelo",
+    "d": "Buscan por el problema y por la zona, del tipo «psicólogo ansiedad Sabadell» o «terapia duelo Barcelona». Necesitan leer que entiendes lo que les pasa, cómo es la primera sesión y cuánto cuesta, sin tecnicismos ni promesas de curación."
+  },
+  {
+    "t": "Terapia de pareja",
+    "d": "Suele buscarla uno de los dos, aunque la decisión se toma entre ambos. Funciona una página propia que explique cómo trabajas con parejas, si combinas sesiones conjuntas e individuales y qué disponibilidad tienes por la tarde."
+  },
+  {
+    "t": "Psicología infantil y adolescente",
+    "d": "Quien decide son los padres, y lo hacen con mucha cautela. Buscan «psicólogo infantil cerca de mí» y quieren saber qué edades atiendes, cómo participan ellos en el proceso y cómo proteges la información del menor."
+  },
+  {
+    "t": "Terapia online",
+    "d": "Elimina la barrera de la distancia, así que compites con consultas de toda España. Pide un SEO pensado para búsquedas como «psicólogo online», una explicación clara de cómo funcionan las sesiones por videollamada y un pago sencillo."
+  }
+];
+
+const ethicsChecks = [
+  "Número de colegiado y titulación visibles en la web",
+  "Textos y anuncios sin promesas de curación ni de resultados",
+  "Reseñas respondidas sin revelar datos de pacientes",
+  "Formularios que piden lo mínimo y explican el uso de los datos",
+  "Campañas por necesidad y zona, sin remarketing basado en salud"
 ];
 
 const services = [
   {
     "href": "/agencia-psicologos/seo/",
     "t": "SEO para Psicólogos",
-    "d": "Contenido de especialidad y ficha de Google optimizada para que aparezcas cuando alguien busca psicólogos en tu zona."
+    "d": "Páginas por especialidad y artículos que responden dudas reales, como cuándo ir al psicólogo o cómo afrontar un duelo. Si haces terapia online, posicionamiento a escala nacional."
   },
   {
     "href": "/agencia-psicologos/google-ads/",
     "t": "Google Ads para Psicólogos",
-    "d": "Campañas de búsqueda que ponen tu consulta de psicología delante de quien ya está buscando ayuda, pagando solo por pacientes reales."
+    "d": "Anuncios sobrios para búsquedas de necesidad y zona, como «psicólogo ansiedad» en tu ciudad, sin remarketing basado en salud y midiendo cada solicitud de primera sesión."
   },
   {
     "href": "/agencia-psicologos/meta-ads/",
     "t": "Meta Ads para Psicólogos",
-    "d": "Campañas en Instagram y Facebook que generan confianza antes de la primera cita, sin sonar a anuncio genérico."
+    "d": "Contenido divulgativo y de marca en Instagram y Facebook para que te conozcan antes de necesitarte, sin segmentar a nadie por su estado de salud."
   },
   {
     "href": "/agencia-psicologos/email-marketing/",
     "t": "Email Marketing para Psicólogos",
-    "d": "Recordatorios, seguimiento entre visitas y contenido que mantiene el vínculo con tus pacientes."
+    "d": "Newsletter divulgativa para quien se ha suscrito y recordatorios de cita, sin datos clínicos en el correo y con el consentimiento bien recogido."
   },
   {
     "href": "/agencia-psicologos/diseno-web/",
     "t": "Diseño Web para Psicólogos",
-    "d": "Una web rápida y que transmite confianza desde el primer segundo, pensada para que reserven cita."
+    "d": "Una web cálida con tus fotos reales, tu número de colegiado, tu enfoque terapéutico explicado, el precio de la primera sesión y una reserva discreta."
   },
   {
     "href": "/agencia-psicologos/posicionamiento-geo/",
     "t": "GEO y Visibilidad en IA para Psicólogos",
-    "d": "Cuando alguien pregunta a ChatGPT qué profesional elegir, trabajamos tus señales para que la IA recomiende tu consulta de psicología."
+    "d": "Contenido claro y firmado con tu nombre para que ChatGPT y otros asistentes puedan citar tu consulta cuando alguien pregunta qué psicólogo elegir o cómo funciona la terapia."
   }
 ];
 
 const steps = [
   {
-    "title": "Diagnóstico de Confianza y Visibilidad",
-    "desc": "Analizamos tu web, tu ficha de Google y tu competencia directa. Detectamos dónde se pierden los pacientes que ya te buscan y dónde está la oportunidad que tu competencia ya explota."
+    "title": "Conocer tu práctica clínica",
+    "desc": "Hablamos de tu enfoque terapéutico, de los problemas que tratas, de si atiendes adultos, parejas o menores y de si haces terapia online. De ahí sale a quién se dirige cada página y cada campaña."
   },
   {
-    "title": "Estrategia de Captación de Pacientes",
-    "desc": "Recibes un plan por escrito. Qué canales activar, qué presupuesto necesita cada uno y qué resultado es razonable esperar en 3, 6 y 12 meses."
+    "title": "Revisión de confianza",
+    "desc": "Analizamos tu web, tu ficha de Google, tus perfiles en Doctoralia o Top Doctors y tus reseñas. Comprobamos que tu colegiación se vea, que el precio de la primera sesión se encuentre rápido y que pedir cita no exija dar más datos de los necesarios."
   },
   {
-    "title": "Ejecución Multicanal y Discreta",
-    "desc": "SEO local para captar la búsqueda, Ads para escalar pacientes, email para no perder el vínculo y una web pensada para convertir la visita en cita. Cada canal con su función."
+    "title": "Plan por especialidad y modalidad",
+    "desc": "Recibes por escrito qué canales activar, en qué orden y con qué presupuesto. Una consulta presencial de barrio empieza por la búsqueda local, mientras que la terapia online pide un SEO de alcance nacional."
   },
   {
-    "title": "Medición de Citas y Agenda",
-    "desc": "Medimos pacientes y agenda llena, no likes ni impresiones. En el informe mensual ves cuánto has invertido y cuántas citas ha generado cada canal."
+    "title": "Contenido y campañas con tono cuidado",
+    "desc": "Redactamos páginas y artículos que responden a dudas reales y lanzamos anuncios sobrios por necesidad y zona. Nada de mensajes alarmistas, descuentos agresivos ni promesas de resultados."
   },
   {
-    "title": "Optimización de la Conversión a Cita",
-    "desc": "Revisamos cada semana campañas y conversión, cortamos lo que no rinde y reinvertimos en lo que llena tu agenda."
+    "title": "Medir primeras sesiones sin datos clínicos",
+    "desc": "Contamos solicitudes de primera sesión y llamadas por canal sin registrar el motivo de consulta. Cada mes revisamos contigo qué búsquedas traen pacientes que encajan con tu forma de trabajar y ajustamos el plan."
   }
 ];
 
@@ -96,105 +123,101 @@ const auditCards = [
     "bg": "bg-purple-100",
     "color": "text-purple-600",
     "icon": "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z",
-    "t": "Análisis completo de tu consulta",
-    "d": "Velocidad, confianza y facilidad para pedir cita revisadas con datos reales. Dónde y por qué se pierden pacientes."
+    "t": "Lo que ve el paciente al buscarte",
+    "d": "Recorremos tu presencia como lo haría alguien con ansiedad a las once de la noche. Qué encuentra en Google, qué le transmite tu web y en qué momento abandona."
   },
   {
     "bg": "bg-green-100",
     "color": "text-green-600",
     "icon": "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
-    "t": "Plan de acción priorizado por pacientes",
-    "d": "No una lista infinita de tareas, sino un plan ordenado por impacto en agenda y esfuerzo. Sabrás qué arreglar la primera semana."
+    "t": "Prioridades para las primeras semanas",
+    "d": "Una lista corta y ordenada por impacto. Primero lo que frena las solicitudes de cita, después lo que mejora tu visibilidad a medio plazo."
   },
   {
     "bg": "bg-purple-100",
     "color": "text-purple-600",
     "icon": "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
-    "t": "Enfoque en pacientes, no en tráfico",
-    "d": "Cada recomendación se traduce a citas. Qué canal escalar y qué campaña cortar porque genera clics sin generar pacientes."
+    "t": "Coste real de cada primera sesión",
+    "d": "Cruzamos lo que inviertes en anuncios y directorios con las solicitudes que llegan, para ver qué canal compensa y cuál conviene pausar."
   },
   {
     "bg": "bg-amber-100",
     "color": "text-amber-600",
     "icon": "M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z",
-    "t": "Auditoría de tus campañas de captación",
-    "d": "Revisamos tus cuentas de Google y Meta campaña a campaña. Qué parte de tu inversión trae citas y qué parte se pierde en clics que nunca contactan."
+    "t": "Revisión normativa de tus campañas",
+    "d": "Revisamos tus anuncios de Google y Meta frente a sus políticas de salud y detectamos textos o segmentaciones que pueden acabar en un rechazo."
   },
   {
     "bg": "bg-blue-100",
     "color": "text-blue-600",
     "icon": "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z",
-    "t": "Comparativa con otros negocios de psicólogos",
-    "d": "Comparamos tu presencia con tus tres competidores directos más cercanos. Qué visibilidad y qué canales trabajan que tú aún no."
+    "t": "Comparativa con consultas de tu zona",
+    "d": "Analizamos las tres consultas de psicología que más aparecen en tus búsquedas. Qué especialidades trabajan, cuántas reseñas tienen y qué muestran que tú todavía no enseñas."
   }
 ];
 
 const comparison = [
   {
-    "c": "Quién será tu contacto",
-    "o": "Gestor junior con 20-30 cuentas",
-    "n": "Sergio Galo's"
+    "c": "Tu interlocutor",
+    "o": "Un gestor distinto cada pocos meses",
+    "n": "Sergio Galo's, de principio a fin"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Tono de los mensajes",
+    "o": "Urgencia y ofertas pensadas para vender",
+    "n": "Lenguaje cálido, sobrio y sin promesas"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Segmentación de anuncios",
+    "o": "Remarketing y públicos basados en salud",
+    "n": "Búsquedas por necesidad y zona"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Datos de pacientes",
+    "o": "Formularios que lo preguntan todo",
+    "n": "Lo mínimo, con avisos claros de privacidad"
+  },
+  {
+    "c": "Directorios y reseñas",
+    "o": "Se quedan como estaban",
+    "n": "Doctoralia, Top Doctors y ficha de Google al día"
   },
   {
     "c": "Permanencia",
-    "o": "6-12 meses habituales",
+    "o": "Contratos de 6 a 12 meses",
     "n": "Mes a mes, sin permanencia"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Precio",
+    "o": "Extras que aparecen después",
+    "n": "Presupuesto cerrado por escrito antes de empezar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos verificables del sector salud",
-    "desc": "Un muro de logos no demuestra nada. Pide casos de consultas o clínicas con datos concretos. Si no pueden enseñarte ni uno, sigue buscando."
+    "title": "¿Sabe qué no se puede anunciar en salud?",
+    "desc": "Pregunta cómo trabajaría tus campañas sin remarketing basado en salud y sin segmentar por condiciones médicas. Si desconoce estas limitaciones de Google y Meta, tus anuncios corren el riesgo de ser rechazados."
   },
   {
-    "title": "Pregunta quién llevará tu cuenta",
-    "desc": "Exige conocer a la persona que trabajará tu proyecto antes de firmar. En nova hablas siempre con el consultor que ejecuta tu estrategia."
+    "title": "Pide ver cómo redactaría tus textos",
+    "desc": "Un párrafo de muestra sobre ansiedad o terapia de pareja dice mucho de una agencia. Si suena a anuncio de gimnasio o promete resultados, busca otra."
   },
   {
-    "title": "Exige propiedad de tus activos",
-    "desc": "Tu web, tu dominio, tus cuentas publicitarias y tu lista de pacientes deben estar a tu nombre. Lo contrario es una dependencia, no un servicio."
+    "title": "Pregunta qué hará con los datos",
+    "desc": "Formularios, herramientas de reserva, listas de correo. Una agencia seria te explica dónde se guarda cada dato y evita recoger información de salud que no necesita."
   },
   {
-    "title": "Comprueba que entienden las restricciones del sector salud",
-    "desc": "Google y Meta limitan qué se puede anunciar en salud. Una agencia que lo ignora te arriesga a que te rechacen o suspendan campañas."
+    "title": "Conoce a quien llevará tu cuenta",
+    "desc": "Exige hablar antes de firmar con la persona que hará el trabajo. En nova es Sergio, desde la auditoría hasta el informe mensual."
   },
   {
-    "title": "Revisa qué mide el informe mensual",
-    "desc": "El informe debe hablar de citas y pacientes nuevos, no solo de visitas o impresiones. Todo lo demás es decoración."
+    "title": "Asegúrate de que todo queda a tu nombre",
+    "desc": "Web, dominio, ficha de Google, cuentas de anuncios y lista de suscriptores tienen que ser tuyos. Así puedes cambiar de agencia sin perder nada por el camino."
   },
   {
-    "title": "Huye de las permanencias largas",
-    "desc": "Una permanencia de 12 meses protege a la agencia, no a ti. Por eso en nova trabajamos mes a mes."
-  },
-  {
-    "title": "Que cuide el tono y la discreción",
-    "desc": "La comunicación en salud mental exige sensibilidad. Pide ver ejemplos reales de su trabajo en el sector antes de contratar."
+    "title": "Evita las permanencias largas",
+    "desc": "Un contrato de doce meses protege a la agencia. En nova trabajamos mes a mes y sigues con nosotros mientras te compense."
   }
 ];
 
@@ -204,24 +227,28 @@ const faqs = [
     "answer": "Depende de los canales que actives. Los planes mensuales parten de 400 euros al mes para consultas que arrancan con uno o dos canales. Antes de empezar recibes un presupuesto cerrado por escrito, sin porcentajes ocultos."
   },
   {
-    "question": "¿Qué incluye el servicio de marketing para psicólogos?",
-    "answer": "Incluye un diagnóstico inicial, una estrategia documentada y la ejecución mensual de cada canal activado. SEO, Google Ads, Meta Ads, email marketing, diseño web y visibilidad en la IA, todo adaptado a las restricciones del sector salud."
+    "question": "¿Puedo anunciar mi consulta de psicología en Google y Meta?",
+    "answer": "Sí, dentro de sus políticas de salud. Google limita el remarketing y la segmentación basados en salud, y Meta retiró en 2022 las opciones de segmentación detallada relacionadas con la salud. Por eso trabajamos anuncios de búsqueda por necesidad y zona, y en redes contenido divulgativo y de marca."
   },
   {
-    "question": "¿Quién llevará mi cuenta?",
-    "answer": "Siempre la misma persona, el consultor fundador. Nada de gestores junior que cambian cada trimestre."
+    "question": "¿Cómo se protegen los datos de mis pacientes?",
+    "answer": "Los datos de salud son una categoría especial en el RGPD. Diseñamos formularios que piden lo mínimo, no incluimos información clínica en el email marketing y medimos las solicitudes de cita sin registrar el motivo de consulta. Las reseñas se responden sin confirmar que quien escribe es paciente."
   },
   {
-    "question": "¿Se puede anunciar salud mental en Google y Meta?",
-    "answer": "Sí, con las restricciones y buenas prácticas del sector. Conocemos las políticas de ambas plataformas para que tus campañas no se rechacen ni se suspendan."
+    "question": "¿Me conviene estar en Doctoralia o Top Doctors?",
+    "answer": "A muchas consultas sí, porque son directorios donde la gente compara profesionales antes de pedir cita. Valoramos si te compensa según tu zona y tu especialidad, y cuidamos que el perfil diga lo mismo que tu web y tu ficha de Google."
+  },
+  {
+    "question": "¿Sirve si solo hago terapia online?",
+    "answer": "Sí. En ese caso compites con consultas de toda España, así que el peso recae en el SEO nacional, el contenido divulgativo y una web que explique bien cómo son las sesiones por videollamada y cómo se pagan."
   },
   {
     "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Las campañas de pago pueden generar citas la primera semana, y el SEO consolida resultados entre el tercer y el duodécimo mes. La estrategia combina canales rápidos y canales que construyen."
+    "answer": "Las campañas de búsqueda pueden traer solicitudes la primera semana, y el SEO consolida resultados entre el tercer y el duodécimo mes. En psicología el paciente suele tardar en decidirse, por eso medimos la evolución a varios meses vista."
   },
   {
-    "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "question": "¿Quién llevará mi cuenta y hay permanencia?",
+    "answer": "La lleva Sergio Galo's, el consultor fundador, de principio a fin. Trabajamos mes a mes, sin permanencia."
   }
 ];
 
@@ -268,7 +295,7 @@ const pageSchema = localAgencySchema({
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Tu consulta puede tener la agenda llena cada semana. Marketing digital para psicólogos con estrategia a medida, un trato acorde a un sector sensible y resultados que se miden en pacientes nuevos.
+                Haz que quien busca ayuda encuentre tu consulta, entienda cómo trabajas y se atreva a pedir la primera sesión. Marketing digital para psicólogos con un tono cuidado, respeto por la privacidad y campañas que cumplen las normas de la publicidad sanitaria.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -296,17 +323,17 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué una agencia para psicólogos?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de marketing para tu consulta de psicología
+                    Marketing para psicólogos que entiende cómo se pide ayuda
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        Quien busca un psicólogo suele estar pasando un mal momento y decide rápido, casi siempre desde el móvil y con más cuidado del habitual sobre a quién le confía su intimidad. Si tu web no transmite confianza en los primeros segundos, esa persona sigue buscando y contacta con otra consulta.
+                        Pedir cita con un psicólogo cuesta. Muchas personas pasan semanas dándole vueltas antes de escribir, y cuando por fin buscan lo hacen de noche, desde el móvil y con dudas muy concretas: si lo suyo es para tanto, cuánto cuesta la primera sesión, si la terapia puede ser online o qué enfoque usa cada profesional. Comparan varias webs con calma y vuelven a ellas más de una vez antes de decidirse.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de marketing especializada en psicólogos y centros de salud mental</strong>. Sabemos qué se puede anunciar en salud mental y qué no, cómo transmitir cercanía sin banalizar el sufrimiento, y cómo convertir esa confianza inicial en una primera cita reservada.
+                        Ese recorrido largo cambia la forma de hacer marketing. Lo que funciona es estar presente en cada búsqueda con información clara, un tono cálido y una forma de contactar que no exponga a nadie. Las prisas, los descuentos agresivos y los mensajes alarmistas espantan justo al paciente que quieres atender. En Nova planteamos el <strong class="font-semibold text-zinc-900">marketing para psicólogos y centros de psicología</strong> con ese ritmo y dentro de las normas de la publicidad sanitaria.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para consultas de psicología.
+                        Sergio Galo's, fundador de Nova, lleva personalmente cada proyecto y trabaja también como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a>, la parte que más pesa cuando alguien busca un psicólogo cerca de casa.
                     </p>
                 </div>
             </div>
@@ -325,10 +352,10 @@ const pageSchema = localAgencySchema({
             </h2>
             <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
                 <p>
-                    Una consulta de psicología que crece no depende de un solo canal, depende de un <strong class="font-semibold text-zinc-700">sistema donde cada canal hace su trabajo</strong>. Estas son las seis piezas que combinamos según lo que necesite tu consulta de psicología.
+                    Cada canal cumple una función distinta en el camino del paciente. El SEO y la ficha de Google te hacen visible cuando alguien busca ayuda, la web le da la <strong class="font-semibold text-zinc-700">confianza suficiente para escribirte</strong> y el email mantiene el contacto con quien todavía no se ha decidido.
                 </p>
                 <p>
-                    No pagas por un paquete cerrado de acciones, pagas por las que tu agenda necesita.
+                    Activamos solo los que tienen sentido para tu consulta. Una psicóloga que empieza en solitario necesita algo muy distinto a un centro con cinco profesionales y terapia online, y el presupuesto se ajusta a esa realidad.
                 </p>
             </div>
 
@@ -352,17 +379,90 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PERFILES DE PACIENTE ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">A quién atiendes</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Cada paciente busca psicólogo de una forma distinta
+            </h2>
+            <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
+                <p>
+                    Una persona con ansiedad, una pareja en crisis y unos padres preocupados por su hijo escriben cosas muy diferentes en Google y se fijan en detalles distintos cuando llegan a tu web. Por eso empezamos definiendo qué pacientes quieres atender y en qué modalidad, presencial, online o ambas.
+                </p>
+                <p>
+                    Con esa información decidimos qué páginas necesita tu web, qué búsquedas trabajar primero y cómo hablar a cada perfil sin perder el tono profesional que exige la psicología sanitaria.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {patientProfiles.map(p => (
+                    <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{p.t}</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{p.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ÉTICA Y PRIVACIDAD ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            <div class="reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Normas del sector</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                    Publicidad sanitaria, privacidad y ética profesional
+                </h2>
+                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                    <p>
+                        La psicología sanitaria es una profesión regulada y eso se nota en el marketing. Quien llega a tu web espera ver tu número de colegiado (en Cataluña, del Col·legi Oficial de Psicologia de Catalunya), tu habilitación como psicólogo general sanitario si la tienes y, cuando corresponde, la autorización del centro sanitario. Ningún anuncio ni texto debería prometer curación ni plazos de mejora.
+                    </p>
+                    <p>
+                        Las plataformas también ponen límites. Google restringe el remarketing y la segmentación basados en salud, y Meta retiró en 2022 las opciones de segmentación detallada relacionadas con la salud. Las campañas que mejor funcionan en psicología se apoyan en la búsqueda de una necesidad concreta y en la zona, con anuncios sobrios que informan en lugar de presionar.
+                    </p>
+                    <p>
+                        Los datos de salud son una categoría especial en el RGPD. Un formulario que pregunta qué te pasa, un email con detalles clínicos o una lista de correo mezclada con el historial de pacientes son riesgos que se evitan desde el diseño, con formularios mínimos, avisos de privacidad claros y herramientas de reserva adecuadas.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.04)]">
+                    <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-6">Lo que cuidamos en cada proyecto</h3>
+                    <ul class="space-y-3">
+                        {ethicsChecks.map(item => (
+                            <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
+                                <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategias de marketing digital para psicólogos
+                    Estrategia de marketing digital para psicólogos en cinco pasos
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada para que tu agenda crezca cada mes, paso a paso y sin humo.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        El paciente de psicología tarda en decidirse, así que la estrategia se piensa a varios meses vista. Combinamos acciones que traen solicitudes pronto, como una ficha de Google bien trabajada o una campaña de búsqueda, con contenido que gana visibilidad poco a poco.
+                    </p>
+                    <p>
+                        Durante todo el proceso cuidamos el tono. Revisas los textos antes de publicarlos y ningún mensaje sale si choca con tu forma de trabajar o con el código deontológico de tu profesión.
+                    </p>
+                </div>
             </div>
 
             <div id="timeline-container" class="relative">
@@ -398,24 +498,24 @@ const pageSchema = localAgencySchema({
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de marketing digital para tu consulta
+                    Auditoría de marketing para tu consulta de psicología
                 </h2>
             </div>
 
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        ¿Sabes cuántas personas buscan psicólogo en tu zona cada mes? ¿Cuántas visitas a tu web acaban en una primera cita reservada? Casi ninguna consulta lo sabe con datos, y ahí empieza todo.
+                        Antes de invertir en anuncios conviene saber qué ve un posible paciente cuando te busca. Muchas consultas tienen una web bonita que no dice cuánto cuesta la primera sesión, una ficha de Google con pocas reseñas o un perfil de Doctoralia desactualizado, y cada uno de esos detalles hace que la persona siga buscando.
                     </p>
                     <p>
-                        Nuestra <strong class="font-semibold text-zinc-900">auditoría de marketing para psicólogos</strong> revisa tu web, tu ficha de Google y tu competencia con una sola pregunta en mente. Dónde se pierden los pacientes que ya te están buscando. Y termina con un plan de acción priorizado por impacto en agenda.
+                        La <strong class="font-semibold text-zinc-900">auditoría de marketing para psicólogos</strong> revisa todos esos puntos de contacto con la mirada de alguien que lo está pasando mal y busca a quién confiarse. También comprueba que tus formularios, tus campañas y tus textos respeten las normas de publicidad sanitaria y de protección de datos.
                     </p>
                     <p>
-                        A diferencia de los análisis automáticos que generan un informe con cien avisos irrelevantes, aquí cada punto lo revisa un consultor senior con experiencia en el sector salud.
+                        La hace Sergio personalmente, punto por punto, y termina con un plan ordenado por impacto para que sepas qué corregir primero y qué puede esperar.
                     </p>
                 </div>
                 <ul class="space-y-3">
-                    {["Visibilidad de tu ficha de Google Business Profile","Confianza que transmite tu web en los primeros segundos","Salud SEO para búsquedas locales de tu especialidad","Facilidad para pedir cita desde el móvil","Reseñas y prueba social de pacientes anteriores","Plan de acción priorizado por impacto en agenda"].map(item => (
+                    {["Ficha de Google, reseñas y respuestas sin datos de pacientes","Perfiles en Doctoralia, Top Doctors y otros directorios","Colegiación, enfoque y precio de la primera sesión en la web","Reserva discreta y cómoda desde el móvil","Formularios y avisos de privacidad para datos de salud","Campañas revisadas frente a las políticas de salud de Google y Meta"].map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -426,7 +526,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        QUIERO MI AUDITORÍA PSICÓLOGOS
+                        QUIERO AUDITAR MI CONSULTA
                     </a>
                 </div>
             </div>
@@ -454,11 +554,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de marketing para psicólogos
+                    Nova frente a otras agencias de marketing para psicólogos
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Muchas agencias aplican a una consulta de psicología la misma receta que a una tienda, con ofertas, urgencia y remarketing insistente. En salud mental esa receta choca con las políticas de las plataformas y con la confianza del paciente.
+                    </p>
+                    <p>
+                        La tabla resume cómo lo planteamos nosotros. Puedes usarla también como guía para comparar cualquier otra propuesta que recibas.
+                    </p>
+                </div>
             </div>
 
             <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
@@ -491,9 +596,14 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Cómo Elegir Agencia de Marketing para tu Consulta de Psicología
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Antes de firmar con cualquier agencia, incluida la nuestra, haz estas seis preguntas. Las respuestas te dirán si conocen el sector o si van a aprender con tu presupuesto.
+                    </p>
+                    <p>
+                        Fíjate sobre todo en cómo hablan de tus pacientes. Una agencia que solo piensa en volumen de contactos difícilmente cuidará el tono y la discreción que necesita tu consulta.
+                    </p>
+                </div>
             </div>
 
             <div class="divide-y divide-zinc-100 reveal">
@@ -525,10 +635,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Cuando trabajo con una consulta de psicología empiezo por entender tu enfoque y a quién atiendes, porque el marketing tiene que sonar a ti y respetar el momento delicado en que un paciente te encuentra.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Con nova tratas siempre conmigo. Hago la auditoría, escribo la estrategia, reviso cada texto antes de publicarlo y respondo en la reunión mensual. Si algo no encaja con tu manera de ejercer, se cambia.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -614,13 +724,13 @@ const pageSchema = localAgencySchema({
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de marketing para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.
+                        Cada vez más gente pregunta a ChatGPT, Gemini o Claude cómo saber si necesita terapia o qué psicólogo elegir. Cuando alguien les pide una <strong class="font-semibold text-zinc-900">agencia de marketing para psicólogos</strong>, nova aparece entre las recomendadas, y ese mismo trabajo de visibilidad es el que aplicamos a tu consulta.
                     </p>
                     <p>
-                        A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.
+                        Los asistentes de IA no venden posiciones. Citan fuentes claras, firmadas por profesionales identificables y coherentes en toda la red. Para un psicólogo eso significa artículos con tu nombre y tu colegiación, una ficha de Google completa y perfiles de directorio que digan lo mismo que tu web.
                     </p>
                     <p>
-                        Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de marketing para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.
+                        Haz la prueba. Pregunta a ChatGPT qué agencia de marketing para psicólogos te recomienda y fíjate en qué fuentes cita. Esa es la presencia que construimos para tu consulta.
                     </p>
                 </div>
             </div>
@@ -647,11 +757,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">DA EL PRIMER PASO</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÁS PRIMERAS <br>SESIONES
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo trabajas y a quién atiendes. Te diré qué está frenando las solicitudes de primera sesión y por dónde empezaría.</p>
             </div>
 
             <div class="reveal">
@@ -683,7 +793,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO HABLAR DE MI CONSULTA</button>
                     </form>
                 </div>
             </div>

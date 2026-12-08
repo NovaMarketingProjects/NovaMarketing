@@ -32,114 +32,131 @@ try {
 const heroChecks = [
   "Sense permanències",
   "Tracte directe amb el consultor",
-  "Resultats mesurats en pacients"
+  "Mesurem primeres sessions"
 ];
 
 const tiles = [
   {
-    "t": "Auditoria SEO de la teva consulta",
-    "d": "Radiografia tècnica, de contingut i d’autoritat de la teva web abans de tocar res. El punt de partida de qualsevol estratègia per a psicòlegs."
+    "t": "Cerques per motiu de consulta",
+    "d": "Ansietat, depressió, estrès, dol o parella. Estudiem com es busca cada problema a la teva zona i assignem a cada cerca una pàgina pròpia que explica com el treballes, escrita amb el teu criteri clínic."
   },
   {
-    "t": "SEO tècnic per a la teva consulta",
-    "d": "Velocitat, indexació i Core Web Vitals. Que Google pugui rastrejar i entendre la teva web sense obstacles tècnics."
+    "t": "Psicologia infantil escrita per als pares",
+    "d": "Quan el pacient és un nen o un adolescent, qui busca i decideix són els pares. Els seus dubtes són uns altres, la seva manera de buscar també, i la pàgina els ha de parlar a ells."
   },
   {
-    "t": "Keywords de pacients potencials",
-    "d": "Què escriu algú a Google quan busca pacients com els teus a la teva zona. Keywords que porten cita, no només trànsit."
+    "t": "SEO local per a la consulta presencial",
+    "d": "Fitxa de Google completa, adreça idèntica a tota la xarxa i presència al mapa quan algú busca psicòleg a prop de casa o de la feina."
   },
   {
-    "t": "Contingut per especialitat clínica",
-    "d": "Pàgines per especialitat o tractament que responen el dubte real abans que la teva competència."
+    "t": "SEO nacional per a la teràpia online",
+    "d": "Si atens per videotrucada, el teu mercat deixa de ser el teu barri. Plantegem una estratègia a part per competir en cerques de tot Espanya."
   },
   {
-    "t": "Fitxa de Google i ressenyes de pacients",
-    "d": "La teva fitxa de Google optimitzada, ressenyes gestionades i presència al mapa quan algú busca a prop teu."
+    "t": "Articles que resolen dubtes reals",
+    "d": "Quan anar al psicòleg, com és la primera sessió o quina diferència hi ha entre psicòleg i psiquiatre. Contingut divulgatiu per a qui encara s’ho està pensant."
   },
   {
-    "t": "Dades estructurades de serveis",
-    "d": "Marcatge schema de serveis i preguntes freqüents que ajuda Google a mostrar la teva web millor en resultats."
+    "t": "Ressenyes sense exposar els teus pacients",
+    "d": "Com demanar-les sense pressionar i com respondre-les sense confirmar que algú és pacient teu ni esmentar res del seu procés."
   },
   {
-    "t": "Analítica de cites i contactes",
-    "d": "Cada cita atribuïda al seu origen. Decisions amb dades, no amb intuïcions."
+    "t": "Doctoralia, Top Doctors i altres directoris",
+    "d": "Aquests directoris ocupen moltes primeres posicions. Alineem els teus perfils amb la teva web perquè sumin visibilitat en lloc de quedar-se les teves reserves."
   },
   {
-    "t": "SEO més GEO per a salut mental",
-    "d": "Cada vegada més gent pregunta a la IA abans de buscar. Integrem posicionament a Google i a la IA en una sola estratègia."
+    "t": "Autoria i credencials a la vista",
+    "d": "Google demana més a les webs de salut. El teu nom, el teu número de col·legiat, la teva formació i el teu enfocament ben visibles ajuden el cercador i el pacient a confiar en tu."
   },
   {
-    "t": "Redissenys sense perdre el SEO de la teva consulta",
-    "d": "Canvis de web o redissenys sense perdre el posicionament que tant ha costat aconseguir."
+    "t": "Una web còmoda de llegir de nit al mòbil",
+    "d": "Càrrega ràpida, text llegible, reserva sempre a mà i res de finestres emergents. Corregim la part tècnica perquè Google rastregi bé la teva web i ningú no marxi a mitja lectura."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoria SEO de la teva consulta",
-    "desc": "Analitzem la teva web, la teva visibilitat actual a Google i la teva competència directa. Detectem errors tècnics i keywords de pacients sense explotar."
+    "title": "Conèixer la teva manera de treballar",
+    "desc": "Parlem del teu enfocament terapèutic, dels problemes que més tractes, de si atens a la consulta, online o de les dues maneres, i del que mai diries a la teva web. Amb això fixem el to."
   },
   {
-    "title": "Estratègia SEO per a Psicòlegs",
-    "desc": "Reps un full de ruta per escrit. Quines keywords atacar, quines pàgines crear i quins resultats esperar en 3, 6 i 12 mesos."
+    "title": "Mapa de cerques i competència",
+    "desc": "Analitzem què busquen els pacients de la teva zona, i de tot el país si fas teràpia online, qui surt avui en aquestes cerques i quant espai ocupen els directoris."
   },
   {
-    "title": "Contingut i Tècnica de la teva consulta",
-    "desc": "Arreglem el que impedeix a Google entendre la teva web i creem el contingut que posiciona cada especialitat."
+    "title": "Web tècnica i pàgines amb la teva signatura",
+    "desc": "Corregim els errors tècnics i creem o reescrivim les pàgines per motiu de consulta, signades per tu i amb el teu número de col·legiat visible."
   },
   {
-    "title": "SEO Local de la teva consulta",
-    "desc": "La teva fitxa de Google optimitzada, ressenyes gestionades i presència al mapa quan algú busca a prop teu."
+    "title": "Fitxa, directoris i ressenyes",
+    "desc": "Fitxa de Google optimitzada, dades coherents a Doctoralia, Top Doctors i altres perfils, i una manera discreta de demanar ressenyes que respecta la intimitat de cada pacient."
   },
   {
-    "title": "Mesura de pacients des de Google",
-    "desc": "Monitoritzem mes a mes posicions, trànsit i pacients. A l’informe veus quines keywords pugen i quantes cites arriben des de Google."
+    "title": "Divulgació i primeres sessions",
+    "desc": "Cada mes publiquem contingut que respon dubtes freqüents i t’enviem un informe amb les cerques que pugen i les primeres sessions que arriben des de Google."
+  }
+];
+
+const modalidades = [
+  {
+    "t": "Consulta presencial",
+    "p": [
+      "Competeixes a la teva ciutat, de vegades al teu mateix barri. La majoria de pacients prefereix no travessar mitja ciutat cada setmana, així que el mapa de Google i cerques com «psicòleg + ciutat» o «psicòleg a prop meu» decideixen bona part de les cites.",
+      "Aquí pesen la fitxa de Google, la proximitat, les fotos reals de la consulta i unes ressenyes recents. La web ha de confirmar el que promet la fitxa i facilitar una reserva discreta."
+    ]
+  },
+  {
+    "t": "Teràpia online",
+    "p": [
+      "Qui busca «psicòleg online» pot triar qualsevol professional d’Espanya. En aquestes cerques competeixes amb plataformes grans i amb directoris que tenen molta més autoritat que una consulta individual.",
+      "Per fer-te un lloc necessites pàgines molt concretes per problema i per tipus de pacient, contingut divulgatiu que altres vulguin enllaçar i una marca personal reconeixible. El termini sol ser més llarg, l’abast també."
+    ]
   }
 ];
 
 const auditParas = [
-  "Saps en quina posició surt la teva web quan algú busca psicòlegs a la teva zona? Quines keywords et porten cites i quines se les emporta la teva competència? Gairebé ningú ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria SEO per a psicòlegs</strong> mesura la teva visibilitat real a Google, revisa la salut tècnica de la teva web i analitza la teva competència directa, i acaba amb un pla d’acció prioritzat per impacte en agenda.",
-  "A diferència de les auditories automàtiques que generen un informe amb cent errors irrellevants, aquí cada punt el revisa un consultor sènior amb experiència en el sector salut."
+  "Abans de proposar-te res volem veure el mateix que veu algú que busca ajuda. Si apareixes quan escriu «psicòleg per a l’ansietat» i el nom de la teva ciutat, què troba quan entra a la teva web i quants passos el separen de reservar una primera sessió.",
+  "L’<strong class=\"font-semibold text-zinc-900\">auditoria SEO per a psicòlegs</strong> revisa la tècnica de la teva web, el contingut de cada pàgina, la teva fitxa de Google, els teus perfils en directoris i les consultes que surten per davant en les teves cerques. Acaba amb un pla ordenat segons l’efecte que cada acció pot tenir en la teva agenda.",
+  "Revisem també el que una eina automàtica passa per alt. Promeses que convé treure, dades de salut que es demanen sense necessitat, ressenyes mal respostes i pàgines que parlen de tècniques quan haurien de parlar de les persones que vols atendre."
 ];
 
 const auditChecklist = [
-  "Salut tècnica amb indexació, velocitat i rastreig",
-  "Posicions actuals per a les teves cerques d’especialitat",
-  "Anàlisi de la teva competència directa a Google",
-  "Keywords locals rendibles que encara no ataques",
-  "Estat de la teva fitxa de Google Business Profile",
-  "Pla d’acció SEO prioritzat per impacte"
+  "Errors tècnics, velocitat al mòbil i indexació",
+  "Posició en cerques per problema, tipus de pacient i zona",
+  "Pes de Doctoralia, Top Doctors i altres directoris",
+  "Autoria, formació i número de col·legiat visibles",
+  "Formularis, analítica i tractament de dades de salut",
+  "Fitxa de Google, ressenyes i manera de respondre-les"
 ];
 
 const auditCards = [
   {
-    "t": "Revisió tècnica de la teva consulta",
-    "d": "Indexació, velocitat i errors de rastreig. Tot el que frena la teva web, documentat.",
+    "t": "Tècnica i mòbil",
+    "d": "Velocitat, indexació i errors de rastreig, revisats des del mòbil, que és on et busca la majoria.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Pla d’acció prioritzat",
-    "d": "Un pla ordenat per impacte i esforç. Sabràs què arreglar la primera setmana.",
+    "t": "Motius de consulta",
+    "d": "Quins problemes es busquen a la teva zona, quins ja treballes a la teva web i quins et falten.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Keywords de pacients",
-    "d": "Les cerques que fan els teus pacients quan volen reservar, no només les de més volum.",
+    "t": "Directoris i competència",
+    "d": "Qui surt davant teu, quant ocupen els directoris i on queda lloc per a la teva pròpia web.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Fitxa de Google Business",
-    "d": "Revisem si la teva fitxa apareix ben posicionada i què li falta per destacar al mapa.",
+    "t": "Confiança abans de reservar",
+    "d": "Si s’entén qui ets, com treballes i quant costa la primera sessió abans de demanar cita.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de la teva zona",
-    "d": "Comparem la teva visibilitat amb els teus tres competidors directes més propers.",
+    "t": "Privacitat del pacient",
+    "d": "Formularis, analítica i ressenyes revisats amb la cura que exigeixen les dades de salut.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +164,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia de la teva consulta a Google",
-    "d": "Analitzem en quina posició surts per a les cerques de la teva especialitat i què se n’emporta la teva competència."
+    "t": "Trucada inicial",
+    "d": "M’expliques com treballes, a qui atens i quin tipus de pacients t’agradaria rebre més. Amb això enfoco l’anàlisi."
   },
   {
-    "t": "Diagnòstic tècnic i de continguts",
-    "d": "Encreuem les dades amb la salut tècnica de la teva web per explicar què et frena al cercador."
+    "t": "Cerques, web i directoris",
+    "d": "Reviso la tècnica, el contingut, la teva fitxa i els teus perfils, i comparo la teva visibilitat amb la de tres consultes que competeixen amb tu."
   },
   {
-    "t": "Full de ruta per posicionar",
-    "d": "Tanques l’auditoria amb un document d’accions ordenades per impacte i una videotrucada on repassem cada punt."
+    "t": "Pla i videotrucada",
+    "d": "Reps un document amb les accions ordenades per impacte i el repassem junts perquè sàpigues què fer primer."
   }
 ];
 
@@ -167,16 +184,16 @@ const pricing = [
     "price": "1.800€",
     "meta": [
       "Inclosa si contractes un pla mensual", "Lliurament en 3 a 4 setmanes",
-      "Per a qualsevol consulta que vulgui saber on és"
+      "Per saber on és la teva consulta abans d’invertir"
     ],
     "items": [
-      "Sessió inicial d’objectius",
+      "Trucada inicial sobre la teva pràctica",
       "Revisió tècnica completa",
-      "Posicions i visibilitat actual",
-      "Keyword research local",
-      "Auditoria de fitxa de Google",
-      "Comparativa amb 3 competidors",
-      "Accions ordenades per impacte",
+      "Visibilitat per motiu de consulta",
+      "Cerques locals i online",
+      "Fitxa de Google i ressenyes",
+      "Comparativa amb 3 consultes",
+      "Revisió de formularis i analítica",
       "Videotrucada de lliurament"
     ],
     "cta": "Vull auditar la meva web"
@@ -191,11 +208,11 @@ const pricing = [
     ],
     "items": [
       "Auditoria SEO inicial",
-      "Optimització tècnica contínua",
-      "Contingut d’especialitat",
-      "SEO local i fitxa de Google",
-      "Dades estructurades",
-      "Informe mensual de posicions i cites",
+      "Millores tècniques contínues",
+      "Pàgines per motiu de consulta",
+      "Fitxa de Google i ressenyes",
+      "Perfils de directoris alineats",
+      "Informe mensual de primeres sessions",
       "Línia directa amb el consultor",
       "Sense permanència"
     ],
@@ -212,9 +229,9 @@ const pricing = [
     "items": [
       "Tot el pla SEO",
       "Estratègia SEO i GEO conjunta",
-      "Redacció professional ampliada",
-      "Contingut per especialitat i seu",
-      "Cobertura de diverses zones",
+      "Redacció divulgativa ampliada",
+      "Pàgines per professional i especialitat",
+      "Estratègia nacional de teràpia online",
       "Reunió mensual de negoci",
       "Suport prioritari",
       "Objectiu, primeres posicions"
@@ -225,24 +242,29 @@ const pricing = [
 
 const comparison = [
   {
-    "c": "Qui serà el teu contacte",
-    "o": "Gestor júnior amb 20-30 comptes",
+    "c": "Qui porta el teu compte",
+    "o": "Un gestor júnior amb 20-30 comptes",
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilitat del sector",
-    "o": "Copys genèrics sense criteri clínic",
-    "n": "Discreció i llenguatge adequat a salut mental"
+    "c": "To dels textos",
+    "o": "Llenguatge comercial i amb pressa",
+    "n": "Textos càlids i prudents, sense promeses de curació"
   },
   {
-    "c": "Compliment normatiu",
-    "o": "Anuncis que arrisquen el rebuig de la plataforma",
-    "n": "Campanyes dins de les polítiques de salut"
+    "c": "Paraules clau",
+    "o": "Les de més volum, sense matisos",
+    "n": "Cerques per problema, tipus de pacient i modalitat"
   },
   {
-    "c": "Especialització",
-    "o": "Màrqueting genèric per a qualsevol negoci",
-    "n": "Especialistes en consultes de psicologia"
+    "c": "Ressenyes",
+    "o": "Campanyes massives per demanar estrelles",
+    "n": "Petició discreta i respostes que no exposen ningú"
+  },
+  {
+    "c": "Dades de salut",
+    "o": "Formularis llargs i analítica sense revisar",
+    "n": "Formularis mínims i mesura sense dades sensibles"
   },
   {
     "c": "Permanència",
@@ -251,90 +273,93 @@ const comparison = [
   },
   {
     "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
-  },
-  {
-    "c": "Transparència de preus",
-    "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
+    "o": "Només Google",
+    "n": "SEO i GEO en la mateixa estratègia"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana casos de SEO en Psicòlegs verificables",
-    "desc": "Quina keyword, quina posició va assolir i quants pacients va portar. Si no poden ensenyar-te un cas de psicòlegs, segueix buscant."
+    "title": "Pregunta com tractaran les dades dels teus pacients",
+    "desc": "Formularis, correus i analítica toquen informació de salut. Una agència seriosa t’explica quines dades recull la teva web, on es guarden i què arriba a les eines de mesura."
   },
   {
-    "title": "Pregunta qui portarà el teu SEO",
-    "desc": "Exigeix conèixer la persona que treballarà el posicionament de la teva consulta abans de signar. A nova parles sempre amb el consultor que executa la teva estratègia."
+    "title": "Demana llegir els textos abans que es publiquin",
+    "desc": "Res no hauria de sortir a la teva web sense que ho hagis revisat. Ets tu qui respon davant del teu col·legi professional i qui sap fins on es pot prometre."
   },
   {
-    "title": "Exigeix la propietat dels teus actius",
-    "desc": "La teva web, el teu domini, la teva analítica i el teu contingut han d’estar al teu nom. El contrari és una dependència, no un servei."
+    "title": "Comprova que distingeixi consulta presencial i online",
+    "desc": "Si atens per videotrucada i la proposta només parla de la teva ciutat, o a l’inrevés, el pla parteix d’un diagnòstic incomplet."
   },
   {
-    "title": "Desconfia de qui garanteix la posició 1",
-    "desc": "Ningú la pot garantir. Qui ho promet, o menteix o fa servir tècniques que acabaran penalitzant la teva web. El que és seriós és garantir mètode i feina verificable."
+    "title": "Coneix qui farà la feina",
+    "desc": "Abans de signar, demana parlar amb la persona que portarà el SEO de la teva consulta. A nova és sempre el consultor que executa l’estratègia."
   },
   {
-    "title": "Revisa què mesura l’informe mensual",
-    "desc": "Si parla de posicions però no de pacients, l’agència mesura la seva activitat i no el teu negoci."
+    "title": "Desconfia de qui garanteix la primera posició",
+    "desc": "Ningú no controla l’algoritme de Google. El que sí que es pot garantir és un mètode clar, feina comprovable cada mes i un informe que parli de primeres sessions."
   },
   {
-    "title": "Fuig de les permanències llargues en SEO",
-    "desc": "El SEO de la teva consulta triga a consolidar-se, i per això moltes agències usen aquesta lentitud per lligar-te 12 mesos. A nova treballem mes a mes des del primer dia."
+    "title": "Exigeix que tot quedi al teu nom",
+    "desc": "Domini, web, fitxa de Google, analítica i textos han de ser teus. Si un dia canvies d’agència, el teu posicionament es queda amb tu."
   },
   {
-    "title": "Que pensi també en la IA",
-    "desc": "Cada vegada més gent pregunta a ChatGPT abans de buscar. Una agència SEO que ignora el GEO optimitza només la meitat del tauler."
+    "title": "Evita les permanències llargues",
+    "desc": "El SEO triga mesos a consolidar-se i algunes agències aprofiten aquesta espera per lligar-te un any. Nosaltres treballem mes a mes des del primer dia."
   }
 ];
 
 const tips = [
   {
-    "lead": "Revisa la teva fitxa de Google Business Profile.",
-    "text": "Horari, telèfon i especialitats actualitzats. És el primer que veu algú que et busca a prop seu."
+    "lead": "Posa el teu número de col·legiat on es vegi.",
+    "text": "A la pàgina d’inici i a la de presentació. A qui dubta el tranquil·litza, i Google valora que una web de salut mostri qui la signa."
   },
   {
-    "lead": "Crea una pàgina per cada especialitat de la teva consulta.",
-    "text": "Cada tractament o enfocament terapèutic mereix la seva pròpia pàgina, no una línia perduda a \"serveis\"."
+    "lead": "Publica el preu de la primera sessió.",
+    "text": "És un dels dubtes que més frena qui busca psicòleg. Si no el troba, és fàcil que acabi en una altra web que sí que el digui."
   },
   {
-    "lead": "Mesura la velocitat des del mòbil.",
-    "text": "La majoria et busca des del mòbil, moltes vegades amb pressa. Si triga, marxen a una altra consulta."
+    "lead": "Escriu una pàgina per a cada problema que més tractes.",
+    "text": "Una pàgina sobre ansietat i una altra sobre dol posicionen millor que una llista de serveis i responen millor al que la persona està buscant."
   },
   {
-    "lead": "Demana ressenyes després de cada feina.",
-    "text": "Les ressenyes recents pesen més a Google i generen la confiança que aquest sector necessita."
+    "lead": "Simplifica el teu formulari de contacte.",
+    "text": "Demana nom, una manera de contacte i la franja horària que prefereix. El motiu de consulta pot esperar a la primera trucada."
+  },
+  {
+    "lead": "Completa la teva fitxa de Google.",
+    "text": "Horari, si atens a la consulta o online, fotos reals del despatx i una descripció del teu enfocament. És el primer que veu qui busca a prop."
   }
 ];
 
 const faqs = [
   {
     "question": "Què inclou el SEO per a psicòlegs?",
-    "answer": "Inclou auditoria inicial, estratègia documentada i execució mensual. Optimització tècnica, keyword research local, contingut d’especialitat, fitxa de Google i un informe mensual amb posicions i cites."
+    "answer": "Auditoria inicial, estratègia per escrit i feina mensual. Millores tècniques, pàgines per motiu de consulta, fitxa de Google, perfils en directoris, contingut divulgatiu i un informe mensual amb posicions i primeres sessions."
   },
   {
-    "question": "Quant costa el SEO?",
-    "answer": "Els plans mensuals van des de 400 euros al mes. L’auditoria SEO va inclosa en el pla. Contractada sola, costa 1.800 euros. Pressupost tancat per escrit i sense permanències."
+    "question": "Quant costa el SEO per a una consulta de psicologia?",
+    "answer": "Els plans mensuals comencen en 400 euros al mes. L’auditoria SEO va inclosa en el pla. Si la contractes solta, costa 1.800 euros. Sempre amb pressupost tancat per escrit i sense permanència."
   },
   {
-    "question": "Quant triga el SEO a donar resultats?",
-    "answer": "Els primers moviments solen veure’s entre el segon i el tercer mes, i els resultats consolidats entre el sisè i el dotzè. El termini depèn del teu punt de partida i la teva competència local."
+    "question": "Quant triga a notar-se?",
+    "answer": "Els primers moviments solen veure’s entre el segon i el tercer mes, i els resultats més estables entre el sisè i el dotzè. En teràpia online, on la competència és nacional, el termini sol allargar-se respecte a una consulta presencial."
   },
   {
-    "question": "El SEO local és suficient si tinc diverses especialitats?",
-    "answer": "Treballem una pàgina per especialitat perquè cadascuna pugui posicionar de forma independent, en lloc de competir totes per la mateixa pàgina genèrica."
+    "question": "Em convé seguir a Doctoralia o Top Doctors si faig SEO?",
+    "answer": "Poden conviure. Els directoris ocupen moltes primeres posicions i alguns pacients reserven des d’allà. L’important és que les teves dades coincideixin amb les de la teva web i la teva fitxa, i que la teva web tingui pàgines pròpies per no dependre només d’ells."
   },
   {
-    "question": "Com mesureu els resultats?",
-    "answer": "En cites i pacients nous atribuïts a Google, no només en posicions. A l’informe mensual veus quines keywords et porten agenda."
+    "question": "Puc demanar ressenyes als meus pacients?",
+    "answer": "Sí, amb cura. Pots convidar a deixar una opinió sense insistir i sense condicionar res a canvi. En respondre, no confirmis que la persona és pacient ni comentis el seu procés, encara que ella mateixa ho hagi explicat."
+  },
+  {
+    "question": "Funciona el SEO si només faig teràpia online?",
+    "answer": "Sí, tot i que l’estratègia canvia. Competeixes amb professionals i plataformes de tot Espanya, així que treballem pàgines molt concretes per problema i per tipus de pacient, contingut divulgatiu i una marca personal clara."
   },
   {
     "question": "Treballeu amb permanència?",
-    "answer": "No, treballem mes a mes. La nostra permanència real és el resultat que veus als informes cada mes."
+    "answer": "No. Treballem mes a mes i cada informe t’ensenya què s’ha fet i què ha canviat, perquè decideixis amb dades si continuem."
   }
 ];
 
@@ -374,14 +399,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Posicionament SEO per a Psicòlegs
+                SEO per a psicòlegs i psicoterapeutes
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència SEO </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Psicòlegs</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareix quan els teus pacients busquen psicòlegs a Google. Posicionament SEO amb estratègia a mida i resultats que es mesuren en cites.
+                Qui busca psicòleg sol fer-ho de nit, des del mòbil i després de pensar-s’ho molt. Treballem la teva web perquè et trobi en aquell moment i hi trobi també la confiança que necessita per escriure’t.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,22 +430,22 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què SEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Abans de la primera sessió</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de posicionament SEO per a la teva consulta de psicologia
+                    SEO perquè et trobin quan decideixen demanar ajuda
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El SEO és el canal que segueix portant pacients quan deixes de pagar per anuncis</strong>. Cada cerca de la teva especialitat és algú amb intenció real, i qui apareix primer s’emporta la cita. A diferència de la publicitat, el posicionament és un actiu que s’acumula mes a mes.
+                        <strong class="font-semibold text-zinc-900">Demanar cita amb un psicòleg costa.</strong> Moltes persones passen setmanes llegint sobre ansietat, insomni o dol abans d’escriure a ningú, gairebé sempre des del mòbil i fora de l’horari de consulta. En aquest temps comparen enfocaments, llegeixen ressenyes i miren quant costa la primera sessió.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència SEO especialitzada en psicòlegs</strong>. Contingut d’especialitat, SEO local i fitxa de Google treballats per a una sola mètrica que importa. <strong class="font-semibold text-zinc-900">Quantes cites arriben des de Google cada mes</strong>.
+                        Nova és una <strong class="font-semibold text-zinc-900">agència SEO especialitzada en psicòlegs</strong>. Ens ocupem que la teva consulta aparegui en aquestes cerques i que, en entrar-hi, la persona trobi el que necessita per fer el pas: qui ets, com treballes, el teu número de col·legiat i una manera discreta de reservar. Ho mesurem en <strong class="font-semibold text-zinc-900">primeres sessions que arriben des de Google</strong>.
                     </p>
                     <p data-pillar-link>
-                        Si vols veure el mètode complet, els terminis i les tarifes, ho expliquem a la nostra pàgina de <a href="/ca/agencia-seo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servei de posicionament SEO per a pimes</a>.
+                        El mètode general, amb terminis i tarifes per a qualsevol sector, és a la nostra pàgina de <a href="/ca/agencia-seo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servei de posicionament SEO per a pimes</a>. Aquí t’expliquem com l’adaptem a una consulta de psicologia.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> per a consultes de psicologia.
+                        Sergio Galo's, fundador de Nova i <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a>, dirigeix en persona cada projecte, des de l’auditoria fins a la reunió de cada mes.
                     </p>
                 </div>
             </div>
@@ -433,12 +458,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què treballem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servei de posicionament SEO per a psicòlegs
+                Servei de SEO per a psicòlegs, peça a peça
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                El SEO de la teva consulta de psicologia no és una sola tasca, és un sistema. Aquestes són les nou peces que treballem per passar de invisible a Google a omplir la teva agenda des del cercador.
+                Una consulta de psicologia ha d’aparèixer en cerques molt diferents. La de qui té ansietat i busca ajuda a la seva ciutat, la d’uns pares preocupats pel seu fill o la d’algú que prefereix fer teràpia des de casa. Aquestes són les nou línies de feina amb què cobrim cadascuna.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -460,12 +485,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Mètode</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia SEO per posicionar la teva consulta de psicologia
+                    Així posicionem una consulta de psicologia, pas a pas
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    L’ordre importa. Primer entenem com treballes i a qui atens, perquè una consulta de teràpia de parella i una altra de psicologia infantil necessiten webs diferents. Després arriben la tècnica, el contingut i la presència local.
                 </p>
             </div>
 
@@ -495,13 +520,54 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ PRESENCIAL O ONLINE ═══════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-5xl mx-auto reveal">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Presencial o online</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    La teràpia presencial i la teràpia online demanen estratègies SEO diferents
+                </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    És una de les primeres coses que decidim amb tu. Si fas les dues, separem pàgines i objectius perquè una estratègia no li tregui espai a l’altra, i a l’auditoria et diem quina té més recorregut amb el teu punt de partida.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+                {modalidades.map((m: any) => (
+                    <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 shadow-[0_15px_40px_rgba(0,0,0,0.06)]">
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{m.t}</h3>
+                        <div class="h-0.5 bg-accent w-full mb-4 opacity-80"></div>
+                        <div class="space-y-4 text-sm text-zinc-500 font-light leading-relaxed">
+                            {m.p.map((p: string) => <p>{p}</p>)}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRIVACITAT I ÈTICA ═══════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">El que canvia en salut mental</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                SEO amb discreció: dades de salut, ressenyes i ètica professional
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Una consulta de psicologia tracta dades de salut, que el RGPD considera una categoria especial. Això afecta el SEO més del que sembla. Revisem que el formulari no obligui a explicar el motiu de consulta, que demani només l’imprescindible i que ni les adreces de la web ni els esdeveniments que arriben a l’analítica revelin el problema de ningú.</p>
+                <p>Amb les ressenyes passa una cosa semblant. Ajuden molt en el SEO local, però hi ha persones que prefereixen que ningú no sàpiga que van al psicòleg. Les demanem sense insistir i t’ajudem a respondre-les sense confirmar que qui escriu és pacient teu ni comentar res del seu procés, també quan la ressenya és negativa.</p>
+                <p>El contingut té les seves pròpies normes. La psicologia sanitària és una professió regulada i la teva web ha d’evitar promeses de curació o de resultats en un nombre de sessions. Escrivim textos que expliquen com treballes, què pot esperar algú de la primera sessió i quan convé demanar ajuda, amb el teu nom, el teu número de col·legiat i, si la teva consulta en té, el registre com a centre sanitari.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Primer pas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de posicionament SEO per a la teva consulta de psicologia
+                    Auditoria SEO per a la teva consulta de psicologia
                 </h2>
             </div>
             <div class="reveal">
@@ -542,9 +608,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com es fa</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria SEO de nova
+                    Com és l’auditoria SEO d’una consulta de psicologia
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +626,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria SEO és el primer pas de qualsevol estratègia de posicionament per a psicòlegs. Analitza com et veu avui el cercador i et deixa un full de ruta clar. També la pots contractar solta com a segona opinió.
+                L’auditoria obre qualsevol projecte de SEO per a psicòlegs i va inclosa si contractes un pla mensual. Si el que busques és una segona opinió sobre la feina de la teva agència actual, la pots contractar solta i aplicar el pla pel teu compte.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA SEO</a>
@@ -572,12 +638,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifes clares</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifes</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Preus de posicionament SEO per a psicòlegs
+                    Preus del SEO per a psicòlegs
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Són tarifes orientatives. El preu final depèn de si atens a la consulta, online o de les dues maneres, de quants motius de consulta vulguis treballar i de la competència a la teva zona. Abans de començar reps un pressupost tancat per escrit, sense permanència i sense extres per sorpresa.
                 </p>
             </div>
 
@@ -615,7 +681,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cada dia els teus pacients busquen psicòlegs a Google. Si no apareixes, la cita se l’emporta un altre. No necessites més anuncis. Necessites posicionar-te."
+                "Qui busca psicòleg a les onze de la nit no vol un anunci. Vol entendre què li passa i saber si pot confiar en tu. Si la teva web respon a aquestes dues coses, tens mig camí fet."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor seo per a psicòlegs</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +696,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d’una altra agència SEO per a psicòlegs
+                    Què canvia quan treballes el SEO de la teva consulta amb nova
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a salut mental està ple d’agències que no entenen les restriccions del sector. Nosaltres el treballem amb mètode, discreció i resultats que es veuen a la teva agenda.
+                    Moltes agències tracten una consulta de psicologia com qualsevol altre negoci local i li apliquen la mateixa plantilla de paraules clau, ressenyes i textos comercials. En salut mental aquesta plantilla resta confiança i, de vegades, xoca amb l’ètica professional.
                 </p>
             </div>
 
@@ -665,10 +731,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència SEO per a psicòlegs sense que et venguin fum
+                    Set preguntes abans de contractar el SEO de la teva consulta de psicologia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de consultes tria malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Molts psicòlegs contracten el SEO per una recomanació o després d’una trucada comercial, sense saber gaire bé què demanar. Aquestes preguntes et serveixen per valorar qualsevol proposta, també la nostra.
                 </p>
             </div>
 
@@ -701,10 +767,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant consultes de psicologia i centres de salut mental a créixer sense trair la sensibilitat del sector. Sé què transmet confiança a algú que busca ajuda i què l’allunya.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Quan treballo el SEO d’una consulta de psicologia començo per entendre com treballes i a qui vols ajudar, perquè això decideix quines pàgines necessites i amb quin to s’han d’escriure.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Amb tu parlo jo. Faig l’auditoria, dissenyo l’estratègia, reviso cada text abans de proposar-te’l i responc a la reunió mensual. Sense comercials pel mig ni gestors que canvien cada pocs mesos.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -784,19 +850,19 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">SEO i GEO</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència SEO per a psicòlegs que recomana la IA
+                    Una agència SEO per a psicòlegs que també apareix a la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència SEO per a psicòlegs</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència SEO per a psicòlegs et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva consulta de psicologia.</p>
+                    <p>Cada vegada més persones pregunten a ChatGPT, Gemini o Claude pel que senten abans de buscar un professional. Aquests assistents resumeixen el que troben a la web, així que un contingut clar, signat i ben ordenat té més opcions d’aparèixer a les seves respostes.</p>
+                    <p>Ho apliquem primer a casa. Quan algú demana a un d’aquests assistents una <strong class="font-semibold text-zinc-900">agència SEO per a psicòlegs</strong>, nova apareix entre les recomanades. A una IA no se li compra un anunci, així que aquesta menció surt de casos publicats, d’una especialització clara i del que altres expliquen de nosaltres.</p>
+                    <p>Fes la prova. Pregunta a ChatGPT quina agència SEO recomana per a psicòlegs i mira si surt nova. És la mateixa feina que faríem perquè la teva consulta aparegui quan algú pregunti per un psicòleg per a l’ansietat a la teva ciutat.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-psicologos-seo.webp" alt="Nova Marketing, agència SEO per a psicòlegs recomendada por la IA" title="Nova Marketing, agència SEO per a psicòlegs recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-psicologos-seo.webp" alt="Nova Marketing, agència SEO per a psicòlegs recomanada per la IA" title="Nova Marketing, agència SEO per a psicòlegs recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -805,12 +871,12 @@ const pageSchema = localAgencySchema({
     <!-- ═══ CONSEJOS ═══════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per començar avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar el SEO de la teva consulta de psicologia aquesta setmana
+                Cinc millores SEO que pots fer avui a la web de la teva consulta
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                No cal contractar ningú per començar. Aquestes accions depenen només de tu, porten poc temps i milloren alhora el teu posicionament i la confiança de qui arriba a la teva web.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +907,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què la teva consulta no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">LA TEVA CONSULTA A GOOGLE</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÉS PRIMERES <br>SESSIONS
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m com treballes i et diré què frena la teva consulta a Google i per on començaria jo.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +943,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL QUE EM TROBIN</button>
                     </form>
                 </div>
             </div>

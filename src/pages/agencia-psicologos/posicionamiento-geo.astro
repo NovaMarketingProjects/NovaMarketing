@@ -31,115 +31,149 @@ try {
 
 const heroChecks = [
   "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Un solo consultor de principio a fin",
+  "Textos sin promesas de curación"
+];
+
+const patientQuestions = [
+  {
+    "t": "«¿Cómo sé si necesito ir al psicólogo?»",
+    "d": "Es la duda que aparece antes de buscar a nadie. Un artículo tuyo que la responda con prudencia te pone en la conversación desde el primer momento."
+  },
+  {
+    "t": "«Psicólogo para ansiedad en Sabadell»",
+    "d": "La IA cruza el problema con la zona. Necesita una página por motivo de consulta y tu dirección, horario y modalidad iguales en la web, en Google y en los directorios."
+  },
+  {
+    "t": "«Terapia de pareja en Barcelona, ¿cuánto cuesta?»",
+    "d": "Si el precio de la primera sesión y su duración no están publicados, el asistente acaba citando a quien sí los da."
+  },
+  {
+    "t": "«Mi hijo de 10 años tiene ataques de ira, ¿a quién lo llevo?»",
+    "d": "Aquí escriben los padres. Salen mejor paradas las consultas que explican cómo trabajan con niños y adolescentes y qué papel tiene la familia en el proceso."
+  },
+  {
+    "t": "«Psicólogo online que atienda por la tarde»",
+    "d": "En esta búsqueda compites con profesionales de toda España. Pesan la modalidad, los horarios, los idiomas y cómo se protege la privacidad de la videollamada."
+  },
+  {
+    "t": "«¿Qué diferencia hay entre psicólogo y psiquiatra?»",
+    "d": "Las preguntas divulgativas deciden qué fuentes cita la IA. Una explicación clara, firmada por ti con tu número de colegiado, refuerza tu autoridad como profesional."
+  }
 ];
 
 const tiles = [
   {
-    "t": "Auditoría de visibilidad en IA de tu consulta",
-    "d": "Comprobamos qué responden hoy ChatGPT, Gemini y Claude cuando alguien pregunta por tu especialidad en tu zona."
+    "t": "Diagnóstico en ChatGPT, Gemini y Claude",
+    "d": "Hacemos las preguntas que haría alguien con ansiedad, una pareja en crisis o unos padres preocupados, y anotamos a quién recomienda cada asistente."
   },
   {
-    "t": "Contenido optimizado para IA por especialidad",
-    "d": "Estructuramos tu web para que los motores de IA puedan citarte como fuente fiable."
+    "t": "Una página por motivo de consulta",
+    "d": "Ansiedad, depresión, duelo, pareja o infantojuvenil. Cada página explica a quién va dirigida, cómo es el proceso y qué puede esperar quien pide cita."
   },
   {
-    "t": "Datos estructurados de servicios clínicos",
-    "d": "Marcado schema que ayuda a las IA a entender quién eres, qué tratas y dónde estás."
+    "t": "Tu enfoque terapéutico, explicado",
+    "d": "Cognitivo-conductual, sistémico, EMDR o integrador. Si la IA entiende cómo trabajas, puede recomendarte a quien busca justo esa forma de terapia."
   },
   {
-    "t": "Presencia en directorios de salud",
-    "d": "Perfiles consistentes en las fuentes que las IA consultan para recomendar profesionales."
+    "t": "Credenciales que se pueden comprobar",
+    "d": "Número de colegiado, titulación de psicólogo general sanitario y autorización como centro sanitario, visibles y escritos igual en todas partes."
   },
   {
-    "t": "Preguntas frecuentes sobre tu especialidad",
-    "d": "Las preguntas que la gente hace a la IA antes de buscar profesional, respondidas en tu propia web."
+    "t": "Doctoralia, Top Doctors y Google",
+    "d": "Perfiles completos y con los mismos datos en los directorios de salud que la IA puede consultar cuando le piden un profesional."
   },
   {
-    "t": "Reputación y reseñas de pacientes",
-    "d": "Reseñas y menciones coherentes, la señal de confianza que más pesa tanto para Google como para la IA."
+    "t": "Datos estructurados de la consulta",
+    "d": "Marcado schema que identifica al profesional, la consulta, las especialidades y la modalidad presencial u online."
   },
   {
-    "t": "Seguimiento de menciones en IA",
-    "d": "Monitorizamos si tu consulta aparece recomendada y cómo evoluciona mes a mes."
+    "t": "Contenido divulgativo con firma",
+    "d": "Artículos sobre dudas como cuándo ir al psicólogo o cómo es la primera sesión, firmados por ti y escritos con prudencia clínica."
   },
   {
-    "t": "GEO más SEO para salud mental",
-    "d": "Una sola estrategia que trabaja el buscador tradicional y los asistentes de IA a la vez."
+    "t": "Reseñas con discreción",
+    "d": "Una forma de pedir opiniones sin presionar a nadie y de responderlas sin revelar que quien escribe es paciente."
   },
   {
-    "t": "Informe de visibilidad IA de tu consulta",
-    "d": "Cada mes ves si apareces recomendado y qué se ha hecho para mejorarlo."
+    "t": "Seguimiento mensual de respuestas",
+    "d": "Repetimos las mismas preguntas cada mes y guardamos capturas para ver si tu consulta aparece y con qué argumentos."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de Visibilidad en IA de tu consulta",
-    "desc": "Comprobamos qué responden hoy ChatGPT, Gemini y Claude cuando alguien pregunta por tu especialidad en tu zona."
+    "title": "Escuchar lo que dice hoy la IA",
+    "desc": "Preguntamos por tus motivos de consulta y tu zona en varios asistentes, también en modalidad online, y documentamos quién aparece y por qué."
   },
   {
-    "title": "Estrategia GEO para Psicólogos",
-    "desc": "Recibes por escrito qué señales trabajar primero: contenido, datos estructurados o reputación, según tu punto de partida."
+    "title": "Decidir qué quieres que se sepa de ti",
+    "desc": "Acordamos especialidades, enfoque, público (adultos, parejas, niños) y modalidad. Es la base para que todos tus perfiles cuenten lo mismo."
   },
   {
-    "title": "Optimización de Contenido y Datos",
-    "desc": "Estructuramos tu web y tus perfiles para que las IA puedan entenderte y citarte como fuente fiable."
+    "title": "Ordenar la web y los perfiles",
+    "desc": "Páginas por motivo de consulta, ficha de Google, Doctoralia, Top Doctors y datos estructurados con información idéntica."
   },
   {
-    "title": "Reputación y Presencia de tu consulta",
-    "desc": "Reseñas, menciones y directorios de salud coherentes, la señal de confianza que más pesa para las IA."
+    "title": "Publicar respuestas a dudas reales",
+    "desc": "Artículos y preguntas frecuentes sobre lo que la gente consulta a la IA antes de pedir cita, revisados contigo antes de salir."
   },
   {
-    "title": "Seguimiento y Ajuste",
-    "desc": "Monitorizamos mes a mes si apareces recomendado y qué se ha hecho para mejorarlo."
+    "title": "Medir y corregir cada mes",
+    "desc": "Repetimos las preguntas, comparamos con el mes anterior y te explicamos en el informe cuál es el siguiente paso."
   }
 ];
 
+const ethicsChecklist = [
+  "Reseñas sin datos clínicos ni respuestas que confirmen que alguien es paciente",
+  "Número de colegiado y titulación visibles y coherentes",
+  "Formularios que piden solo lo imprescindible",
+  "Contenido divulgativo sin promesas de resultados"
+];
+
 const auditParas = [
-  "¿Sabes qué responde ChatGPT cuando alguien le pregunta por un profesional de tu especialidad en tu zona? Casi nadie lo sabe, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de visibilidad en IA para psicólogos</strong> comprueba qué dicen hoy los principales asistentes de IA sobre tu especialidad, y termina con un plan de acción priorizado por impacto.",
-  "A diferencia de los análisis genéricos, aquí cada punto lo revisa un consultor senior con experiencia en posicionamiento en IA para el sector salud."
+  "Pregunta a ChatGPT por un psicólogo especializado en duelo en tu ciudad. Puede que salgas tú, que salga un centro grande o que la respuesta te mande a un directorio. Saber cuál de las tres cosas pasa hoy es el primer dato que necesitas.",
+  "La <strong class=\"font-semibold text-zinc-900\">auditoría de visibilidad en IA para psicólogos</strong> repite esa prueba con tus motivos de consulta, en varios asistentes, y revisa todo lo que esos asistentes pueden leer sobre ti: web, ficha de Google, directorios de salud, reseñas y menciones.",
+  "La hace personalmente un consultor senior y termina con una lista de acciones ordenadas por impacto, ajustada a lo que una consulta de psicología puede publicar y a lo que debe callar."
 ];
 
 const auditChecklist = [
-  "Qué responden hoy ChatGPT, Gemini y Claude sobre tu especialidad",
-  "Presencia y coherencia en directorios de salud",
-  "Datos estructurados actuales de tu web",
-  "Reputación y reseñas como señal de confianza",
-  "Contenido que responde preguntas reales",
-  "Plan de acción priorizado por impacto"
+  "Respuestas de ChatGPT, Gemini y Claude a tus motivos de consulta",
+  "Coherencia de tus datos en Google, Doctoralia y Top Doctors",
+  "Visibilidad de tu número de colegiado y tu titulación",
+  "Claridad de tu enfoque terapéutico y de tus precios",
+  "Estado de tus reseñas y de cómo se responden",
+  "Acciones priorizadas por impacto"
 ];
 
 const auditCards = [
   {
-    "t": "Test de recomendación en IA para Psicólogos",
-    "d": "Preguntamos directamente a ChatGPT, Gemini y Claude por tu especialidad en tu zona y documentamos qué responden.",
+    "t": "Prueba por motivo de consulta",
+    "d": "Ansiedad, pareja, infantil u online. Lanzamos cada búsqueda en varios asistentes y guardamos lo que responden.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Datos estructurados",
-    "d": "Revisamos si tu web tiene el marcado schema que ayuda a las IA a entenderte.",
+    "t": "Lectura de tu web",
+    "d": "Comprobamos si la IA puede sacar de tu web quién eres, cómo trabajas y cuánto cuesta empezar.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Reputación online",
-    "d": "Analizamos tus reseñas y menciones, la señal de confianza que más pesa.",
+    "t": "Directorios de salud",
+    "d": "Comparamos tus perfiles de Doctoralia, Top Doctors y Google para encontrar datos que se contradicen.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Presencia en directorios",
-    "d": "Comprobamos si tus datos son coherentes en las fuentes que las IA consultan.",
+    "t": "Reseñas y confidencialidad",
+    "d": "Valoramos tus opiniones y la forma de responderlas, sin exponer información de ningún paciente.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de tu competencia",
-    "d": "Vemos si tu competencia ya aparece recomendada y por qué.",
+    "t": "Quién sale en tu lugar",
+    "d": "Identificamos a los profesionales y centros que la IA recomienda hoy y qué información tienen que a ti te falta.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +181,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Test real en los asistentes de IA",
-    "d": "Preguntamos directamente a ChatGPT, Gemini y Claude por profesionales de tu especialidad en tu zona."
+    "t": "Preguntas de paciente",
+    "d": "Formulamos las búsquedas como las haría alguien que pide ayuda, con su problema, su ciudad y sus dudas sobre precio o modalidad."
   },
   {
-    "t": "Diagnóstico de señales",
-    "d": "Analizamos datos estructurados, reputación y presencia en directorios de salud."
+    "t": "Revisión de señales",
+    "d": "Web, datos estructurados, directorios, reseñas y contenido, revisados con la mirada de una profesión sanitaria regulada."
   },
   {
-    "t": "Hoja de ruta GEO",
-    "d": "Cierras la auditoría con un plan de acciones ordenadas por impacto para aparecer recomendado."
+    "t": "Plan por escrito",
+    "d": "Recibes las acciones ordenadas por impacto y te las explicamos una a una en una videollamada."
   }
 ];
 
@@ -170,12 +204,12 @@ const pricing = [
       "Test real en los principales asistentes de IA"
     ],
     "items": [
-      "Sesión inicial de objetivos",
-      "Test en ChatGPT, Gemini y Claude",
+      "Sesión inicial sobre tu consulta",
+      "Preguntas de paciente en ChatGPT, Gemini y Claude",
       "Revisión de datos estructurados",
-      "Análisis de reputación online",
-      "Auditoría de directorios de salud",
-      "Comparativa con tu competencia",
+      "Revisión de Doctoralia, Top Doctors y Google",
+      "Análisis de reseñas y respuestas",
+      "Profesionales que la IA recomienda hoy",
       "Acciones ordenadas por impacto",
       "Videollamada de entrega"
     ],
@@ -187,15 +221,16 @@ const pricing = [
     "price": "desde 400€ / mes",
     "meta": [
       "Primeras señales de mejora en unos 2 meses",
-      "Para consultas y centros individuales"
+      "Para psicólogos con consulta propia"
     ],
     "items": [
       "Auditoría GEO inicial",
-      "Optimización de datos estructurados",
-      "Contenido optimizado para IA",
-      "Gestión de reputación",
-      "Presencia en directorios de salud",
-      "Informe mensual de visibilidad IA",
+      "Páginas por motivo de consulta",
+      "Datos estructurados de la consulta",
+      "Perfiles de salud coherentes",
+      "Contenido divulgativo firmado",
+      "Reseñas gestionadas con discreción",
+      "Informe mensual con capturas",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
@@ -207,14 +242,14 @@ const pricing = [
     "price": "desde 900€ / mes",
     "meta": [
       "Cobertura ampliada",
-      "Para varias especialidades o sedes"
+      "Para centros con varios profesionales o sedes"
     ],
     "items": [
       "Todo el plan GEO",
       "Estrategia SEO y GEO conjunta",
-      "Contenido por especialidad y sede",
+      "Contenido por profesional y sede",
       "Seguimiento de menciones en IA",
-      "Cobertura de varias zonas",
+      "Varias zonas o terapia online en toda España",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Objetivo, aparecer recomendado"
@@ -230,29 +265,29 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Tono de los textos",
+    "o": "Mensajes comerciales y promesas de resultados",
+    "n": "Lenguaje cálido y prudente, sin promesas de curación"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Reseñas",
+    "o": "Campañas para conseguir opiniones a cualquier precio",
+    "n": "Petición discreta y respuestas que protegen la confidencialidad"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Datos de pacientes",
+    "o": "Formularios y listas sin criterio de privacidad",
+    "n": "Ningún dato de salud en el trabajo GEO"
+  },
+  {
+    "c": "Contenido",
+    "o": "Artículos genéricos sobre bienestar",
+    "n": "Dudas reales de pacientes, respondidas y firmadas por ti"
   },
   {
     "c": "Permanencia",
     "o": "6-12 meses habituales",
     "n": "Mes a mes, sin permanencia"
-  },
-  {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
   },
   {
     "c": "Transparencia de precios",
@@ -263,78 +298,86 @@ const comparison = [
 
 const criteria = [
   {
-    "title": "Pide casos de visibilidad en IA en Psicólogos verificables",
-    "desc": "Que te enseñen un negocio de psicólogos que hoy aparece recomendado por la IA, no una promesa genérica."
+    "title": "Pide una prueba hecha delante de ti",
+    "desc": "Que pregunten a ChatGPT por un psicólogo de tu especialidad en tu zona mientras miras. Si no se atreven a hacerlo, tampoco sabrán medir tu evolución."
   },
   {
-    "title": "Pregunta quién trabajará tu visibilidad en IA",
-    "desc": "Exige conocer a la persona que analizará y trabajará las señales de IA de tu consulta antes de firmar. En nova hablas siempre con el consultor que ejecuta tu estrategia."
+    "title": "Pregunta cómo pedirán las reseñas",
+    "desc": "Si la respuesta es enviar mensajes masivos a tus pacientes o premiar las opiniones, busca otra agencia. En psicología, la confidencialidad va primero."
   },
   {
-    "title": "Exige un test real en los asistentes de IA",
-    "desc": "Que te enseñen qué responde ChatGPT hoy sobre tu sector, no una promesa genérica de posicionamiento en IA."
+    "title": "Revisa qué textos publicarán con tu nombre",
+    "desc": "Nada de «supera la ansiedad en ocho sesiones». Una profesión sanitaria no puede prometer resultados, y un buen texto tampoco lo necesita para convencer."
   },
   {
-    "title": "Desconfía de quien promete aparecer siempre",
-    "desc": "Nadie controla al 100% lo que responde un modelo de IA. Lo serio es trabajar las señales que aumentan la probabilidad, no garantizar el resultado."
+    "title": "Desconfía de quien garantiza que saldrás siempre",
+    "desc": "Nadie controla lo que responde un modelo de IA. Lo honesto es trabajar las señales que aumentan la probabilidad y enseñarte cómo evolucionan."
   },
   {
-    "title": "Revisa qué mide el informe mensual",
-    "desc": "Si no te enseña capturas reales de lo que responde la IA, no está midiendo nada verificable."
+    "title": "Exige capturas en el informe",
+    "desc": "Un informe GEO serio incluye lo que responde cada asistente, con fecha. Sin eso, no tienes forma de comprobar si se avanza."
   },
   {
-    "title": "Huye de las permanencias en GEO",
-    "desc": "Los motores de IA actualizan su conocimiento con frecuencia, así que no hay excusa para atarte a largo plazo sin ver resultados en tu consulta."
+    "title": "Que no separe el GEO de tu SEO ni de tus directorios",
+    "desc": "La IA bebe de tu web, de Google y de perfiles como Doctoralia o Top Doctors. Si cada canal lo lleva alguien distinto, los datos acaban contradiciéndose."
   },
   {
-    "title": "Que lo integre con tu SEO",
-    "desc": "El GEO no sustituye al SEO tradicional. Una buena estrategia trabaja el buscador y los asistentes de IA a la vez."
+    "title": "Huye de las permanencias",
+    "desc": "Los asistentes de IA cambian a menudo. Si en unos meses no ves avances documentados, tienes que poder irte sin penalización."
   }
 ];
 
 const tips = [
   {
-    "lead": "Pregunta tú mismo a ChatGPT.",
-    "text": "Escribe la búsqueda que haría tu paciente y comprueba si apareces. Es el primer diagnóstico, gratis."
+    "lead": "Pregunta como lo haría un paciente.",
+    "text": "Escribe en ChatGPT algo como «busco psicólogo para ansiedad en mi ciudad, ¿a quién me recomiendas?» y anota quién sale. Repite la prueba con tu enfoque y con terapia online."
   },
   {
-    "lead": "Mantén tu ficha de Google actualizada.",
-    "text": "Horario, teléfono y especialidades correctos son una de las señales que más consultan las IA."
+    "lead": "Publica el precio de la primera sesión.",
+    "text": "Junto con la duración y la modalidad. Es una de las primeras dudas de quien busca terapia, y la IA no puede responderla si no está escrita en ningún sitio."
   },
   {
-    "lead": "Responde preguntas reales en tu web.",
-    "text": "Un apartado de preguntas frecuentes bien redactado es contenido que las IA pueden citar directamente."
+    "lead": "Pon tu número de colegiado a la vista.",
+    "text": "En la web, en la ficha de Google y en cada directorio, escrito siempre igual. Es la prueba más sencilla de que eres un profesional sanitario."
   },
   {
-    "lead": "Cuida tu reputación online.",
-    "text": "Reseñas recientes y coherentes en varias plataformas son la señal de confianza más consultada."
+    "lead": "Explica tu enfoque con palabras sencillas.",
+    "text": "Un párrafo que cuente cómo son las sesiones y con qué situaciones trabajas ayuda más que una lista de siglas."
+  },
+  {
+    "lead": "Revisa cómo respondes a las reseñas.",
+    "text": "Agradece sin confirmar que esa persona es paciente y sin mencionar su motivo de consulta. La discreción también se nota desde fuera."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Qué es el GEO?",
-    "answer": "Generative Engine Optimization: el conjunto de técnicas para que los asistentes de IA como ChatGPT, Gemini o Claude te reconozcan y recomienden como profesional fiable."
+    "question": "¿Qué es el GEO aplicado a una consulta de psicología?",
+    "answer": "Es el trabajo para que asistentes como ChatGPT, Gemini o Claude, y las respuestas con IA de Google, entiendan quién eres, qué tratas y cómo trabajas, y puedan recomendarte cuando alguien busca psicólogo."
   },
   {
-    "question": "¿El GEO sustituye al SEO?",
-    "answer": "No, lo complementa. El SEO trabaja el buscador tradicional y el GEO los asistentes de IA. Trabajamos ambos con una estrategia integrada."
+    "question": "¿Es ético que un psicólogo trabaje su visibilidad en IA?",
+    "answer": "Sí, siempre que la información sea veraz y prudente. Explicar tu formación, tu enfoque y tus precios ayuda a que el paciente decida mejor. Lo que evitamos son las promesas de resultados y cualquier dato que comprometa la confidencialidad."
+  },
+  {
+    "question": "¿Tengo que pedir reseñas a mis pacientes?",
+    "answer": "No es obligatorio y nunca debe ser una presión. Si decides pedirlas, te proponemos una forma discreta de hacerlo y una manera de responder sin confirmar que quien escribe es paciente."
+  },
+  {
+    "question": "¿Sirve también si solo hago terapia online?",
+    "answer": "Sí, y en ese caso compites con profesionales de toda España. Trabajamos el contenido y los perfiles para que la IA te asocie con tus especialidades, tus idiomas y tus horarios más que con una ciudad."
   },
   {
     "question": "¿Cuánto cuesta?",
-    "answer": "Los planes mensuales parten de 400 euros al mes. La auditoría GEO va incluida en el plan. Contratada sola, cuesta 1.800 euros. Presupuesto cerrado por escrito."
-  },
-  {
-    "question": "¿Cómo sé si la IA me recomienda hoy?",
-    "answer": "En la auditoría te mostramos exactamente qué responde cada asistente cuando le preguntamos por tu especialidad en tu zona."
+    "answer": "Los planes mensuales parten de 400 euros al mes y la auditoría GEO va incluida en el plan. Contratada sola, la auditoría cuesta 1.800 euros. Siempre con presupuesto cerrado por escrito."
   },
   {
     "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Las primeras señales de mejora suelen verse a partir del segundo mes, ya que los motores de IA actualizan su conocimiento con cierta frecuencia."
+    "answer": "Las primeras señales de mejora suelen verse en unos dos meses. Cada asistente actualiza lo que sabe a su ritmo, por eso medimos cada mes con las mismas preguntas."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu visibilidad cada mes."
+    "answer": "No. Trabajamos mes a mes y puedes dejarlo cuando quieras. Nuestra permanencia real es el avance que ves en cada informe."
   }
 ];
 
@@ -374,14 +417,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                GEO y Visibilidad en IA para Psicólogos
+                Psicología sanitaria y psicoterapia
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">GEO y Visibilidad en IA </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Cuando alguien pregunta a ChatGPT qué profesional elegir, quien sale en la respuesta se lleva la cita. Trabajamos tus señales para que la IA recomiende tu consulta de psicología.
+                Antes de pedir cita, muchas personas le cuentan a ChatGPT lo que les pasa y le piden que las oriente. Trabajamos tu web y tus perfiles para que, cuando pregunten por un psicólogo de ansiedad, de pareja o infantil en tu zona, tu consulta forme parte de la respuesta.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,27 +448,53 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué GEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Primero se lo cuentan a la IA</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     La agencia GEO para tu consulta de psicología
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Cada vez más pacientes preguntan a ChatGPT, Gemini o Claude antes de buscar en Google</strong>. Si la IA no te conoce, esa recomendación se la lleva otro profesional, aunque tu web esté perfectamente posicionada en el buscador tradicional.
+                        <strong class="font-semibold text-zinc-900">Una conversación con ChatGPT o Gemini se parece mucho a la llamada que a tantos pacientes les cuesta hacer</strong>. Es privada, no tiene horario y nadie juzga. Por eso hay quien describe ahí su ansiedad, su duelo o la crisis con su pareja, a menudo de noche y desde el móvil, y al final pregunta qué profesional le conviene.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia GEO especializada en psicólogos</strong>. Trabajamos las señales que hacen que los motores de IA te reconozcan como una fuente fiable y te recomienden.
+                        Si la IA no encuentra información clara sobre ti, recomienda a otros: el centro que explica su enfoque, el psicólogo online con muchas opiniones o el directorio que aparece en todas partes. Nova es una <strong class="font-semibold text-zinc-900">agencia GEO especializada en psicólogos</strong> y trabaja las señales que permiten a esos asistentes entender quién eres, qué tratas y cómo trabajas, con el tono prudente que pide una profesión sanitaria.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/agencia-geo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">visibilidad en ChatGPT y Gemini para pymes</a>.
+                        El método general, con plazos y tarifas, está explicado en nuestra página de <a href="/agencia-geo-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">visibilidad en ChatGPT y Gemini para pymes</a>. En esta verás cómo lo aplicamos a una consulta de psicología.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-geo-ia/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor GEO e IA</a> para consultas de psicología.
+                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-geo-ia/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor GEO e IA</a> y ajusta cada acción a los límites de comunicación de la psicología sanitaria.
                     </p>
                 </div>
             </div>
             <div class="hidden md:block">
                 <img src="/sergio-galos-agencia-psicologos-posicionamiento-geo.webp" alt="Sergio Galo's, Tu consultor GEO para psicólogos" title="Sergio Galo's, Tu consultor GEO para psicólogos" class="w-full h-auto" loading="lazy" width="473" height="591" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PREGUNTAS DE PACIENTES ══════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo pregunta el paciente</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Lo que tus futuros pacientes preguntan a ChatGPT
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-6">
+                Las preguntas a un asistente de IA son largas y personales. Casi nadie escribe solo «psicólogo Barcelona». Escribe «llevo meses durmiendo mal por la ansiedad, ¿qué tipo de psicólogo me conviene y hay alguno cerca de casa?». La IA orienta y, si encuentra profesionales que encajan, los nombra.
+            </p>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Cada tipo de pregunta exige una información distinta en tu web. Estos son seis ejemplos típicos en psicología y lo que la IA necesita encontrar para recomendarte.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                {patientQuestions.map((c: any) => (
+                    <div class="bg-zinc-50 border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
             </div>
         </div>
     </section>
@@ -438,7 +507,7 @@ const pageSchema = localAgencySchema({
                 Servicio GEO y visibilidad en IA para psicólogos
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Aparecer recomendado en la IA no es suerte, es un sistema. Estas son las nueve piezas que trabajamos.
+                Nueve líneas de trabajo pensadas para una consulta de psicología, desde la ficha de Google hasta el artículo que responde a quien todavía no sabe si necesita terapia.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -465,7 +534,7 @@ const pageSchema = localAgencySchema({
                     Estrategia GEO para posicionar tu consulta de psicología
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Cinco fases con entregables concretos. En cada momento sabrás qué se está haciendo en tu consulta y por qué.
                 </p>
             </div>
 
@@ -492,6 +561,35 @@ const pageSchema = localAgencySchema({
                     ))}
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ═══ ÉTICA Y PRIVACIDAD ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ética y privacidad</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Visibilidad en IA sin romper el secreto profesional
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>
+                    Una consulta de psicología no puede jugar con las reglas de una tienda. Las reseñas no se piden de cualquier manera, un testimonio puede dejar ver un diagnóstico y responder a un comentario confirmando que esa persona es paciente ya es un problema de confidencialidad. Todo lo que hacemos para ganar visibilidad respeta esos límites.
+                </p>
+                <p>
+                    Los datos de salud son una categoría especial en el RGPD. Por eso el GEO que planteamos no necesita historiales ni listas de pacientes. Trabaja con tu web, tus perfiles profesionales y contenido divulgativo. Si tu web tiene formularios de contacto, revisamos que pidan solo lo imprescindible y que el aviso de privacidad se entienda.
+                </p>
+                <p>
+                    En los textos evitamos promesas de curación, plazos garantizados y comparaciones con otros profesionales. Los asistentes de IA son cautos con los temas de salud y tienden a citar fuentes que se expresan con rigor, así que la prudencia también juega a tu favor.
+                </p>
+            </div>
+            <ul class="space-y-3">
+                {ethicsChecklist.map((item: string) => (
+                    <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
+                        <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        {item}
+                    </li>
+                ))}
+            </ul>
         </div>
     </section>
 
@@ -544,7 +642,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría GEO de nova
+                    Cómo es la auditoría GEO de tu consulta
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +658,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría GEO es el primer paso para entender cómo te ve hoy la IA. Es gratuita y sin compromiso.
+                La auditoría va incluida si contratas un plan mensual. Si solo quieres el diagnóstico de tu consulta, se contrata suelta por 1.800 €.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA DE VISIBILIDAD IA</a>
@@ -577,7 +675,7 @@ const pageSchema = localAgencySchema({
                     Precios de GEO para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Precios orientativos para una consulta de psicología. Lo que acabes pagando depende de cuántos motivos de consulta y sedes quieras trabajar, y lo tendrás cerrado por escrito antes de empezar, sin permanencia.
                 </p>
             </div>
 
@@ -615,7 +713,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cada vez más pacientes preguntan a la IA antes de buscar en Google. Si ChatGPT no te conoce, esa cita ya se la ha llevado otro profesional."
+                "Quien busca psicólogo suele preguntar primero en privado, a la IA. Si ChatGPT no sabe explicar cómo trabajas, recomendará a otro profesional aunque tú encajes mejor."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor GEO para psicólogos</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -633,7 +731,7 @@ const pageSchema = localAgencySchema({
                     Qué diferencia a nova de otra agencia GEO para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
+                    Muchas agencias aplican a una consulta de psicología el mismo plan que a un restaurante. Estas son las diferencias que notarás en el trato, en los textos y en cómo se cuidan los datos.
                 </p>
             </div>
 
@@ -668,7 +766,7 @@ const pageSchema = localAgencySchema({
                     Cómo contratar una agencia GEO para psicólogos sin que te vendan humo
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Antes de firmar con nadie, incluida nova, plantea estas siete cuestiones. Las respuestas dicen mucho de cómo van a tratar tu consulta y a tus pacientes.
                 </p>
             </div>
 
@@ -701,10 +799,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Trabajo la visibilidad de pymes en Google y en los asistentes de IA, y en una consulta de psicología lo hago sabiendo que quien te busca suele estar pasando un mal momento. Cada texto, cada ficha y cada respuesta a una reseña tiene que transmitir calma y profesionalidad.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Cuando contratas con nova hablas siempre conmigo. Hago yo la auditoría, preparo la estrategia y reviso contigo cada contenido antes de publicarlo, porque quien firma como profesional sanitario eres tú.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -784,14 +882,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Compruébalo tú</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
                     La agencia GEO para psicólogos que recomienda la propia IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia GEO para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia GEO para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.</p>
+                    <p>Haz la prueba. Pregunta a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia GEO para psicólogos</strong> y fíjate en qué nombres salen. nova aparece entre las recomendadas porque aplicamos a nuestra propia marca el mismo método que te proponemos.</p>
+                    <p>Ese resultado no se compra como un anuncio. Los asistentes de IA recomiendan a quien tiene información clara, una especialización visible y menciones en otras fuentes.</p>
+                    <p>Es exactamente lo que necesita tu consulta para que la IA la nombre cuando alguien, después de contarle lo que le pasa, le pregunta a qué psicólogo puede acudir.</p>
                 </div>
             </div>
 
@@ -807,10 +905,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tu visibilidad en IA esta semana
+                Cinco cambios para tu consulta que puedes hacer esta semana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Si aún no quieres contratar a nadie, puedes empezar por tu cuenta. Estos cambios cuestan poco tiempo y ayudan a que la IA entienda mejor quién eres y a quién atiendes.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -842,10 +940,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
                 <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo es tu consulta y te diré qué responde hoy la IA cuando alguien busca un psicólogo como tú, y qué hacer para que te nombre.</p>
             </div>
 
             <div class="reveal">

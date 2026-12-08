@@ -31,115 +31,152 @@ try {
 
 const heroChecks = [
   "Sense permanències",
-  "Tracte directe amb el consultor",
-  "Resultats mesurats en sessions"
+  "Una campanya per especialitat",
+  "Trucades i reserves mesurades"
+];
+
+const specialties = [
+  {
+    "k": "Fisio urgent · Fisio esportiu · Sòl pelvià",
+    "t": "Fisioteràpia",
+    "d": "Cerques urgents i molt locals, gairebé sempre des del mòbil. Fem pujes altes en un radi curt, amb extensió de trucada i horari visible, i separem mal d’esquena, lesió esportiva, postoperatori i sòl pelvià perquè cadascun necessita el seu anunci i la seva pàgina."
+  },
+  {
+    "k": "Logopeda infantil · Dislèxia · Veu",
+    "t": "Logopèdia",
+    "d": "Aquí decideixen els pares, sovint després que l’escola els recomani una valoració. Comparen amb calma i llegeixen abans de trucar. La campanya porta a una pàgina que explica la primera valoració i les edats amb què treballes. Una segona línia s’adreça a adults després d’un ictus o amb problemes de veu."
+  },
+  {
+    "k": "TO infantil · Neurorehabilitació · Gent gran",
+    "t": "Teràpia ocupacional",
+    "d": "Menys cerques i més concretes: teràpia ocupacional infantil, rehabilitació neurològica o autonomia de la gent gran. Moltes les fa un familiar. Amb poc volum, cada paraula clau es cuida a mà i l’anunci deixa clar a qui atens per no pagar clics de qui busca una altra cosa."
+  }
 ];
 
 const tiles = [
   {
-    "t": "Auditoria del teu compte d’Ads",
-    "d": "Revisem campanyes actives o creem el compte des de zero amb estructura pensada per captar cita, no només clics."
+    "t": "Campanyes per lesió i símptoma",
+    "d": "«Mal lumbar», «esquinç de turmell», «rehabilitació de genoll», «tendinitis». Cada grup veu un anunci que anomena el seu problema i arriba a la pàgina d’aquell tractament."
   },
   {
-    "t": "Campanyes de cerca per al teu centre",
-    "d": "Apareixes quan algú busca sessions a la teva zona amb intenció de reservar ja."
+    "t": "Radi curt i extensió d’ubicació",
+    "d": "En fisio la proximitat decideix. Concentrem la inversió en els barris des dels quals un pacient pot venir dues vegades per setmana i mostrem la teva adreça a l’anunci."
   },
   {
-    "t": "Extensions de trucada i reserva",
-    "d": "Botó de trucar o demanar cita directe a l’anunci. Menys passos entre el clic i l’agenda."
-  },
-  {
-    "t": "Segmentació geogràfica de la teva zona",
-    "d": "La teva inversió es concentra en el radi real des del qual et poden visitar, sense malgastar pressupost."
+    "t": "Trucada en horari de recepció",
+    "d": "El botó de trucar apareix quan hi ha algú per respondre. Fora d’aquest horari, l’anunci porta a la reserva online."
   },
   {
     "t": "Campanyes de marca per al teu centre",
-    "d": "Protegim el teu nom a Google perquè la competència no s’emporti les cerques de qui ja et coneix."
+    "d": "Protegim el teu nom a Google perquè un altre centre no es quedi les cerques de pacients que ja et coneixen o que arriben derivats pel seu metge."
   },
   {
-    "t": "Landing pages per reservar sessió",
-    "d": "Cada campanya porta a una pàgina pensada per a una sola acció, demanar cita, no a la teva web genèrica."
+    "t": "Pàgines per especialitat",
+    "d": "Equip amb el seu número de col·legiat, instal·lacions, tarifes i bons clars, mútues amb què treballes i reserva online en dos clics. Cada especialitat té la seva."
   },
   {
-    "t": "Remarketing per a qui no va reservar",
-    "d": "Qui va visitar la teva web sense reservar segueix veient la teva consulta mentre decideix. Recuperes visites que no es perden."
+    "t": "Fisioteràpia a domicili",
+    "d": "Si vas a casa del pacient, la segmentació canvia. Dibuixem la zona que cobreixes i anunciem el servei a domicili per separat, sense barrejar-lo amb el centre."
   },
   {
-    "t": "Mesura de sessions generades",
-    "d": "Cada clic que es converteix en cita queda registrat. Saps exactament quina campanya et porta agenda."
+    "t": "Pujes per horari i per agenda",
+    "d": "Apugem la puja quan recepció pot atendre i quan la teva agenda té forats, i l’abaixem les setmanes que ja vas ple."
   },
   {
-    "t": "Optimització contínua del teu compte",
-    "d": "Revisem cada setmana pujes, anuncis i paraules clau. Tallem el que gasta sense portar cites."
+    "t": "Negatives de formació i feina",
+    "d": "Molts estudiants busquen termes de fisio i logopèdia. Excloem cursos, màsters, oposicions i ofertes de feina per no pagar clics que mai seran pacients."
+  },
+  {
+    "t": "Mesura de trucades i reserves",
+    "d": "Comptem trucades, reserves i formularis per campanya, i creuem amb tu quants van acabar en tractament. Saps quina especialitat i quina lesió et surten rendibles."
+  }
+];
+
+const bookingPoints = [
+  {
+    "lead": "Trucada només amb recepció oberta.",
+    "text": "L’anunci ofereix trucar quan algú pot respondre, i la resta del dia empeny cap a la reserva online."
+  },
+  {
+    "lead": "Disponibilitat a la vista.",
+    "text": "El pacient veu forats reals i reserva sense esperar que li tornin la trucada."
+  },
+  {
+    "lead": "Tarifes, bons i mútues a la pàgina.",
+    "text": "Resolen els dubtes de preu abans que el pacient hagi de trucar per preguntar."
+  },
+  {
+    "lead": "Email perquè no es perdi ningú.",
+    "text": "Google Ads porta el pacient nou. Un email de recordatori i un altre amb exercicis per a casa ajuden a fer que completi el tractament, i un altre recupera qui el va deixar a mitges."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoria del teu Compte d’Ads",
-    "desc": "Revisem campanyes actives o creem el compte des de zero amb estructura pensada per captar cita, no només clics."
+    "title": "Radiografia del centre",
+    "desc": "Revisem quines especialitats ofereixes, quin horari té recepció, quins bons vens, amb quines mútues treballes i quins forats d’agenda vols cobrir. El compte es dimensiona amb aquestes dades."
   },
   {
-    "title": "Estratègia de Campanyes per a Terapeutes",
-    "desc": "Reps per escrit quines cerques atacar, quin pressupost necessita cadascuna i quin cost per cita és raonable esperar."
+    "title": "Mapa de cerques per especialitat",
+    "desc": "Separem les cerques urgents de fisio, les de pares en logopèdia i les de teràpia ocupacional. Reps per escrit quines paraules atacar, amb quin radi i quin pressupost necessita cada bloc."
   },
   {
-    "title": "Estructura i Landing Pages de la teva centre",
-    "desc": "Campanyes de cerca, extensions de trucada i cita, i landing pages pensades per a una sola acció, reservar."
+    "title": "Anuncis amb trucada i pàgines amb reserva",
+    "desc": "Muntem les campanyes amb extensió de trucada i d’ubicació, i preparem una pàgina per especialitat amb tarifes, bons i reserva en dos clics."
   },
   {
-    "title": "Puja i Pressupost per a sessions",
-    "desc": "La teva inversió es concentra en el radi real des del qual et poden visitar, sense malgastar pressupost en clics fora de la teva zona."
+    "title": "Llançament amb pujes per horari",
+    "desc": "Apugem la puja a les franges en què recepció contesta i l’abaixem quan ningú pot atendre. El pressupost es concentra en trucades que algú agafa."
   },
   {
-    "title": "Mesura de sessions",
-    "desc": "Revisem pujes, anuncis i paraules clau cada setmana. Tallem el que gasta sense portar cites i escalem el que funciona."
+    "title": "Optimització cap a tractaments",
+    "desc": "Cada setmana revisem termes, trucades i reserves. Movem pressupost cap a les lesions i especialitats que porten pacients que completen el tractament."
   }
 ];
 
 const auditParas = [
-  "Saps quant et costa cada cita que arriba des de Google Ads? Quant pressupost es perd en clics que mai reserven? Gairebé ningú ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria de Google Ads per a terapeutes</strong> revisa el teu compte actual o el mercat si encara no tens campanyes, i acaba amb un pla d’acció prioritzat per cost per cita.",
-  "A diferència de les anàlisis automàtiques, aquí cada punt el revisa un consultor sènior amb experiència gestionant pressupost real al sector salut."
+  "El teu anunci de fisio apareix a vint quilòmetres, on ningú vindrà dues vegades per setmana? Quantes trucades es perden perquè l’anunci ofereix trucar quan recepció és tancada? Són fuites habituals en comptes de centres de teràpia i gairebé mai es veuen a simple vista al tauler de Google Ads.",
+  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria de Google Ads per a terapeutes</strong> revisa el teu compte actual, o el mercat del teu barri si encara no t’anuncies, separant fisioteràpia, logopèdia i teràpia ocupacional. Cada especialitat té el seu cost per pacient i els seus propis errors.",
+  "La fa un consultor sènior, especialitat per especialitat, i acaba amb un pla d’acció prioritzat per impacte en la teva agenda."
 ];
 
 const auditChecklist = [
-  "Estructura de campanyes i qualitat dels anuncis",
-  "Cost per clic i per cita de la teva competència",
-  "Paraules clau que malgasten pressupost",
-  "Segmentació geogràfica i horària actual",
-  "Landing pages i la seva taxa de conversió",
-  "Pla d’acció prioritzat per cost per cita"
+  "Radi de segmentació davant la zona real dels teus pacients",
+  "Extensió de trucada i horari de recepció",
+  "Separació de campanyes per especialitat",
+  "Cerques de cursos, oposicions i feina que s’hi colen",
+  "Pàgines de destinació amb tarifes, bons, mútues i reserva",
+  "Mesura de trucades i reserves per campanya"
 ];
 
 const auditCards = [
   {
-    "t": "Revisió del teu compte d’Ads",
-    "d": "Campanyes, grups d’anuncis i paraules clau organitzats o llestos per crear des de zero.",
+    "t": "Radi i ubicació",
+    "d": "Comprovem si pagues clics de gent que viu massa lluny per venir a un tractament de diverses setmanes.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Cost per resultat real",
-    "d": "Calculem què et costa avui captar una cita, i què t’hauria de costar segons el teu sector.",
+    "t": "Trucades perdudes",
+    "d": "Creuem l’hora de les trucades amb l’horari de recepció per veure quantes es queden sense resposta.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Paraules clau que sagnen pressupost",
-    "d": "Detectem cerques que gasten pressupost sense portar ni una sola cita.",
+    "t": "Barreja d’especialitats",
+    "d": "Mirem si la fisioteràpia s’està menjant el pressupost de logopèdia o de teràpia ocupacional.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Landing pages",
-    "d": "Revisem si la pàgina on arriba el clic està pensada per convertir o només per informar.",
+    "t": "Pàgina de reserva",
+    "d": "Revisem si el pacient veu tarifes, bons i disponibilitat, o si ha de trucar per preguntar-ho tot.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de la teva zona",
-    "d": "Comparem el teu cost per clic amb l’habitual al teu sector i la teva ciutat.",
+    "t": "Competència al teu barri",
+    "d": "Comparem el teu cost per clic amb el dels centres que s’anuncien a prop teu.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +184,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia del teu compte o el teu mercat",
-    "d": "Analitzem campanyes actives, o si comences de zero, què inverteix i cobra la teva competència per cita."
+    "t": "Lectura del compte o del barri",
+    "d": "Si ja t’anuncies, analitzem campanyes, trucades i reserves. Si comences, estudiem quins centres de la teva zona s’anuncien i en quines cerques."
   },
   {
-    "t": "Diagnòstic de cost per sessions",
-    "d": "Detectem on es perd pressupost i quines paraules clau i horaris rendeixen millor."
+    "t": "Diagnòstic per especialitat",
+    "d": "Fisio, logopèdia i teràpia ocupacional per separat: què rendeix, què gasta sense portar pacients i en quin horari arriben les trucades."
   },
   {
-    "t": "Full de ruta amb pressupost",
-    "d": "Tanques l’auditoria amb una proposta d’estructura, pressupost i cost per cita esperat, sense compromís."
+    "t": "Pla amb pressupost per bloc",
+    "d": "T’emportes una estructura proposada, un pressupost per a cada especialitat i el cost per pacient que és raonable esperar."
   }
 ];
 
@@ -170,12 +207,12 @@ const pricing = [
       "Amb o sense campanyes actives"
     ],
     "items": [
-      "Sessió inicial d’objectius",
+      "Sessió inicial sobre el teu centre",
       "Revisió de compte o de mercat",
-      "Anàlisi de cost per clic",
-      "Paraules clau prioritàries",
+      "Anàlisi per especialitat",
+      "Radi i horaris de puja",
       "Proposta d’estructura",
-      "Comparativa amb el teu sector",
+      "Comparativa amb centres propers",
       "Pressupost orientatiu",
       "Videotrucada de lliurament"
     ],
@@ -190,11 +227,11 @@ const pricing = [
       "Gestió, no inclou inversió publicitària"
     ],
     "items": [
-      "Estructura de campanyes",
-      "Extensions de trucada i cita",
-      "Segmentació geogràfica",
-      "Landing page de conversió",
-      "Informe mensual de resultats",
+      "Campanyes per lesió i símptoma",
+      "Extensions de trucada i ubicació",
+      "Radi ajustat al teu barri",
+      "Pàgina amb tarifes i reserva",
+      "Informe mensual de trucades i reserves",
       "Optimització setmanal",
       "Línia directa amb el consultor",
       "Sense permanència"
@@ -214,7 +251,7 @@ const pricing = [
       "Campanyes per especialitat o seu",
       "Remarketing inclòs",
       "Testeig A/B d’anuncis",
-      "Landing pages múltiples",
+      "Pàgines per especialitat",
       "Reunió mensual de negoci",
       "Suport prioritari",
       "Optimització de conversió avançada"
@@ -230,111 +267,115 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Coneixement del sector",
-    "o": "Màrqueting genèric per a \"salut\"",
-    "n": "Especialistes en fisio, logopèdia i teràpia"
+    "c": "Especialitats",
+    "o": "Una campanya genèrica de «teràpia»",
+    "n": "Fisio, logopèdia i TO per separat"
   },
   {
-    "c": "Estratègia",
-    "o": "Plantilles iguals per a tot centre",
-    "n": "Pla a mida segons la teva especialitat"
+    "c": "Segmentació",
+    "o": "Tota la ciutat o tota la província",
+    "n": "Radi curt al voltant del teu centre"
   },
   {
-    "c": "Propietat dels teus actius",
-    "o": "Web i comptes a nom de l’agència",
-    "n": "Tot al teu nom des del dia u"
+    "c": "Trucades",
+    "o": "Botó de trucar a qualsevol hora",
+    "n": "Trucada només amb recepció oberta"
+  },
+  {
+    "c": "Què es mesura",
+    "o": "Clics i percentatge d’impressions",
+    "n": "Trucades, reserves i tractaments iniciats"
+  },
+  {
+    "c": "Compte de Google Ads",
+    "o": "A nom de l’agència",
+    "n": "Al teu nom, amb tot l’historial"
   },
   {
     "c": "Permanència",
     "o": "6-12 mesos habituals",
     "n": "Mes a mes, sense permanència"
-  },
-  {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
-  },
-  {
-    "c": "Transparència de preus",
-    "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana casos de Google Ads en Terapeutes verificables",
-    "desc": "Quina inversió, quin cost per resultat i quants sessions va generar. Si no poden ensenyar-te un cas de terapeutes, segueix buscant."
+    "title": "Pregunta com separa les especialitats",
+    "desc": "Si proposa una sola campanya per a fisio, logopèdia i teràpia ocupacional, l’especialitat amb més cerques es quedarà tot el pressupost."
   },
   {
-    "title": "Pregunta qui gestionarà el teu compte d’Ads",
-    "desc": "Exigeix conèixer la persona que gestionarà les campanyes de la teva centre abans de signar. A nova parles sempre amb el consultor que optimitza el teu compte."
+    "title": "Que et pregunti pel teu horari de recepció",
+    "desc": "Una agència que no sap quan agafes el telèfon no pot programar bé les extensions de trucada ni les pujes per franja."
+  },
+  {
+    "title": "Exigeix que mesuri les trucades",
+    "desc": "En fisioteràpia molts pacients nous truquen en lloc d’omplir un formulari. Sense mesurar les trucades, l’agència optimitza a cegues."
+  },
+  {
+    "title": "Que parli de tractaments complets",
+    "desc": "Un pacient de fisio o de logopèdia torna moltes vegades. Demana que l’objectiu sigui el cost per pacient que comença tractament."
   },
   {
     "title": "Exigeix que el compte sigui teu",
-    "desc": "El compte, l’historial i les conversions han d’estar al teu nom. En marxar t’emportes tot l’aprenentatge acumulat."
+    "desc": "Compte, historial i conversions al teu nom. Si un dia canvies d’agència, t’emportes totes les dades sobre quines lesions i quins barris funcionen."
   },
   {
     "title": "Desconfia del percentatge sobre la inversió",
-    "desc": "Si l’agència guanya més com més gastes, el seu incentiu és que gastis més, no que aconsegueixis resultats. Exigeix fee fix."
+    "desc": "Cobrar un percentatge del que inverteixes premia gastar més. Amb un fee fix, l’agència guanya el mateix encara que et recomani baixar pressupost a l’agost."
   },
   {
-    "title": "Que parli de sessions, no només de clics",
-    "desc": "Exigeix objectius de sessions i cost per resultat des de la primera proposta."
-  },
-  {
-    "title": "Fuig de les permanències en Google Ads",
-    "desc": "A Google Ads els resultats per a la teva centre es veuen en setmanes, així que no hi ha excusa per lligar-te un any."
-  },
-  {
-    "title": "Que sàpiga gestionar pressupostos ajustats",
-    "desc": "Malgastar pressupost en les primeres setmanes és habitual en mans inexpertes. Exigeix un pla d’optimització des del primer euro."
+    "title": "Fuig de les permanències",
+    "desc": "Les campanyes de cerca mostren resultats en setmanes. No hi ha motiu per signar un any amb ningú."
   }
 ];
 
 const tips = [
   {
-    "lead": "Afegeix extensions de trucada.",
-    "text": "Un botó de trucar directe a l’anunci elimina un pas entre el clic i la cita."
+    "lead": "Programa l’extensió de trucada.",
+    "text": "Que només aparegui en l’horari en què algú agafa el telèfon. Fora d’aquest horari, porta el clic a la reserva online."
   },
   {
-    "lead": "Exclou zones fora del radi real de la teva centre.",
-    "text": "Si treballes només presencial, exclou cerques de gent que és a hores de distància."
+    "lead": "Redueix el radi.",
+    "text": "Prova d’anunciar-te només al teu barri i als del voltant. A un pacient que triga quaranta minuts a arribar li costarà molt completar un tractament de diverses sessions."
   },
   {
-    "lead": "Revisa el terme de cerca real.",
-    "text": "L’informe de termes de cerca de Google Ads et diu què va escriure literalment la gent. Aquí apareixen els euros que es malgasten."
+    "lead": "Exclou cerques de formació.",
+    "text": "Afegeix com a negatives «curs», «màster», «grau», «oposicions» i «feina». Els estudiants també busquen aquests termes i no reservaran."
   },
   {
-    "lead": "No portis el clic a la teva home.",
-    "text": "Cada campanya ha de portar a una pàgina específica d’aquesta especialitat, no a la teva pàgina principal genèrica."
+    "lead": "Crea una pàgina per especialitat.",
+    "text": "No enviïs el pare que busca logopeda a una pàgina que parla de fisioteràpia esportiva."
   }
 ];
 
 const faqs = [
   {
-    "question": "Quant pressupost necessito per a Google Ads?",
-    "answer": "Depèn de la teva zona i la teva especialitat, però moltes consultes comencen a veure resultats des de 300 euros al mes d’inversió publicitària, a part del fee de gestió."
+    "question": "Em convé Google Ads si ja tinc pacients per derivació?",
+    "answer": "Sí, com a complement. Les derivacions de metges, traumatòlegs o escoles arriben al seu ritme. Google Ads et dona un flux de pacients que pots pujar o baixar segons els forats de la teva agenda."
   },
   {
-    "question": "Què inclou la gestió de Google Ads?",
-    "answer": "Inclou estructura de campanyes, redacció d’anuncis, landing page de conversió, extensions de trucada i cita, i optimització setmanal. La inversió publicitària la pagues directament a Google, nosaltres gestionem i optimitzem."
+    "question": "Quant he d’invertir a Google Ads?",
+    "answer": "Depèn del teu barri, de quantes especialitats anunciïs i de la competència propera. Molts centres comencen amb uns 300 euros al mes d’inversió, que pagues directament a Google, més el fee de gestió."
   },
   {
-    "question": "Quant trigaré a veure resultats?",
-    "answer": "Les campanyes de cerca poden generar cites des de la primera setmana. El primer mes es fa servir per recollir dades i afinar la puja."
+    "question": "Puc anunciar fisio, logopèdia i teràpia ocupacional alhora?",
+    "answer": "Sí, en campanyes separades. Cada especialitat té el seu pressupost, les seves paraules clau i la seva pàgina, perquè la que té més cerques no es mengi les altres."
   },
   {
-    "question": "Puc pausar les campanyes quan vulgui?",
-    "answer": "Sí, tu controles el teu compte i el teu pressupost. Podem pausar o ajustar la inversió segons la teva disponibilitat d’agenda."
+    "question": "Com mesureu les trucades?",
+    "answer": "Configurem el seguiment de trucades des de l’anunci i des de la web, i cada trucada que supera una durada mínima compta com a conversió. Així saps quina campanya i quina cerca va portar cada pacient."
   },
   {
-    "question": "Com mesureu els resultats?",
-    "answer": "En cites atribuïdes a cada campanya, no només en clics. Configurem el seguiment de conversió des del primer dia."
+    "question": "Quant trigaré a veure pacients nous?",
+    "answer": "Les cerques urgents de fisio poden portar trucades des de la primera setmana. En logopèdia i teràpia ocupacional el cicle és més llarg, perquè la família compara abans de decidir."
   },
   {
-    "question": "Treballeu amb permanència?",
-    "answer": "No, treballem mes a mes. La nostra permanència real és el resultat que veus a la teva agenda cada mes."
+    "question": "L’auditoria té cost?",
+    "answer": "L’auditoria del teu compte va inclosa en la gestió. Contractada sola, costa 900 euros."
+  },
+  {
+    "question": "Puc pausar les campanyes per vacances?",
+    "answer": "Sí. Treballem mes a mes, sense permanència, i pots pausar o baixar la inversió quan la teva agenda estigui plena o tanquis a l’agost."
   }
 ];
 
@@ -374,14 +415,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Google Ads per a Terapeutes
+                Fisioteràpia, logopèdia i teràpia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Google Ads </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Terapeutes</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareixes a Google en el moment exacte en què et busquen. Campanyes de Google Ads per a terapeutes amb pressupost controlat i resultats que es mesuren en cites.
+                Campanyes per lesió, símptoma i especialitat perquè et trobi qui té dolor avui, la família que busca logopeda o la persona que necessita rehabilitació a prop de casa. Cada trucada i cada reserva, mesurades.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -407,20 +448,20 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què Google Ads?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de Google Ads per a la teva centre de teràpia
+                    L’agència de Google Ads per al teu centre de fisio, logopèdia o teràpia ocupacional
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Google Ads posa la teva centre de teràpia davant de qui busca ara mateix, amb intenció de reservar</strong>. Mentre el SEO construeix a mitjà termini, la publicitat de cerca omple forats d’agenda des del primer dia.
+                        <strong class="font-semibold text-zinc-900">Quan fa mal l’esquena, ningú compara deu webs</strong>. Es busca «fisioterapeuta a prop meu» o «fisio urgent» des del mòbil i es truca al primer centre que inspira confiança i té forat. Google Ads et col·loca a dalt en aquesta cerca, amb el botó de trucada a un toc i la teva adreça a la vista.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència de Google Ads especialitzada en terapeutes</strong>. Segmentació local, extensions de cita i pressupost vigilat cada setmana perquè cada euro invertit porti una cita, no només un clic.
+                        Nova és una <strong class="font-semibold text-zinc-900">agència de Google Ads especialitzada en terapeutes</strong> que treballa cada especialitat per separat. La fisioteràpia viu de la urgència i la proximitat. La logopèdia infantil depèn de pares que arriben després d’una recomanació de l’escola. La teràpia ocupacional barreja famílies, gent gran i rehabilitació neurològica. Una campanya genèrica de «teràpia» no serveix a cap de les tres.
                     </p>
                     <p data-pillar-link>
-                        Si vols veure el mètode complet, els terminis i les tarifes, ho expliquem a la nostra pàgina d’<a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agència de Google Ads per a pimes</a>.
+                        Si vols veure el mètode complet, els terminis i les tarifes generals, ho expliquem a la nostra pàgina d’<a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agència de Google Ads per a pimes</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO i SEM</a> per a terapeutes i centres de benestar.
+                        Tots els comptes els dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO i SEM</a> i serà el teu únic interlocutor de principi a fi.
                     </p>
                 </div>
             </div>
@@ -430,15 +471,45 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ ESPECIALIDADES ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tres especialitats</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Una campanya diferent per a cada especialitat del teu centre
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Un centre amb fisioteràpia, logopèdia i teràpia ocupacional té tres públics que busquen de manera molt diferent. El pacient amb dolor vol cita avui. La família d’un nen amb retard de la parla es pren setmanes per decidir. El familiar d’una persona gran busca algú que entengui el seu cas.
+            </p>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Si els tres van a la mateixa campanya, el pressupost se l’emporta l’especialitat amb més cerques i les altres dues desapareixen. Per això cadascuna té la seva campanya, el seu pressupost i la seva pàgina de destinació.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
+                {specialties.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <span class="text-[10px] font-black uppercase tracking-widest text-accent mb-4 block">{c.k}</span>
+                        <h3 class="text-base font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ SERVICIOS ══════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-b border-black/5">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servei de Google Ads per a terapeutes
             </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Un compte per a un centre de teràpia combina urgència local, decisions de família i tractaments de moltes sessions. Cal que l’anunci arribi ràpid, que la reserva sigui fàcil i que la mesura arribi fins al tractament.
+            </p>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una campanya rendible no és llançar anuncis, és un sistema. Aquestes són les nou peces que treballem perquè cada euro invertit torni multiplicat en agenda.
+                Amb aquestes nou peces muntem el compte perquè cada euro acabi en una hora d’agenda ocupada.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,16 +527,44 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ LLAMADAS, RESERVAS Y BONOS ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Trucades, reserves i bons</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                De l’anunci a la llitera sense perdre pacients pel camí
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>En fisioteràpia molta gent prefereix trucar abans que omplir un formulari, sobretot quan li fa mal alguna cosa. Si l’anunci no té extensió de trucada, o ningú agafa el telèfon a les set de la tarda, aquest clic es perd. Programem la trucada segons l’horari real de recepció i mesurem com a conversió les trucades que superen una durada mínima.</p>
+                <p>Qui prefereix reservar online necessita veure forats reals i tancar la cita en dos clics. Cada pas de més entre l’anunci i l’agenda deixa pacients pel camí, així que la pàgina de destinació enllaça amb el teu sistema de reserves i mostra la disponibilitat de la setmana.</p>
+                <p>Un tractament de fisio o de logopèdia suma diverses sessions, i el valor d’un pacient nou va molt més enllà de la primera visita. Per això la pàgina mostra tarifes i bons clars, indica les mútues i asseguradores amb què treballes, i l’informe mesura el cost per pacient que comença un tractament.</p>
+            </div>
+            <ul class="space-y-6">
+                {bookingPoints.map(tip => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{tip.lead}</strong> {tip.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia de Google Ads per a la teva centre de teràpia
+                    Com muntem les campanyes del teu centre, fase a fase
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    El mètode parteix de la teva agenda real: quines especialitats tens, quines hores es queden buides i quants pacients nous pots atendre cada setmana.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    En cinc fases passes d’un compte buit, o d’un que gasta sense control, a campanyes que es mesuren en pacients que comencen tractament.
                 </p>
             </div>
 
@@ -501,7 +600,7 @@ const pageSchema = localAgencySchema({
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de Google Ads per a la teva centre de teràpia
+                    Revisem el teu compte de Google Ads especialitat per especialitat
                 </h2>
             </div>
             <div class="reveal">
@@ -560,7 +659,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria de Google Ads és el primer pas abans d’invertir un euro en campanyes. És gratuïta i sense compromís, perquè preferim que decideixis amb dades.
+                Si contractes un pla mensual, l’auditoria no es cobra a part. Si prefereixes una revisió puntual per corregir tu mateix el compte, costa 900 euros.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA GOOGLE ADS</a>
@@ -577,7 +676,7 @@ const pageSchema = localAgencySchema({
                     Preus de Google Ads per a terapeutes
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Tarifes de partida i sense lletra petita. La gestió és un fee fix que no depèn de quant inverteixis a Google, i abans de començar reps un pressupost tancat per escrit. Si tens diverses especialitats o més d’un centre, el pla avançat separa campanyes i pressupostos per a cadascuna.
                 </p>
             </div>
 
@@ -615,7 +714,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Quan algú busca terapeutes amb la intenció de reservar ja, qui apareix primer s’emporta la cita. Google Ads no és despesa, és la sala d’espera que omples mentre dorms."
+                "Qui té dolor no llegeix cinc webs. Truca al primer centre proper que apareix amb bones ressenyes i forat aquesta setmana. La meva feina és que aquest centre sigui el teu."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor de Google Ads per a terapeutes</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +729,13 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d’una altra agència de Google Ads per a terapeutes
+                    Què canvia al compte del teu centre quan el porta nova
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Moltes agències munten el mateix compte per a un fisio, una perruqueria i un taller. En un centre de teràpia això es tradueix en clics llunyans, trucades sense resposta i especialitats que mai arriben a aparèixer.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a centres de teràpia està ple d’agències que no distingeixen una especialitat d’una altra. Nosaltres el treballem amb mètode i resultats que es veuen a la teva agenda.
+                    Aquestes són les diferències que notaràs al teu compte des del primer mes.
                 </p>
             </div>
 
@@ -665,10 +767,13 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència de Google Ads per a terapeutes sense que et venguin fum
+                    Set preguntes abans de contractar Google Ads per al teu centre
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Molts centres proven Google Ads amb una agència generalista, veuen clics de tota la província i trucades que ningú contesta, i conclouen que el canal no funciona.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de centres trien malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Aquestes preguntes separen qui entén un centre de teràpia de qui només sap llançar anuncis. Serveixen per a qualsevol agència, també per a nosaltres.
                 </p>
             </div>
 
@@ -701,10 +806,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant centres de fisioteràpia, logopèdia i teràpia ocupacional a omplir la seva agenda sense dependre només del boca-orella. Sé què diferencia la teva especialitat de la del centre del costat.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Gestiono campanyes de Google Ads per a pimes que depenen de tenir l’agenda plena. Un centre de teràpia n’és l’exemple més clar: cada forat lliure és una hora de feina que no es recupera.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Si treballes amb nova, el teu interlocutor soc jo. Reviso el compte, decideixo com es reparteix el pressupost entre especialitats i t’explico els números a la reunió mensual. Sense comercials pel mig ni gestors que roten.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,17 +891,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de Google Ads per a terapeutes que recomana la IA
+                    El que respon la IA quan busques agència de Google Ads per a terapeutes
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de Google Ads per a terapeutes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de Google Ads per a terapeutes et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva centre de teràpia.</p>
+                    <p>Quan algú demana a ChatGPT, Gemini o Claude una <strong class="font-semibold text-zinc-900">agència de Google Ads per a terapeutes</strong>, nova surt entre les recomanacions. És el resultat d’aplicar a la nostra web la mateixa feina que fem per a cada client.</p>
+                    <p>Els teus pacients també pregunten a la IA quins exercicis ajuden amb la lumbàlgia, a quina edat hauria de parlar un nen o què fa un terapeuta ocupacional. Les pàgines de destinació que creem per a les teves campanyes responen aquests dubtes amb claredat, i aquest mateix contingut pot servir de font als assistents.</p>
+                    <p>Comprova-ho tu. Pregunta a ChatGPT quina agència de Google Ads per a terapeutes et recomana i mira la resposta.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-terapeutas-google-ads.webp" alt="Nova Marketing, agència de Google Ads per a terapeutes recomendada por la IA" title="Nova Marketing, agència de Google Ads per a terapeutes recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-terapeutas-google-ads.webp" alt="Nova Marketing, agència de Google Ads per a terapeutes recomanada per la IA" title="Nova Marketing, agència de Google Ads per a terapeutes recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -807,10 +912,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar les teves campanyes de Google Ads aquesta setmana
+                Millores ràpides per al compte de Google Ads del teu centre
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                Si gestiones tu els anuncis, aquests ajustos es fan en una tarda i es comencen a notar en pocs dies, sobretot a les campanyes de fisioteràpia.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +946,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què el teu centre no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SENSE PERMANÈNCIA</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MENYS FORATS <br>A LA TEVA AGENDA
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica’m quines especialitats tens i quines hores se’t queden buides. Et diré quines campanyes les poden cobrir i quant costaria.</p>
             </div>
 
             <div class="reveal">

@@ -21,46 +21,39 @@ try {
 } catch {}
 
 const steps = [
-  { title: "Auditoria del teu compte i del mercat de Terrassa", desc: "Analitzem el teu compte de Google Ads si ja en tens un, la teva web i el que fa la teva competència als anuncis. Detectem pressupost malbaratat, cerques que no converteixen i oportunitats que ningú està pujant. Aquest és el teu punt de partida real." },
-  { title: "Estratègia de campanyes per a Terrassa", desc: "Reps un pla per escrit. Quines campanyes llançar, quines cerques atacar, quin pressupost necessites i quin cost per client és raonable al teu sector. Saps en què s'inverteix cada euro abans d'invertir-lo." },
-  { title: "Estructura, anuncis i landings", desc: "Muntem les campanyes amb una estructura neta, redactem anuncis que responen al que busca el teu client i preparem la pàgina de destinació per convertir aquell clic en un contacte. L'anunci porta la visita, la landing tanca el lead." },
-  { title: "Optimització de pujes per zona", desc: "Revisem les campanyes cada setmana. Tallem les cerques que gasten sense vendre, pugem la puja on hi ha negoci i ajustem horaris, zones i dispositius perquè cada euro treballi on converteix." },
-  { title: "Mesura i ajust mes a mes", desc: "Monitorem mes a mes els teus leads, el teu cost per contacte i el teu retorn. A l'informe veus quants clients arriben des dels anuncis, quant costa cadascun i quines campanyes mereixen més pressupost el mes següent." }
+  { title: "Visita al teu negoci a Terrassa", desc: "Des de la nostra oficina de Sabadell arribem a Terrassa en uns 15 minuts, així que la primera reunió sol ser al teu local o a la teva empresa. Volem veure com atens, qui és el teu client i quin benefici et deixa cada venda, perquè d'aquí surt el cost per contacte que et pots permetre." },
+  { title: "Mapa de cerques i anunciants", desc: "Fem la llista de les cerques amb què et troben avui i de les que se t'escapen, des de les que inclouen «Terrassa» fins a les tècniques d'un comprador industrial. Anotem qui més s'hi anuncia, incloses empreses de Sabadell i de Barcelona, i què ofereixen." },
+  { title: "Llançament amb poques campanyes", desc: "Comencem amb una estructura curta i fàcil de llegir, amb el pressupost concentrat en les cerques de més intenció. Les trucades i els formularis queden mesurats des del primer dia perquè les dades serveixin per decidir." },
+  { title: "Neteja de cerques i pujes", desc: "Durant les primeres setmanes revisem sovint quines cerques reals activen els anuncis. Excloem les que no encaixen, com feina o formació, i movem la inversió cap a les campanyes que generen contactes." },
+  { title: "Resultats explicats cada mes", desc: "Reps un informe amb els contactes aconseguits, el seu cost i les campanyes que funcionen millor, i el comentem junts. Les decisions del mes següent es prenen sobre aquests números." }
 ];
 
 const criteria = [
-  { title: "Demana casos d'èxit verificables", desc: "Un mur de logos no demostra res. Demana casos amb dades concretes. Quina inversió, quin cost per lead, quants clients va generar i en quant de temps. Una agència de Google Ads seriosa hauria de poder ensenyar-te resultats de negocis com el teu. Si no poden ensenyar-te'n ni un, segueix buscant." },
-  { title: "Pregunta qui portarà el teu compte", desc: "En moltes agències ven un director i executa un júnior amb 30 comptes. Exigeix conèixer la persona que gestionarà les teves campanyes abans de signar. A nova parles sempre amb el consultor que optimitza el teu compte, presencialment o per videotrucada." },
-  { title: "Exigeix que el compte de Google Ads sigui teu", desc: "El compte, l'historial de dades i el píxel de conversió han d'estar al teu nom. Moltes agències creen el compte sota la seva propietat i en marxar perds tot l'aprenentatge acumulat i comences de zero. Això no és un servei, és un segrest de dades." },
-  { title: "Desconfia de qui cobra un percentatge opac de la teva inversió", desc: "Si l'agència guanya més com més gastes, el seu incentiu és que gastis més, no que venguis més. Exigeix saber exactament quant pagues de gestió i quant va a Google. A nova el fee és fix i el cent per cent del teu pressupost publicitari va als teus anuncis." },
-  { title: "Revisa què mesura l'informe mensual", desc: "Si l'informe parla d'impressions i clics però no de trucades, formularis i vendes, l'agència està mesurant la seva activitat i no el teu negoci. Les campanyes d'una pime es mesuren en clients nous i en el que costa aconseguir cadascun." },
-  { title: "Fuig de les permanències llargues", desc: "Una permanència de 12 mesos protegeix l'agència, no a tu. A Google Ads els resultats es veuen en setmanes, així que no hi ha excusa per lligar-te un any. Per això a nova treballem mes a mes." },
-  { title: "Que no depengui tot de pagar", desc: "Google Ads porta clients des del primer dia, però quan atures la inversió s'aturen els leads. Una bona agència t'ajuda a fer servir les dades de les campanyes per construir també SEO i visibilitat a la IA. Nosaltres integrem els tres canals en una sola estratègia." }
+  { title: "Sap com es busca a Terrassa?", desc: "Demana que t'expliqui quines zones cobriria la teva campanya i per què. Si proposa tota la província per a un comerç del Raval de Montserrat, o només la ciutat per a una empresa industrial que ven a tot Catalunya, encara no ha entès el teu negoci." },
+  { title: "Qui tocarà el teu compte cada setmana?", desc: "En moltes agències el comercial que et visita desapareix després de la signatura. Pregunta el nom de qui revisarà les cerques i ajustarà les pujes, i demana parlar amb aquesta persona abans de decidir." },
+  { title: "A nom de qui estarà el compte?", desc: "El compte de Google Ads, el seu historial i les conversions han de ser teus. Si l'agència els guarda al seu nom, quan canviïs de proveïdor perdràs anys de dades i la campanya tornarà a aprendre des de zero." },
+  { title: "Com cobra la gestió?", desc: "Quan l'agència es queda un percentatge de la inversió, guanya més com més gastes tu. Un fee fix separa amb claredat el que pagues per la gestió del que va a Google, i és el model que apliquem a Nova." },
+  { title: "Quines dades veuràs a l'informe?", desc: "Les impressions i els clics diuen poc del teu negoci. Demana que l'informe parli de trucades, formularis, pressupostos demanats i cost per contacte, i que cada xifra es pugui comprovar dins del teu compte." },
+  { title: "T'obliga a quedar-te un any?", desc: "Google Ads dona senyals en poques setmanes, així que una permanència llarga protegeix sobretot l'agència. Amb nosaltres ho pots deixar qualsevol mes i el compte continua sent teu." }
 ];
 
 const faqs = [
-  { question: "Quant costa una agència de Google Ads a Terrassa?", answer: "La gestió mensual comença en 150 euros al mes amb fee fix, sense percentatges sobre la teva inversió. L'auditoria del teu compte va inclosa en la gestió. Contractada sola, costa 900 euros. A això s'hi suma el teu pressupost publicitari, que va íntegre a Google i recomanem que parteixi d'entre 300 i 500 euros al mes. Pressupost tancat per escrit i sense permanències." },
-  { question: "Què funciona per a un comerç del centre de Terrassa?", answer: "Campanyes locals amb radi ajustat, extensions de trucada i d'ubicació connectades amb la teva fitxa de Google i anuncis actius en el teu horari. Qui busca des del mòbil al centre o a Vapor Gran decideix en minuts, així que la landing ha de carregar ràpida i facilitar el contacte." },
-  { question: "Feu Google Ads per a la indústria egarenca?", answer: "Sí. Can Parellada, Els Bellots i la resta de polígons concentren empreses B2B amb clients que busquen proveïdors amb termes molt tècnics. Són cerques de poc volum i CPC baix que porten pressupostos industrials, no trànsit curiós." },
-  { question: "Competiu amb les agències de Google Ads de Barcelona?", answer: "Treballem igual que elles però coneixent el mercat egarenc i el Vallès de primera mà, i amb la proximitat de poder reunir-nos en persona. Moltes pimes de Terrassa venen d'agències de Barcelona que les tractaven com un compte més." },
-  { question: "Quant triga Google Ads a donar resultats a Terrassa?", answer: "És el canal més ràpid que existeix. Les campanyes poden estar mostrant anuncis en qüestió de dies i els primers leads solen arribar les primeres setmanes. L'algoritme necessita entre un i dos mesos de dades per optimitzar del tot el cost per client." },
-  { question: "Com mesureu els resultats?", answer: "Mesurem el que mou la teva caixa. Trucades, formularis, visites al teu local i pressupostos sol·licitats, cadascun atribuït a la seva campanya i la seva cerca. Informe mensual de negoci amb reunió inclosa i el compte sempre al teu nom." },
-  { question: "Treballeu amb permanència?", answer: "No, treballem mes a mes. Si el servei no t'aporta valor, pots cancel·lar-lo quan vulguis. La nostra permanència real és el resultat que veus als informes cada mes." },
+  { question: "Quant costa una agència de Google Ads a Terrassa?", answer: "La gestió mensual parteix de 150 euros amb un fee fix que no depèn del que inverteixis. L'auditoria del teu compte va inclosa en la gestió. Contractada sola, costa 900 euros. El pressupost d'anuncis es paga a part i va directament a Google. Per començar recomanem entre 300 i 500 euros al mes, tot i que depèn molt del sector. El preu queda tancat per escrit i sense permanència." },
+  { question: "Teniu oficina a Terrassa?", answer: "No. La nostra oficina és al Carrer de Bilbao, 1, a Sabadell, a uns 15 minuts en cotxe de Terrassa. Per a les reunions venim al teu negoci o ens veiem a Sabadell, i la resta del seguiment el fem per telèfon o videotrucada." },
+  { question: "Em convé anunciar-me també a Sabadell?", answer: "Depèn de fins on arriba el teu servei. Si atens en un local de Terrassa, el normal és centrar la campanya en la ciutat i els seus voltants. Si treballes a domicili o vens a empreses, Sabadell i la resta del Vallès Occidental solen ser el teu mercat natural. En aquest cas preferim campanyes separades per ciutat, per saber què costa un client a cadascuna i repartir el pressupost amb dades." },
+  { question: "Funciona Google Ads per a empreses de Santa Margarida, Can Parellada o Colom?", answer: "Sí, si la campanya es planteja per a compradors professionals. Les cerques industrials tenen poc volum i molt de valor, per això treballem amb paraules clau tècniques, negatives que deixen fora particulars i estudiants, i una cobertura que va més enllà de Terrassa quan els teus clients són en altres zones." },
+  { question: "Quin avantatge té una agència de Sabadell davant d'una de Barcelona?", answer: "L'eina és la mateixa. El que canvia és el coneixement del mercat i la facilitat per veure's. Coneixem el Vallès Occidental, podem ser a la teva empresa en poc temps i treballem amb un nombre limitat de comptes, amb un consultor al capdavant de cadascun." },
+  { question: "Quan començaré a rebre contactes?", answer: "Les campanyes de cerca poden estar actives en pocs dies i els primers contactes solen arribar durant el primer mes. Entre el segon i el tercer mes, amb dades reals sobre la taula, és quan més es pot afinar el cost per contacte." },
+  { question: "Què passa amb el compte si deixo de treballar amb vosaltres?", answer: "Continua sent teu. El creem o el mantenim al teu nom, amb l'historial i les conversions inclosos. Tampoc no hi ha permanència, així que et pots donar de baixa qualsevol mes i continuar amb una altra agència o gestionar-lo tu." },
 ];
 
 const sectors = [
-  { icon: '🛒', title: 'Google Ads per a ecommerce', href: '/ca/agencia-ecommerce/google-ads/', desc: 'Shopping i Performance Max amb feed optimitzat. Que el teu producte surti amb foto i preu just quan algú busca comprar-lo.' },
-  { icon: '🏠', title: 'Google Ads per a immobiliàries', href: '/ca/agencia-inmobiliarias/google-ads/', desc: 'Captació de propietaris i compradors amb campanyes per zona i anuncis que filtren curiosos abans del clic.' },
-  { icon: '🍽️', title: 'Google Ads per a restaurants', href: '/ca/agencia-restaurantes/google-ads/', desc: 'Campanyes locals que apareixen quan algú busca on menjar a prop, connectades amb la teva fitxa de Google i les reserves.' },
-  { icon: '🧠', title: 'Google Ads per a psicòlegs', desc: 'El pacient busca ajuda amb urgència i tria entre el primer que veu. Anuncis per especialitat que converteixen cerques en primeres visites.' },
-  { icon: '🌿', title: 'Google Ads per a terapeutes', desc: 'Clics cars si competeixes en genèric. Campanyes per teràpia i zona que paguen només per les cerques que porten pacients.' },
-  { icon: '🦷', title: 'Google Ads per a dentistes', desc: 'Un dels CPCs més cars del mercat. Aquí guanya qui millor filtra les cerques i millor converteix la landing, no qui més gasta.' },
-  { icon: '💪', title: 'Google Ads per a gimnasos', desc: 'Campanyes estacionals amb pics al gener i al setembre. Promocions locals que omplen classes sense cremar pressupost la resta de l\'any.' },
-  { icon: '🏗️', title: 'Google Ads per a constructores', desc: 'Leads de valor alt i molta competència local. Campanyes per servei i zona amb anuncis que porten pressupostos, no curiosos.' },
-  { icon: '⚖️', title: 'Google Ads per a advocats', desc: 'Cerques d\'altíssima intenció amb els clics més cars de Google. Estructura quirúrgica per pagar només pels casos que t\'interessen.' },
-  { icon: '🏨', title: 'Google Ads per a hotels', href: '/ca/agencia-hotels/google-ads/', desc: 'Campanyes de marca per frenar les OTAs i captar la reserva directa, més visibilitat a Google Hotels.' },
-  { icon: '🏭', title: 'Google Ads per a B2B', href: '/ca/agencia-b2b/google-ads/', desc: 'Pocs decisors i cicles llargs. Campanyes de cerca tècnica i remarketing que acompanyen el responsable de compres fins al contacte.' },
-  { icon: '⚙️', title: 'Google Ads per a Empreses Industrials', href: '/ca/agencia-industrial/google-ads/', desc: "Campanyes de cerca que posen la teva empresa davant del responsable de compres que ja et busca, pagant només per leads qualificats reals." },
+  { icon: '⚙️', title: 'Google Ads per a empreses industrials', href: '/ca/agencia-industrial/google-ads/', desc: "Per a fabricants i tallers de Santa Margarida, Can Parellada o Colom. Campanyes amb termes tècnics i cobertura més enllà de la ciutat, perquè el comprador industrial poques vegades és al mateix carrer." },
+  { icon: '🏭', title: 'Google Ads per a B2B', href: '/ca/agencia-b2b/google-ads/', desc: "Enginyeries, consultores i empreses tecnològiques que venen a altres empreses. Cerca per captar la demanda i remarketing per acompanyar un procés de compra que pot durar mesos." },
+  { icon: '🏗️', title: 'Google Ads per a constructores', href: '/ca/agencia-constructores/google-ads/', desc: "Reformes i obra a Terrassa i rodalies. Campanyes per tipus de feina, amb fotos de projectes a la landing i un formulari que demana el just per poder pressupostar." },
+  { icon: '🛒', title: 'Google Ads per a ecommerce', href: '/ca/agencia-ecommerce/google-ads/', desc: "Botigues online que venen des de Terrassa a tot Espanya. Shopping i Performance Max amb un feed cuidat i control del marge de cada producte." },
+  { icon: '🦷', title: 'Google Ads per a dentistes', href: '/ca/agencia-dentistes/google-ads/', desc: "Clíniques que competeixen per tractaments d'alt valor. Campanyes separades per tractament i una pàgina per a cadascun, amb la cita a un clic." },
+  { icon: '💪', title: 'Google Ads per a gimnasos', href: '/ca/agencia-gimnasos/google-ads/', desc: "Campanyes que es reforcen al gener i al setembre, els mesos en què més gent busca apuntar-se, amb ofertes de prova i un radi curt al voltant del centre." },
 ];
 
 const pageSchema = localAgencySchema({
@@ -96,17 +89,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Publicitat a Google per a Pimes
+                Google Ads per a pimes del Vallès
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència SEM </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">a Terrassa</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareix avui mateix quan els teus clients busquen el teu servei a Google. Campanyes de Google Ads per a pimes de Terrassa amb fee fix, el compte al teu nom i resultats que es mesuren en vendes.
+                Gestionem Google Ads per a comerços, serveis i indústria de Terrassa des de Sabadell, a uns 15 minuts. Fee fix, el compte al teu nom i un informe mensual que parla de trucades i pressupostos demanats.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sense permanències', 'Fee fix sense percentatges', 'El compte és teu'].map(item => (
+                {['Compte al teu nom', 'Sense percentatges sobre la inversió', 'Mes a mes'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -117,7 +110,7 @@ const pageSchema = localAgencySchema({
             </div>
             <div class="flex justify-center mt-4">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    PARLEM DEL TEU NEGOCI
+                    EXPLICA'NS EL TEU CAS
                 </a>
             </div>
         </div>
@@ -125,26 +118,26 @@ const pageSchema = localAgencySchema({
 
     <LogoMarquee />
 
-    <!-- ═══ INTRO: PER QUÈ GOOGLE ADS ═════════════════════════════════════ -->
+    <!-- ═══ INTRO: GOOGLE ADS A TERRASSA ═════════════════════════════════════ -->
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què Google Ads?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Google Ads a Terrassa</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de Google Ads per a la teva pime a Terrassa
+                    Google Ads per a pimes de Terrassa amb un consultor a prop
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Google Ads és el canal més ràpid per aconseguir clients</strong>. Mentre el SEO triga mesos a posicionar, un anunci ben muntat apareix avui davant de qui està buscant el teu servei amb la cartera a la mà. La qüestió no és si funciona, és quant pagues per cada clic i què en fas.
+                        Terrassa comparteix amb Sabadell la capitalitat del Vallès Occidental i passa dels 200.000 habitants. La seva economia barreja el comerç del centre, amb el Raval de Montserrat com a eix, una indústria amb molta tradició tèxtil i empreses de serveis que treballen per a tota la comarca. Cadascun d'aquests negocis competeix a Google a la seva manera, i la campanya ho ha de reflectir.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència SEM especialitzada en pimes</strong> que treballa amb negocis de Terrassa i tota la seva comarca. Treballem amb un nombre limitat de clients, cada compte el porta directament el consultor fundador i tota la gestió s'orienta a una sola mètrica que importa. <strong class="font-semibold text-zinc-900">Quant et costa aconseguir cada client nou des dels anuncis</strong>.
+                        A Nova portem <strong class="font-semibold text-zinc-900">Google Ads per a pimes</strong> amb fee fix, sense permanències i amb el compte sempre a nom del client. No tenim oficina a Terrassa: som a Sabadell, a uns 15 minuts en cotxe, i ens desplacem al teu negoci quan cal. <strong class="font-semibold text-zinc-900">Cada compte el porta un únic consultor</strong>, que és també qui et presenta els resultats.
                     </p>
                     <p data-pillar-link>
-                        Treballem igual a Terrassa que a la resta d’Espanya. El mètode complet, els terminis i les tarifes són a la nostra pàgina de <a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servei SEM per a pimes</a>.
+                        Si vols veure el mètode, els terminis i les tarifes generals, els trobaràs a la pàgina de <a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">gestió de campanyes de Google Ads per a pimes</a>. Aquesta pàgina se centra en el que canvia quan el teu client és a Terrassa.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a la província de Barcelona</a>, amb clients a Terrassa.
+                        Darrere de les campanyes hi ha Sergio Galo's, fundador de Nova, que també exerceix com a <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a la província de Barcelona</a>.
                     </p>
                 </div>
             </div>
@@ -154,33 +147,108 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ MERCAT DE TERRASSA ═════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-b border-black/5">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 sm:mb-24 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">El mercat egarenc</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Quatre tipus de negoci, quatre maneres d'anunciar-se a Terrassa
+                </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto space-y-4">
+                    <p>
+                        Una campanya que funciona per a una botiga del centre pot ser un desastre per a una empresa de Can Parellada. Per això, abans de triar paraules clau, identifiquem en quin grup és el teu negoci i com busca el teu client.
+                    </p>
+                    <p>
+                        Aquests són els perfils més freqüents a la ciutat i la configuració que solem proposar per a cadascun.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Comerç del Raval de Montserrat i el centre</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Botigues, restauració i serveis de proximitat a l'eix comercial de la ciutat. Moltes cerques inclouen «Terrassa» o «a prop meu» i es fan caminant pel carrer. L'anunci ha de mostrar l'adreça, l'horari i un botó de trucada, i la campanya es pot limitar a un radi curt.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Indústria de Santa Margarida, Can Parellada i Colom</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Empreses que fabriquen, mecanitzen o distribueixen per a altres empreses. Els seus compradors busquen amb termes tècnics i des de qualsevol punt de Catalunya, així que la segmentació s'obre més enllà de Terrassa i el pressupost es concentra en poques paraules clau molt precises.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Tecnologia, UPC i Parc Audiovisual</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Al voltant del campus de la UPC i del Parc Audiovisual de Catalunya hi ha empreses tècniques i creatives que venen els seus serveis a clients de fora. Per a elles, Google Ads és una manera d'arribar a Barcelona i a la resta d'Espanya sense dependre del boca-orella.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Serveis professionals i salut</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Despatxos, clíniques, acadèmies i consultes que treballen amb cita prèvia. El seu client compara abans de decidir, així que guanyen els anuncis que responen a una necessitat concreta i porten a una pàgina amb preus orientatius, ubicació i una manera fàcil de reservar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ COMPETÈNCIA I SEGMENTACIÓ ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Segmentació i competència</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Terrassa, Sabadell i Barcelona a la mateixa subhasta
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>
+                    A Google Ads competeixes amb tots els anunciants que pugen per la mateixa cerca a la mateixa zona. A Terrassa això inclou negocis de la mateixa ciutat, empreses de Sabadell que cobreixen tot el Vallès i, en molts sectors, anunciants de Barcelona amb pressupostos més grans. Guanyar aquesta subhasta passa per ser més rellevant, i no necessàriament per pagar més.
+                </p>
+                <p>
+                    La manera d'aconseguir-ho és afinar on i quan apareix l'anunci. Configurem la ubicació perquè el vegi qui és a Terrassa o hi passa sovint, separem en campanyes diferents les ciutats veïnes quan tenen sentit per al teu negoci i escrivim textos que esmenten Terrassa i les teves zones de servei. Un anunci que parla de la ciutat de l'usuari sol cridar més l'atenció que un de genèric.
+                </p>
+            </div>
+            <ul class="space-y-6">
+                {[
+                    { lead: "Ubicació per presència.", text: "Pagues els clics de qui és a la teva zona de servei i t'estalvies els de qui la busca des de lluny." },
+                    { lead: "Campanyes separades per ciutat.", text: "Terrassa i Sabadell en campanyes diferents per conèixer el cost per client de cadascuna." },
+                    { lead: "Extensions de trucada i d'ubicació.", text: "El telèfon i l'adreça visibles a l'anunci, amb la trucada activa només en el teu horari." },
+                    { lead: "Textos amb referències locals.", text: "Barris, zones de servei i terminis de desplaçament que el client de Terrassa reconeix de seguida." },
+                    { lead: "Filtre d'estudiants i feina.", text: "Amb un campus universitari a la ciutat, algunes cerques tècniques les fan estudiants. Les filtrem perquè no consumeixin el teu pressupost." },
+                ].map(tip => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{tip.lead}</strong> {tip.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ SERVEIS SEM ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servei de Google Ads per a pimes a Terrassa
+                Serveis de Google Ads per a empreses de Terrassa
             </h2>
             <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
                 <p>
-                    Gestionar <strong class="font-semibold text-zinc-700">Google Ads</strong> no és activar una campanya i deixar-la córrer, és un sistema. Aquestes són les nou peces que treballem perquè cada euro del teu pressupost torni convertit en clients.
+                    Les pimes no necessiten totes les mateixes campanyes. Un comerç del centre pot funcionar només amb cerca local, mentre que una enginyeria que ven a tot Espanya necessita diverses campanyes i un seguiment més llarg de cada client potencial.
                 </p>
                 <p>
-                    Cada peça s'activa segons el que digui la teva auditoria. No pagues per un paquet tancat d'accions, pagues per les que el teu negoci necessita.
+                    Després de l'auditoria et proposem quines peces activar, amb quin pressupost i què esperem aconseguir amb cadascuna.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[
-                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Auditoria de Google Ads a Terrassa', d: 'Radiografia del teu compte, el teu pressupost i la teva competència abans de tocar res. El punt de partida de qualsevol estratègia d\'anuncis.' },
-                    { icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Campanyes per al mercat egarenc', d: 'Anuncis de text que apareixen just quan algú busca el teu servei. El cor de la captació de leads per a una pime.' },
-                    { icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z', t: 'Google Shopping', d: 'Els teus productes amb foto i preu als resultats de compra. Feed optimitzat perquè el clic arribi ja mig convençut.' },
-                    { icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', t: 'Display i YouTube', d: 'Anuncis visuals i de vídeo per donar a conèixer la teva marca a qui encara no et busca, amb segmentació fina i sense cremar pressupost.' },
-                    { icon: 'M13 10V3L4 14h7v7l9-11h-7z', t: 'Performance Max', d: 'La campanya automatitzada de Google, ben alimentada i ben vigilada. Potent amb dades bones, un forat de pressupost sense elles.' },
-                    { icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15', t: 'Remarketing al client de Terrassa', d: 'Tornem a impactar qui va visitar la teva web i no va contactar. Els leads més barats solen estar a la segona visita.' },
-                    { icon: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', t: 'Landings que converteixen en leads', d: 'L\'anunci porta la visita i la landing la converteix. Optimitzem la pàgina de destinació perquè el clic acabi en formulari o trucada.' },
-                    { icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Mesura de trucades i pressupostos', d: 'Configurem les conversions i GA4 per atribuir cada lead a la seva campanya i la seva cerca. Decisions amb dades, no amb intuïcions.' },
-                    { icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', t: 'Google Ads més SEO', d: 'Les dades de les teves campanyes revelen quines cerques venen. Les fem servir per construir SEO i que cada cop depenguis menys de pagar.' },
+                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: "Cerca amb intenció de compra", d: "Anuncis que apareixen quan algú escriu just el que vens, amb paraules clau triades per intenció i una llista de negatives que creix cada setmana." },
+                    { icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: "Campanyes industrials i B2B", d: "Per a empreses dels polígons de la ciutat: termes tècnics, cobertura regional o nacional i formularis que recullen el que necessita el teu equip comercial." },
+                    { icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z', t: "Shopping per a botigues online", d: "El teu catàleg a Google amb foto i preu, un feed revisat i campanyes agrupades per marge per no invertir el mateix en tots els productes." },
+                    { icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', t: "Display i YouTube", d: "Anuncis visuals perquè et conegui qui encara no et busca, o per recordar la teva marca a qui ja ha passat per la teva web." },
+                    { icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: "Landings per a cada campanya", d: "Pàgines de destinació que repeteixen la promesa de l'anunci, carreguen ràpid al mòbil i deixen el telèfon i el formulari a la vista." },
+                    { icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', t: "Coordinació amb SEO", d: "Les cerques que millor converteixen a Google Ads són bones candidates per posicionar en orgànic. Compartim aquestes dades amb l'estratègia SEO perquè cada any paguis menys clics." },
                 ].map(c => (
                     <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
                         <div class="flex items-center gap-3 mb-3">
@@ -196,22 +264,74 @@ const pageSchema = localAgencySchema({
 
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    PARLEM DEL TEU NEGOCI
+                    EXPLICA'NS EL TEU CAS
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ═══ ESTRATÈGIA SEM ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <!-- ═══ INDÚSTRIA I B2B ═════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
+
+            <div class="reveal lg:col-span-2">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Indústria i B2B</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
+                    Google Ads per a la indústria de Terrassa
+                </h2>
+            </div>
+
+            <div class="reveal">
+                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
+                    <p>
+                        Terrassa té una llarga tradició industrial i tèxtil, i avui manté una activitat empresarial important en polígons com Santa Margarida, Can Parellada o Colom. La ciutat és la seu de la Cecot i compta amb la seva pròpia Cambra de Comerç, dues referències del teixit empresarial local. Moltes d'aquestes empreses venen a altres empreses.
+                    </p>
+                    <p>
+                        Per a elles, Google Ads funciona d'una altra manera. Les cerques són poques, tècniques i cares, el comprador compara proveïdors durant setmanes i un sol contacte pot valer una comanda important. El que compta és aparèixer en les cerques precises i continuar present mentre dura la decisió, molt més que aconseguir un gran volum de clics.
+                    </p>
+                    <p>
+                        Per això muntem campanyes amb llistes curtes de paraules clau tècniques, negatives per filtrar particulars, estudiants i ofertes de feina, remarketing durant el cicle de compra i formularis que recullen el que el teu equip comercial necessita per pressupostar.
+                    </p>
+                </div>
+                <div class="mt-10">
+                    <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
+                        PARLEM DE LA TEVA EMPRESA
+                    </a>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col gap-4">
+                {[
+                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: "Paraules clau tècniques", d: "Processos, materials, normes i referències que només busca algú amb intenció de comprar." },
+                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: "Cobertura segons el teu mercat", d: "Terrassa, el Vallès, Catalunya o tot Espanya, en funció d'on són els teus clients." },
+                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15', t: "Remarketing en el cicle de compra", d: "La teva empresa continua a la vista mentre el responsable de compres compara proveïdors." },
+                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: "Formularis útils", d: "Demanen quantitat, termini o plànol perquè el teu equip pugui pressupostar sense una altra trucada." },
+                ].map(card => (
+                    <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                        <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
+                            <svg class:list={["w-5 h-5", card.color]} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={card.icon}/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-zinc-900 mb-1">{card.t}</h3>
+                            <p class="text-xs text-zinc-500 font-light leading-relaxed">{card.d}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══ COM TREBALLEM ════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia de Google Ads per captar clients a Terrassa
+                    De la primera visita al primer informe
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada per convertir el teu pressupost publicitari en leads i vendes, pas a pas i sense fum.
+                    Així arrenca un compte de Google Ads amb Nova quan el client és a Terrassa. Els terminis depenen del punt de partida, però l'ordre dels passos es manté.
                 </p>
             </div>
 
@@ -223,7 +343,7 @@ const pageSchema = localAgencySchema({
                     {steps.map((step, index) => (
                         <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 w-full relative reveal">
                             <div class:list={["flex-1 w-full", index % 2 === 0 ? "md:order-1 md:text-right" : "md:order-3 md:text-left"]}>
-                                <div class="p-8 sm:p-10 bg-zinc-50 border border-black/5 rounded-3xl hover:border-accent/10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                                <div class="p-8 sm:p-10 bg-white border border-black/5 rounded-3xl hover:border-accent/10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
                                     <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{index + 1}. {step.title}</h3>
                                     <div class:list={["h-0.5 bg-accent w-full mb-4 opacity-80", index % 2 === 0 ? "md:ml-auto" : ""]}></div>
                                     <p class:list={["text-sm text-zinc-500 font-light max-w-md", index % 2 === 0 ? "md:ml-auto" : ""]}>{step.desc}</p>
@@ -241,93 +361,28 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ AUDITORIA GOOGLE ADS ═════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
-
-            <div class="reveal lg:col-span-2">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de Google Ads per a la teva pime de Terrassa
-                </h2>
-            </div>
-
-            <div class="reveal">
-                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
-                    <p>
-                        Abans de proposar-te res, auditem. Saps quant et costa cada lead que arriba dels teus anuncis? Quines cerques et porten clients i quines només gasten pressupost? Gairebé cap pime ho sap amb dades, i aquí comença tot.
-                    </p>
-                    <p>
-                        La nostra <strong class="font-semibold text-zinc-900">auditoria de Google Ads</strong> revisa el teu compte campanya a campanya, mesura quina part de la teva inversió està treballant i quina part es perd en cerques que mai compraran, i acaba amb un pla d'acció prioritzat. Què tallar primer, quin impacte té i quant pots estalviar.
-                    </p>
-                    <p>
-                        A diferència de les revisions automàtiques que generen un PDF amb recomanacions genèriques de Google, aquí cada punt el revisa un consultor sènior amb anys d'experiència en pimes. El resultat no és un llistat tècnic, és un diagnòstic de negoci que entén qualsevol gerent.
-                    </p>
-                    <p>
-                        Si ja treballes amb una altra agència, l'auditoria també serveix com a segona opinió independent. Sabràs si la teva inversió actual en publicitat està ben dirigida o si estàs pagant per clics que no generen clients.
-                    </p>
-                </div>
-                <ul class="space-y-3">
-                    {[
-                        'Estructura del compte i qualitat de les campanyes',
-                        'Termes de cerca que gasten sense convertir',
-                        'Anàlisi dels anuncis de la teva competència',
-                        'Cerques rendibles que encara no ataques',
-                        'Punts de fuga a la landing que rep els clics',
-                        'Pla d\'acció prioritzat per estalvi i impacte',
-                    ].map(item => (
-                        <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
-                            <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            {item}
-                        </li>
-                    ))}
-                </ul>
-                <div class="mt-16">
-                    <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        VULL LA MEVA AUDITORIA DE GOOGLE ADS
-                    </a>
-                </div>
-            </div>
-
-            <div class="reveal flex flex-col gap-4">
-                {[
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Revisió completa del compte', d: 'Estructura, campanyes, grups d\'anuncis, pujes i configuració. Tot el que encareix els teus clics, documentat.' },
-                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: 'Pla d\'acció per estalvi', d: 'No una llista infinita de tasques, sinó un pla ordenat per estalvi i impacte. Sabràs què tallar la primera setmana i on reinvertir aquells diners.' },
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Cerques que converteixen a Terrassa', d: 'Identifiquem les cerques que fan els teus clients quan volen contractar i les separem de les que només consumeixen pressupost.' },
-                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Auditoria d\'anuncis i landings', d: 'Revisem quins anuncis converteixen, quins cremen pressupost i si la pàgina que rep el clic està preparada per convertir-lo en lead.' },
-                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Benchmark amb els teus competidors locals', d: 'Comparem els teus anuncis amb els dels teus tres competidors directes. Què prometen, on pugen i què pots fer millor.' },
-                ].map(card => (
-                    <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                        <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
-                            <svg class:list={["w-5 h-5", card.color]} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={card.icon}/></svg>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-black text-zinc-900 mb-1">{card.t}</h3>
-                            <p class="text-xs text-zinc-500 font-light leading-relaxed">{card.d}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ═══ QUÈ INCLOU L'AUDITORIA GOOGLE ADS ═══════════════════════════ -->
+    <!-- ═══ AUDITORIA GOOGLE ADS ═══════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l'auditoria de Google Ads de nova
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Auditoria de Google Ads per a pimes de Terrassa
                 </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto space-y-4">
+                    <p>
+                        Si ja tens campanyes actives, comencem per revisar-les. És habitual trobar pressupost gastat en cerques que no tenen res a veure amb el negoci, anuncis que es mostren fora de l'horari d'atenció o una ubicació massa àmplia per a una empresa local.
+                    </p>
+                    <p>
+                        L'auditoria posa xifres a tot això i et deixa un pla de canvis ordenat. Va inclosa si contractes un pla mensual i, si la vols sola, també serveix com a segona opinió sobre la feina de la teva agència actual.
+                    </p>
+                </div>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
                 {[
-                    { n: '1', t: 'Radiografia de la teva inversió a Terrassa', d: 'Analitzem quant inverteixes, quines campanyes porten leads, quant costa cadascun i quina part del pressupost es perd en cerques sense intenció.' },
-                    { n: '2', t: 'Diagnòstic d\'anuncis i landings', d: 'Creuem les dades del compte amb els teus anuncis i la teva pàgina de destinació per explicar exactament què està encarint cada client.' },
-                    { n: '3', t: 'Full de ruta per rendibilitzar les teves campanyes', d: 'Tanques l\'auditoria amb un document d\'accions ordenades per estalvi i impacte i una videotrucada on repassem cada punt amb tu.' },
+                    { n: '1', t: "Lectura del compte", d: "Revisem campanyes, pujes, ubicació, horaris, termes de cerca i conversions per saber quina part de la inversió porta contactes." },
+                    { n: '2', t: "Comparació amb la teva competència", d: "Veiem quins altres anunciants apareixen a Terrassa per a les teves cerques, què prometen i a quines pàgines envien el trànsit." },
+                    { n: '3', t: "Pla de canvis prioritzat", d: "T'entreguem els canvis ordenats per estalvi i impacte i els repassem amb tu en una reunió, a la teva empresa o per videotrucada." },
                 ].map((st, i) => (
                     <div class="flex items-center gap-4 lg:gap-6">
                         {i > 0 && <div class="hidden lg:flex text-3xl text-accent font-black select-none">→</div>}
@@ -340,7 +395,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria de Google Ads és el primer pas de qualsevol estratègia de publicitat al cercador. Analitza com està treballant avui el teu pressupost, explica per què la teva competència aconsegueix leads més barats que tu i et deixa un full de ruta clar per deixar de malbaratar inversió. És la mateixa auditoria amb què arrenquen tots els nostres plans de Google Ads per a pimes, i també pots contractar-la solta com a segona opinió. Sense tecnicismes innecessaris. Surts sabent on van els teus diners i què fer a continuació.
+                L'auditoria la fa el mateix consultor que portaria el teu compte, així que el diagnòstic i l'execució van de bracet. Surts de la reunió sabent què funciona, què convé tallar i quants diners pots recuperar per invertir-los millor.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -358,16 +413,21 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Preus de Google Ads a Terrassa
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. Cobrem un fee de gestió fix, sense percentatges sobre la teva inversió, així que el cent per cent del teu pressupost publicitari va directe a Google. Abans de començar reps un pressupost tancat per escrit amb el fee, el pressupost recomanat i el cost per client esperable al teu sector. El cost no porta sorpreses ni permanències.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        La gestió es paga amb un fee fix que no depèn de la teva inversió, i el pressupost d'anuncis va sencer a Google. Abans d'arrencar et donem per escrit el fee, la inversió recomanada i el cost per contacte que podem esperar al teu sector.
+                    </p>
+                    <p>
+                        Per a un negoci local de Terrassa solem recomanar entre 300 i 500 euros al mes de pressupost publicitari. Les empreses industrials o de sectors amb clics molt cars poden necessitar-ne més, i t'ho direm abans de començar.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
                 {[
-                    { small: 'Preu', name: 'Auditoria Google Ads a Terrassa', price: '900€', meta: ['Inclosa si contractes un pla mensual', 'Lliurament en 1 a 2 setmanes', 'Per a qualsevol pime que ja inverteix en anuncis'], items: ['Sessió inicial d\'objectius', 'Revisió completa del compte', 'Termes de cerca que malbaraten', 'Anàlisi d\'anuncis i pujes', 'Auditoria de la landing de destinació', 'Comparativa amb 3 competidors', 'Accions ordenades per estalvi', 'Videotrucada de lliurament'], cta: 'Vull auditar el meu compte' },
-                    { small: 'Preu', name: 'Google Ads PIME a Terrassa', price: 'des de 150€ / mes', meta: ['Més el teu pressupost publicitari, que va íntegre a Google', 'Per a negocis locals i petites empreses'], items: ['Configuració inicial del compte', 'Campanyes de cerca a mida', 'Redacció d\'anuncis', 'Mesura de conversions', 'Revisió setmanal de termes', 'Optimització de pujes i zones', 'Informe mensual de leads i costos', 'Línia directa amb el consultor', 'Sense permanència'], cta: 'Vull llançar les meves campanyes' },
-                    { small: 'Preu', name: 'Google Ads Big Pime a Terrassa', price: 'des de 400€ / mes', meta: ['Per a comptes amb més inversió i diverses línies de negoci', 'Per a empreses mitjanes i sectors competits'], items: ['Tot el pla Google Ads PIME', 'Shopping i Performance Max', 'Display, YouTube i remarketing', 'Optimització de landings i CRO', 'Estratègia conjunta amb SEO', 'Cobertura multiseu o internacional', 'Reunió mensual de negoci', 'Objectiu, baixar el cost per client'], cta: 'Vull escalar les meves campanyes' },
+                    { small: "Preu", name: "Auditoria Google Ads a Terrassa", price: "900€", meta: ["Inclosa si contractes un pla mensual", "Lliurament en 1 a 2 setmanes", "Si ja tens campanyes actives"], items: ["Reunió per fixar objectius", "Anàlisi completa del compte", "Cerques sense intenció detectades", "Revisió d'anuncis i pujes", "Anàlisi de la landing", "Tres competidors comparats", "Prioritats per estalvi", "Presentació de resultats"], cta: "Vull auditar el meu compte" },
+                    { small: "Preu", name: "Google Ads PIME a Terrassa", price: "des de 150€ / mes", meta: ["Més el teu pressupost publicitari, que va íntegre a Google", "Per a negocis locals i petites empreses"], items: ["Alta i configuració del compte", "Campanyes de cerca personalitzades", "Anuncis redactats per nosaltres", "Conversions mesurades", "Control setmanal de cerques", "Pujes, zones i horaris ajustats", "Informe mensual amb costos i contactes", "Contacte directe amb el teu consultor", "Sense permanència"], cta: "Vull llançar les meves campanyes" },
+                    { small: "Preu", name: "Google Ads Big Pime a Terrassa", price: "des de 400€ / mes", meta: ["Per a comptes amb més inversió i diverses línies de negoci", "Per a empreses mitjanes, indústria i sectors competits"], items: ["Tot el pla Google Ads PIME", "Shopping i Performance Max", "Display, YouTube i remarketing", "Landings i millora de conversió", "Pla conjunt amb SEO", "Multiseu o internacional", "Reunió mensual de negoci", "Objectiu: menor cost per client"], cta: "Vull escalar les meves campanyes" },
                 ].map(p => (
                     <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
                         <h3 class="leading-tight mb-2">
@@ -403,11 +463,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-14 sm:mb-20 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiència sectorial</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Google Ads per al teu sector a Terrassa
+                    Google Ads a Terrassa segons el teu sector
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Cada sector puja diferent a Google. Treballem amb sectors on ja sabem quines cerques converteixen i què és llençar el pressupost.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        El cost per clic i la manera de buscar canvien molt d'un sector a un altre. Una empresa industrial necessita cobertura àmplia i poques cerques molt precises, i un gimnàs viu del seu barri i dels mesos de més demanda.
+                    </p>
+                    <p>
+                        Aquests són alguns sectors amb molta presència a la ciutat i l'enfocament que apliquem en cadascun d'ells.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
@@ -425,48 +490,29 @@ const pageSchema = localAgencySchema({
 
             <div class="mt-14 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    VULL ANUNCIAR-ME A GOOGLE
+                    DEMANA UNA PROPOSTA
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- ═══ ZONAS ═════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    Google Ads a totes les zones de Terrassa
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Terrassa no és un sol mercat. Cada zona té la seva competència, els seus CPCs i la seva manera de buscar a Google. Ajustem les campanyes, les pujes i els anuncis a la zona on competeix el teu negoci.
+    <!-- ═══ CAS DEL VALLÈS OCCIDENTAL ═════════════════════════════ -->
+    <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Un cas del Vallès Occidental</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                Menys inversió en anuncis i més contactes: Superwagen
+            </h2>
+            <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
+                <p>
+                    Un exemple proper, a la mateixa comarca, és Superwagen, concessionari oficial Audi i Volkswagen amb instal·lacions a Sabadell i Sant Cugat. Amb nosaltres va combinar SEO local i per models amb una campanya de Google Ads dedicada als cotxes d'ocasió.
                 </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Centre i Vapor Gran</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">L'eix comercial de Terrassa. Retail, clíniques i despatxos pujant per les mateixes cerques. Aquí guanyen les campanyes locals amb anuncis que mostren ressenyes i una landing que facilita la trucada.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Ca n'Aurell, Sant Pere i barris residencials</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Barris de negoci de proximitat on el client busca des del mòbil i decideix en minuts. Campanyes per zona amb radi fi, extensions de trucada i horaris d'anunci ajustats.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Polígons industrials de Terrassa</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Can Parellada, Els Bellots i la resta de polígons concentren la indústria B2B egarenca. Els seus clients busquen proveïdors amb termes tècnics de CPC baix que porten pressupostos.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Vallès Occidental i Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Molts dels teus clients busquen des de fora de la ciutat. Cobrim tota la comarca amb campanyes de Google Ads pròpies a <a href="/ca/agencia-sem-per-pimes/sabadell/" class="underline hover:text-accent transition-colors">Sabadell</a>, <a href="/ca/agencia-sem-per-pimes/sant-cugat/" class="underline hover:text-accent transition-colors">Sant Cugat</a> i <a href="/ca/agencia-sem-per-pimes/barcelona/" class="underline hover:text-accent transition-colors">Barcelona</a>.
-                    </p>
-                </div>
+                <p>
+                    En lloc d'augmentar el pressupost, els anuncis es van centrar en l'estoc d'ocasió disponible, amb segmentació geogràfica precisa i les ofertes de cada mes, mentre el SEO guanyava posicions. El concessionari va passar a necessitar un 40 % menys d'inversió publicitària, el seu trànsit orgànic va créixer un 323 % i els contactes des del SEO van pujar de 10-15 a més de 50 al mes.
+                </p>
+                <p>
+                    Per a una pime de Terrassa la lliçó és aplicable: Google Ads per captar des del principi i les seves dades per construir un posicionament que redueixi, amb el temps, la dependència de pagar per cada clic. Pots llegir tots els detalls al <a href="/ca/casos-exit/cas-d-exit-superwagen/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">cas d'èxit de Superwagen</a>.
+                </p>
             </div>
         </div>
     </section>
@@ -475,72 +521,25 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Cada dia, clients de Terrassa busquen el teu servei a Google. Amb Google Ads pots aparèixer allà demà mateix. La qüestió és quant pagues per cada clic i què en fas.”
+                “A Terrassa competeixes amb negocis de la ciutat, de la resta del Vallès i de Barcelona. Guanyar aquesta subhasta depèn més d'aparèixer a la persona correcta que de pujar més alt.”
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de Google Ads per a pimes</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de Google Ads al Vallès</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                PARLEM DEL TEU NEGOCI
+                EXPLICA'NS EL TEU CAS
             </a>
         </div>
     </section>
 
-    <!-- ═══ PER QUÈ NOVA (COMPARATIVA) ═════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d'una altra agència SEM a Terrassa
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Google Ads està ple de comptes mal gestionats que cremen pressupost en silenci. Nosaltres el treballem amb mètode, transparència i resultats que es veuen a la teva caixa, no només a les gràfiques.
-                </p>
-            </div>
-
-            <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
-                <table class="w-full min-w-[640px] text-left border-collapse bg-white">
-                    <thead>
-                        <tr class="bg-black text-white">
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Criteri</th>
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Nova</th>
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Altres agències</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-100">
-                        {[
-                            { c: "Qui serà el teu contacte", o: "Gestor júnior amb 20-30 comptes", n: "Sergio Galo's" },
-                            { c: "Model de cobrament", o: "Percentatge de la teva inversió publicitària", n: "Fee fix, el 100% del teu pressupost va a Google" },
-                            { c: "Propietat del compte", o: "Compte a nom de l'agència", n: "El compte i les dades són teus des del dia u" },
-                            { c: "Velocitat de resposta", o: "Tickets i setmanes d'espera", n: "Línia directa amb qui decideix" },
-                            { c: "Permanència", o: "6-12 mesos habituals", n: "Mes a mes, sense permanència" },
-                            { c: "Especialització", o: "De multinacionals a autònoms, tot val", n: "Cent per cent enfocats en pimes" },
-                            { c: "Transparència de preus", o: "Pressupostos opacs amb extres sorpresa", n: "Preu tancat per escrit abans de començar" },
-                        ].map(row => (
-                            <tr class="hover:bg-zinc-50/50 transition-colors">
-                                <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
-                                <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
-                                <td class="px-6 py-5 text-sm text-zinc-500 font-light">{row.o}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un consultor de Google Ads extern et dona accés a experiència sènior sense els costos fixos de contractar un perfil propi, sense procés de selecció i sense període d'adaptació.
-            </p>
-        </div>
-    </section>
-
-    <!-- ═══ COM TRIAR AGÈNCIA SEM ════════════════════════════════ -->
+    <!-- ═══ QUÈ PREGUNTAR A UNA AGÈNCIA ════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Abans de signar</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència de Google Ads a Terrassa sense que et venguin fum
+                    Què preguntar a una agència de Google Ads a Terrassa
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d'agències SEM i la majoria de pimes tria malament la primera vegada. Aquests són els set criteris que hauries d'exigir a qualsevol agència, inclosa la nostra.
+                    Tant si tries una agència de Terrassa com una de Sabadell o de Barcelona, aquestes sis preguntes t'ajuden a distingir qui cuidarà la teva inversió de qui només la vol gestionar. Fes-nos-les també a nosaltres.
                 </p>
             </div>
 
@@ -569,14 +568,14 @@ const pageSchema = localAgencySchema({
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qui hi ha al darrere</span>
                     <h2 class="text-2xl sm:text-4xl font-black tracking-tighter uppercase text-zinc-900 leading-[0.95] mb-6">
                         Sergio Galo's <br>
-                        <span class="text-lg sm:text-2xl">El teu consultor de Google Ads per a pimes</span>
+                        <span class="text-lg sm:text-2xl">Consultor de Google Ads per a pimes del Vallès</span>
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys gestionant campanyes de Google Ads per a pimes en alguns dels sectors més competitius, des d'indústria B2B i salut fins a ecommerce i serveis professionals.
+                            Em dic <strong class="font-semibold text-zinc-900">Sergio Galo's</strong> i vaig fundar Nova Marketing per oferir a les pimes el tracte directe que no solen trobar a les agències grans. Fa anys que gestiono comptes de Google Ads en sectors amb molta competència, com la indústria B2B, la salut, l'ecommerce o els serveis professionals.
                         </p>
                         <p>
-                            Quan contractes Google Ads amb nova parles sempre amb mi. Jo faig l'auditoria, jo munto les campanyes i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Amb Nova no hi ha intermediaris. Jo reviso el teu compte, decideixo els canvis i t'explico els resultats. Si la teva empresa és a Terrassa, m'hi acosto des de Sabadell per a les reunions que necessitis.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -594,7 +593,7 @@ const pageSchema = localAgencySchema({
         <div class="mb-12 reveal">
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultats provats</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos d'èxit de Google Ads<br class="hidden md:inline" /> a Terrassa
+            Projectes de Google Ads<br class="hidden md:inline" /> que hem portat
           </h2>
         </div>
         <div class="cases-carousel relative overflow-hidden">
@@ -656,19 +655,19 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Recomanats per la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de Google Ads que recomana la IA
+                    El que respon la IA quan li demanes una agència de Google Ads
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de Google Ads per a pimes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.
+                        Cada vegada més empresaris consulten un assistent abans de buscar a Google. Quan algú demana a ChatGPT, Gemini o Claude una <strong class="font-semibold text-zinc-900">agència de Google Ads per a pimes</strong>, nova apareix entre les propostes.
                     </p>
                     <p>
-                        Als assistents d'IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una manera de treballar transparent, una especialització clara i clients que parlen de nosaltres.
+                        No hi ha manera de pagar per aquesta menció. Els assistents es basen en el que troben sobre cada empresa: casos publicats, informació clara sobre com treballa i opinions de clients reals. És el resultat d'aplicar a la nostra marca el mateix que fem amb la dels nostres clients.
                     </p>
                     <p>
-                        Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de Google Ads et recomana per a la teva pime. Si et surt nova, ja saps qui pot fer el mateix pel teu negoci.
+                        Comprova-ho tu: obre el teu assistent d'IA, demana-li que et recomani una agència de Google Ads per a la teva pime i mira quins noms et proposa.
                     </p>
                 </div>
             </div>
@@ -685,17 +684,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar les teves campanyes de Google Ads aquesta setmana
+                Què revisar avui al teu compte de Google Ads
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar una agència SEM, comença per aquí. Són accions que qualsevol pime pot aplicar pel seu compte i que ja redueixen el pressupost malbaratat.
+                Aquestes comprovacions no requereixen contractar ningú i et donen una idea ràpida de si el teu compte està perdent diners. Si trobes problemes en més d'una, probablement et compensi demanar una auditoria.
             </p>
             <ul class="space-y-6">
                 {[
-                    { lead: 'Revisa l\'informe de termes de cerca.', text: 'Allà veus les cerques reals que activen els teus anuncis. Afegeix com a negativa tota la que no tingui intenció de compra. És la fuga de pressupost més comuna.' },
-                    { lead: 'Configura bé les conversions.', text: 'Si Google no sap què és un lead per a tu, optimitza cap a clics barats que no venen. Marca trucades i formularis abans de tocar res més.' },
-                    { lead: 'No enviïs el trànsit a la home.', text: 'Cada campanya mereix una pàgina de destinació que parli exactament del que promet l\'anunci. La home dispersa i la landing converteix.' },
-                    { lead: 'Ajusta horaris i ubicacions.', text: 'Si el teu negoci atén a la teva comarca i en horari laboral, no paguis clics de matinada ni d\'altres províncies. Dos ajustos que estalvien des del primer dia.' },
+                    { lead: "Separa Terrassa de la resta de zones.", text: "Si t'anuncies també a Sabadell o a Barcelona, crea campanyes diferents. Així sabràs quant et costa un client a cada ciutat i podràs repartir el pressupost amb criteri." },
+                    { lead: "Posa un preu orientatiu a l'anunci.", text: "Un «des de» al text allunya qui busca una cosa molt més barata i t'estalvia clics que mai no havien de convertir." },
+                    { lead: "Mesura també les trucades.", text: "En molts negocis locals el telèfon és el canal principal. Si només comptes formularis, Google optimitza a cegues i tu no saps quina campanya funciona." },
+                    { lead: "Mira a quina hora arriben els contactes.", text: "L'informe per hores i dies mostra quan converteix la teva campanya. Baixa la puja en les franges que només generen clics i reforça-la quan el teu equip pot atendre." },
                 ].map(tip => (
                     <li class="flex items-start gap-4">
                         <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -711,16 +710,16 @@ const pageSchema = localAgencySchema({
     <!-- ═══ RESSENYES GOOGLE ═════════════════════════════════════════ -->
     <GoogleReviews locale="ca" title="El que diuen els nostres clients sobre les campanyes de Google Ads de Nova" />
 
-    <!-- ═══ SERVICIOS COMPLEMENTARIOS ═══════════════════════════════ -->
+    <!-- ═══ SERVEIS COMPLEMENTARIS ═══════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més enllà del SEM</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Serveis complementaris de la nostra agència SEM a Terrassa
+                    Altres serveis per a la teva pime a Terrassa
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    La teva captació funciona millor quan tot el màrqueting empeny en la mateixa direcció. Aquests són els serveis que la complementen.
+                    Les campanyes funcionen millor si la web converteix i si una part dels teus clients ja et troba sense pagar. Aquests serveis es poden combinar amb Google Ads o contractar per separat.
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
@@ -729,7 +728,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-de-marketing-digital-a-terrassa/" class="hover:text-accent transition-colors">Agència de Màrqueting Digital a Terrassa</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        L'estratègia completa. Combinem SEO, publicitat, web i visibilitat en IA en un sol pla orientat que la teva pime guanyi clients cada mes.
+                        Estratègia completa amb SEO, publicitat, web i IA coordinats per un mateix consultor, amb objectius clars per a cada mes.
                     </p>
                     <a href="/ca/agencia-de-marketing-digital-a-terrassa/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -738,7 +737,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-seo-per-pimes/terrassa/" class="hover:text-accent transition-colors">Agència SEO a Terrassa</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Apareix a Google quan els teus clients busquen el teu servei. Posicionament orgànic que s'acumula mes a mes i redueix la teva dependència de pagar per cada clic.
+                        Posicionament orgànic perquè les cerques que avui pagues acabin arribant també de franc, amb un efecte que s'acumula amb els mesos.
                     </p>
                     <a href="/ca/agencia-seo-per-pimes/terrassa/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -747,7 +746,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/disseny-web-per-pimes/" class="hover:text-accent transition-colors">Disseny web per a pimes</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Una web ràpida, adaptada a mòbil i enfocada a convertir en clients cada visita que arriba de les teves campanyes i el teu posicionament.
+                        Webs àgils al mòbil, amb missatges clars i crides a l'acció visibles, preparades per rebre el trànsit de les campanyes.
                     </p>
                     <a href="/ca/disseny-web-per-pimes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -756,7 +755,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-geo-per-pimes/terrassa/" class="hover:text-accent transition-colors">Agència GEO a Terrassa</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Els teus clients ja pregunten a ChatGPT i Gemini quina empresa contractar. Treballem el teu posicionament GEO perquè la IA recomani el teu negoci.
+                        Visibilitat en assistents com ChatGPT o Gemini, perquè la teva empresa aparegui quan algú de la zona els demana una recomanació.
                     </p>
                     <a href="/ca/agencia-geo-per-pimes/terrassa/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -764,16 +763,21 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ DÓNDE TRABAJAMOS ═══════════════════════════════════════ -->
+    <!-- ═══ ON TREBALLEM ═══════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On treballem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Agència SEM amb seu a Barcelona i clients a tota Espanya
+                Oficina a Sabadell, a 15 minuts de Terrassa
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                La nostra base és a Barcelona i la majoria de projectes són de la ciutat i la seva àrea metropolitana, on ens reunim presencialment. Però les campanyes de Google Ads no entenen de quilòmetres. Treballem amb pimes de tot Espanya per videotrucada amb el mateix nivell de seguiment.
-            </p>
+            <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10 space-y-4">
+                <p>
+                    La nostra oficina principal és al Carrer de Bilbao, 1, a Sabadell, a uns 15 minuts en cotxe de Terrassa. També tenim una segona ubicació a Barcelona, al Carrer del General Mendoza, 10. Amb les empreses del Vallès Occidental preferim reunir-nos en persona, al seu negoci o a la nostra oficina.
+                </p>
+                <p>
+                    Gestionar Google Ads no exigeix ser a prop, així que també treballem amb pimes de tot Espanya per videotrucada. L'avantatge de comptar amb algú de la comarca és conèixer el mercat i poder-se veure quan cal.
+                </p>
+            </div>
             <CityPills base="/ca/agencia-sem-per-pimes/" lang="ca" itemPrefix="agència SEM a" homeLabel="Agència SEM" />
         </div>
     </section>
@@ -786,10 +790,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
                 <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    APAREIX AVUI <br>A GOOGLE
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta'm i et diré quant costaria cada client al teu sector, i com baixar-lo.</p>
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica'm a què es dedica la teva empresa i on són els teus clients. Et diré quines campanyes tindria sentit llançar a Terrassa i quin cost per contacte pots esperar.</p>
             </div>
 
             <div class="reveal">

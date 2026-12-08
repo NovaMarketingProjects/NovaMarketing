@@ -31,115 +31,153 @@ try {
 
 const heroChecks = [
   "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Campañas por motivo de consulta",
+  "Medimos primeras sesiones"
 ];
 
 const tiles = [
   {
-    "t": "Auditoría de tu cuenta de Ads",
-    "d": "Revisamos campañas activas o creamos la cuenta desde cero con estructura pensada para captar cita, no solo clics."
+    "t": "Auditoría de tu cuenta o de tu mercado",
+    "d": "Si ya anuncias, revisamos qué búsquedas estás pagando de verdad. Si empiezas, estudiamos qué psicólogos de tu zona aparecen en Google y con qué mensajes."
   },
   {
-    "t": "Campañas de búsqueda para tu consulta",
-    "d": "Apareces cuando alguien busca pacientes en tu zona con intención de reservar ya."
+    "t": "Campañas por motivo de consulta",
+    "d": "Ansiedad, depresión, duelo, pareja o infantil van en grupos separados. Cada búsqueda ve un anuncio que habla de su problema y llega a la página que lo explica."
   },
   {
-    "t": "Extensiones de llamada y cita",
-    "d": "Botón de llamar o pedir cita directo en el anuncio. Menos pasos entre el clic y la agenda."
+    "t": "Campaña local para la consulta presencial",
+    "d": "Para las sesiones en tu consulta, la inversión se concentra en el radio desde el que un paciente puede venir cada semana, con tu dirección y tu horario en el anuncio."
   },
   {
-    "t": "Segmentación geográfica de tu zona",
-    "d": "Tu inversión se concentra en el radio real desde el que te pueden visitar, sin desperdiciar presupuesto."
+    "t": "Campaña nacional de terapia online",
+    "d": "Si atiendes por videollamada, tu mercado es toda España. Va en una campaña aparte, con presupuesto propio, para no mezclar dos competencias muy distintas."
   },
   {
-    "t": "Campañas de marca para tu consulta",
-    "d": "Protegemos tu nombre en Google para que la competencia no se lleve las búsquedas de quien ya te conoce."
+    "t": "Anuncios sobrios y dentro de política",
+    "d": "Textos revisados contra las políticas de salud de Google. Dicen quién eres, cómo trabajas y cuánto cuesta empezar, sin prometer resultados."
   },
   {
-    "t": "Landing pages para pedir cita",
-    "d": "Cada campaña lleva a una página pensada para una sola acción, pedir cita, no a tu web genérica."
+    "t": "Páginas de destino que dan confianza",
+    "d": "Foto real tuya y de la consulta, número de colegiado, enfoque terapéutico explicado sin jerga y precio de la primera sesión. Es lo que alguien necesita ver antes de escribirte."
   },
   {
-    "t": "Remarketing para quien no reservó",
-    "d": "Quien visitó tu web sin reservar sigue viendo tu consulta mientras decide. Recuperas visitas que no se pierden."
+    "t": "Reserva discreta",
+    "d": "Botón de llamada o formulario breve, según cómo prefieras recibir peticiones. Nunca pedimos por escrito el motivo de consulta ni datos que no hagan falta para dar cita."
   },
   {
-    "t": "Medición de citas generadas",
-    "d": "Cada clic que se convierte en cita queda registrado. Sabes exactamente qué campaña te trae agenda."
+    "t": "Pujas por franja horaria",
+    "d": "Muchas búsquedas de psicólogo llegan de noche y en fin de semana. Ajustamos la puja por franja según cuándo entran las peticiones reales."
   },
   {
-    "t": "Optimización continua de tu cuenta",
-    "d": "Revisamos cada semana pujas, anuncios y palabras clave. Cortamos lo que gasta sin traer citas."
+    "t": "Medición de primeras sesiones",
+    "d": "Contamos llamadas y formularios, y cruzamos contigo cuántos acabaron en primera sesión. Ningún dato de salud sale hacia Google."
+  }
+];
+
+const searches = [
+  {
+    "t": "«Psicólogo ansiedad» + ciudad",
+    "d": "Es la búsqueda más directa. La persona sabe qué le pasa y quiere a alguien cerca. El anuncio nombra el problema sin dramatizar y lleva a una página que explica cómo trabajas la ansiedad, cómo es la primera sesión y cuánto cuesta empezar."
+  },
+  {
+    "t": "«Terapia de pareja» + ciudad",
+    "d": "Aquí deciden dos personas, aunque busque una. Funciona una página que explica cómo es la primera sesión conjunta, si también haces sesiones individuales y en qué horarios atiendes."
+  },
+  {
+    "t": "«Psicólogo infantil cerca de mí»",
+    "d": "Busca una madre o un padre preocupado. Valoran la cercanía, la experiencia con la edad de su hijo y saber qué pasa en la primera visita. El anuncio y la página les hablan a ellos, que son quienes deciden."
+  },
+  {
+    "t": "«Psicólogo online»",
+    "d": "Quien busca online te compara con psicólogos de toda España y con plataformas de terapia. Te diferencia enseñar tu nombre, tu número de colegiado, tu enfoque y el precio de la sesión desde el primer clic."
+  }
+];
+
+const policyPoints = [
+  {
+    "lead": "Sin promesas.",
+    "text": "Ningún anuncio habla de curar, de superar un problema en un número de sesiones ni de garantizar resultados."
+  },
+  {
+    "lead": "Sin audiencias de salud.",
+    "text": "La segmentación se hace por búsqueda, zona e idioma, nunca a partir de condiciones de salud."
+  },
+  {
+    "lead": "Formularios mínimos.",
+    "text": "Los datos de salud tienen protección especial en el RGPD. El formulario pide nombre, contacto y horario preferido, y el motivo de consulta se habla después, en privado."
+  },
+  {
+    "lead": "Credenciales visibles.",
+    "text": "Número de colegiado (en Cataluña, del Col·legi Oficial de Psicologia de Catalunya) y autorización del centro sanitario en la página de destino, para que el paciente sepa con quién va a hablar."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de tu Cuenta de Ads",
-    "desc": "Revisamos campañas activas o creamos la cuenta desde cero con estructura pensada para captar cita, no solo clics."
+    "title": "Conversación sobre tu consulta",
+    "desc": "Hablamos de los motivos de consulta que atiendes, tu enfoque, si haces terapia online y cuántos pacientes nuevos puedes asumir al mes. La campaña se dimensiona con esas respuestas."
   },
   {
-    "title": "Estrategia de Campañas para Psicólogos",
-    "desc": "Recibes por escrito qué búsquedas atacar, qué presupuesto necesita cada una y qué coste por cita es razonable esperar."
+    "title": "Mapa de búsquedas por intención",
+    "desc": "Agrupamos las búsquedas por problema, tipo de terapia, público y modalidad. Recibes por escrito cuáles atacamos, con qué presupuesto y qué coste por primera sesión es razonable esperar."
   },
   {
-    "title": "Estructura y Landing Pages de tu consulta",
-    "desc": "Campañas de búsqueda, extensiones de llamada y cita, y landing pages pensadas para una sola acción, reservar."
+    "title": "Anuncios y páginas revisados contra política",
+    "desc": "Redactamos anuncios sobrios, los revisamos frente a las políticas de salud de Google y preparamos una página por motivo de consulta con tu colegiado, tu enfoque y el precio de la primera sesión."
   },
   {
-    "title": "Puja y Presupuesto para pacientes",
-    "desc": "Tu inversión se concentra en el radio real desde el que te pueden visitar, sin desperdiciar presupuesto en clics fuera de tu zona."
+    "title": "Lanzamiento por zona y modalidad",
+    "desc": "La campaña presencial se limita al radio de tu consulta. La online, si la tienes, se abre a toda España con presupuesto propio para que una no se coma a la otra."
   },
   {
-    "title": "Medición de pacientes",
-    "desc": "Revisamos pujas, anuncios y palabras clave cada semana. Cortamos lo que gasta sin traer citas y escalamos lo que funciona."
+    "title": "Revisión semanal de términos",
+    "desc": "Cada semana leemos lo que la gente escribió de verdad. Excluimos búsquedas de estudiantes, oposiciones o empleo, y movemos presupuesto hacia los motivos de consulta que llenan tu agenda."
   }
 ];
 
 const auditParas = [
-  "¿Sabes cuánto te cuesta cada cita que llega desde Google Ads? ¿Cuánto presupuesto se pierde en clics que nunca reservan? Casi nadie lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de Google Ads para psicólogos</strong> revisa tu cuenta actual o el mercado si aún no tienes campañas, y termina con un plan de acción priorizado por coste por cita.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior con experiencia gestionando presupuesto real en el sector salud."
+  "¿Tu cuenta aparece para «psicólogo» a secas y paga clics de estudiantes, opositores o gente que busca un test gratis? Es uno de los fallos más habituales en cuentas de psicología, y se detecta en minutos mirando el informe de términos de búsqueda.",
+  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de Google Ads para psicólogos</strong> revisa tu cuenta actual, o el mercado de tu zona si aún no anuncias, y comprueba algo que una revisión genérica pasa por alto: si tus anuncios, audiencias y formularios respetan las políticas de salud y el trato que exigen los datos sensibles.",
+  "La hace un consultor senior, sin informes automáticos de por medio, y termina con un plan de acción ordenado por impacto en primeras sesiones."
 ];
 
 const auditChecklist = [
-  "Estructura de campañas y calidad de los anuncios",
-  "Coste por clic y por cita de tu competencia",
-  "Palabras clave que malgastan presupuesto",
-  "Segmentación geográfica y horaria actual",
-  "Landing pages y su tasa de conversión",
-  "Plan de acción priorizado por coste por cita"
+  "Términos de búsqueda que no son pacientes (estudiantes, oposiciones, empleo)",
+  "Anuncios y extensiones frente a las políticas de salud de Google",
+  "Audiencias y remarketing que podrían apoyarse en datos de salud",
+  "Separación entre campaña presencial y campaña online",
+  "Página de destino con colegiado, enfoque y precio de la primera sesión",
+  "Formularios y conversiones sin datos sensibles"
 ];
 
 const auditCards = [
   {
-    "t": "Revisión de tu cuenta de Ads",
-    "d": "Campañas, grupos de anuncios y palabras clave organizados o listos para crear desde cero.",
+    "t": "Búsquedas que no son pacientes",
+    "d": "Localizamos los clics de estudiantes, opositores y curiosos que se comen el presupuesto sin traer ni una primera sesión.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Coste por resultado real",
-    "d": "Calculamos qué te cuesta hoy captar una cita, y qué debería costarte según tu sector.",
+    "t": "Cumplimiento de políticas",
+    "d": "Revisamos anuncios, audiencias y extensiones para evitar rechazos y limitaciones por contenido de salud.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Palabras clave que sangran presupuesto",
-    "d": "Detectamos búsquedas que gastan presupuesto sin traer ni una sola cita.",
+    "t": "Coste por paciente nuevo",
+    "d": "Calculamos lo que te cuesta hoy cada primera sesión y cuánto puedes permitirte pagar según tu tarifa.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Landing pages",
-    "d": "Revisamos si la página a la que llega el clic está pensada para convertir o solo para informar.",
+    "t": "Página de destino",
+    "d": "Comprobamos si transmite confianza: foto real, colegiado visible, enfoque explicado y una forma sencilla de pedir cita.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de tu zona",
-    "d": "Comparamos tu coste por clic con lo habitual en tu sector y tu ciudad.",
+    "t": "Datos y privacidad",
+    "d": "Miramos qué recogen tus formularios y qué se envía a Google, porque la información de salud tiene protección especial.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +185,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu cuenta o tu mercado",
-    "d": "Analizamos campañas activas, o si empiezas de cero, qué invierte y cobra tu competencia por cita."
+    "t": "Lectura de tu cuenta o de tu mercado",
+    "d": "Si ya anuncias, revisamos campañas, términos y conversiones. Si empiezas, estudiamos qué psicólogos de tu zona se anuncian, con qué mensajes y en qué búsquedas."
   },
   {
-    "t": "Diagnóstico de coste por pacientes",
-    "d": "Detectamos dónde se pierde presupuesto y qué palabras clave y horarios rinden mejor."
+    "t": "Diagnóstico por motivo de consulta",
+    "d": "Separamos lo que rinde en ansiedad, pareja, infantil u online, y dónde se pierde el dinero en cada caso."
   },
   {
-    "t": "Hoja de ruta con presupuesto",
-    "d": "Cierras la auditoría con una propuesta de estructura, presupuesto y coste por cita esperado, sin compromiso."
+    "t": "Plan con presupuesto y coste esperado",
+    "d": "Cierras la auditoría con una estructura propuesta, un presupuesto por campaña y una estimación prudente del coste por primera sesión."
   }
 ];
 
@@ -170,36 +208,36 @@ const pricing = [
       "Con o sin campañas activas"
     ],
     "items": [
-      "Sesión inicial de objetivos",
+      "Sesión inicial sobre tu consulta",
       "Revisión de cuenta o de mercado",
-      "Análisis de coste por clic",
-      "Palabras clave prioritarias",
-      "Propuesta de estructura",
-      "Comparativa con tu sector",
+      "Términos de búsqueda a excluir",
+      "Revisión de políticas de salud",
+      "Propuesta por motivo de consulta",
+      "Comparativa con psicólogos de tu zona",
       "Presupuesto orientativo",
       "Videollamada de entrega"
     ],
-    "cta": "Quiero auditar mis campañas"
+    "cta": "Quiero revisar mi cuenta"
   },
   {
     "small": "Precio",
     "name": "Google Ads para Psicólogos",
     "price": "desde 150€ / mes",
     "meta": [
-      "Primeras citas desde la primera semana",
+      "Campañas en marcha desde la primera semana",
       "Gestión, no incluye inversión publicitaria"
     ],
     "items": [
-      "Estructura de campañas",
-      "Extensiones de llamada y cita",
-      "Segmentación geográfica",
-      "Landing page de conversión",
-      "Informe mensual de resultados",
-      "Optimización semanal",
+      "Campañas por motivo de consulta",
+      "Anuncios revisados contra política",
+      "Campaña local y online separadas",
+      "Página de destino de confianza",
+      "Informe mensual de primeras sesiones",
+      "Revisión semanal de términos",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
-    "cta": "Quiero mis primeras campañas"
+    "cta": "Quiero empezar con Google Ads"
   },
   {
     "small": "Precio",
@@ -207,14 +245,14 @@ const pricing = [
     "price": "desde 400€ / mes",
     "meta": [
       "Gestión de presupuestos mayores",
-      "Para varias especialidades o sedes"
+      "Para centros con varios psicólogos o sedes"
     ],
     "items": [
       "Todo el plan anterior",
-      "Campañas por especialidad o sede",
-      "Remarketing incluido",
+      "Campañas por profesional o sede",
+      "Remarketing dentro de las políticas de salud",
       "Testeo A/B de anuncios",
-      "Landing pages múltiples",
+      "Páginas por motivo de consulta",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Optimización de conversión avanzada"
@@ -230,111 +268,115 @@ const comparison = [
     "n": "Sergio Galo's"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Tono de los anuncios",
+    "o": "Mensajes agresivos y promesas de resultado",
+    "n": "Textos sobrios, sin promesas de curación"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Políticas de salud",
+    "o": "Anuncios limitados o rechazados sin saber por qué",
+    "n": "Cuenta revisada contra las políticas de Google"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Audiencias",
+    "o": "Remarketing con datos de salud que Google restringe",
+    "n": "Segmentación por búsqueda y por zona"
+  },
+  {
+    "c": "Terapia online",
+    "o": "Mezclada con la campaña local",
+    "n": "Campaña propia con presupuesto propio"
+  },
+  {
+    "c": "Datos de pacientes",
+    "o": "Formularios que preguntan el motivo de consulta",
+    "n": "Lo mínimo para dar cita"
   },
   {
     "c": "Permanencia",
     "o": "6-12 meses habituales",
     "n": "Mes a mes, sin permanencia"
-  },
-  {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de Google Ads en Psicólogos verificables",
-    "desc": "Qué inversión, qué coste por resultado y cuántos pacientes generó. Si no pueden enseñarte un caso de psicólogos, sigue buscando."
+    "title": "Pregunta cómo trabaja con las políticas de salud",
+    "desc": "Una agencia que no sabe que Google limita la segmentación por salud acabará con anuncios rechazados o audiencias bloqueadas. Pregunta qué piensa hacer con el remarketing antes de firmar."
   },
   {
-    "title": "Pregunta quién gestionará tu cuenta de Ads",
-    "desc": "Exige conocer a la persona que gestionará las campañas de tu consulta antes de firmar. En nova hablas siempre con el consultor que optimiza tu cuenta."
+    "title": "Pide ver anuncios que haya escrito",
+    "desc": "Si los textos prometen resultados o juegan con el miedo, no encajan con una profesión sanitaria ni con el código deontológico que rige tu trabajo."
+  },
+  {
+    "title": "Que separe terapia online y presencial",
+    "desc": "Son dos mercados con competencia y coste por clic distintos. Mezclarlos en una sola campaña impide saber cuál de los dos te trae pacientes."
   },
   {
     "title": "Exige que la cuenta sea tuya",
-    "desc": "La cuenta, el historial y las conversiones deben estar a tu nombre. Al irte te llevas todo el aprendizaje acumulado."
+    "desc": "La cuenta, el historial y las conversiones deben estar a tu nombre. Si cambias de agencia, todo lo aprendido sobre tus búsquedas se queda contigo."
   },
   {
     "title": "Desconfía del porcentaje sobre inversión",
-    "desc": "Si la agencia gana más cuanto más gastas, su incentivo es que gastes más, no que consigas resultados. Exige fee fijo."
+    "desc": "Si la agencia cobra un porcentaje de lo que gastas, gana más cuando tú gastas más. Un fee fijo pone sus intereses del mismo lado que los tuyos."
   },
   {
-    "title": "Que hable de pacientes, no solo de clics",
-    "desc": "Exige objetivos de pacientes y coste por resultado desde la primera propuesta."
+    "title": "Que te hable de primeras sesiones",
+    "desc": "Los clics y las impresiones no pagan la consulta. Pide que el objetivo sea el número de primeras sesiones y lo que cuesta cada una."
   },
   {
-    "title": "Huye de las permanencias en Google Ads",
-    "desc": "En Google Ads los resultados para tu consulta se ven en semanas, así que no hay excusa para atarte un año."
-  },
-  {
-    "title": "Que sepa gestionar presupuestos ajustados",
-    "desc": "Malgastar presupuesto en las primeras semanas es habitual en manos inexpertas. Exige un plan de optimización desde el primer euro."
+    "title": "Pregunta quién tocará tu cuenta",
+    "desc": "Conoce a la persona que gestionará tus campañas antes de firmar. En nova es el mismo consultor que te hace la propuesta."
   }
 ];
 
 const tips = [
   {
-    "lead": "Añade extensiones de llamada.",
-    "text": "Un botón de llamar directo en el anuncio elimina un paso entre el clic y la cita."
+    "lead": "Añade palabras negativas de formación y empleo.",
+    "text": "Excluye «oposiciones», «grado», «máster», «trabajo», «gratis» y «test». En cuentas de psicología son búsquedas que consumen presupuesto sin traer pacientes."
   },
   {
-    "lead": "Excluye zonas fuera del radio real de tu consulta.",
-    "text": "Si trabajas solo presencial, excluye búsquedas de gente que está a horas de distancia."
+    "lead": "Separa la terapia online de la presencial.",
+    "text": "Crea dos campañas con presupuestos distintos. La online compite en toda España y la presencial solo en tu zona."
   },
   {
-    "lead": "Revisa el término de búsqueda real.",
-    "text": "El informe de términos de búsqueda de Google Ads te dice qué escribió literalmente la gente. Ahí aparecen los euros que se malgastan."
+    "lead": "Pon el precio de la primera sesión en la página.",
+    "text": "Quien compara psicólogos quiere saberlo antes de escribir. Si no lo encuentra, pasa a la siguiente opción."
   },
   {
-    "lead": "No lleves el clic a tu home.",
-    "text": "Cada campaña debe llevar a una página específica de esa especialidad, no a tu página principal genérica."
+    "lead": "Lee tus anuncios con ojos de paciente.",
+    "text": "Quita cualquier frase que prometa resultados o plazos de mejora. Chocan con las normas de publicidad sanitaria y generan desconfianza en quien lee."
   }
 ];
 
 const faqs = [
   {
+    "question": "¿Puedo anunciarme en Google como psicólogo?",
+    "answer": "Sí. Google permite anunciar servicios de psicología, aunque trata la salud como categoría sensible. Puedes aparecer en las búsquedas de quien necesita terapia, pero no segmentar ni hacer remarketing a partir de datos de salud. Montamos la cuenta con esa regla en mente desde el principio."
+  },
+  {
     "question": "¿Cuánto presupuesto necesito para Google Ads?",
-    "answer": "Depende de tu zona y tu especialidad, pero muchas consultas empiezan a ver resultados desde 300 euros al mes de inversión publicitaria, aparte del fee de gestión."
+    "answer": "Depende de tu ciudad, de los motivos de consulta que quieras trabajar y de si haces terapia online. Muchas consultas empiezan con unos 300 euros al mes de inversión publicitaria, que pagas directamente a Google, más el fee de gestión."
   },
   {
-    "question": "¿Qué incluye la gestión de Google Ads?",
-    "answer": "Incluye estructura de campañas, redacción de anuncios, landing page de conversión, extensiones de llamada y cita, y optimización semanal. La inversión publicitaria la paga directamente a Google, nosotros gestionamos y optimizamos."
+    "question": "¿Funciona Google Ads para terapia online?",
+    "answer": "Sí. La terapia online te permite anunciarte en toda España, así que va en una campaña propia, con su presupuesto y con anuncios que dejan claro que la sesión es por videollamada."
   },
   {
-    "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Las campañas de búsqueda pueden generar citas desde la primera semana. El primer mes se usa para recoger datos y afinar la puja."
+    "question": "¿Qué datos de mis pacientes llegan a Google?",
+    "answer": "Ninguno que les identifique como pacientes. Medimos llamadas y formularios como conversiones, sin enviar el motivo de consulta ni información de salud. Los formularios piden lo mínimo para darte la cita."
   },
   {
-    "question": "¿Puedo pausar las campañas cuando quiera?",
-    "answer": "Sí, tú controlas tu cuenta y tu presupuesto. Podemos pausar o ajustar la inversión según tu disponibilidad de agenda."
+    "question": "¿Cuánto tardaré en ver primeras sesiones?",
+    "answer": "Las campañas de búsqueda empiezan a traer contactos en las primeras semanas. En psicología la decisión es lenta, así que el primer mes sirve sobre todo para recoger datos y afinar qué búsquedas acaban en cita."
   },
   {
-    "question": "¿Cómo medís los resultados?",
-    "answer": "En citas atribuidas a cada campaña, no solo en clics. Configuramos el seguimiento de conversión desde el primer día."
+    "question": "¿La auditoría tiene coste?",
+    "answer": "La auditoría de tu cuenta va incluida en la gestión. Contratada sola, cuesta 900 euros."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "answer": "No. Trabajamos mes a mes y puedes pausar o ajustar la inversión cuando quieras, por ejemplo si tu agenda se llena o te vas de vacaciones."
   }
 ];
 
@@ -374,14 +416,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Google Ads para Psicólogos
+                Psicología sanitaria y psicoterapia
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Google Ads </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareces en Google en el momento exacto en que te buscan. Campañas de Google Ads para psicólogos con presupuesto controlado y resultados que se miden en citas.
+                Anuncios sobrios para quien busca ayuda con la ansiedad, el duelo o su relación de pareja. Campañas de Google Ads para psicólogos que respetan las políticas de salud y se miden en primeras sesiones reservadas.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -407,20 +449,20 @@ const pageSchema = localAgencySchema({
             <div>
                 <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué Google Ads?</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de Google Ads para tu consulta de psicología
+                    La agencia de Google Ads para psicólogos que entiende cómo se pide ayuda
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Google Ads pone tu consulta de psicología delante de quien busca ahora mismo, con intención de reservar</strong>. Mientras el SEO construye a medio plazo, la publicidad de búsqueda llena huecos de agenda desde el primer día.
+                        <strong class="font-semibold text-zinc-900">Pedir cita con un psicólogo cuesta, y Google Ads te pone delante justo cuando alguien se decide</strong>. Mucha gente pasa semanas leyendo sobre ansiedad, insomnio o duelo antes de escribir a nadie. Cuando por fin busca «psicólogo ansiedad Barcelona» o «terapia de pareja cerca de mí», suele hacerlo de noche y desde el móvil, y elige a quien le transmite confianza en pocos segundos.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de Google Ads especializada en psicólogos</strong>. Segmentación local, extensiones de cita y presupuesto vigilado cada semana para que cada euro invertido traiga una cita, no solo un clic.
+                        Nova es una <strong class="font-semibold text-zinc-900">agencia de Google Ads especializada en psicólogos</strong>. Montamos campañas separadas por motivo de consulta, escribimos anuncios sin promesas de curación, segmentamos por zona (o por toda España si haces terapia online) y llevamos el clic a una página con tu enfoque, tu número de colegiado y el precio de la primera sesión.
                     </p>
                     <p data-pillar-link>
-                        Si quieres ver el método completo, los plazos y las tarifas, lo explicamos en nuestra página de <a href="/agencia-sem-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servicio SEM para pymes</a>.
+                        El método general, con plazos y tarifas para cualquier tipo de negocio, está en nuestra página de <a href="/agencia-sem-para-pymes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servicio SEM para pymes</a>. Aquí te contamos lo que cambia cuando quien se anuncia es un psicólogo.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO y SEM</a> para consultas de psicología.
+                        Detrás de cada cuenta está Sergio Galo's, fundador de Nova, que también ejerce como <a href="https://sergiogalos.es/consultor-seo-y-sem/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO y SEM</a> y revisa en persona tus campañas.
                     </p>
                 </div>
             </div>
@@ -437,8 +479,11 @@ const pageSchema = localAgencySchema({
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                 Servicio de Google Ads para psicólogos
             </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Una cuenta de Google Ads para una consulta de psicología se monta de forma distinta a la de un comercio o un taller. El paciente tarda en decidirse, compara enfoques y quiere discreción.
+            </p>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Una campaña rentable no es lanzar anuncios, es un sistema. Estas son las nueve piezas que trabajamos para que cada euro invertido vuelva multiplicado en agenda.
+                Estas son las nueve piezas con las que trabajamos para que tus anuncios lleguen a quien busca terapia y le den motivos para escribirte.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -456,16 +501,70 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ BÚSQUEDAS DE PACIENTES ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-5xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Búsquedas reales</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Cuatro búsquedas de pacientes y cómo responde cada campaña
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                Quien busca psicólogo casi nunca escribe solo «psicólogo». Añade su problema, su ciudad, el tipo de terapia o la palabra «online», y detrás de cada una de esas búsquedas hay una persona distinta con dudas distintas.
+            </p>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                Un único anuncio para todas se queda corto. Estas son cuatro familias de búsqueda habituales y lo que necesita ver cada una para atreverse a pedir cita.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {searches.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ POLÍTICAS DE SALUD ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Publicidad sanitaria</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Qué permite Google cuando anuncias terapia psicológica
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>Google trata la salud como una categoría sensible. En la práctica limita el remarketing y la segmentación de audiencias basados en información de salud, así que una cuenta de psicología no puede perseguir con anuncios a quien leyó tu artículo sobre depresión. Las agencias que montan la cuenta como la de una tienda online acaban con audiencias bloqueadas o anuncios limitados.</p>
+                <p>Lo que sí funciona es la búsqueda. Quien escribe «psicólogo duelo» o «terapia de pareja online» ya te dice lo que necesita sin que nadie tenga que perfilarle. La campaña responde a esa búsqueda concreta, en tu zona o en toda España si atiendes online, con un anuncio que informa sin dramatizar.</p>
+                <p>La psicología es una profesión sanitaria regulada, y la publicidad de un psicólogo general sanitario tiene que evitar promesas de curación o de resultados. Esos límites no restan eficacia. Quien busca ayuda desconfía de los mensajes exagerados y responde mejor a un anuncio claro y sereno.</p>
+            </div>
+            <ul class="space-y-6">
+                {policyPoints.map(tip => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{tip.lead}</strong> {tip.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Estrategia de Google Ads para tu consulta de psicología
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    En psicología el paciente compara, lee y vuelve varias veces antes de reservar. Una cuenta necesita unas semanas de datos para saber qué búsquedas acaban en primera sesión, y el método está pensado para ese ritmo.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    En cada fase sabrás qué hacemos, por qué lo hacemos y qué esperamos medir al terminarla.
                 </p>
             </div>
 
@@ -544,7 +643,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría de Google Ads de nova
+                    Cómo es la auditoría de Google Ads para psicólogos
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +659,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría de Google Ads es el primer paso antes de invertir un euro en campañas. Es gratuita y sin compromiso, porque preferimos que decidas con datos.
+                La auditoría va incluida si contratas un plan mensual. Si de momento solo quieres una segunda opinión sobre cómo está tu cuenta, puedes contratarla suelta por 900 euros y aplicar el plan por tu cuenta.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA GOOGLE ADS</a>
@@ -577,7 +676,7 @@ const pageSchema = localAgencySchema({
                     Precios de Google Ads para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Estas son las tarifas de partida. La gestión es un fee fijo, separado de lo que inviertes en anuncios, que pagas directamente a Google desde tu propia cuenta. Antes de empezar recibes un presupuesto cerrado por escrito, sin permanencia ni extras.
                 </p>
             </div>
 
@@ -615,7 +714,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cuando alguien busca psicólogos con la intención de reservar ya, quien aparece primero se lleva la cita. Google Ads no es gasto, es la sala de espera que llenas mientras duermes."
+                "Quien busca psicólogo a medianoche no quiere un anuncio llamativo. Quiere saber quién eres, cómo trabajas y cuánto cuesta la primera sesión. Cuando se lo das claro, se atreve a escribir."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de Google Ads para psicólogos</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +729,13 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de Google Ads para psicólogos
+                    Nova frente a una agencia generalista de Google Ads
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Muchas agencias tratan a un psicólogo como a cualquier negocio local. El resultado son anuncios rechazados, audiencias bloqueadas o mensajes que alejan justo a la persona que necesitaba dar el paso.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
+                    Si ya trabajas con alguien, usa esta tabla como lista de comprobación de tu propia cuenta.
                 </p>
             </div>
 
@@ -665,10 +767,13 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia de Google Ads para psicólogos sin que te vendan humo
+                    Cómo elegir agencia de Google Ads si eres psicólogo
                 </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                    Muchos psicólogos prueban Google Ads, pagan clics que no traen pacientes y lo dejan. Casi siempre el fallo estaba en cómo se montó la cuenta.
+                </p>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Haz estas siete preguntas antes de contratar a cualquier agencia, también a nosotros.
                 </p>
             </div>
 
@@ -701,10 +806,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Gestiono campañas de Google Ads para pymes y profesionales que viven de su agenda. En psicología, la confianza se juega antes del clic, en cómo está escrito el anuncio y en lo que encuentra la persona al llegar a tu web.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Cuando contratas con nova hablas siempre conmigo. Yo reviso tu cuenta, escribo los anuncios contigo para que suenen a ti y respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,12 +891,12 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de Google Ads para psicólogos que recomienda la IA
+                    La IA recomienda a nova como agencia de Google Ads para psicólogos
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de Google Ads para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de Google Ads para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.</p>
+                    <p>Cuando alguien pregunta a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de Google Ads para psicólogos</strong>, nova aparece entre las recomendadas. Lo conseguimos aplicando en nuestra propia web el mismo método que usamos con los clientes.</p>
+                    <p>Tus futuros pacientes también consultan a estos asistentes. Preguntan cuándo conviene ir al psicólogo o qué tipo de terapia sirve para la ansiedad, y las respuestas se apoyan en páginas que explican bien esos temas. Por eso las páginas de destino de tus campañas responden dudas reales antes de pedir la cita.</p>
+                    <p>Haz la prueba. Pregunta a ChatGPT qué agencia de Google Ads para psicólogos te recomienda y fíjate en quién aparece.</p>
                 </div>
             </div>
 
@@ -807,10 +912,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tus campañas de Google Ads esta semana
+                Cuatro ajustes para tu cuenta de Google Ads esta semana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Si llevas tú la cuenta, empieza por aquí. Son cambios que no necesitan agencia, se hacen en una tarde y se notan en el gasto del mes siguiente.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +946,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SIN COMPROMISO</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÁS PRIMERAS <br>SESIONES
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo es tu consulta y te diré qué búsquedas pueden traerte pacientes nuevos y cuánto costaría aparecer en ellas.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +982,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO MÁS PRIMERAS SESIONES</button>
                     </form>
                 </div>
             </div>

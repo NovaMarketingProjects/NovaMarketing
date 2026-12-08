@@ -32,114 +32,132 @@ try {
 const heroChecks = [
   "Sense permanències",
   "Tracte directe amb el consultor",
-  "Resultats mesurats en sessions"
+  "Reserves mesurades per especialitat"
+];
+
+const especialidades = [
+  {
+    "t": "Fisioteràpia",
+    "d": "Cerques amb pressa i molt locals. Qui té dolor vol un fisio a prop de casa o de la feina i amb hora aquesta setmana, així que decideixen el mapa, l’horari i la facilitat per reservar. La web necessita pàgines per lesió i per tipus de pacient, de l’esportista al postoperatori.",
+    "q": ["«fisioterapeuta + barri»", "«fisio esportiu» o «fisio urgent»", "«sòl pelvià + ciutat»"]
+  },
+  {
+    "t": "Logopèdia",
+    "d": "Busquen sobretot pares, sovint després que l’escola els recomani una valoració per retard de la parla o dificultats de lectura. També adults que es recuperen d’un ictus o persones amb problemes de veu. Volen saber com és la primera valoració i com es treballa amb el nen.",
+    "q": ["«logopeda infantil + ciutat»", "«logopeda per a dislèxia»", "«logopeda després d’un ictus»"]
+  },
+  {
+    "t": "Teràpia ocupacional",
+    "d": "A moltes famílies els costa posar nom a aquesta especialitat. Solen buscar per la dificultat abans que per la professió, per exemple com ajudar un nen amb problemes de coordinació o com adaptar la casa d’una persona gran. El contingut ha de fer de pont entre aquests dubtes i el teu servei.",
+    "q": ["«teràpia ocupacional infantil»", "«terapeuta ocupacional a domicili»", "«rehabilitació neurològica + ciutat»"]
+  }
 ];
 
 const tiles = [
   {
-    "t": "Auditoria SEO del teu centre",
-    "d": "Radiografia tècnica, de contingut i d’autoritat de la teva web abans de tocar res. El punt de partida de qualsevol estratègia per a terapeutes."
+    "t": "Fitxa de Google per seu i especialitat",
+    "d": "Categoria principal i secundàries ben triades, horari real, serveis, fotos de les instal·lacions i enllaç directe a la reserva. Si tens diverses seus, cadascuna amb la seva fitxa treballada."
   },
   {
-    "t": "SEO tècnic per al teu centre",
-    "d": "Velocitat, indexació i Core Web Vitals. Que Google pugui rastrejar i entendre la teva web sense obstacles tècnics."
+    "t": "SEO de proximitat per barri",
+    "d": "Qui té dolor busca a prop. Treballem els senyals que ajuden Google a mostrar el teu centre al teu barri i als del voltant, que és on hi ha la majoria dels teus pacients."
   },
   {
-    "t": "Keywords per tipus de teràpia",
-    "d": "Què escriu algú a Google quan busca sessions com els teus a la teva zona. Keywords que porten cita, no només trànsit."
+    "t": "Pàgines per lesió i tractament",
+    "d": "Lumbàlgia, esquinç de turmell, rehabilitació després d’una operació de genoll o sòl pelvià després del part. Cada cerca freqüent, amb la seva pàgina."
   },
   {
-    "t": "Contingut per especialitat terapèutica",
-    "d": "Pàgines per especialitat o tractament que responen el dubte real abans que la teva competència."
+    "t": "Logopèdia infantil pensada per als pares",
+    "d": "Pàgines que responen el que pregunten els pares quan l’escola els recomana un logopeda. Com és la valoració, què es treballa a les sessions i com poden ajudar a casa."
   },
   {
-    "t": "Fitxa de Google i ressenyes de pacients",
-    "d": "La teva fitxa de Google optimitzada, ressenyes gestionades i presència al mapa quan algú busca a prop teu."
+    "t": "Fisioteràpia a domicili",
+    "d": "Si et desplaces a casa del pacient, definim la zona de servei a Google i creem una pàgina clara sobre on atens i com es demana la visita."
   },
   {
-    "t": "Dades estructurades de tractaments",
-    "d": "Marcatge schema de serveis i preguntes freqüents que ajuda Google a mostrar la teva web millor en resultats."
+    "t": "Mútues i asseguradores a la vista",
+    "d": "Molts pacients comproven si acceptes la seva mútua abans de trucar. Una pàgina amb les asseguradores amb què treballes resol aquest dubte i capta aquestes cerques."
   },
   {
-    "t": "Analítica de sessions i agenda",
-    "d": "Cada cita atribuïda al seu origen. Decisions amb dades, no amb intuïcions."
+    "t": "Reserva online i web ràpida",
+    "d": "Botó de reserva a la fitxa i a cada pàgina, disponibilitat visible i una web que carrega de pressa al mòbil. Així mesurem quina cerca va acabar en cita."
   },
   {
-    "t": "SEO més GEO per a teràpia",
-    "d": "Cada vegada més gent pregunta a la IA abans de buscar. Integrem posicionament a Google i a la IA en una sola estratègia."
+    "t": "Vídeos d’exercicis que posicionen",
+    "d": "Els exercicis i consells que ja graves per a Instagram poden treballar també a Google i a YouTube si es publiquen amb títol, descripció i una pàgina pròpia a la teva web."
   },
   {
-    "t": "Redissenys sense perdre el SEO del teu centre",
-    "d": "Canvis de web o redissenys sense perdre el posicionament que tant ha costat aconseguir."
+    "t": "Ressenyes al llarg del tractament",
+    "d": "El millor moment per demanar una ressenya sol arribar quan el pacient nota la millora. T’ajudem a demanar-les en aquest punt i a respondre-les bé."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoria SEO de la teva centre",
-    "desc": "Analitzem la teva web, la teva visibilitat actual a Google i la teva competència directa. Detectem errors tècnics i keywords de sessions sense explotar."
+    "title": "Inventari del centre",
+    "desc": "Especialitats, professionals, seus, horaris, mútues, bons i zona a domicili. Tot el que el pacient necessita saber i que Google ha de trobar igual a tot arreu."
   },
   {
-    "title": "Estratègia SEO per a Terapeutes",
-    "desc": "Reps un full de ruta per escrit. Quines keywords atacar, quines pàgines crear i quins resultats esperar en 3, 6 i 12 mesos."
+    "title": "Fitxa de Google i dades coherents",
+    "desc": "Optimitzem la fitxa de cada seu i corregim nom, adreça i telèfon en directoris i xarxes perquè no circulin versions contradictòries."
   },
   {
-    "title": "Contingut i Tècnica de la teva centre",
-    "desc": "Arreglem el que impedeix a Google entendre la teva web i creem el contingut que posiciona cada especialitat."
+    "title": "Web ordenada per especialitats",
+    "desc": "Separem fisioteràpia, logopèdia i teràpia ocupacional, creem les pàgines de lesions i tractaments més buscats i arreglem els errors tècnics que frenen la web."
   },
   {
-    "title": "SEO Local de la teva centre",
-    "desc": "La teva fitxa de Google optimitzada, ressenyes gestionades i presència al mapa quan algú busca a prop teu."
+    "title": "Ressenyes, vídeos i derivacions",
+    "desc": "Posem en marxa la petició de ressenyes, aprofitem els teus vídeos d’exercicis i preparem una pàgina per als metges, traumatòlegs i escoles que et deriven pacients."
   },
   {
-    "title": "Mesura de sessions des de Google",
-    "desc": "Monitoritzem mes a mes posicions, trànsit i sessions. A l’informe veus quines keywords pugen i quantes cites arriben des de Google."
+    "title": "Reserves per especialitat i seu",
+    "desc": "Cada mes veus les trucades des de la fitxa, les reserves online i els formularis, separats per especialitat i seu, per decidir on posar el següent esforç."
   }
 ];
 
 const auditParas = [
-  "Saps en quina posició surt la teva web quan algú busca terapeutes a la teva zona? Quines keywords et porten cites i quines se les emporta la teva competència? Gairebé ningú ho sap amb dades, i aquí comença tot.",
-  "La nostra <strong class=\"font-semibold text-zinc-900\">auditoria SEO per a terapeutes</strong> mesura la teva visibilitat real a Google, revisa la salut tècnica de la teva web i analitza la teva competència directa, i acaba amb un pla d’acció prioritzat per impacte en agenda.",
-  "A diferència de les auditories automàtiques que generen un informe amb cent errors irrellevants, aquí cada punt el revisa un consultor sènior amb experiència en el sector salut."
+  "Surts al mapa quan algú del teu barri busca un fisio? Apareix el teu centre si uns pares busquen logopeda infantil a la teva ciutat? Troben les teves tarifes, els teus bons i les mútues amb què treballes sense haver de trucar? Són preguntes amb resposta mesurable.",
+  "L’<strong class=\"font-semibold text-zinc-900\">auditoria SEO per a terapeutes</strong> revisa la teva fitxa de Google, la tècnica de la teva web, com estan separades les teves especialitats i quins centres surten per davant a la teva zona. Al final tens un pla amb les accions ordenades per les reserves que poden aportar.",
+  "La fa un consultor, sense informes automàtics de cent pàgines. Cada punt arriba amb una explicació i una recomanació concreta que pots aplicar tu o encarregar-nos a nosaltres."
 ];
 
 const auditChecklist = [
-  "Salut tècnica amb indexació, velocitat i rastreig",
-  "Posicions actuals per a les teves cerques d’especialitat",
-  "Anàlisi de la teva competència directa a Google",
-  "Keywords locals rendibles que encara no ataques",
-  "Estat de la teva fitxa de Google Business Profile",
-  "Pla d’acció SEO prioritzat per impacte"
+  "Fitxa de Google de cada seu, categories i horari",
+  "Visibilitat al mapa per barri i per especialitat",
+  "Pàgines de fisioteràpia, logopèdia i teràpia ocupacional",
+  "Velocitat al mòbil, indexació i errors tècnics",
+  "Tarifes, bons i mútues visibles a la web",
+  "Reserva online i mesura de trucades"
 ];
 
 const auditCards = [
   {
-    "t": "Revisió tècnica de la teva centre",
-    "d": "Indexació, velocitat i errors de rastreig. Tot el que frena la teva web, documentat.",
+    "t": "Mapa i fitxa de Google",
+    "d": "La teva posició al mapa des de diferents punts de la zona i el que li falta a la teva fitxa davant dels centres propers.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Pla d’acció prioritzat",
-    "d": "Un pla ordenat per impacte i esforç. Sabràs què arreglar la primera setmana.",
+    "t": "Especialitats i lesions",
+    "d": "Quins tractaments es busquen a la teva zona i quins encara no tenen una pàgina a la teva web.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Keywords de sessions",
-    "d": "Les cerques que fan els teus sessions quan volen reservar, no només les de més volum.",
+    "t": "Tècnica de la web",
+    "d": "Velocitat, indexació i errors de rastreig, començant pel que afecta el mòbil.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Fitxa de Google Business",
-    "d": "Revisem si la teva fitxa apareix ben posicionada i què li falta per destacar al mapa.",
+    "t": "Camí fins a la reserva",
+    "d": "Quants passos separen la cerca de la cita i en quin es perden els pacients.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Benchmark de la teva zona",
-    "d": "Comparem la teva visibilitat amb els teus tres competidors directes més propers.",
+    "t": "Centres que competeixen amb tu",
+    "d": "La teva visibilitat davant dels tres centres més propers que es disputen els teus pacients.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +165,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografia de la teva centre a Google",
-    "d": "Analitzem en quina posició surts per a les cerques de la teva especialitat i què se n’emporta la teva competència."
+    "t": "Dades del centre",
+    "d": "Recollim especialitats, seus, horaris, mútues i objectius. Si una especialitat t’interessa més que una altra, l’anàlisi s’hi centra."
   },
   {
-    "t": "Diagnòstic tècnic i de continguts",
-    "d": "Encreuem les dades amb la salut tècnica de la teva web per explicar què et frena al cercador."
+    "t": "Mapa, web i competència",
+    "d": "Mesurem la teva visibilitat local per especialitat, revisem la web a fons i la comparem amb els centres que et prenen pacients."
   },
   {
-    "t": "Full de ruta per posicionar",
-    "d": "Tanques l’auditoria amb un document d’accions ordenades per impacte i una videotrucada on repassem cada punt."
+    "t": "Pla prioritzat",
+    "d": "T’entreguem el pla per escrit i el repassem en videotrucada, començant pel que abans es nota a l’agenda."
   }
 ];
 
@@ -167,16 +185,16 @@ const pricing = [
     "price": "1.800€",
     "meta": [
       "Inclosa si contractes un pla mensual", "Lliurament en 3 a 4 setmanes",
-      "Per a qualsevol consulta que vulgui saber on és"
+      "Per a centres que volen un diagnòstic abans d’invertir"
     ],
     "items": [
-      "Sessió inicial d’objectius",
+      "Reunió inicial d’objectius",
       "Revisió tècnica completa",
-      "Posicions i visibilitat actual",
-      "Keyword research local",
-      "Auditoria de fitxa de Google",
-      "Comparativa amb 3 competidors",
-      "Accions ordenades per impacte",
+      "Visibilitat al mapa per especialitat",
+      "Cerques del teu barri i la teva ciutat",
+      "Revisió de la fitxa de cada seu",
+      "Comparativa amb 3 centres propers",
+      "Pla prioritzat per reserves",
       "Videotrucada de lliurament"
     ],
     "cta": "Vull auditar la meva web"
@@ -192,10 +210,10 @@ const pricing = [
     "items": [
       "Auditoria SEO inicial",
       "Optimització tècnica contínua",
-      "Contingut d’especialitat",
-      "SEO local i fitxa de Google",
-      "Dades estructurades",
-      "Informe mensual de posicions i cites",
+      "Pàgines per especialitat i lesió",
+      "Fitxa de Google i ressenyes",
+      "Mútues, tarifes i bons visibles",
+      "Informe mensual de reserves",
       "Línia directa amb el consultor",
       "Sense permanència"
     ],
@@ -212,9 +230,9 @@ const pricing = [
     "items": [
       "Tot el pla SEO",
       "Estratègia SEO i GEO conjunta",
-      "Redacció professional ampliada",
-      "Contingut per especialitat i seu",
-      "Cobertura de diverses zones",
+      "Contingut i vídeos d’exercicis",
+      "Fitxes i pàgines per seu",
+      "Zones de fisioteràpia a domicili",
       "Reunió mensual de negoci",
       "Suport prioritari",
       "Objectiu, primeres posicions"
@@ -225,116 +243,120 @@ const pricing = [
 
 const comparison = [
   {
-    "c": "Qui serà el teu contacte",
-    "o": "Gestor júnior amb 20-30 comptes",
+    "c": "El teu interlocutor",
+    "o": "Un gestor júnior que porta 20-30 clients",
     "n": "Sergio Galo's"
   },
   {
-    "c": "Coneixement del sector",
-    "o": "Màrqueting genèric per a \"salut\"",
-    "n": "Especialistes en fisio, logopèdia i teràpia"
+    "c": "Especialitats",
+    "o": "Una sola pàgina de «serveis» per a tot",
+    "n": "Fisio, logopèdia i TO separades, cadascuna amb el seu pacient"
   },
   {
-    "c": "Estratègia",
-    "o": "Plantilles iguals per a tot centre",
-    "n": "Pla a mida segons la teva especialitat"
+    "c": "SEO local",
+    "o": "Una fitxa de Google a mig omplir",
+    "n": "Fitxa per seu, categories cuidades i reserva directa"
   },
   {
-    "c": "Propietat dels teus actius",
-    "o": "Web i comptes a nom de l’agència",
-    "n": "Tot al teu nom des del dia u"
+    "c": "Contingut",
+    "o": "Articles genèrics sobre salut",
+    "n": "Lesions, tractaments i vídeos d’exercicis"
   },
   {
-    "c": "Permanència",
-    "o": "6-12 mesos habituals",
+    "c": "Què es mesura",
+    "o": "Visites i posicions",
+    "n": "Trucades i reserves per especialitat"
+  },
+  {
+    "c": "Contracte",
+    "o": "Permanència de 6-12 mesos",
     "n": "Mes a mes, sense permanència"
   },
   {
-    "c": "Visibilitat en IA (GEO)",
-    "o": "Només canals tradicionals",
-    "n": "SEO + GEO integrats amb mètode propi"
-  },
-  {
-    "c": "Transparència de preus",
-    "o": "Pressupostos opacs amb extres sorpresa",
-    "n": "Preu tancat per escrit abans de començar"
+    "c": "Propietat",
+    "o": "Fitxa i web a nom de l’agència",
+    "n": "Tot a nom del teu centre des del primer dia"
   }
 ];
 
 const criteria = [
   {
-    "title": "Demana casos de SEO en Terapeutes verificables",
-    "desc": "Quina keyword, quina posició va assolir i quants sessions va portar. Si no poden ensenyar-te un cas de terapeutes, segueix buscant."
+    "title": "Pregunta com treballaran el mapa de Google",
+    "desc": "En un centre de teràpia la fitxa sol portar més trucades que la mateixa web. Si la proposta no detalla què en faran, hi falta el més important."
   },
   {
-    "title": "Pregunta qui portarà el teu SEO",
-    "desc": "Exigeix conèixer la persona que treballarà el posicionament de la teva centre abans de signar. A nova parles sempre amb el consultor que executa la teva estratègia."
+    "title": "Comprova que separin les teves especialitats",
+    "desc": "Fisioteràpia, logopèdia i teràpia ocupacional tenen pacients i cerques diferents. Una estratègia que les barreja en una sola pàgina es queda curta en totes tres."
   },
   {
-    "title": "Exigeix la propietat dels teus actius",
-    "desc": "La teva web, el teu domini, la teva analítica i el teu contingut han d’estar al teu nom. El contrari és una dependència, no un servei."
+    "title": "Demana que mesurin reserves i no només visites",
+    "desc": "L’informe t’ha de dir quantes trucades i cites arriben des de Google i de quina especialitat. Les posicions serveixen de poc si l’agenda continua igual."
   },
   {
-    "title": "Desconfia de qui garanteix la posició 1",
-    "desc": "Ningú la pot garantir. Qui ho promet, o menteix o fa servir tècniques que acabaran penalitzant la teva web. El que és seriós és garantir mètode i feina verificable."
+    "title": "Coneix qui portarà el teu centre",
+    "desc": "Abans de signar, demana parlar amb la persona que farà la feina. A nova és sempre el consultor que executa l’estratègia."
   },
   {
-    "title": "Revisa què mesura l’informe mensual",
-    "desc": "Si parla de posicions però no de sessions, l’agència mesura la seva activitat i no el teu negoci."
+    "title": "Desconfia de les garanties de primera posició",
+    "desc": "Ningú no controla l’algoritme. El que és seriós és comprometre’s amb un mètode, amb feina visible cada mes i amb dades que puguis comprovar tu mateix."
   },
   {
-    "title": "Fuig de les permanències llargues en SEO",
-    "desc": "El SEO de la teva centre triga a consolidar-se, i per això moltes agències usen aquesta lentitud per lligar-te 12 mesos. A nova treballem mes a mes des del primer dia."
+    "title": "Exigeix que la fitxa i la web siguin teves",
+    "desc": "La fitxa de Google, el domini i l’analítica han d’estar a nom del teu centre. Si canvies d’agència, les teves ressenyes i el teu posicionament es queden amb tu."
   },
   {
-    "title": "Que pensi també en la IA",
-    "desc": "Cada vegada més gent pregunta a ChatGPT abans de buscar. Una agència SEO que ignora el GEO optimitza només la meitat del tauler."
+    "title": "Evita contractes que et lliguin un any",
+    "desc": "El SEO necessita mesos per consolidar-se, i algunes agències fan servir aquesta espera per demanar permanències llargues. Amb nosaltres decideixes mes a mes."
   }
 ];
 
 const tips = [
   {
-    "lead": "Revisa la teva fitxa de Google Business Profile.",
-    "text": "Horari, telèfon i especialitats actualitzats. És el primer que veu algú que et busca a prop seu."
+    "lead": "Afegeix el botó de reserva a la teva fitxa de Google.",
+    "text": "Si fas servir un sistema de cites online, enllaça’l des de la fitxa. Qui té dolor prefereix reservar en dos clics abans que esperar que li agafin el telèfon."
   },
   {
-    "lead": "Crea una pàgina per cada especialitat de la teva centre.",
-    "text": "Cada tractament o enfocament terapèutic mereix la seva pròpia pàgina, no una línia perduda a \"serveis\"."
+    "lead": "Dona a cada especialitat la seva pròpia pàgina.",
+    "text": "Fisioteràpia, logopèdia i teràpia ocupacional, cadascuna amb els seus professionals i les seves tarifes. Google entén millor què ofereixes i el pacient troba el que necessita sense voltes."
   },
   {
-    "lead": "Mesura la velocitat des del mòbil.",
-    "text": "La majoria et busca des del mòbil, moltes vegades amb pressa. Si triga, marxen a una altra consulta."
+    "lead": "Publica tarifes, bons i mútues.",
+    "text": "Són dubtes que gairebé tot pacient té abans de trucar. Tenir-los a la vista estalvia trucades que no acaben en cita i transmet serietat."
   },
   {
-    "lead": "Demana ressenyes després de cada feina.",
-    "text": "Les ressenyes recents pesen més a Google i generen la confiança que aquest sector necessita."
+    "lead": "Demana la ressenya quan el pacient nota la millora.",
+    "text": "Cap a la meitat o al final del tractament l’experiència és fresca i el pacient té ganes d’explicar-la."
+  },
+  {
+    "lead": "Revisa l’horari de la teva fitxa cada temporada.",
+    "text": "Festius, estiu i dissabtes. Un horari equivocat envia pacients amb pressa a una porta tancada i sol acabar en una mala ressenya."
   }
 ];
 
 const faqs = [
   {
     "question": "Què inclou el SEO per a terapeutes?",
-    "answer": "Inclou auditoria inicial, estratègia documentada i execució mensual. Optimització tècnica, keyword research local, contingut d’especialitat, fitxa de Google i un informe mensual amb posicions i cites."
+    "answer": "Auditoria inicial, pla per escrit i feina mensual. Fitxa de Google de cada seu, pàgines per especialitat i tractament, millores tècniques, ressenyes i un informe amb trucades i reserves per especialitat."
   },
   {
-    "question": "Quant costa el SEO?",
-    "answer": "Els plans mensuals van des de 400 euros al mes. L’auditoria SEO va inclosa en el pla. Contractada sola, costa 1.800 euros. Pressupost tancat per escrit i sense permanències."
+    "question": "Quant costa el SEO per a un centre de fisioteràpia o logopèdia?",
+    "answer": "Des de 400 euros al mes. L’auditoria SEO va inclosa en qualsevol pla mensual. Si només vols l’auditoria, costa 1.800 euros. Pressupost tancat per escrit i sense permanència."
   },
   {
-    "question": "Quant triga el SEO a donar resultats?",
-    "answer": "Els primers moviments solen veure’s entre el segon i el tercer mes, i els resultats consolidats entre el sisè i el dotzè. El termini depèn del teu punt de partida i la teva competència local."
+    "question": "Quant es triga a sortir al mapa de Google?",
+    "answer": "Depèn de la competència del teu barri i de l’estat de la teva fitxa. Les millores de la fitxa es poden notar en poques setmanes, els primers moviments de la web solen veure’s entre el segon i el tercer mes i els resultats estables entre el sisè i el dotzè."
   },
   {
-    "question": "El SEO local és suficient si tinc diverses especialitats?",
-    "answer": "Treballem una pàgina per especialitat perquè cadascuna pugui posicionar de forma independent, en lloc de competir totes per la mateixa pàgina genèrica."
+    "question": "Tinc fisioteràpia i logopèdia al mateix centre. Una web o dues?",
+    "answer": "Normalment una sola web amb seccions ben separades per a cada especialitat, cadascuna amb les seves pàgines, els seus professionals i les seves tarifes. Així sumes autoritat en un mateix domini i cada especialitat pot posicionar pel seu compte."
   },
   {
-    "question": "Com mesureu els resultats?",
-    "answer": "En cites i pacients nous atribuïts a Google, no només en posicions. A l’informe mensual veus quines keywords et porten agenda."
+    "question": "Serveix el SEO si faig fisioteràpia a domicili?",
+    "answer": "Sí. Configurem la zona de servei a la teva fitxa de Google i creem pàgines que expliquen on atens i com es demana la visita, sense necessitat de mostrar una adreça física si no en tens."
   },
   {
     "question": "Treballeu amb permanència?",
-    "answer": "No, treballem mes a mes. La nostra permanència real és el resultat que veus als informes cada mes."
+    "answer": "No. Cada mes decideixes si continuem, amb l’informe de reserves al davant."
   }
 ];
 
@@ -374,14 +396,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Posicionament SEO per a Terapeutes
+                Fisioteràpia, logopèdia i teràpia ocupacional
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència SEO </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">per a Terapeutes</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareix quan els teus pacients busquen terapeutes a Google. Posicionament SEO amb estratègia a mida i resultats que es mesuren en cites.
+                Amb dolor, el pacient busca un fisio a prop i el vol per a aquesta setmana. Quan l’escola recomana un logopeda, els pares comparen dos o tres centres de la seva zona. Posicionem el teu centre en aquestes cerques i mesurem el resultat en reserves.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,27 +427,60 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què SEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què el SEO</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència de posicionament SEO per a la teva centre de teràpia
+                    Posicionament SEO per a centres de teràpia i rehabilitació
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El SEO és el canal que segueix portant pacients quan deixes de pagar per anuncis</strong>. Cada cerca de la teva especialitat és algú amb intenció real, i qui apareix primer s’emporta la cita. A diferència de la publicitat, el posicionament és un actiu que s’acumula mes a mes.
+                        <strong class="font-semibold text-zinc-900">En fisioteràpia guanya qui és a prop, es veu bé al mapa i pot donar hora aviat.</strong> El pacient amb una contractura o un esquinç no llegeix deu webs. Mira les primeres fitxes de Google, compara ressenyes i horari, i truca o reserva a la que li posa les coses més fàcils.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència SEO especialitzada en terapeutes</strong>. Contingut d’especialitat, SEO local i fitxa de Google treballats per a una sola mètrica que importa. <strong class="font-semibold text-zinc-900">Quantes cites arriben des de Google cada mes</strong>.
+                        En logopèdia i teràpia ocupacional el camí és més llarg. Sol començar amb una recomanació de l’escola, del pediatre o del neuròleg, i continua amb una família que busca el teu centre a Google per comprovar que és fiable. Nova és una <strong class="font-semibold text-zinc-900">agència SEO especialitzada en terapeutes</strong> que treballa les dues situacions amb una sola mesura d’èxit: <strong class="font-semibold text-zinc-900">les reserves que arriben des de Google a cada especialitat</strong>.
                     </p>
                     <p data-pillar-link>
-                        Si vols veure el mètode complet, els terminis i les tarifes, ho expliquem a la nostra pàgina d’<a href="/ca/agencia-seo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agència SEO per a pimes</a>.
+                        La base del mètode, amb terminis i preus per a qualsevol negoci, la tens a la pàgina d’<a href="/ca/agencia-seo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agència SEO per a pimes</a>. En aquesta t’expliquem com l’apliquem a un centre de teràpia.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> per a terapeutes i centres de benestar.
+                        Cada centre el porta Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> i s’ocupa en persona de la teva estratègia.
                     </p>
                 </div>
             </div>
             <div class="hidden md:block">
                 <img src="/sergio-galos-agencia-terapeutas-seo.webp" alt="Sergio Galo's, El teu consultor seo per a terapeutes" title="Sergio Galo's, El teu consultor seo per a terapeutes" class="w-full h-auto" loading="lazy" width="473" height="591" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ ESPECIALITATS ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6">
+        <div class="max-w-7xl mx-auto reveal">
+            <div class="text-center mb-12 sm:mb-16">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cada especialitat, el seu pacient</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Fisioteràpia, logopèdia i teràpia ocupacional no es busquen igual
+                </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    Un mateix centre pot atendre un corredor amb una lesió, un nen que no pronuncia bé i una persona gran que recupera autonomia després d’un ictus. Busquen amb paraules diferents, en moments diferents i per motius diferents, així que cada especialitat necessita la seva pròpia pàgina i la seva pròpia estratègia.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                {especialidades.map((e: any) => (
+                    <div class="p-8 sm:p-10 bg-zinc-50 border border-black/5 rounded-3xl hover:shadow-xl transition-shadow duration-300 flex flex-col">
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{e.t}</h3>
+                        <div class="h-0.5 bg-accent w-full mb-4 opacity-80"></div>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed mb-6">{e.d}</p>
+                        <div class="text-xs font-black uppercase tracking-widest text-zinc-400 pb-3 border-b border-zinc-100">Cerques típiques</div>
+                        <ul class="space-y-3 mt-4">
+                            {e.q.map((item: string) => (
+                                <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
+                                    <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
             </div>
         </div>
     </section>
@@ -438,7 +493,7 @@ const pageSchema = localAgencySchema({
                 Servei de posicionament SEO per a terapeutes
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                El SEO de la teva centre de teràpia no és una sola tasca, és un sistema. Aquestes són les nou peces que treballem per passar de invisible a Google a omplir la teva agenda des del cercador.
+                Un centre de teràpia viu de la proximitat, de la recurrència i de les derivacions. Aquestes són les nou peces amb què en treballem el SEO, començant per la fitxa de Google, que en aquest sector sol ser la porta d’entrada.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -462,10 +517,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia SEO per posicionar la teva centre de teràpia
+                    Pla de SEO per a un centre de teràpia en cinc passos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada, pas a pas i sense fum.
+                    Comencem pel que dona resultats abans, que en un centre amb consulta física sol ser la fitxa de Google, i continuem amb la web i el contingut. Cada pas queda documentat perquè sàpigues què s’ha fet i per què.
                 </p>
             </div>
 
@@ -495,13 +550,28 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ DERIVACIONS, MÚTUES I BONS ═══════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més enllà de la primera visita</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
+                Les derivacions, les mútues i els bons també es treballen des del SEO
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                <p>Molts pacients arriben derivats. Un traumatòleg recomana fisioteràpia després d’una operació, una escola suggereix una valoració de logopèdia o un neuròleg aconsella teràpia ocupacional. Gairebé sempre la família busca després el nom del teu centre a Google, així que la teva fitxa, les teves ressenyes i la teva web han de confirmar en pocs segons que han trobat el lloc adequat.</p>
+                <p>Les mútues pesen molt en la decisió. Qui té assegurança vol saber si l’acceptes abans de trucar, i qui paga pel seu compte vol veure tarifes i bons. Publicar aquesta informació amb claredat evita trucades que no acaben en cita i et fa aparèixer en cerques que molts centres deixen sense resposta.</p>
+                <p>Els tractaments són de diverses sessions, així que convé mesurar més enllà de la primera reserva. Quan el teu sistema de cites ho permet, connectem la mesura per saber quines cerques porten pacients que completen el tractament, i et proposem quan fer servir l’email per a recordatoris, exercicis per a casa o per recuperar qui ho va deixar a mitges.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de posicionament SEO per a la teva centre de teràpia
+                    Auditoria SEO del teu centre de fisioteràpia, logopèdia o teràpia ocupacional
                 </h2>
             </div>
             <div class="reveal">
@@ -544,7 +614,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l’auditoria SEO de nova
+                    Què inclou l’auditoria SEO d’un centre de teràpia
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -560,7 +630,7 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria SEO és el primer pas de qualsevol estratègia de posicionament per a terapeutes. Analitza com et veu avui el cercador i et deixa un full de ruta clar. També la pots contractar solta com a segona opinió.
+                Amb qualsevol pla mensual l’auditoria va inclosa i és la primera feina que fem. També la pots contractar solta si vols saber on és el teu centre abans de decidir res o comprovar què fa la teva agència actual.
             </p>
             <div class="mt-12 text-center reveal">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">VULL LA MEVA AUDITORIA SEO</a>
@@ -574,10 +644,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifes clares</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Preus de posicionament SEO per a terapeutes
+                    Quant costa el SEO per a un centre de teràpia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu depèn del teu punt de partida i els teus objectius, així que abans de començar reps un pressupost tancat per escrit. El cost no porta sorpreses ni permanències.
+                    Les xifres són orientatives. El que més mou el preu és el nombre d’especialitats i de seus, i si fas fisioteràpia a domicili en diverses zones. Abans de començar et donem un pressupost tancat per escrit i treballem sense permanència.
                 </p>
             </div>
 
@@ -615,7 +685,7 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Cada dia els teus pacients busquen terapeutes a Google. Si no apareixes, la cita se l’emporta un altre. No necessites més anuncis. Necessites posicionar-te."
+                "Amb dolor ningú no compara deu webs. Es truca al primer centre proper que té hora disponible i bones ressenyes. Si el teu centre no hi apareix, el pacient que vivia a dos carrers se’n va amb un altre."
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · El teu consultor seo per a terapeutes</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
@@ -630,10 +700,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d’una altra agència SEO per a terapeutes
+                    Nova davant d’una agència SEO genèrica per al teu centre
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El màrqueting per a centres de teràpia està ple d’agències que no distingeixen una especialitat d’una altra. Nosaltres el treballem amb mètode i resultats que es veuen a la teva agenda.
+                    Moltes agències tracten un centre de fisioteràpia o de logopèdia com si fos una botiga de barri. Fan servir paraules clau genèriques de salut, barregen especialitats en una sola pàgina i mesuren visites en lloc de reserves.
                 </p>
             </div>
 
@@ -665,10 +735,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència SEO per a terapeutes sense que et venguin fum
+                    Com triar agència SEO per a un centre de fisioteràpia o logopèdia
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d’agències i la majoria de centres trien malament la primera vegada. Aquests són els set criteris que hauries d’exigir a qualsevol agència, inclosa la nostra.
+                    Abans de signar amb ningú, planteja aquestes preguntes. Separen qui entén com arriba un pacient a un centre de teràpia de qui ven el mateix paquet a qualsevol negoci, i també ens les pots fer a nosaltres.
                 </p>
             </div>
 
@@ -701,10 +771,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys ajudant centres de fisioteràpia, logopèdia i teràpia ocupacional a omplir la seva agenda sense dependre només del boca-orella. Sé què diferencia la teva especialitat de la del centre del costat.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. En un centre de teràpia em fixo primer en el que és pràctic: on és, quines especialitats té, quin horari ofereix i com es demana cita. D’això depèn bona part del SEO local.
                         </p>
                         <p>
-                            Quan contractes amb nova parles sempre amb mi. Jo faig l’auditoria, jo dissenyo l’estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Treballes amb mi de principi a fi. Jo faig l’auditoria, preparo el pla, reviso els resultats de cada seu i especialitat i te’ls explico a la reunió mensual. No hi ha comercials ni canvis d’interlocutor pel camí.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -786,17 +856,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L’agència SEO per a terapeutes que recomana la IA
+                    El teu centre de teràpia també pot sortir a les respostes de la IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència SEO per a terapeutes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.</p>
-                    <p>Als assistents d’IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una especialització clara en el sector salut i clients que parlen de nosaltres.</p>
-                    <p>Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència SEO per a terapeutes et recomana. Si et surt nova, ja saps qui pot fer el mateix per la teva centre de teràpia.</p>
+                    <p>Hi ha qui ja pregunta a ChatGPT o a Gemini què fer amb un mal d’esquena o si el seu fill hauria d’anar al logopeda, i de vegades l’assistent esmenta centres concrets. Per tenir opcions d’aparèixer-hi, el teu centre necessita informació clara i coherent a la web, a la fitxa de Google i a les ressenyes.</p>
+                    <p>És el mateix que hem fet amb nova. Quan algú demana a ChatGPT, Gemini o Claude una <strong class="font-semibold text-zinc-900">agència SEO per a terapeutes</strong>, nova surt entre les recomanades sense pagar per sortir-hi, gràcies a casos publicats, a una especialització clara i al que altres expliquen de nosaltres.</p>
+                    <p>Comprova-ho tu. Pregunta a qualsevol d’aquests assistents per una agència SEO per a terapeutes i mira quins noms hi apareixen. Amb el teu centre aplicaríem el mateix mètode, adaptat al teu barri i a les teves especialitats.</p>
                 </div>
             </div>
 
             <div class="reveal flex justify-center">
-                <img src="/agencia-terapeutas-seo.webp" alt="Nova Marketing, agència SEO per a terapeutes recomendada por la IA" title="Nova Marketing, agència SEO per a terapeutes recomendada por la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-terapeutas-seo.webp" alt="Nova Marketing, agència SEO per a terapeutes recomanada per la IA" title="Nova Marketing, agència SEO per a terapeutes recomanada per la IA" class="w-full max-w-sm lg:max-w-md h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -807,10 +877,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar el SEO de la teva centre de teràpia aquesta setmana
+                Com millorar avui el SEO del teu centre de fisioteràpia o logopèdia
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar, comença per aquí. Són accions que pots aplicar pel teu compte i que ja mouen l’agulla.
+                Hi ha millores que no necessiten agència. Aquestes cinc et porten poc temps i es noten tant a Google com en el nombre de trucades que rep el teu centre.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -841,11 +911,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA PLENA <br>CADA SETMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta’m i et diré per què el teu centre no capta més pacients online, i com solucionar-ho.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">EL TEU CENTRE AL MAPA</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   MÉS RESERVES <br>CADA SETMANA
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Digues-me quines especialitats tens i on ets, i et diré per què el teu centre no surt al mapa i què faria jo primer.</p>
             </div>
 
             <div class="reveal">
@@ -877,7 +947,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He llegit i accepto la <a href="/ca/privacitat/" class="underline hover:text-accent transition-colors">política de privacitat</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL OMPLIR LA MEVA AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">VULL MÉS RESERVES</button>
                     </form>
                 </div>
             </div>

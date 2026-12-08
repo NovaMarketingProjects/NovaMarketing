@@ -21,46 +21,30 @@ try {
 } catch {}
 
 const steps = [
-  { title: "Auditoria SEO del teu negoci a Sabadell", desc: "Analitzem la teva web, la teva visibilitat actual a Google i la teva competència directa. Detectem errors tècnics, keywords rendibles sense explotar i oportunitats de venda que la teva competència ja està capturant. Aquest és el teu punt de partida real." },
-  { title: "Estratègia documentada per al Vallès", desc: "Reps un full de ruta per escrit. Quines keywords atacar, quin contingut crear, què arreglar a la teva web i quins resultats esperar en 3, 6 i 12 mesos. Saps en què s'inverteix cada euro abans d'invertir-lo." },
-  { title: "Optimització tècnica i continguts", desc: "Arreglem el que impedeix a Google entendre la teva web i creem el contingut que posiciona. Velocitat, indexació, arquitectura, pàgines de servei i articles pensats per atraure clients, no només visites." },
-  { title: "Autoritat local i enllaços", desc: "Google posiciona qui considera una referència. Aconseguim enllaços de mitjans i directoris rellevants del teu sector que augmenten l'autoritat del teu domini i empenyen les teves posicions." },
-  { title: "Mesura de leads mes a mes", desc: "Monitoritzem mes a mes les teves posicions, el teu trànsit i els teus leads. A l'informe veus quines keywords pugen, quants clients arriben des de Google i què toca ajustar el mes següent." }
-];
-
-const criteria = [
-  { title: "Demana casos d'èxit verificables", desc: "Un mur de logos no demostra res. Demana casos amb dades concretes. Quina keyword, quina posició va assolir, en quant de temps i amb quina inversió. Una agència SEO seriosa hauria de poder ensenyar-te resultats de negocis com el teu. Si no poden ensenyar-te'n ni un, segueix buscant." },
-  { title: "Pregunta qui portarà el teu compte", desc: "En moltes agències ven un director i executa un júnior amb 30 comptes. Exigeix conèixer la persona que treballarà el teu projecte abans de signar. A nova parles sempre amb el consultor que executa la teva estratègia SEO, presencialment o per videotrucada." },
-  { title: "Exigeix la propietat dels teus actius", desc: "La web, el domini, l'analítica i la fitxa de Google Business Profile han d'estar al teu nom. És més habitual del que sembla que una pime porti anys pagant i descobreixi en canviar d'agència que no és propietària ni del seu propi domini. Això no és un servei, és una dependència." },
-  { title: "Desconfia de qui garanteix la posició 1 a Google", desc: "Ningú pot garantir la posició 1. Qui ho promet, o menteix o fa servir tècniques que acabaran penalitzant la teva web. El que és seriós és garantir mètode, transparència i feina verificable mes a mes." },
-  { title: "Revisa què mesura l'informe mensual", desc: "Si l'informe parla d'impressions i posicions però no de trucades, formularis i vendes, l'agència està mesurant la seva activitat i no el teu negoci. El SEO d'una pime es mesura en clients nous i pressupostos sol·licitats." },
-  { title: "Fuig de les permanències llargues", desc: "Una permanència de 12 mesos protegeix l'agència, no a tu. La feina ben feta reté clients sense necessitat de contractes que els lliguin. Per això a nova treballem mes a mes." },
-  { title: "Que pensi també en la IA", desc: "Cada cop més clients pregunten a ChatGPT o Perplexity en lloc de buscar a Google. Una agència SEO que ignora el posicionament en IA està optimitzant només la meitat del tauler. Nosaltres integrem SEO i GEO en una sola estratègia." }
+  { title: "Reunió a Sabadell", desc: "Ens veiem a l'oficina o al teu negoci. Repassem els teus serveis, els teus clients actuals, la zona on vens i el que has provat fins ara a Google. Surts d'aquesta primera reunió amb una idea clara del que es pot esperar." },
+  { title: "Auditoria i full de ruta", desc: "Revisem la teva web, la teva fitxa i els teus competidors de la ciutat. T'entreguem per escrit quines cerques atacar, què arreglar primer i quins resultats esperar als 3, 6 i 12 mesos." },
+  { title: "Arranjaments tècnics i fitxa de Google", desc: "Corregim el que frena Google, des de la velocitat fins als errors de rastreig. En paral·lel completem la fitxa de Google, que en els negocis de barri sol donar els primers resultats." },
+  { title: "Contingut i autoritat local", desc: "Creem o reescrivim les pàgines que han de posicionar i busquem mencions en mitjans i entitats del Vallès. Cada pàgina respon a una cerca concreta del teu client." },
+  { title: "Informe i reunió mensual", desc: "Cada mes veus posicions, visites, trucades i formularis, i ho comentem junts. Si alguna cosa no avança, canviem el pla del mes següent." }
 ];
 
 const faqs = [
-  { question: "Quant costa el posicionament SEO a Sabadell?", answer: "Els plans mensuals van des de 400 euros al mes. L'auditoria SEO va inclosa en el pla. Contractada sola, costa 1.800 euros. Treballar amb una agència SEO de Sabadell sol sortir més ajustat que fer-ho amb una de Barcelona ciutat amb els mateixos resultats. Pressupost tancat per escrit i sense permanències." },
-  { question: "Quines keywords funcionen per a una pime de Sabadell?", answer: "Depèn del teu client. Per al comerç i els serveis del centre manen les cerques locals amb intenció immediata. Per a la indústria dels polígons funcionen les keywords tècniques B2B que fan els responsables de compres. L'auditoria et diu exactament quines atacar primer." },
-  { question: "Feu SEO per a la indústria dels polígons?", answer: "Sí, és un dels nostres perfils habituals. Les empreses B2B de Can Roqueta, Sant Pau de Riu-sec i la resta del Vallès tenen clients que busquen proveïdors a Google. Posicionem keywords tècniques que generen pressupostos i contractes, no només visites." },
-  { question: "Podem reunir-nos en persona a Sabadell?", answer: "Sí. La nostra oficina és al Carrer de Bilbao, 1, a Sabadell, així que les reunions poden ser presencials tant a la nostra oficina com al teu negoci, a qualsevol punt de la ciutat o del Vallès Occidental." },
-  { question: "Quant triga el SEO a Sabadell?", answer: "En un mercat de competència mitjana com Sabadell, els primers moviments solen veure's entre el segon i el tercer mes, i els resultats consolidats entre el sisè i el dotzè. Al full de ruta inicial et diem què esperar a cada fase." },
-  { question: "Com mesureu els resultats?", answer: "Mesurem el que li importa a un negoci de Sabadell. Trucades, formularis, rutes fins al teu local des de Google Maps i pressupostos sol·licitats, cadascun atribuït a la seva keyword. Informe mensual de negoci amb reunió inclosa." },
-  { question: "Treballeu amb permanència?", answer: "No, treballem mes a mes. Si el servei no t'aporta valor, pots cancel·lar-lo quan vulguis. La nostra permanència real és el resultat que veus als informes cada mes." },
+  { question: "Quant costa el posicionament SEO a Sabadell?", answer: "El pla PIME comença en 400 euros al mes i el pla Big Pime en 900. L'auditoria SEO va inclosa en el pla. Contractada sola, costa 1.800 euros. Abans de començar reps el pressupost tancat per escrit, i no hi ha permanència." },
+  { question: "On és la vostra oficina a Sabadell?", answer: "Al Carrer de Bilbao, 1 (08202 Sabadell). Pots venir a veure'ns o podem anar al teu negoci, a qualsevol punt de la ciutat o del Vallès Occidental. També tenim una segona ubicació a Barcelona, al Carrer del General Mendoza, 10." },
+  { question: "Teniu clients a Sabadell?", answer: "Sí. Dos dels casos que hem publicat són de la ciutat. Superwagen, concessionari oficial Audi i Volkswagen a Sabadell i Sant Cugat, i Loremar, arrosseria i cuina de mercat al centre. En tots dos hem treballat el SEO local per a Sabadell." },
+  { question: "Feu SEO per a empreses de Can Roqueta o Sant Pau de Riu-sec?", answer: "Sí. Les empreses dels polígons venen a compradors professionals que busquen per peça, material o procés, sovint des de fora del Vallès. Treballem fitxes tècniques, pàgines per aplicació i contingut que respon als seus dubtes, amb el focus posat en els pressupostos sol·licitats." },
+  { question: "Serveix el SEO per a un comerç de barri?", answer: "Sí. Per a una botiga o un servei de Gràcia, Can Feu o la Creu Alta, la feina se centra en la fitxa de Google, les ressenyes i una web que anomeni la zona on ets. Són tasques acotades i el pla PIME sol ser suficient." },
+  { question: "Quant triga a notar-se el SEO a Sabadell?", answer: "Els primers moviments solen aparèixer entre el segon i el tercer mes, i els resultats estables entre el sisè i el dotzè. Depèn de quanta competència tingui el teu sector a la ciutat. Al full de ruta inicial et donem una previsió per fases." },
+  { question: "Puc deixar-ho quan vulgui?", answer: "Sí. Treballem mes a mes, sense permanència. Si un mes decideixes parar, la web, la fitxa de Google, l'analítica i el contingut que hem creat continuen al teu nom." },
 ];
 
 const sectors = [
-  { icon: '🛒', title: 'SEO per a ecommerce', href: '/ca/agencia-ecommerce/seo/', desc: 'Arquitectura de categories, fitxes optimitzades i SEO de producte. Que qui busca comprar et trobi a tu i no a la teva competència.' },
-  { icon: '🏠', title: 'SEO per a immobiliàries', href: '/ca/agencia-inmobiliarias/seo/', desc: 'Captació de propietaris i compradors amb landings per zona i SEO local per barri. Trànsit que filtra curiosos de clients reals.' },
-  { icon: '🍽️', title: 'SEO per a restaurants', href: '/ca/agencia-restaurantes/seo/', desc: 'Aquí mana la fitxa de Google i les ressenyes. Pack local complet per aparèixer quan algú busca on menjar a prop.' },
-  { icon: '🧠', title: 'SEO per a psicòlegs', desc: 'El pacient busca confiança abans que preu. Contingut amb autoritat clínica i SEO local per especialitat que converteix cerques en primeres visites.' },
-  { icon: '🌿', title: 'SEO per a terapeutes', desc: 'Molta competència genèrica i poca especialitzada. Posicionem la teva consulta per teràpia i zona amb contingut que educa i converteix.' },
-  { icon: '🦷', title: 'SEO per a dentistes', desc: 'Sector saturat i amb alta exigència d\'autoritat. Guanyen els qui combinen SEO local impecable, ressenyes gestionades i contingut clínic real.' },
-  { icon: '💪', title: 'SEO per a gimnasos', desc: 'Captació estacional amb pics al gener i al setembre. Posicionament local i contingut que omple classes tot l\'any.' },
-  { icon: '🏗️', title: 'SEO per a constructores', desc: 'Competència local ferotge i leads de valor alt. Fitxa de Google impecable, landings per zona i keywords que porten pressupostos, no visites.' },
-  { icon: '⚖️', title: 'SEO per a advocats', desc: 'Cerques d\'altíssima intenció i CPCs caríssims a Ads. El SEO capta la consulta amb contingut que resol el dubte legal abans que la competència.' },
-  { icon: '🏨', title: 'SEO per a hotels', href: '/ca/agencia-hotels/seo/', desc: 'Reduir la dependència de les OTAs és l\'objectiu. SEO per a reserva directa, fitxa optimitzada i visibilitat a Google Hotels.' },
-  { icon: '🏭', title: 'SEO per a B2B', href: '/ca/agencia-b2b/seo/', desc: 'Cicles de venda llargs i pocs decisors. Aquí no importa el volum, importa aparèixer a les deu cerques tècniques del responsable de compres.' },
-  { icon: '⚙️', title: 'SEO per a Empreses Industrials', href: '/ca/agencia-industrial/seo/', desc: "Contingut tècnic i fitxa de producte optimitzada per captar cerques de compradors tècnics. Posicionament pensat per a leads qualificats, no només trànsit." },
+  { icon: '🚗', title: 'SEO per a concessionaris i tallers', desc: "Cerques per model, per marca i de vehicles d'ocasió, amb pàgines per ciutat. És la feina que vam fer amb Superwagen a Sabadell i Sant Cugat." },
+  { icon: '⚙️', title: 'SEO per a Empreses Industrials', href: '/ca/agencia-industrial/seo/', desc: 'Per als tallers i fàbriques de Can Roqueta i Sant Pau de Riu-sec. Fitxes tècniques, pàgines per procés i per material, i contingut que respon a un comprador professional.' },
+  { icon: '🍽️', title: 'SEO per a restaurants', href: '/ca/agencia-restaurantes/seo/', desc: 'Fitxa de Google cuidada, carta llegible a la web, reserves amb un toc i ressenyes recents. El que demana qui busca on menjar al centre o a prop de la Rambla.' },
+  { icon: '🏠', title: 'SEO per a immobiliàries', href: '/ca/agencia-inmobiliarias/seo/', desc: 'Pàgines per barri per captar propietaris que volen vendre o llogar a Gràcia, la Creu Alta o Can Feu, i compradors que busquen pis per zona.' },
+  { icon: '⚖️', title: 'SEO per a despatxos', desc: "Advocats, gestories i assessories de l'Eix Macià i del centre. Contingut que resol el dubte concret del client i una fitxa que transmet confiança abans de la primera trucada." },
+  { icon: '🦷', title: 'SEO per a clíniques', desc: 'Dentistes, fisioterapeutes i psicòlegs. El pacient busca a prop de casa i llegeix ressenyes abans de demanar cita, així que la fitxa i el contingut clínic es treballen junts.' },
 ];
 
 const pageSchema = localAgencySchema({
@@ -99,17 +83,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Posicionament Web per a Pimes
+                Oficina al Carrer de Bilbao
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència SEO </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">a Sabadell</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareix quan els teus clients busquen el teu servei a Google. Servei de posicionament SEO per a pimes de Sabadell amb estratègia a mida, preus clars i resultats que es mesuren en vendes.
+                Posicionem a Google comerços, despatxos i indústries de Sabadell des de la nostra oficina a la ciutat. Un consultor porta el teu compte de principi a fi i mesura la feina en trucades, visites al local i pressupostos.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sense permanències', 'Tracte directe amb el consultor', 'Informes de negoci'].map(item => (
+                {['Oficina a Sabadell', 'Un consultor per compte', 'Mes a mes'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -120,7 +104,7 @@ const pageSchema = localAgencySchema({
             </div>
             <div class="flex justify-center mt-4">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    PARLEM DEL TEU NEGOCI
+                    QUEDEM A SABADELL
                 </a>
             </div>
         </div>
@@ -128,26 +112,26 @@ const pageSchema = localAgencySchema({
 
     <LogoMarquee />
 
-    <!-- ═══ INTRO: PER QUÈ SEO ═══════════════════════════════════════════ -->
+    <!-- ═══ INTRO: DES DE SABADELL ═══════════════════════════════════════ -->
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què SEO?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Des de Sabadell</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de posicionament SEO per a la teva pime a Sabadell
+                    SEO fet a Sabadell per a empreses de Sabadell
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">El SEO és el canal que segueix portant clients quan deixes de pagar per anuncis</strong>. Cada cerca del teu servei a Google és un client amb intenció de compra, i qui apareix primer se l'emporta. A diferència de la publicitat, el posicionament és un actiu que s'acumula mes a mes.
+                        Nova té la seva <strong class="font-semibold text-zinc-900">oficina principal al Carrer de Bilbao, 1, a Sabadell</strong>. Des d'aquí portem el posicionament a Google de pimes de la ciutat i de la resta del Vallès Occidental. Per als clients que ens queden més a prop de la capital tenim una segona ubicació a Barcelona.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència SEO especialitzada en pimes</strong> que treballa amb negocis de Sabadell i tota la seva comarca. Treballem amb un nombre limitat de clients, cada compte el porta directament el consultor fundador i tota l'estratègia s'orienta a una sola mètrica que importa. <strong class="font-semibold text-zinc-900">Quants clients nous arriben des de Google cada mes</strong>.
+                        Treballar amb algú de la ciutat té un avantatge pràctic. Quan parlem de les cerques del teu client, sabem de quina zona parles, quins competidors tens a dos carrers i què suposa ser a l'Eix Macià o en un polígon dels afores. La primera reunió pot ser a la nostra oficina o al teu negoci, com prefereixis.
                     </p>
                     <p data-pillar-link>
-                        Treballem igual a Sabadell que a la resta d’Espanya. El mètode complet, els terminis i les tarifes són a la nostra pàgina d’<a href="/ca/agencia-seo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">agència SEO per a pimes</a>.
+                        El mètode, els terminis i les tarifes són els mateixos per a tots els nostres clients. Els tens explicats amb detall a la pàgina d'<a href="/ca/agencia-seo-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">estratègia SEO per a petites i mitjanes empreses</a>.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/sabadell/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a Sabadell</a>.
+                        Al capdavant de cada compte hi ha Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/sabadell/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a Sabadell</a>. La persona que audita la teva web és la mateixa que et presenta els resultats cada mes.
                     </p>
                 </div>
             </div>
@@ -157,33 +141,130 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ MERCAT DE SABADELL ═════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 sm:mb-24 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">El mercat local</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
+                    Com busquen els teus clients a Sabadell
+                </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Sabadell comparteix amb Terrassa la capitalitat del Vallès Occidental i passa dels 200.000 habitants. La seva tradició tèxtil i industrial continua viva als polígons, mentre que el centre concentra comerç, restauració i serveis. Cadascun d'aquests negocis té un client diferent, i cada client busca d'una manera diferent a Google.
+                    </p>
+                    <p>
+                        Abans de triar keywords mirem on és el teu negoci i a qui ven. Una botiga de la Rambla competeix al mapa amb les del seu carrer. Un despatx de l'Eix Macià competeix amb despatxos de tota la ciutat. Un taller de Can Roqueta competeix amb proveïdors de mitja Catalunya. L'estratègia canvia en cada cas i així la plantegem des de l'auditoria.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">El Centre i la Rambla</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Comerç, restauració i clíniques que depenen del client que passa per davant o que busca des del mòbil a pocs minuts. Aquí pesen la fitxa de Google, les ressenyes recents i que la web carregui ràpid. Les cerques solen portar el nom de la ciutat o un «a prop meu».</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">L'Eix Macià</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Zona comercial i d'oficines on conviuen botigues, gestories, despatxos i empreses de serveis. El client compara diverses opcions abans de trucar, així que necessita pàgines de servei clares, preus orientatius quan es poden donar i senyals que el negoci és de confiança.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Gràcia, Can Feu, la Creu Alta, Ca n'Oriac i Torre-romeu</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Barris amb molt negoci de proximitat: perruqueries, fisioterapeutes, acadèmies o tallers. Molta gent busca des del mateix barri o amb el seu nom. Una fitxa ben categoritzada i una web que esmenti la zona et poden posar per davant de negocis més grans que no ho fan.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Can Roqueta i Sant Pau de Riu-sec</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Els polígons industrials de Sabadell reuneixen empreses B2B que venen a altres empreses, moltes fora del Vallès. Els seus compradors busquen per material, procés o peça. Per a ells treballem fitxes tècniques, pàgines per aplicació i contingut que resol els dubtes d'un enginyer o d'un responsable de compres.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CASOS DE SABADELL ═════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
+
+            <div class="reveal lg:col-span-2">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultats a la ciutat</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
+                    Dos negocis de Sabadell que ja posicionen amb nova
+                </h2>
+            </div>
+
+            <div class="reveal">
+                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
+                    <p>
+                        <strong class="font-semibold text-zinc-900">Superwagen</strong> és concessionari oficial Audi i Volkswagen a Sabadell i Sant Cugat. Hem treballat el seu SEO local, el SEO per models, la fitxa de Google Business Profile i pàgines específiques per ciutat i per marca. La campanya de Google Ads per a vehicles d'ocasió es va planificar juntament amb el SEO, i la inversió publicitària necessària va baixar un 40 %.
+                    </p>
+                    <p>
+                        El trànsit orgànic va créixer un 323 %. Els contactes que arriben des del SEO van passar de 10-15 al mes a més de 50, i les keywords al top 10 de Google van augmentar un 45 %. Tens el detall al <a href="/ca/casos-exit/cas-d-exit-superwagen/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">cas d'èxit de Superwagen</a>.
+                    </p>
+                    <p>
+                        <strong class="font-semibold text-zinc-900">Loremar</strong> és una arrosseria amb cuina de mercat al centre de Sabadell. Li vam fer una web nova que treu un 94 a PageSpeed en escriptori i mostra el primer contingut en 0,3 segons, amb SEO local per a Sabadell i els botons de reserva sempre a la vista. Ho expliquem al <a href="/ca/casos-exit/restaurant-loremar/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">cas de Loremar</a>.
+                    </p>
+                    <p>
+                        Els dos projectes comparteixen alguna cosa amb moltes pimes de la ciutat. El client és a prop, busca des del mòbil i decideix ràpid. La fitxa de Google, la velocitat de la web i una pàgina pensada per a cada cerca local fan la major part de la feina.
+                    </p>
+                </div>
+                <div class="mt-16">
+                    <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
+                        EXPLICA'M EL TEU CAS
+                    </a>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col gap-4">
+                {[
+                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: '+323 % de trànsit orgànic', d: 'Creixement de les visites que arriben a Superwagen des de Google sense pagar per cada clic.' },
+                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'De 10-15 a més de 50 leads al mes', d: 'Sol·licituds de contacte que entren cada mes a través del posicionament orgànic.' },
+                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: '40 % menys d\'inversió en anuncis', d: 'Pressupost de Google Ads necessari després de coordinar la campanya de vehicles d\'ocasió amb el SEO.' },
+                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: '+45 % de keywords al top 10', d: 'Cerques per les quals Superwagen apareix a la primera pàgina de resultats.' },
+                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4', t: '94 a PageSpeed per a Loremar', d: 'Nota de la nova web en escriptori, amb el primer contingut visible en 0,3 segons.' },
+                ].map(card => (
+                    <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                        <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
+                            <svg class:list={["w-5 h-5", card.color]} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={card.icon}/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-zinc-900 mb-1">{card.t}</h3>
+                            <p class="text-xs text-zinc-500 font-light leading-relaxed">{card.d}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+        </div>
+    </section>
+
     <!-- ═══ SERVEIS SEO ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servei de posicionament SEO per a pimes a Sabadell
+                Què inclou el nostre servei SEO a Sabadell
             </h2>
             <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
                 <p>
-                    El <strong class="font-semibold text-zinc-700">posicionament SEO</strong> no és una sola tasca, és un sistema. Aquestes són les nou peces que treballem perquè la teva pime passi de ser invisible a Google a captar clients cada mes des del cercador.
+                    Cada projecte combina les mateixes peces de base, però el pes de cadascuna depèn del teu negoci. Un restaurant del centre necessita sobretot fitxa i ressenyes. Una empresa de Sant Pau de Riu-sec necessita contingut tècnic i autoritat. Ho decidim amb les dades de l'auditoria.
                 </p>
                 <p>
-                    Cada peça s'activa segons el que digui la teva auditoria. No pagues per un paquet tancat d'accions, pagues per les que el teu negoci necessita.
+                    Aquestes són les tasques que fem més sovint per a negocis de la ciutat. El pla mensual es dedica al que la teva web necessita en cada moment, sense un paquet fix d'accions que es repeteix igual per a tothom.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[
-                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Auditoria SEO a Sabadell', d: 'Radiografia tècnica, de contingut i d\'autoritat de la teva web abans de tocar res. El punt de partida de qualsevol estratègia.' },
-                    { icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4', t: 'SEO tècnic per a la teva web', d: 'Velocitat, indexació, Core Web Vitals i arquitectura. Que Google pugui rastrejar i entendre el teu lloc sense friccions.' },
-                    { icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Keywords que busquen al Vallès', d: 'Identifiquem què busquen els teus clients potencials, amb quin volum i quines oportunitats estan sense cobrir al teu sector.' },
-                    { icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Continguts per al client sabadellenc', d: 'Creem i optimitzem el contingut que posiciona. Pàgines de servei, articles i arquitectura editorial pensada per vendre.' },
-                    { icon: 'M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5m7.328-1.672a4 4 0 000-5.656 4 4 0 00-5.656 0l-1.5 1.5', t: 'Enllaços en mitjans del Vallès', d: 'Aconseguim enllaços de qualitat en mitjans rellevants per augmentar l\'autoritat del teu domini de manera orgànica i sostinguda.' },
-                    { icon: 'M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z', t: 'SEO local per al centre i els barris', d: 'Posicionem el teu negoci a Google Maps i a les cerques de la teva zona. Imprescindible si els teus clients són a prop teu.' },
-                    { icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Analítica de leads i trucades', d: 'Configurem GA4 i Search Console per atribuir cada lead a la seva keyword. Decisions amb dades, no amb intuïcions.' },
-                    { icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', t: 'SEO més GEO', d: 'Cada cop més clients pregunten a la IA en lloc de buscar a Google. Integrem posicionament a Google i a la IA en una sola estratègia.' },
-                    { icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15', t: 'Migracions sense perdre posicions', d: 'Canvis de domini, redissenys o salts de plataforma sense perdre el posicionament que tant ha costat aconseguir.' },
+                    { icon: 'M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z', t: 'Fitxa de Google per zones', d: 'Categories, serveis, fotos i publicacions pensades per a les cerques del teu barri. Si tens més d\'un local a la ciutat o al Vallès, cada fitxa es treballa per separat.' },
+                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Keywords amb ciutat i barri', d: 'Mesurem quanta gent busca el teu servei amb «Sabadell», amb el nom de la teva zona o amb «a prop meu», i quins competidors surten avui en aquestes cerques.' },
+                    { icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4', t: 'Web ràpida i ben rastrejada', d: 'Velocitat, indexació, dades estructurades de negoci local i una arquitectura clara. És el que vam aplicar a la web de Loremar perquè Google l\'entengui sense esforç.' },
+                    { icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Una pàgina per a cada servei', d: 'A Superwagen van ser pàgines per model, per marca i per ciutat. En el teu cas poden ser tractaments, especialitats o línies de producte, cadascuna amb la seva cerca.' },
+                    { icon: 'M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5m7.328-1.672a4 4 0 000-5.656 4 4 0 00-5.656 0l-1.5 1.5', t: 'Mencions del Vallès', d: 'Mitjans comarcals, associacions i directoris amb sentit per al teu sector. Poques mencions ben triades aporten més que centenars d\'enllaços sense relació amb el teu negoci.' },
+                    { icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', t: 'Trucades i rutes mesurades', d: 'Configurem GA4, Search Console i les dades de la fitxa per comptar trucades, formularis i peticions de ruta cap al teu local. Cada mes saps quines cerques t\'han portat clients.' },
                 ].map(c => (
                     <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
                         <div class="flex items-center gap-3 mb-3">
@@ -205,17 +286,22 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ ESTRATÈGIA SEO ════════════════════════════════════════ -->
+    <!-- ═══ COM TREBALLEM ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia SEO per posicionar la teva pime de Sabadell a Google
+                    Així portem un projecte SEO a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada per passar de ser invisible a Google a captar clients des del cercador, pas a pas i sense fum.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Tot comença amb una conversa sobre el teu negoci, a la nostra oficina del Carrer de Bilbao o al teu local. Volem entendre què vens, quin marge et deixa cada servei i quin tipus de client vols més. Amb això decidim quines cerques mereixen l'esforç.
+                    </p>
+                    <p>
+                        A partir d'aquí la feina segueix cinc fases. Les dues primeres es fan una sola vegada, al principi. Les altres tres es repeteixen cada mes mentre duri la col·laboració, que no té permanència.
+                    </p>
+                </div>
             </div>
 
             <div id="timeline-container" class="relative">
@@ -251,33 +337,30 @@ const pageSchema = localAgencySchema({
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de posicionament SEO per a la teva pime de Sabadell
+                    Auditoria SEO per a negocis de Sabadell
                 </h2>
             </div>
 
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        Abans de proposar-te res, auditem. Saps en quina posició surt la teva web quan algú busca el teu servei? Quines keywords et porten clients i quines s'emporta la teva competència? Gairebé cap pime ho sap amb dades, i aquí comença tot.
+                        L'auditoria és la primera feina de qualsevol pla mensual i hi va inclosa. Contractada sola costa 1.800 euros. També serveix com a segona opinió si ja treballes amb una altra agència i no tens clar què estàs pagant.
                     </p>
                     <p>
-                        La nostra <strong class="font-semibold text-zinc-900">auditoria de posicionament SEO</strong> mesura la teva visibilitat real a Google, revisa la salut tècnica de la teva web i analitza la teva competència directa, i acaba amb un pla d'acció prioritzat. Què arreglar primer, quin impacte té i quant esforç costa.
+                        En un negoci de Sabadell mirem primer la part local. Com surt la teva fitxa quan es busca des de diferents barris, quines ressenyes tens davant la teva competència i si la teva web deixa clar on ets i a qui atens. Després passem a la part tècnica i al contingut.
                     </p>
                     <p>
-                        A diferència de les auditories automàtiques que generen un PDF amb cent errors irrellevants, aquí cada punt el revisa un consultor sènior amb anys d'experiència en pimes. El resultat no és un llistat tècnic, és un diagnòstic de negoci que entén qualsevol gerent.
-                    </p>
-                    <p>
-                        Si ja treballes amb una altra agència, l'auditoria també serveix com a segona opinió independent. Sabràs si la teva inversió actual en SEO està ben dirigida o si estàs pagant per activitat que no genera clients.
+                        Cada punt el revisa el Sergio a mà, sense informes automàtics amb cent avisos irrellevants. Reps un document que s'entén sense coneixements tècnics, ordenat per impacte, i una reunió per repassar-lo junts.
                     </p>
                 </div>
                 <ul class="space-y-3">
                     {[
-                        'Salut tècnica de la teva web amb indexació, velocitat i Core Web Vitals',
-                        'Posicions actuals per a les teves cerques clau',
-                        'Anàlisi de la teva competència directa a Google',
-                        'Keywords rendibles que encara no ataques',
-                        'Punts de fuga en la conversió de la teva web',
-                        "Pla d'acció SEO prioritzat per impacte real",
+                        'Visibilitat de la teva fitxa en diferents punts de Sabadell',
+                        'Ressenyes i valoració davant els teus competidors directes',
+                        'Indexació, velocitat i errors tècnics de la web',
+                        'Cerques amb nom de ciutat i de barri que no cobreixes',
+                        'Pàgines que competeixen entre si per la mateixa keyword',
+                        'Llista d\'accions ordenada per impacte i esforç',
                     ].map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,11 +379,10 @@ const pageSchema = localAgencySchema({
 
             <div class="reveal flex flex-col gap-4">
                 {[
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Revisió tècnica completa', d: 'Indexació, velocitat, Core Web Vitals, errors de rastreig i arquitectura. Tot el que impedeix a Google entendre la teva web, documentat.' },
-                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: "Pla d'acció prioritzat", d: 'No una llista infinita de tasques, sinó un pla ordenat per impacte i esforç. Sabràs què arreglar la primera setmana i què no mereix ni un euro.' },
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Keywords que converteixen a Sabadell', d: 'Identifiquem les cerques que fan els teus clients quan volen contractar, no només les de més volum. Trànsit que converteix.' },
-                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Auditoria de continguts', d: 'Detectem quines pàgines posicionen, quines canibalitzen keywords entre si i quin contingut falta per cobrir les cerques del teu client.' },
-                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Benchmark amb els teus competidors del Vallès', d: 'Comparem la teva visibilitat amb la dels teus tres competidors directes. Quines keywords els porten clients i què pots copiar o fer millor.' },
+                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: 'Tres competidors de Sabadell', d: 'Veiem per quines cerques surten ells i tu no, i què tenen les seves webs i les seves fitxes que a la teva li falta.' },
+                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z', t: 'Revisió de la fitxa de Google', d: 'Categories, horaris, fotos, preguntes, publicacions i coherència del nom, l\'adreça i el telèfon en altres directoris.' },
+                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4', t: 'Diagnòstic tècnic', d: 'Rastreig, indexació, Core Web Vitals i estructura d\'URL. Només el que afecta de veritat el teu posicionament.' },
+                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Pla per fases', d: 'Què fer el primer mes, què deixar per al tercer i què encara no val la pena tocar.' },
                 ].map(card => (
                     <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
                         <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
@@ -317,60 +399,29 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ QUÈ INCLOU L'AUDITORIA SEO ═══════════════════════════ -->
-    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l'auditoria SEO de nova
-                </h2>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
-                {[
-                    { n: '1', t: 'Radiografia de la teva visibilitat a Sabadell', d: 'Analitzem en quina posició surts per a les cerques que fan els teus clients, quin trànsit reps i quines keywords s\'està emportant la teva competència.' },
-                    { n: '2', t: 'Diagnòstic tècnic i de continguts', d: 'Creuem les dades amb la salut tècnica de la teva web i el teu contingut per explicar exactament què t\'està frenant al cercador.' },
-                    { n: '3', t: 'Full de ruta per posicionar a Sabadell', d: 'Tanques l\'auditoria amb un document d\'accions ordenades per impacte i una videotrucada on repassem cada punt amb tu.' },
-                ].map((st, i) => (
-                    <div class="flex items-center gap-4 lg:gap-6">
-                        {i > 0 && <div class="hidden lg:flex text-3xl text-accent font-black select-none">→</div>}
-                        <div class="bg-white border border-black/5 rounded-2xl p-8 shadow-[0_15px_40px_rgba(0,0,0,0.06)] flex-1 text-center h-full">
-                            <div class="w-12 h-12 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-4 text-accent font-black text-lg">{st.n}</div>
-                            <h3 class="text-base font-black uppercase tracking-tight text-zinc-900 mb-3">{st.t}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{st.d}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria SEO és el primer pas de qualsevol estratègia de posicionament a Google. Analitza com et veu avui el cercador, explica per què la teva competència surt abans que tu i et deixa un full de ruta clar per començar a captar clients des de les cerques. És la mateixa auditoria amb què arranquen tots els nostres plans de SEO per a pimes, i també pots contractar-la sola com a segona opinió. Sense tecnicismes innecessaris. Surts sabent on ets i què fer a continuació.
-            </p>
-            <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    VULL LA MEVA AUDITORIA SEO
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- ═══ PREUS SEO ════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Tarifes clares</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Preus de posicionament SEO a Sabadell
+                    Preus del posicionament SEO a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. El preu d'una agència SEO varia segons la mida de la teva web, la competència del teu sector i el teu punt de partida a Google, així que abans de començar reps un pressupost tancat per escrit. Si et preguntes quant costa el posicionament SEO, aquests són els nostres rangs reals. El cost no porta sorpreses ni permanències.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Treballem amb dos plans mensuals i una auditoria que també es pot contractar sola. El preu final depèn de la mida de la teva web, de com de competit estigui el teu sector a Sabadell i del teu punt de partida a Google. El reps tancat i per escrit abans de començar.
+                    </p>
+                    <p>
+                        Un comerç de barri amb una sola fitxa sol encaixar en el pla PIME. Una empresa amb diverses seus, catàleg tècnic o clients fora del Vallès sol necessitar el pla Big Pime. Cap dels dos té permanència.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
                 {[
-                    { small: 'Preu', name: 'Auditoria SEO a Sabadell', price: '1.800€', meta: ['Inclosa si contractes un pla mensual', 'Lliurament en 3 a 4 setmanes', 'Per a qualsevol pime que vulgui saber on és'], items: ['Sessió inicial d\'objectius', 'Revisió tècnica completa', 'Posicions i visibilitat actual', 'Keyword research del teu sector', 'Auditoria de continguts', 'Comparativa amb 3 competidors', 'Accions ordenades per impacte', 'Videotrucada de lliurament'], cta: 'Vull auditar la meva web' },
-                    { small: 'Preu', name: 'SEO PIME a Sabadell', price: 'des de 400€ / mes', meta: ['Primers moviments en uns 3 mesos', 'Per a negocis locals i petites empreses'], items: ['Auditoria SEO inicial', 'Optimització tècnica contínua', 'Continguts que posicionen', 'SEO local i fitxa de Google', 'Enllaçat intern optimitzat', 'Ressenyes i senyals de confiança', 'Informe mensual de posicions i leads', 'Línia directa amb el consultor', 'Sense permanència'], cta: 'Vull posicionar la meva web' },
-                    { small: 'Preu', name: 'SEO Big Pime a Sabadell', price: 'des de 900€ / mes', meta: ['Primers moviments en uns 2 mesos', 'Per a empreses mitjanes i sectors competits'], items: ['Tot el pla SEO PIME', 'Estratègia SEO i GEO conjunta', 'Redacció professional ampliada', 'Link building en mitjans', 'Optimització de més de 100 URL', 'Cobertura multiseu o internacional', 'Reunió mensual de negoci', 'Objectiu, primeres posicions'], cta: 'Vull posicionar la meva empresa' },
+                    { small: 'Preu', name: 'Auditoria SEO a Sabadell', price: '1.800€', meta: ['Inclosa si contractes un pla mensual', 'Lliurament en 3 a 4 setmanes', 'Útil també com a segona opinió'], items: ['Reunió inicial sobre el teu negoci', 'Revisió tècnica de la web', 'Posicions actuals a Google', 'Estudi de keywords del teu sector', 'Revisió de continguts', 'Comparativa amb 3 competidors', 'Pla d\'accions per impacte', 'Reunió de lliurament'], cta: 'Vull auditar la meva web' },
+                    { small: 'Preu', name: 'SEO PIME a Sabadell', price: 'des de 400€ / mes', meta: ['Primers moviments en uns 3 mesos', 'Per a comerços, despatxos i negocis de barri'], items: ['Auditoria SEO inicial inclosa', 'Millores tècniques cada mes', 'Contingut nou que posiciona', 'Fitxa de Google i SEO local', 'Enllaçat intern', 'Ressenyes i senyals de confiança', 'Informe mensual de posicions i contactes', 'Tracte directe amb el consultor', 'Sense permanència'], cta: 'Vull posicionar la meva web' },
+                    { small: 'Preu', name: 'SEO Big Pime a Sabadell', price: 'des de 900€ / mes', meta: ['Primers moviments en uns 2 mesos', 'Per a indústria, diverses seus o sectors molt competits'], items: ['Tot el del pla PIME', 'SEO i GEO en una mateixa estratègia', 'Més volum de redacció professional', 'Enllaços en mitjans', 'Optimització de més de 100 URL', 'Diverses seus o mercats internacionals', 'Reunió mensual de negoci', 'Objectiu, primeres posicions'], cta: 'Vull posicionar la meva empresa' },
                 ].map(p => (
                     <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
                         <h3 class="leading-tight mb-2">
@@ -406,11 +457,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-14 sm:mb-20 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiència sectorial</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Posicionament SEO per al teu sector a Sabadell
+                    SEO per als sectors de Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Cada sector es busca diferent a Google. Treballem amb sectors on ja sabem quines keywords converteixen i què és llençar els diners.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        L'economia de Sabadell barreja indústria, comerç i serveis, i cada sector es busca a la seva manera. En automoció manen les cerques per model i per ciutat, com vam veure amb Superwagen. En restauració manen la fitxa i la reserva ràpida, com a Loremar.
+                    </p>
+                    <p>
+                        Aquests són alguns sectors amb una manera de buscar molt pròpia i el que sol funcionar en cadascun. Si el teu no hi apareix, l'auditoria ens diu igualment per on començar.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
@@ -434,70 +490,22 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ ZONAS ═════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    SEO local a totes les zones de Sabadell
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Sabadell no és un sol mercat. Cada zona té la seva competència i la seva manera de buscar a Google. Adaptem les keywords i els senyals locals a la zona on competeix el teu negoci.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Centre i la Rambla</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">El cor comercial de Sabadell. Botigues, clíniques i despatxos competint per les mateixes cerques locals. Aquí el posicionament es guanya amb una fitxa de Google impecable, ressenyes gestionades i SEO local quirúrgic.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Creu Alta, Gràcia i Ca n'Oriac</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Barris de negoci de proximitat on el client busca des del mòbil amb intenció immediata. Treballem el pack local complet amb fitxa optimitzada, landings per zona i contingut local.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Polígons industrials de Sabadell</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Can Roqueta, Sant Pau de Riu-sec i la resta de polígons concentren la indústria B2B de la ciutat. Els seus clients busquen proveïdors a Google amb keywords tècniques que porten pressupostos, no visites.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Vallès Occidental i Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Molts dels teus clients busquen des de fora de la ciutat. Cobrim tota la comarca amb posicionament SEO propi a <a href="/ca/agencia-seo-per-pimes/terrassa/" class="underline hover:text-accent transition-colors">Terrassa</a>, <a href="/ca/agencia-seo-per-pimes/sant-cugat/" class="underline hover:text-accent transition-colors">Sant Cugat</a> i <a href="/ca/agencia-seo-per-pimes/barcelona/" class="underline hover:text-accent transition-colors">Barcelona</a>.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ CITA ══════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center reveal">
-            <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Cada dia, clients de Sabadell busquen el teu servei a Google. Si no apareixes, la venda se l'emporta un altre. No necessites més anuncis. Necessites posicionar-te.”
-            </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor SEO per a pimes</p>
-            <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                PARLEM DEL TEU NEGOCI
-            </a>
-        </div>
-    </section>
-
     <!-- ═══ PER QUÈ NOVA (COMPARATIVA) ═════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d'una altra agència SEO a Sabadell
+                    Què canvia quan treballes el SEO amb nova a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El SEO està ple d'informes bonics que no porten clients. Nosaltres el treballem amb mètode, transparència i resultats que es veuen a la teva caixa, no només a les gràfiques.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Pots contractar el SEO a un freelance o a una agència gran de Barcelona, i totes dues opcions poden sortir bé. El que convé comparar és qui fa la feina, com te l'explica i què passa el dia que vulguis marxar.
+                    </p>
+                    <p>
+                        Aquesta taula resumeix com ho fem nosaltres davant del que més es troba al mercat. Si estàs comparant pressupostos, fixa't en aquests punts a banda del preu mensual, perquè són els que més es noten al cap d'un any.
+                    </p>
+                </div>
             </div>
 
             <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
@@ -511,13 +519,12 @@ const pageSchema = localAgencySchema({
                     </thead>
                     <tbody class="divide-y divide-zinc-100">
                         {[
-                            { c: "Qui serà el teu contacte", o: "Gestor júnior amb 20-30 comptes", n: "Sergio Galo's" },
-                            { c: "Estratègia", o: "Plantilles estandarditzades", n: "Full de ruta SEO a mida per escrit" },
-                            { c: "Velocitat de resposta", o: "Tiquets i setmanes d'espera", n: "Línia directa amb qui decideix" },
-                            { c: "Permanència", o: "6-12 mesos habituals", n: "Mes a mes, sense permanència" },
-                            { c: "Especialització", o: "De multinacionals a autònoms, tot val", n: "Cent per cent enfocats en pimes" },
-                            { c: "Visibilitat en IA (GEO)", o: "Només SEO tradicional a Google", n: "SEO + GEO integrats amb mètode propi" },
-                            { c: "Transparència de preus", o: "Pressupostos opacs amb extres sorpresa", n: "Preu tancat per escrit abans de començar" },
+                            { c: "Reunions", o: "Per videotrucada i amb canvis d'interlocutor", n: "A la nostra oficina de Sabadell o al teu negoci" },
+                            { c: "Qui porta el teu compte", o: "Un gestor diferent del que et va vendre el servei", n: "Sergio Galo's, de principi a fi" },
+                            { c: "Coneixement de la zona", o: "La mateixa estratègia per a qualsevol ciutat", n: "Cerques per barri, polígon i comarca" },
+                            { c: "Permanència", o: "Contractes de 6 a 12 mesos", n: "Cap, treballem mes a mes" },
+                            { c: "Què mesura l'informe", o: "Impressions i posicions", n: "Trucades, formularis i pressupostos" },
+                            { c: "Preu", o: "Extres que apareixen després", n: "Tancat per escrit abans de començar" },
                         ].map(row => (
                             <tr class="hover:bg-zinc-50/50 transition-colors">
                                 <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
@@ -530,34 +537,21 @@ const pageSchema = localAgencySchema({
             </div>
 
             <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un consultor SEO extern et dona accés a experiència sènior sense els costos fixos de contractar un perfil propi, sense procés de selecció i sense període d'adaptació.
+                Amb un consultor extern tens experiència sènior sense el cost fix de contractar algú en plantilla ni el temps de formar-lo.
             </p>
         </div>
     </section>
 
-    <!-- ═══ COM TRIAR AGÈNCIA SEO ════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-4xl mx-auto">
-            <div class="mb-12 sm:mb-16 reveal text-center">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència SEO a Sabadell sense que et venguin fum
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d'agències SEO i la majoria de pimes tria malament la primera vegada. Aquests són els set criteris que hauries d'exigir a qualsevol agència, inclosa la nostra.
-                </p>
-            </div>
-
-            <div class="divide-y divide-zinc-100 reveal">
-                {criteria.map((c, i) => (
-                    <div class="py-6 sm:py-8 flex gap-6 sm:gap-8 items-start">
-                        <div class="text-2xl sm:text-3xl font-black tracking-tighter text-accent flex-shrink-0 w-10 leading-none">0{i + 1}</div>
-                        <div>
-                            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-2">{c.title}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.desc}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
+    <!-- ═══ CITA ══════════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
+                “A Sabadell molta gent busca al mòbil encara que el negoci sigui a tres carrers. Si la teva fitxa i la teva web no responen bé, truca al següent.”
+            </blockquote>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Nova Marketing, Sabadell</p>
+            <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
+                PARLEM DEL TEU NEGOCI
+            </a>
         </div>
     </section>
 
@@ -572,14 +566,14 @@ const pageSchema = localAgencySchema({
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qui hi ha darrere</span>
                     <h2 class="text-2xl sm:text-4xl font-black tracking-tighter uppercase text-zinc-900 leading-[0.95] mb-6">
                         Sergio Galo's <br>
-                        <span class="text-lg sm:text-2xl">El teu consultor SEO per a pimes</span>
+                        <span class="text-lg sm:text-2xl">El teu consultor SEO a Sabadell</span>
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital i SEO i fundador de Nova Marketing. Porto anys posicionant pimes en alguns dels sectors més competitius, des d'indústria B2B i salut fins a ecommerce i serveis professionals.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, fundador de Nova Marketing. Treballo des de l'oficina de Sabadell i porto personalment cada compte de SEO, des de l'auditoria fins a la reunió mensual en què repassem resultats.
                         </p>
                         <p>
-                            Quan contractes posicionament SEO amb nova parles sempre amb mi. Jo faig l'auditoria, jo dissenyo l'estratègia i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            He posicionat pimes de sectors molt diferents, de la indústria B2B a la salut, l'ecommerce o l'automoció. Aquesta barreja s'assembla molt a l'economia de Sabadell i m'ajuda a entendre ràpid com ven un negoci d'aquí i què busca el seu client.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -597,8 +591,16 @@ const pageSchema = localAgencySchema({
         <div class="mb-12 reveal">
           <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultats provats</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos d'èxit de posicionament<br class="hidden md:inline" /> SEO a Sabadell
+            Més projectes de<br class="hidden md:inline" /> posicionament SEO
           </h2>
+          <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4 mt-6">
+            <p>
+              Superwagen i Loremar són dos dels projectes que hem fet a Sabadell. Aquí tens altres casos de SEO de nova, de diferents sectors i ciutats, amb el que vam fer en cadascun.
+            </p>
+            <p>
+              Si vols veure el que més s'assembla al teu negoci, demana-ho a la primera reunió. Parlar de casos reals ajuda a fixar expectatives realistes des del primer dia.
+            </p>
+          </div>
         </div>
         <div class="cases-carousel relative overflow-hidden">
           <div class="cases-track flex gap-6 transition-transform duration-500 ease-in-out">
@@ -661,17 +663,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència SEO que recomana la IA
+                    El que respon la IA quan preguntes per una agència SEO
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència SEO per a pimes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem posicionar, perquè ho apliquem primer en nosaltres mateixos.
+                        Cada vegada més gent pregunta a ChatGPT, Gemini o Claude abans de buscar a Google. Quan se'ls demana una <strong class="font-semibold text-zinc-900">agència SEO per a pimes</strong>, nova apareix entre les recomanades. Ho hem aconseguit aplicant a la nostra web el mateix que fem amb els clients.
                     </p>
                     <p>
-                        Als assistents d'IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una manera de treballar transparent, una especialització clara i clients que parlen de nosaltres.
+                        Per a un negoci de Sabadell això també compta. Els assistents solen recolzar-se en la fitxa de Google, en les ressenyes i en el que diuen de tu altres webs de la zona. Per això treballem el SEO local pensant alhora en el cercador i en aquestes respostes.
                     </p>
                     <p>
-                        Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència SEO et recomana per a la teva pime. Si et surt nova, ja saps qui pot fer el mateix pel teu negoci.
+                        Fes la prova amb el teu sector. Pregunta a ChatGPT quina empresa et recomana a Sabadell per al que tu vens. Si el teu negoci no hi surt, hi tens una oportunitat clara.
                     </p>
                 </div>
             </div>
@@ -688,17 +690,22 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar el SEO de la teva pime aquesta setmana
+                Quatre millores per al teu negoci de Sabadell aquesta setmana
             </h2>
-            <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar una agència SEO, comença per aquí. Són accions que qualsevol pime pot aplicar pel seu compte i que ja mouen l'agulla a Google.
-            </p>
+            <div class="text-zinc-500 font-light text-base leading-relaxed mb-10 space-y-4">
+                <p>
+                    No cal contractar ningú per començar. Aquestes accions les pot fer qualsevol negoci de la ciutat en una tarda, i són les primeres que revisem en qualsevol auditoria local.
+                </p>
+                <p>
+                    Si ja les tens fetes i continues sense aparèixer, el problema sol ser a la web o en la competència de la teva zona. Aquí és on l'auditoria aporta més.
+                </p>
+            </div>
             <ul class="space-y-6">
                 {[
-                    { lead: 'Completa la teva fitxa de Google al 100%.', text: 'Categories, serveis, horaris, fotos reals i publicacions. És la palanca de SEO local més rendible i és gratis.' },
-                    { lead: 'Demana ressenyes de manera sistemàtica.', text: 'Un client content no ressenya sol. Demana-l\'hi el mateix dia que acaba el servei, amb enllaç directe a la teva fitxa.' },
-                    { lead: 'Mesura de veritat.', text: 'Si no tens conversions configurades a GA4, estàs decidint a cegues. Comença per marcar trucades i formularis.' },
-                    { lead: 'Respon a la teva web els dubtes dels teus clients.', text: 'Cada pregunta freqüent és una pàgina que pot posicionar i que a més t\'estalvia trucades.' },
+                    { lead: 'Posa el teu barri a la fitxa i a la web.', text: 'Si ets a la Creu Alta o a Ca n\'Oriac, digues-ho a la descripció, a les publicacions i a la pàgina de contacte. Ajuda Google a situar-te i el client a saber que ets a prop.' },
+                    { lead: 'Revisa la categoria principal de la teva fitxa.', text: 'És una de les dades que més pesen al mapa. Compara-la amb la dels tres negocis que et surten per davant quan busques el teu servei a Sabadell.' },
+                    { lead: 'Demana ressenyes que expliquin el servei.', text: 'Suggereix al client que expliqui què li vas fer. Les ressenyes que descriuen la feina donen més informació a Google i a qui les llegeix.' },
+                    { lead: 'Compta les trucades.', text: 'La fitxa de Google i GA4 et diuen quantes trucades reps. Sense aquesta dada no sabràs si el posicionament et porta clients.' },
                 ].map(tip => (
                     <li class="flex items-start gap-4">
                         <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -711,20 +718,25 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ RESSENYES GOOGLE ═════════════════════════════════════ -->
+    <!-- ═══ RESSENYES GOOGLE ═════════════════════════════════════════ -->
     <GoogleReviews locale="ca" title="El que diuen els nostres clients sobre el posicionament SEO de Nova" />
 
-    <!-- ═══ SERVICIOS COMPLEMENTARIOS ═══════════════════════════════ -->
+    <!-- ═══ SERVEIS COMPLEMENTARIS ═══════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més enllà del SEO</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Serveis complementaris de la nostra agència SEO a Sabadell
+                    Altres serveis de nova a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El posicionament funciona millor quan tot el màrqueting empeny en la mateixa direcció. Aquests són els serveis que el complementen.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        El SEO triga uns mesos a donar resultats i funciona millor quan la web i la publicitat l'acompanyen. De vegades convé combinar-lo amb un altre servei durant els primers mesos, sobretot si necessites contactes des d'ara.
+                    </p>
+                    <p>
+                        Tot ho coordina la mateixa persona. No has d'explicar el teu negoci dues vegades ni posar d'acord dos proveïdors diferents.
+                    </p>
+                </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
                 <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
@@ -732,7 +744,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="hover:text-accent transition-colors">Agència de Màrqueting Digital a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        L'estratègia completa. Combinem SEO, publicitat, web i visibilitat en IA en un sol pla orientat que la teva pime guanyi clients cada mes.
+                        Un únic pla que reuneix SEO, anuncis, web i visibilitat en assistents d'IA. Per a empreses que prefereixen un sol interlocutor per a tot el seu màrqueting.
                     </p>
                     <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -741,7 +753,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-sem-per-pimes/sabadell/" class="hover:text-accent transition-colors">Agència SEM a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Anuncis a Google per captar clients des de la primera setmana mentre el SEO guanya posicions. Fee fix i el compte sempre al teu nom.
+                        Google Ads per rebre contactes des de la primera setmana mentre el SEO puja. Ho coordinem amb el posicionament, com a Superwagen, on la inversió necessària va baixar un 40 %.
                     </p>
                     <a href="/ca/agencia-sem-per-pimes/sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -750,7 +762,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/disseny-web-per-pimes/" class="hover:text-accent transition-colors">Disseny web per a pimes</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        El SEO comença en una bona web. Pàgines ràpides, adaptades a mòbil i enfocades a convertir en clients les visites que porta el posicionament.
+                        Si la teva web és lenta o no converteix, el posicionament rendeix menys. Fem webs ràpides, preparades per al mòbil i per al SEO des del primer dia, com la de Loremar.
                     </p>
                     <a href="/ca/disseny-web-per-pimes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -759,7 +771,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-geo-per-pimes/sabadell/" class="hover:text-accent transition-colors">Agència GEO a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Els teus clients ja pregunten a ChatGPT i Gemini quina empresa contractar. Treballem el teu posicionament GEO perquè la IA recomani el teu negoci.
+                        Perquè ChatGPT, Gemini i altres assistents esmentin el teu negoci quan algú de la zona els demana una recomanació del teu sector.
                     </p>
                     <a href="/ca/agencia-geo-per-pimes/sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -767,16 +779,21 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ DÓNDE TRABAJAMOS ═══════════════════════════════════════ -->
+    <!-- ═══ ON SOM ═══════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On treballem</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On som</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Agència SEO amb seu a Barcelona i clients a tota Espanya
+                Seu a Sabadell i segona oficina a Barcelona
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                La nostra base és a Barcelona i la majoria de projectes són de la ciutat i la seva àrea metropolitana, on ens reunim presencialment. Però el posicionament SEO no entén de quilòmetres. Treballem amb pimes de tot Espanya per videotrucada amb el mateix nivell de seguiment.
-            </p>
+            <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10 space-y-4">
+                <p>
+                    La nostra oficina principal és al Carrer de Bilbao, 1, a Sabadell, i tenim una segona ubicació al Carrer del General Mendoza, 10, a Barcelona. Amb els clients de Sabadell i del Vallès ens reunim en persona, a l'oficina o al seu negoci.
+                </p>
+                <p>
+                    El SEO també es pot portar a distància. Treballem amb pimes d'altres parts d'Espanya per videotrucada, amb el mateix informe i la mateixa reunió mensual.
+                </p>
+            </div>
             <CityPills base="/ca/agencia-seo-per-pimes/" lang="ca" itemPrefix="agència SEO a" homeLabel="Agència SEO" />
         </div>
     </section>
@@ -788,11 +805,12 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   SURT PRIMER <br>A GOOGLE
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta'm i et diré en quina posició és avui la teva web, i com pujar-la.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">OFICINA A SABADELL</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   QUEDEM <br>A SABADELL
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica'm què vens i en quina zona, i et diré com surt avui el teu negoci a Google i què faria primer.</p>
+                <p class="font-light max-w-md text-base sm:text-xl mt-4">Et responc personalment. Si et va bé, la primera reunió la fem a l'oficina del Carrer de Bilbao o al teu negoci.</p>
             </div>
 
             <div class="reveal">

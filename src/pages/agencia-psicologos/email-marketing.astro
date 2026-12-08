@@ -31,115 +31,157 @@ try {
 
 const heroChecks = [
   "Sin permanencias",
-  "Trato directo con el consultor",
-  "Resultados medidos en pacientes"
+  "Asuntos y remitente discretos",
+  "Tú apruebas cada envío"
 ];
 
 const tiles = [
   {
-    "t": "Flujo de bienvenida a nuevos pacientes",
-    "d": "El primer contacto tras la primera visita o la primera consulta, cuidado para generar confianza desde el minuto uno."
+    "t": "Respuesta a quien pregunta y no reserva",
+    "d": "Mucha gente escribe de noche para preguntar el precio o la disponibilidad y después no da el paso. Un email tranquilo que explica tu enfoque y cómo es la primera sesión le ayuda a decidir."
   },
   {
-    "t": "Recordatorios de cita",
-    "d": "Menos ausencias sin llamadas de teléfono. Un recordatorio automático reduce las citas perdidas."
+    "t": "Email previo a la primera sesión",
+    "d": "Dirección o enlace de la videollamada, duración, cómo cancelar y de qué se hablará. Quien llega sabiendo qué esperar llega con menos nervios."
   },
   {
-    "t": "Flujo de recuperación de pacientes",
-    "d": "Pacientes que no vuelven desde hace tiempo reciben el mensaje adecuado para volver a reservar pacientes."
+    "t": "Recordatorios con asunto neutro",
+    "d": "«Tu cita del jueves a las 18:00» en lugar de «Tu sesión de terapia». El paciente entiende el aviso y no delata nada en un móvil compartido."
   },
   {
-    "t": "Newsletter de salud mental",
-    "d": "Contenido útil sobre tu especialidad que mantiene tu consulta presente sin sonar a publicidad constante."
+    "t": "Newsletter divulgativa con tu firma",
+    "d": "Un envío periódico sobre ansiedad, duelo, estrés o cuándo pedir ayuda, escrito con tu voz. Mantiene el contacto con quien aún no se decide sin sonar a publicidad."
   },
   {
-    "t": "Segmentación por especialidad",
-    "d": "Cada paciente recibe información relevante a su caso, no un mensaje genérico para todos."
+    "t": "Secuencia para una guía descargable",
+    "d": "Una guía breve, por ejemplo sobre cómo elegir psicólogo, a cambio del email. Después llegan tres o cuatro envíos espaciados que resuelven dudas antes de invitar a reservar."
   },
   {
-    "t": "Encuestas de satisfacción",
-    "d": "Detectamos fricciones antes de que se conviertan en una mala reseña, y pedimos la buena en el momento justo."
+    "t": "Listas separadas por tipo de consulta",
+    "d": "Adultos, parejas y familias de niños o adolescentes reciben contenidos distintos. Unos padres preocupados por su hijo no necesitan leer sobre conflictos de pareja."
   },
   {
-    "t": "Automatización completa",
-    "d": "Los flujos funcionan solos una vez configurados. Tu equipo no pierde tiempo en tareas repetitivas."
+    "t": "Un solo mensaje tras interrumpir el proceso",
+    "d": "Si alguien deja de venir, recibe un mensaje respetuoso que le recuerda que puede retomar cuando quiera. Sin insistir ni encadenar campañas de reactivación."
   },
   {
-    "t": "Cumplimiento RGPD en salud",
-    "d": "Consentimiento y protección de datos gestionados correctamente, crítico en el sector salud."
+    "t": "Datos clínicos fuera de la herramienta",
+    "d": "En la plataforma de email solo hay nombre, correo y la lista elegida. Diagnósticos, notas e historia clínica se quedan en tu programa de gestión."
   },
   {
-    "t": "Medición de citas generadas",
-    "d": "Aperturas, clics y citas generadas por cada envío. Sabes qué email trae agenda."
+    "t": "Medición en primeras sesiones",
+    "d": "Contamos reservas de primera sesión, respuestas y bajas por cada envío. Las aperturas importan menos que saber qué email termina en una cita."
+  }
+];
+
+const discretion = [
+  {
+    "lead": "Motivo de consulta.",
+    "text": "Nunca en el asunto, en la vista previa ni en el nombre de las listas. Palabras como ansiedad, duelo o pareja no deberían aparecer en ningún sitio visible."
+  },
+  {
+    "lead": "Remitente.",
+    "text": "Tu nombre o el de tu consulta. Si el nombre comercial incluye la palabra psicología, valoramos contigo usar solo tu nombre en los recordatorios."
+  },
+  {
+    "lead": "Destinatarios.",
+    "text": "Cada email sale de forma individual. Si hoy envías avisos desde tu correo con varios pacientes en copia, es lo primero que cambiamos."
+  },
+  {
+    "lead": "Audiencias publicitarias.",
+    "text": "Tu lista de pacientes no se sube a Google ni a Meta para hacer campañas. Ambas plataformas limitan la segmentación basada en salud, y tus pacientes tampoco esperan ese uso de su correo."
+  },
+  {
+    "lead": "Seguimiento individual.",
+    "text": "Medimos cuántas reservas salen de cada envío, sin construir perfiles de lectura de cada paciente ni etiquetarlo por los temas que abre."
   }
 ];
 
 const timeline = [
   {
-    "title": "Auditoría de tu Base de Contactos",
-    "desc": "Revisamos tu lista de pacientes actual y qué herramienta usas, o te ayudamos a montarla desde cero cumpliendo RGPD."
+    "title": "Revisión de tu Lista y tus Permisos",
+    "desc": "Separamos a quien te dio permiso para recibir comunicaciones de quien solo es paciente. Si no tienes lista, la empezamos con un formulario de suscripción en tu web con su propia casilla de consentimiento."
   },
   {
-    "title": "Estrategia de Flujos para Psicólogos",
-    "desc": "Recibes por escrito qué flujos activar primero: recordatorios, recuperación o fidelización, según lo que más falta te hace."
+    "title": "Mapa del Camino hasta la Primera Sesión",
+    "desc": "Vemos por dónde llegan tus pacientes, qué preguntan antes de reservar y en qué momento se quedan por el camino. De ahí salen los dos o tres flujos que más falta te hacen."
   },
   {
-    "title": "Diseño y Redacción",
-    "desc": "Emails con el tono adecuado a tu especialidad, pensados para generar acción, no para acumular clics vacíos."
+    "title": "Redacción con tu Voz y tu Enfoque",
+    "desc": "Escribimos cada email a partir de cómo trabajas, sea terapia cognitivo conductual, sistémica u otro enfoque. Ningún texto sale sin tu visto bueno."
   },
   {
-    "title": "Automatización",
-    "desc": "Configuramos los flujos para que funcionen solos: recordatorios, seguimiento y recuperación sin que tu equipo mueva un dedo."
+    "title": "Configuración Discreta",
+    "desc": "Remitente con tu nombre, asuntos neutros, vistas previas revisadas y una herramienta que firme contigo el contrato de encargado del tratamiento."
   },
   {
-    "title": "Medición de pacientes",
-    "desc": "Aperturas, clics y citas generadas por cada envío. Ajustamos mes a mes lo que mejor funciona."
+    "title": "Seguimiento Mensual",
+    "desc": "Cada mes ves cuántas primeras sesiones han salido del email, qué contenidos se leen más y cuántas bajas ha habido. Con eso decidimos el siguiente paso."
+  }
+];
+
+const patientTypes = [
+  {
+    "t": "Adultos con ansiedad, estrés o duelo",
+    "d": "Suelen informarse durante semanas antes de escribir. Les ayuda una secuencia corta que responde a sus dudas, como qué pasa en la primera sesión o cómo es un proceso terapéutico, con una invitación a reservar al final y sin ninguna presión."
+  },
+  {
+    "t": "Terapia de pareja",
+    "d": "Normalmente escribe uno de los dos. El email de confirmación explica cómo se organizan las sesiones conjuntas y las individuales, y decidimos contigo a qué dirección va cada aviso para que nadie reciba lo que no le corresponde."
+  },
+  {
+    "t": "Psicología infantil y adolescente",
+    "d": "Deciden los padres, a veces después de un comentario del colegio. Los emails se dirigen a ellos, con pautas útiles para casa y una explicación clara de cómo será la primera visita con su hijo o su hija."
+  },
+  {
+    "t": "Terapia online",
+    "d": "Tus pacientes pueden estar en cualquier ciudad. El email previo incluye el enlace, cómo probar la cámara y el audio y qué hacer si se corta la conexión, para que la primera videollamada empiece sin contratiempos."
   }
 ];
 
 const auditParas = [
-  "¿Tienes ya una lista de pacientes y no la usas? ¿Sabes cuántas ausencias podrías evitar con un recordatorio automático? Casi ninguna consulta lo sabe con datos, y ahí empieza todo.",
-  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de email marketing para psicólogos</strong> revisa tu base de datos actual, tu herramienta y tus posibilidades reales, y termina con un plan de acción priorizado por impacto en agenda.",
-  "A diferencia de los análisis automáticos, aquí cada punto lo revisa un consultor senior con experiencia en el sector salud y bienestar."
+  "¿Cuántas personas te escribieron el último trimestre para preguntar y no llegaron a reservar? ¿Sabes con qué permiso tienes cada correo de tu lista? Pocas consultas pueden responder a estas dos preguntas con datos.",
+  "Nuestra <strong class=\"font-semibold text-zinc-900\">auditoría de email marketing para psicólogos</strong> revisa tu lista, tus formularios, la herramienta que usas y los emails que ya envías, recordatorios incluidos. Termina con un plan de flujos ordenado según lo que antes puede convertir consultas en primeras sesiones.",
+  "La hace el mismo consultor que después montaría los flujos, sin informes automáticos. Revisamos con especial cuidado todo lo que toca datos de salud, porque es donde una consulta de psicología tiene más que perder."
 ];
 
 const auditChecklist = [
-  "Estado y calidad de tu base de datos actual",
-  "Cumplimiento RGPD del consentimiento",
-  "Ausencias que un recordatorio podría evitar",
-  "Pacientes inactivos recuperables",
-  "Herramienta y automatización disponible",
-  "Plan de acción priorizado por impacto en agenda"
+  "Permisos de cada contacto y cómo se recogieron",
+  "Formularios de tu web y casillas de privacidad",
+  "Asuntos y remitente de tus recordatorios actuales",
+  "Consultas recibidas que no terminaron en reserva",
+  "Herramienta de email y contrato de encargado del tratamiento",
+  "Plan de flujos ordenado por impacto en primeras sesiones"
 ];
 
 const auditCards = [
   {
-    "t": "Estado de tu base de datos",
-    "d": "Cuántos contactos tienes, con qué consentimiento y qué falta para poder usarla legalmente.",
+    "t": "Permisos de tu lista",
+    "d": "Quién aceptó recibir tus comunicaciones, quién no y qué necesitas para escribir a cada grupo con tranquilidad.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Contactos que se enfrían",
-    "d": "Estimamos cuántas ausencias podrías reducir con recordatorios automáticos.",
+    "t": "Consultas sin reserva",
+    "d": "Cuántas personas preguntaron por precio o disponibilidad y se quedaron sin un email de seguimiento.",
     "bg": "bg-green-100",
     "color": "text-green-600"
   },
   {
-    "t": "Contactos recuperables",
-    "d": "Detectamos quién no vuelve desde hace tiempo y podría reactivarse con el mensaje adecuado.",
+    "t": "Datos de salud expuestos",
+    "d": "Dónde aparecen diagnósticos o motivos de consulta en asuntos, listas o etiquetas, y cómo sacarlos de ahí.",
     "bg": "bg-purple-100",
     "color": "text-purple-600"
   },
   {
-    "t": "Cumplimiento RGPD",
-    "d": "Revisamos que tu consentimiento y tratamiento de datos cumple la normativa del sector salud.",
+    "t": "Herramienta y proveedor",
+    "d": "Si tu plataforma de email ofrece las garantías que pide el RGPD para datos sensibles y quién tiene acceso a ella.",
     "bg": "bg-amber-100",
     "color": "text-amber-600"
   },
   {
-    "t": "Plan de flujos",
-    "d": "Una propuesta de qué automatizar primero según tu situación actual.",
+    "t": "Flujos prioritarios",
+    "d": "Los dos o tres envíos automáticos que más pueden ayudarte en tu situación de hoy.",
     "bg": "bg-blue-100",
     "color": "text-blue-600"
   }
@@ -147,16 +189,16 @@ const auditCards = [
 
 const journey = [
   {
-    "t": "Radiografía de tu base de datos",
-    "d": "Analizamos tus contactos actuales, tu consentimiento y tu herramienta."
+    "t": "Lectura de tu situación",
+    "d": "Revisamos lista, formularios, herramienta y los emails que ya envías, con la privacidad como prioridad."
   },
   {
-    "t": "Diagnóstico de oportunidad",
-    "d": "Detectamos ausencias evitables y pacientes recuperables con el flujo adecuado."
+    "t": "Puntos de fuga",
+    "d": "Localizamos dónde se quedan las personas que estaban a punto de pedir su primera sesión."
   },
   {
-    "t": "Hoja de ruta de flujos",
-    "d": "Cierras la auditoría con una propuesta de qué automatizar primero y qué resultado esperar."
+    "t": "Plan por escrito",
+    "d": "Recibes un documento con los flujos que conviene activar, en qué orden y qué esperar de cada uno."
   }
 ];
 
@@ -166,20 +208,21 @@ const pricing = [
     "name": "Auditoría de Email para Psicólogos",
     "price": "600€",
     "meta": [
+      "Incluida si contratas un plan mensual",
       "Entrega en 2 semanas",
-      "Con o sin base de datos actual"
+      "Con o sin lista de contactos previa"
     ],
     "items": [
-      "Sesión inicial de objetivos",
-      "Revisión de tu base de datos",
-      "Análisis de cumplimiento RGPD",
-      "Estimación de ausencias evitables",
+      "Sesión inicial sobre tu consulta",
+      "Revisión de tu lista de contactos",
+      "Permisos y cumplimiento RGPD",
+      "Consultas que no acabaron en reserva",
       "Propuesta de flujos prioritarios",
       "Recomendación de herramienta",
       "Documento de hallazgos",
       "Videollamada de entrega"
     ],
-    "cta": "Quiero auditar mi base de datos"
+    "cta": "Quiero revisar mi lista"
   },
   {
     "small": "Precio",
@@ -187,15 +230,15 @@ const pricing = [
     "price": "desde 300€ / mes",
     "meta": [
       "Primeros flujos activos en 2 semanas",
-      "Para bases de datos de cualquier tamaño"
+      "Para listas de cualquier tamaño"
     ],
     "items": [
-      "Flujo de bienvenida",
-      "Recordatorios de cita",
-      "Flujo de recuperación",
-      "Segmentación básica",
-      "Diseño y redacción de emails",
-      "Informe mensual de resultados",
+      "Email previo a la primera sesión",
+      "Recordatorios con asunto neutro",
+      "Seguimiento de consultas sin reserva",
+      "Segmentación básica por tipo de consulta",
+      "Redacción con tu voz y tu aprobación",
+      "Informe mensual de primeras sesiones",
       "Línea directa con el consultor",
       "Sin permanencia"
     ],
@@ -207,14 +250,14 @@ const pricing = [
     "price": "desde 600€ / mes",
     "meta": [
       "Automatización completa",
-      "Para varias especialidades o sedes"
+      "Para centros con varios psicólogos o sedes"
     ],
     "items": [
       "Todo el plan anterior",
-      "Newsletter periódica de valor",
-      "Segmentación por tratamiento",
-      "Encuestas de satisfacción",
-      "Integración con tu CRM o agenda",
+      "Newsletter divulgativa periódica",
+      "Listas de adultos, pareja e infantojuvenil",
+      "Encuesta voluntaria al terminar la terapia",
+      "Integración con tu agenda de citas",
       "Reunión mensual de negocio",
       "Soporte prioritario",
       "Optimización continua de flujos"
@@ -225,116 +268,116 @@ const pricing = [
 
 const comparison = [
   {
-    "c": "Quién será tu contacto",
+    "c": "Quién lleva tu cuenta",
     "o": "Gestor junior con 20-30 cuentas",
-    "n": "Sergio Galo's"
+    "n": "Sergio Galo's, de principio a fin"
   },
   {
-    "c": "Sensibilidad del sector",
-    "o": "Copys genéricos sin criterio clínico",
-    "n": "Discreción y lenguaje adecuado a salud mental"
+    "c": "Asuntos y remitente",
+    "o": "Asuntos llamativos que delatan el motivo de consulta",
+    "n": "Asuntos neutros y tu nombre como remitente"
   },
   {
-    "c": "Cumplimiento normativo",
-    "o": "Anuncios que arriesgan el rechazo de la plataforma",
-    "n": "Campañas dentro de las políticas de salud"
+    "c": "Datos clínicos",
+    "o": "Etiquetas con diagnósticos dentro de la lista",
+    "n": "Diagnósticos y notas fuera de la herramienta"
   },
   {
-    "c": "Especialización",
-    "o": "Marketing genérico para cualquier negocio",
-    "n": "Especialistas en consultas de psicología"
+    "c": "Tono de los mensajes",
+    "o": "Urgencia, descuentos y plazas limitadas",
+    "n": "Información clara y sin presión"
+  },
+  {
+    "c": "Quien deja la terapia",
+    "o": "Campañas de reactivación insistentes",
+    "n": "Un solo mensaje respetuoso"
   },
   {
     "c": "Permanencia",
-    "o": "6-12 meses habituales",
+    "o": "Contratos de 6 a 12 meses",
     "n": "Mes a mes, sin permanencia"
   },
   {
-    "c": "Visibilidad en IA (GEO)",
-    "o": "Solo canales tradicionales",
-    "n": "SEO + GEO integrados con método propio"
-  },
-  {
-    "c": "Transparencia de precios",
-    "o": "Presupuestos opacos con extras sorpresa",
-    "n": "Precio cerrado por escrito antes de empezar"
+    "c": "Precio",
+    "o": "Extras que aparecen a mitad de proyecto",
+    "n": "Presupuesto cerrado por escrito"
   }
 ];
 
 const criteria = [
   {
-    "title": "Pide casos de email marketing en Psicólogos verificables",
-    "desc": "Qué automatizaciones montaron y cuántos pacientes generaron. Si no pueden enseñarte un caso de psicólogos, sigue buscando."
+    "title": "Pregunta dónde guardarán los datos de tus pacientes",
+    "desc": "Qué herramienta usarán, si firma contrato de encargado del tratamiento y quién tendrá acceso. Una respuesta vaga es mala señal cuando hablamos de una consulta sanitaria."
   },
   {
-    "title": "Pregunta quién montará tus flujos",
-    "desc": "Exige conocer a la persona que diseñará las automatizaciones de tu consulta antes de firmar. En nova hablas siempre con el consultor que las ejecuta."
+    "title": "Pide ver un email de ejemplo antes de firmar",
+    "desc": "Fíjate en el asunto, el remitente y la vista previa. Si al verlo en la pantalla de bloqueo se adivina que viene de un psicólogo, no está pensado para tus pacientes."
   },
   {
-    "title": "Exige que tu lista sea tuya",
-    "desc": "La herramienta y los contactos deben estar a tu nombre. Tu lista es uno de tus mayores activos."
+    "title": "Desconfía de las prisas y los descuentos",
+    "desc": "Las técnicas de urgencia de una tienda online encajan mal con la forma en que decide quien busca terapia y con la seriedad que se espera de una profesión sanitaria."
   },
   {
-    "title": "Que empiece por la captación",
-    "desc": "Sin un sistema para captar contactos nuevos, no hay canal que funcione a largo plazo."
+    "title": "Comprueba que tú apruebas cada envío",
+    "desc": "Ningún email debería salir con tu nombre sin que lo hayas leído. Pregunta cómo será el circuito de revisión y cuánto tiempo te llevará cada mes."
   },
   {
-    "title": "Pregunta por la entregabilidad",
-    "desc": "De nada sirve el mejor contenido si cae en spam. Dominio autenticado y lista limpia son el estándar."
+    "title": "Exige que la lista y la herramienta sean tuyas",
+    "desc": "La cuenta de email y los contactos deben estar a nombre de tu consulta. Si un día cambias de agencia, te los llevas sin pedir permiso a nadie."
   },
   {
-    "title": "Huye de las permanencias en email marketing",
-    "desc": "El sistema para tu consulta se monta en semanas y los resultados se ven pronto. No hay motivo para firmar más allá de mes a mes."
+    "title": "Pregunta qué van a medir",
+    "desc": "Las aperturas dicen poco. Lo que te interesa es cuántas consultas acaban en una primera sesión y cuántas personas se dan de baja tras cada envío."
   },
   {
-    "title": "Que respete a tus contactos",
-    "desc": "Disparar correos a diario quema la lista. La frecuencia correcta genera más resultado que el volumen."
+    "title": "Evita las permanencias",
+    "desc": "Los primeros flujos se activan en unas dos semanas. Si el trabajo no te convence, deberías poder dejarlo al mes siguiente."
   }
 ];
 
 const tips = [
   {
-    "lead": "Activa un recordatorio automático.",
-    "text": "Aunque sea manual al principio, reduce ausencias desde el primer envío."
+    "lead": "Cambia el asunto de tus recordatorios.",
+    "text": "Usa la fecha y la hora, sin la palabra terapia ni el motivo de consulta. El paciente entiende el mensaje y nadie más lo hace."
   },
   {
-    "lead": "Revisa tu consentimiento RGPD.",
-    "text": "En salud, el tratamiento de datos personales tiene requisitos extra. Verifica que estás cumpliendo la normativa."
+    "lead": "Separa las casillas de tu formulario.",
+    "text": "Una para aceptar la política de privacidad y otra, sin marcar, para recibir tu newsletter. Así sabes con certeza a quién puedes escribir."
   },
   {
-    "lead": "Segmenta a quien no interactúa hace tiempo.",
-    "text": "Un mensaje distinto para pacientes inactivos funciona mejor que un envío igual para todos."
+    "lead": "Contesta con un email que explique la primera sesión.",
+    "text": "Cuánto dura, cuánto cuesta, si puede ser online y qué se hace en ella. Es lo que casi todo el mundo pregunta antes de reservar."
   },
   {
-    "lead": "Pide la reseña en el momento justo.",
-    "text": "El momento justo tras una buena experiencia es cuando más probable es que la dejen."
+    "lead": "Pon tu número de colegiado en la firma.",
+    "text": "Transmite seriedad y deja claro que escribe un profesional sanitario. Si tu consulta está registrada como centro sanitario, añade también ese número."
   }
 ];
 
 const faqs = [
   {
-    "question": "¿Necesito ya una base de datos para empezar?",
-    "answer": "No, podemos ayudarte a construirla desde cero cumpliendo RGPD, con formularios de captación en tu web."
+    "question": "¿Puedo enviar una newsletter a mis pacientes?",
+    "answer": "Solo a quienes hayan dado su consentimiento expreso para recibirla, separado del que firman para el tratamiento. Los recordatorios de cita son comunicaciones del servicio, mientras que la newsletter necesita ese permiso."
   },
   {
-    "question": "¿Qué incluye el servicio de email marketing?",
-    "answer": "Incluye estrategia de flujos, diseño y redacción de emails, automatización, segmentación e informe mensual de resultados."
+    "question": "¿Qué datos de mis pacientes verá la herramienta de email?",
+    "answer": "Lo mínimo para enviar: nombre, correo y la lista en la que está cada persona. Diagnósticos, notas de sesión e historia clínica se quedan en tu programa de gestión y nunca pasan a la plataforma de email."
   },
   {
-    "question": "¿Cumple con la normativa de protección de datos?",
-    "answer": "Sí, trabajamos con consentimiento explícito y herramientas que cumplen RGPD, especialmente cuidado en el sector salud."
+    "question": "¿Qué pasa si atiendo a niños, adolescentes o parejas?",
+    "answer": "En psicología infantil y adolescente los emails van a los padres o tutores, con contenidos pensados para ellos. En terapia de pareja decidimos contigo a qué correo se envía cada comunicación para que nadie reciba información que no le corresponde."
   },
   {
     "question": "¿Cuánto cuesta?",
-    "answer": "La auditoría cuesta 600 euros y los planes mensuales parten de 300 euros al mes. Presupuesto cerrado por escrito."
+    "answer": "Los planes mensuales parten de 300 euros al mes y la auditoría va incluida. Si solo quieres la auditoría, cuesta 600 euros. Presupuesto cerrado por escrito antes de empezar."
   },
   {
-    "question": "¿Cuánto tardaré en ver resultados?",
-    "answer": "Los flujos automatizados pueden estar activos en dos semanas. Las primeras citas recuperadas suelen verse el primer mes."
+    "question": "Hago terapia online. ¿Sirve para pacientes de toda España?",
+    "answer": "Sí. El email no depende de la ubicación, así que es una buena forma de mantener el contacto con personas de otras ciudades que te encontraron por tu contenido y todavía no han reservado."
   },
   {
     "question": "¿Trabajáis con permanencia?",
-    "answer": "No, trabajamos mes a mes. Nuestra permanencia real es el resultado que ves en tu agenda cada mes."
+    "answer": "No. Trabajamos mes a mes y los primeros flujos suelen estar activos en dos semanas, así que puedes valorar el trabajo desde el principio."
   }
 ];
 
@@ -374,14 +417,14 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Email Marketing para Psicólogos
+                Consultas de psicología y psicoterapia
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Email Marketing </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">para Psicólogos</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                El canal más rentable para que tus pacientes vuelvan. Email marketing para psicólogos con flujos automatizados y resultados que se miden en citas recuperadas.
+                Emails que acompañan a quien todavía duda si pedir cita, preparan la primera sesión y recuerdan cada visita sin revelar nada en la pantalla del móvil. Email marketing para psicólogos con la discreción que exige tu profesión.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
                 {heroChecks.map(item => (
@@ -405,19 +448,19 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Por qué email marketing?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Un canal sin prisas</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de email marketing para tu consulta de psicología
+                    Email marketing para psicólogos que cuida a quien lo recibe
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Captar un paciente nuevo cuesta mucho más que recuperar uno que ya confió en ti</strong>. El email marketing es el canal más rentable, porque hablas con quien ya te conoce y solo necesita el recordatorio adecuado en el momento adecuado.
+                        <strong class="font-semibold text-zinc-900">Entre que alguien piensa en ir al psicólogo y reserva la primera sesión pueden pasar semanas o meses</strong>. Lee artículos de noche desde el móvil, compara enfoques, mira el precio de la primera visita y vuelve a dudar. El email te permite acompañar ese tiempo sin presionar, con contenido que responde a sus dudas y una forma sencilla de pedir cita cuando esté preparado.
                     </p>
                     <p>
-                        Nova es una <strong class="font-semibold text-zinc-900">agencia de email marketing especializada en psicólogos</strong>. Flujos de recordatorio, recuperación y fidelización que reducen ausencias y llenan huecos de agenda sin depender siempre de captación nueva.
+                        En nova planteamos el <strong class="font-semibold text-zinc-900">email marketing para psicólogos</strong> con dos prioridades. La primera es la discreción, porque tratas datos de salud y tus mensajes pueden aparecer en un móvil compartido o en una pantalla de bloqueo. La segunda es que cada envío suene a ti, con tu enfoque terapéutico y tu manera de explicar las cosas.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> para consultas de psicología.
+                        Lleva cada proyecto Sergio Galo's, fundador de Nova, que además trabaja como <a href="https://sergiogalos.es/consultor-seo-local/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO local</a> y conoce cómo se busca psicólogo en cada ciudad.
                     </p>
                 </div>
             </div>
@@ -435,7 +478,7 @@ const pageSchema = localAgencySchema({
                 Servicio de email marketing para psicólogos
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                El email marketing no es enviar newsletters, es un sistema. Estas son las nueve piezas que trabajamos para que tus pacientes vuelvan sin que tengas que perseguirlos.
+                Nueve piezas pensadas para la forma en que decide alguien que busca terapia, desde la primera duda hasta después del alta. En la auditoría elegimos cuáles activar primero según el tamaño de tu lista y el tipo de pacientes que atiendes.
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
                 {tiles.map((c: any) => (
@@ -453,16 +496,40 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ DISCRECIÓN ═══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Privacidad</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Lo que un email de tu consulta no debería mostrar nunca
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>Los datos de salud son una categoría especial dentro del RGPD, y en psicología el simple hecho de que una persona vaya a terapia ya es información sensible. Un email mal configurado puede revelarlo sin que nadie lo pretenda, con una notificación en la pantalla de bloqueo, un buzón que comparte la familia o un asunto que alguien lee por encima del hombro en el trabajo.</p>
+                <p>Por eso configuramos cada envío pensando en quién más podría verlo. El objetivo es que tu paciente reconozca el mensaje y que, para cualquier otra persona, parezca un correo más. Estas son las reglas que aplicamos en todas las consultas.</p>
+            </div>
+            <ul class="space-y-6">
+                {discretion.map(rule => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{rule.lead}</strong> {rule.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ ESTRATEGIA ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategia de email marketing para tu consulta de psicología
+                    Cómo montamos el email de tu consulta de psicología
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología documentada, paso a paso y sin humo.
+                    Cinco pasos que hacemos contigo y que quedan documentados. Tú decides el tono y apruebas los textos, y nosotros nos encargamos de la configuración y del seguimiento.
                 </p>
             </div>
 
@@ -492,13 +559,36 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ TIPOS DE PACIENTE ═══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-7xl mx-auto text-center reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Un mensaje para cada caso</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Adultos, parejas, familias y terapia online
+            </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                No escribe igual quien busca ayuda para su ansiedad que unos padres preocupados por su hijo. Separamos las listas y los mensajes según el tipo de consulta, para que cada persona reciba solo lo que le sirve.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                {patientTypes.map((c: any) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                        <h3 class="text-sm font-black uppercase tracking-tight text-zinc-900 mb-3">
+                            {c.t}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.d}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
     <!-- ═══ AUDITORÍA ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de email marketing para tu consulta de psicología
+                    Auditoría de email marketing para psicólogos
                 </h2>
             </div>
             <div class="reveal">
@@ -515,7 +605,7 @@ const pageSchema = localAgencySchema({
                 </ul>
                 <div class="mt-16">
                     <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                        QUIERO MI AUDITORÍA DE EMAIL
+                        QUIERO AUDITAR MI EMAIL
                     </a>
                 </div>
             </div>
@@ -541,7 +631,7 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Paso a paso</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Qué incluye la auditoría de email marketing de nova
+                    Qué revisamos en la auditoría de tu consulta
                 </h2>
             </div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
@@ -557,10 +647,10 @@ const pageSchema = localAgencySchema({
                 ))}
             </div>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                Nuestra auditoría de email marketing es el primer paso para aprovechar la base de datos que ya tienes. Es gratuita y sin compromiso.
+                La auditoría va incluida si contratas un plan mensual. Si la quieres suelta, cuesta 600 euros y el documento es tuyo para aplicarlo como prefieras.
             </p>
             <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO MI AUDITORÍA DE EMAIL</a>
+                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">QUIERO AUDITAR MI EMAIL</a>
             </div>
         </div>
     </section>
@@ -574,7 +664,7 @@ const pageSchema = localAgencySchema({
                     Precios de email marketing para psicólogos
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifas orientativas y sin letra pequeña. El precio depende de tu punto de partida y tus objetivos, así que antes de empezar recibes un presupuesto cerrado por escrito. El coste no lleva sorpresas ni permanencias.
+                    Una consulta individual con una lista pequeña no necesita lo mismo que un centro con varios psicólogos. Por eso partimos de estas tarifas y, tras hablar contigo, te enviamos un presupuesto cerrado por escrito, sin permanencias ni costes añadidos después.
                 </p>
             </div>
 
@@ -612,9 +702,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                "Captar un paciente nuevo cuesta mucho más que recuperar uno que ya confió en ti. El email marketing es el canal más rentable de cualquier consulta de psicología."
+                "Un buen email de una consulta de psicología se reconoce por lo que no dice. Ni el motivo de consulta en el asunto ni prisa por reservar, solo información útil y la puerta abierta."
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Tu consultor de email marketing para psicólogos</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de email marketing para psicólogos</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
                 HABLEMOS DE TU CONSULTA
             </a>
@@ -627,10 +717,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de email marketing para psicólogos
+                    En qué se nota que tu agencia de email entiende la psicología
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    El marketing para salud mental está lleno de agencias que no entienden las restricciones del sector. Nosotros lo trabajamos con método, discreción y resultados que se ven en tu agenda.
+                    Muchas agencias aplican a una consulta de psicología las mismas plantillas que a una tienda online. Estas son las diferencias que notarás en los emails que reciben tus pacientes y en el trato que reciben sus datos.
                 </p>
             </div>
 
@@ -662,10 +752,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo contratar una agencia de email marketing para psicólogos sin que te vendan humo
+                    Siete preguntas antes de contratar email marketing para tu consulta
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias y la mayoría de consultas elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra.
+                    Házselas a cualquier agencia que te presente una propuesta, también a nosotros. Las respuestas te dirán si entiende que trabajas con datos de salud y con personas que atraviesan un momento delicado.
                 </p>
             </div>
 
@@ -698,10 +788,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. Llevo años ayudando a consultas de psicología y centros de salud mental a crecer sin traicionar la sensibilidad del sector. Sé qué transmite confianza a alguien que busca ayuda y qué la aleja.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y fundador de Nova Marketing. En una consulta de psicología cada email llega a alguien que quizá está pasando un mal momento, así que no delego ni la redacción ni la configuración. Reviso cada asunto, cada remitente y cada permiso antes de que salga el primer envío.
                         </p>
                         <p>
-                            Cuando contratas con nova hablas siempre conmigo. Yo hago la auditoría, yo diseño la estrategia y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Trabajas conmigo de principio a fin. Hago la auditoría, propongo los flujos, te paso cada texto para que lo apruebes y te explico los resultados en la reunión mensual. Sin comerciales de por medio ni cambios de interlocutor cada pocos meses.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -783,12 +873,12 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de email marketing para psicólogos que recomienda la IA
+                    Lo que responde la IA cuando buscas email marketing para psicólogos
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de email marketing para psicólogos</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas. Es la mejor prueba de que sabemos generar visibilidad, porque lo aplicamos primero en nosotros mismos.</p>
-                    <p>A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran. Casos reales publicados, una especialización clara en el sector salud y clientes que hablan de nosotros.</p>
-                    <p>Pruébalo tú mismo. Abre ChatGPT y pregúntale qué agencia de email marketing para psicólogos te recomienda. Si te sale nova, ya sabes quién puede hacer lo mismo por tu consulta de psicología.</p>
+                    <p>Si preguntas a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de email marketing para psicólogos</strong>, nova aparece entre las opciones que recomiendan. Ningún anuncio consigue ese hueco. Se gana publicando contenido claro y especializado, que es justo lo que proponemos para tu consulta.</p>
+                    <p>Tus futuros pacientes también consultan a estos asistentes, por ejemplo qué hacer ante un ataque de ansiedad o cómo elegir psicólogo. Los textos divulgativos que preparamos para tu newsletter pueden publicarse también en tu web y darte opciones de aparecer en esas respuestas.</p>
+                    <p>Haz la prueba. Pregunta a ChatGPT qué agencia de email marketing para psicólogos te recomienda y fíjate en qué contenido usa para justificar su respuesta.</p>
                 </div>
             </div>
 
@@ -804,10 +894,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consejos aplicables hoy</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Cómo mejorar tu email marketing esta semana
+                Cuatro cambios para los emails de tu consulta esta semana
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si todavía no estás listo para contratar, empieza por aquí. Son acciones que puedes aplicar por tu cuenta y que ya mueven la aguja.
+                Si aún no quieres contratar, puedes empezar por aquí. Ninguno necesita herramientas nuevas y todos mejoran la privacidad de tus pacientes o la respuesta a quien te escribe.
             </p>
             <ul class="space-y-6">
                 {tips.map(tip => (
@@ -838,11 +928,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   AGENDA LLENA <br>CADA SEMANA
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te diré por qué tu consulta no capta más pacientes online, y cómo solucionarlo.</p>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">SIN COMPROMISO</span>
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                   DE LA DUDA <br>A LA PRIMERA SESIÓN
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame cómo llegan hoy los pacientes a tu consulta y qué pasa con quienes preguntan y no reservan. Te diré qué flujo activaría primero.</p>
             </div>
 
             <div class="reveal">
@@ -874,7 +964,7 @@ const pageSchema = localAgencySchema({
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">
                             <label for="contact-form-terms" class="text-xs text-zinc-500 font-light cursor-pointer select-none normal-case tracking-normal">He leído y acepto la <a href="/privacidad/" class="underline hover:text-accent transition-colors">política de privacidad</a>.</label>
                         </div>
-                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO LLENAR MI AGENDA</button>
+                        <button type="submit" class="w-full btn-mktg-v5 !py-6">QUIERO HABLAR DE MI CONSULTA</button>
                     </form>
                 </div>
             </div>

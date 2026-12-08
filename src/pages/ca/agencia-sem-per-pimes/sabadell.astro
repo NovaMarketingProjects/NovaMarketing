@@ -21,46 +21,30 @@ try {
 } catch {}
 
 const steps = [
-  { title: "Auditoria del teu compte i del mercat de Sabadell", desc: "Analitzem el teu compte de Google Ads si ja en tens un, la teva web i el que fa la teva competència als anuncis. Detectem pressupost malbaratat, cerques que no converteixen i oportunitats que ningú està pujant. Aquest és el teu punt de partida real." },
-  { title: "Estratègia de campanyes per al Vallès", desc: "Reps un pla per escrit. Quines campanyes llançar, quines cerques atacar, quin pressupost necessites i quin cost per client és raonable al teu sector. Saps en què s'inverteix cada euro abans d'invertir-lo." },
-  { title: "Estructura, anuncis i landings", desc: "Muntem les campanyes amb una estructura neta, redactem anuncis que responen al que busca el teu client i preparem la pàgina de destinació per convertir aquell clic en un contacte. L'anunci porta la visita, la landing tanca el lead." },
-  { title: "Optimització de pujes per zona", desc: "Revisem les campanyes cada setmana. Tallem les cerques que gasten sense vendre, pugem la puja on hi ha negoci i ajustem horaris, zones i dispositius perquè cada euro treballi on converteix." },
-  { title: "Mesura de leads mes a mes", desc: "Monitorem mes a mes els teus leads, el teu cost per contacte i el teu retorn. A l'informe veus quants clients arriben des dels anuncis, quant costa cadascun i quines campanyes mereixen més pressupost el mes següent." }
-];
-
-const criteria = [
-  { title: "Demana casos d'èxit verificables", desc: "Un mur de logos no demostra res. Demana casos amb dades concretes. Quina inversió, quin cost per lead, quants clients va generar i en quant de temps. Una agència de Google Ads seriosa hauria de poder ensenyar-te resultats de negocis com el teu. Si no poden ensenyar-te'n ni un, segueix buscant." },
-  { title: "Pregunta qui portarà el teu compte", desc: "En moltes agències ven un director i executa un júnior amb 30 comptes. Exigeix conèixer la persona que gestionarà les teves campanyes abans de signar. A nova parles sempre amb el consultor que optimitza el teu compte, presencialment o per videotrucada." },
-  { title: "Exigeix que el compte de Google Ads sigui teu", desc: "El compte, l'historial de dades i el píxel de conversió han d'estar al teu nom. Moltes agències creen el compte sota la seva propietat i en marxar perds tot l'aprenentatge acumulat i comences de zero. Això no és un servei, és un segrest de dades." },
-  { title: "Desconfia de qui cobra un percentatge opac de la teva inversió", desc: "Si l'agència guanya més com més gastes, el seu incentiu és que gastis més, no que venguis més. Exigeix saber exactament quant pagues de gestió i quant va a Google. A nova el fee és fix i el cent per cent del teu pressupost publicitari va als teus anuncis." },
-  { title: "Revisa què mesura l'informe mensual", desc: "Si l'informe parla d'impressions i clics però no de trucades, formularis i vendes, l'agència està mesurant la seva activitat i no el teu negoci. Les campanyes d'una pime es mesuren en clients nous i en el que costa aconseguir cadascun." },
-  { title: "Fuig de les permanències llargues", desc: "Una permanència de 12 mesos protegeix l'agència, no a tu. A Google Ads els resultats es veuen en setmanes, així que no hi ha excusa per lligar-te un any. Per això a nova treballem mes a mes." },
-  { title: "Que no depengui tot de pagar", desc: "Google Ads porta clients des del primer dia, però quan atures la inversió s'aturen els leads. Una bona agència t'ajuda a fer servir les dades de les campanyes per construir també SEO i visibilitat a la IA. Nosaltres integrem els tres canals en una sola estratègia." }
+  { title: "Primera reunió a Sabadell", desc: "Ens veiem a l'oficina del Carrer de Bilbao o al teu negoci. Ens expliques què vens, quin marge et deixa cada venda i fins on es desplacen els teus clients. Amb aquestes dades calculem quant pots pagar per un contacte sense perdre diners, la xifra que guiarà tot el compte." },
+  { title: "Estudi de cerques i competència", desc: "Revisem el teu compte si ja existeix i analitzem com et busquen: amb el nom de la ciutat, amb el del barri, amb «a prop meu» o amb termes tècnics si vens a altres empreses. També mirem quins anunciants de Sabadell i de Barcelona pugen per aquestes mateixes cerques i què prometen als seus anuncis." },
+  { title: "Campanyes separades per zona i servei", desc: "Dividim el compte per línia de negoci i per radi d'influència. Cada grup d'anuncis porta a una pàgina que parla del mateix que l'anunci, amb el telèfon i l'adreça a la vista. Abans d'activar res, deixem mesurades les trucades i els formularis." },
+  { title: "Revisió setmanal", desc: "Cada setmana llegim els termes de cerca reals que han activat els teus anuncis. Afegim negatives, traiem pressupost al que no genera contactes i el passem a les cerques, zones i hores que sí que en porten." },
+  { title: "Informe i reunió mensual", desc: "Un cop al mes repassem amb tu les trucades, els formularis i les visites al local que han arribat des dels anuncis, i el que ha costat cadascun. D'aquesta reunió en surt el pla del mes següent, i si ho prefereixes la fem en persona." }
 ];
 
 const faqs = [
-  { question: "Quant costa una agència de Google Ads a Sabadell?", answer: "La gestió mensual comença en 150 euros al mes amb fee fix, sense percentatges sobre la teva inversió. L'auditoria del teu compte va inclosa en la gestió. Contractada sola, costa 900 euros. A això s'hi suma el teu pressupost publicitari, que va íntegre a Google i recomanem que parteixi d'entre 300 i 500 euros al mes. Pressupost tancat per escrit i sense permanències." },
-  { question: "Quines campanyes funcionen per a un comerç del centre de Sabadell?", answer: "Campanyes locals amb radi ajustat a la ciutat, extensions de trucada i d'ubicació connectades amb la teva fitxa de Google i anuncis actius en el teu horari d'obertura. El client del centre busca des del mòbil i decideix en minuts, així que la landing ha de carregar ràpida i facilitar la trucada." },
-  { question: "Feu Google Ads per a la indústria dels polígons?", answer: "Sí, és un dels nostres perfils habituals. Les empreses B2B de Can Roqueta, Sant Pau de Riu-sec i la resta del Vallès tenen clients que busquen proveïdors amb termes molt tècnics. Són cerques de poc volum i CPC baix que porten pressupostos industrials, no trànsit curiós." },
-  { question: "Podem reunir-nos en persona a Sabadell?", answer: "Sí. La nostra oficina és al Carrer de Bilbao, 1, a Sabadell, així que les reunions poden ser presencials tant a la nostra oficina com al teu negoci, a qualsevol punt de la ciutat o del Vallès Occidental." },
-  { question: "Quant triga Google Ads a donar resultats a Sabadell?", answer: "És el canal més ràpid que existeix. Les campanyes poden estar mostrant anuncis en qüestió de dies i els primers leads solen arribar les primeres setmanes. L'algoritme necessita entre un i dos mesos de dades per optimitzar del tot, i llavors el cost per client comença a baixar de veritat." },
-  { question: "Com mesureu els resultats?", answer: "Mesurem el que li importa a un negoci de Sabadell. Trucades, formularis, rutes fins al teu local i pressupostos sol·licitats, cadascun atribuït a la seva campanya i la seva cerca. Informe mensual de negoci amb reunió inclosa i el compte sempre al teu nom." },
-  { question: "Treballeu amb permanència?", answer: "No, treballem mes a mes. Si el servei no t'aporta valor, pots cancel·lar-lo quan vulguis. La nostra permanència real és el resultat que veus als informes cada mes." },
+  { question: "Quant costa una agència de Google Ads a Sabadell?", answer: "La nostra gestió comença en 150 euros al mes amb fee fix, sense percentatges sobre el que inverteixes. L'auditoria del teu compte va inclosa en la gestió. Contractada sola, costa 900 euros. A part hi ha el pressupost publicitari, que pagues directament a Google i que per a un negoci local de Sabadell recomanem començar amb entre 300 i 500 euros al mes. Tot queda tancat per escrit abans de començar i sense permanència." },
+  { question: "Puc anunciar-me només per a clients del meu barri?", answer: "Sí. Google Ads permet mostrar els anuncis en un radi al voltant del teu local o en codis postals concrets. Per a un comerç de Gràcia o de la Creu Alta sol ser suficient un radi curt. Convé no tancar-lo massa, perquè en una àrea molt petita hi ha poques cerques i la campanya triga més a aprendre. A l'auditoria et diem quin radi té sentit per al teu sector." },
+  { question: "Els meus anuncis surten a gent de fora de Sabadell. Per què?", answer: "El més habitual és que es degui a l'opció d'ubicació que Google activa per defecte, que inclou persones interessades en Sabadell encara que no hi siguin. Si atens en persona, el normal és canviar-la perquè només vegin l'anunci els qui són a la zona o la freqüenten. A l'informe d'ubicacions del teu compte pots comprovar des d'on arriben els clics." },
+  { question: "Feu campanyes per a empreses de Can Roqueta o Sant Pau de Riu-sec?", answer: "Sí. Les empreses dels polígons de Sabadell venen a altres empreses, i els seus clients busquen amb termes tècnics: un procés, un material, una certificació. Són cerques amb poc volum, així que treballem amb llistes de paraules clau molt precises, negatives per filtrar particulars i ofertes de feina, i una cobertura que sol abastar el Vallès Occidental i l'àrea de Barcelona." },
+  { question: "On ens reunim?", answer: "A la nostra oficina del Carrer de Bilbao, 1 (08202 Sabadell) o al teu negoci, en qualsevol punt de la ciutat. Si et va millor, també treballem per videotrucada, i sempre parles amb el mateix consultor." },
+  { question: "En quant de temps arriben els primers contactes?", answer: "Una campanya de cerca ben configurada pot mostrar anuncis en pocs dies i generar les primeres trucades durant les primeres setmanes. El cost per contacte sol baixar a partir del segon mes, quan ja hi ha prou dades per ajustar pujes, zones i horaris amb criteri." },
+  { question: "Hi ha permanència?", answer: "No. El servei es renova mes a mes i pots donar-lo de baixa quan vulguis. El compte de Google Ads és al teu nom, així que si te'n vas t'emportes les campanyes i tot l'historial." },
 ];
 
 const sectors = [
-  { icon: '🛒', title: 'Google Ads per a ecommerce', href: '/ca/agencia-ecommerce/google-ads/', desc: 'Shopping i Performance Max amb feed optimitzat. Que el teu producte surti amb foto i preu just quan algú busca comprar-lo.' },
-  { icon: '🏠', title: 'Google Ads per a immobiliàries', href: '/ca/agencia-inmobiliarias/google-ads/', desc: 'Captació de propietaris i compradors amb campanyes per zona i anuncis que filtren curiosos abans del clic.' },
-  { icon: '🍽️', title: 'Google Ads per a restaurants', href: '/ca/agencia-restaurantes/google-ads/', desc: 'Campanyes locals que apareixen quan algú busca on menjar a prop, connectades amb la teva fitxa de Google i les reserves.' },
-  { icon: '🧠', title: 'Google Ads per a psicòlegs', desc: 'El pacient busca ajuda amb urgència i tria entre el primer que veu. Anuncis per especialitat que converteixen cerques en primeres visites.' },
-  { icon: '🌿', title: 'Google Ads per a terapeutes', desc: 'Clics cars si competeixes en genèric. Campanyes per teràpia i zona que paguen només per les cerques que porten pacients.' },
-  { icon: '🦷', title: 'Google Ads per a dentistes', desc: 'Un dels CPCs més cars del mercat. Aquí guanya qui millor filtra les cerques i millor converteix la landing, no qui més gasta.' },
-  { icon: '💪', title: 'Google Ads per a gimnasos', desc: 'Campanyes estacionals amb pics al gener i al setembre. Promocions locals que omplen classes sense cremar pressupost la resta de l\'any.' },
-  { icon: '🏗️', title: 'Google Ads per a constructores', desc: 'Leads de valor alt i molta competència local. Campanyes per servei i zona amb anuncis que porten pressupostos, no curiosos.' },
-  { icon: '⚖️', title: 'Google Ads per a advocats', desc: 'Cerques d\'altíssima intenció amb els clics més cars de Google. Estructura quirúrgica per pagar només pels casos que t\'interessen.' },
-  { icon: '🏨', title: 'Google Ads per a hotels', href: '/ca/agencia-hotels/google-ads/', desc: 'Campanyes de marca per frenar les OTAs i captar la reserva directa, més visibilitat a Google Hotels.' },
-  { icon: '🏭', title: 'Google Ads per a B2B', href: '/ca/agencia-b2b/google-ads/', desc: 'Pocs decisors i cicles llargs. Campanyes de cerca tècnica i remarketing que acompanyen el responsable de compres fins al contacte.' },
-  { icon: '⚙️', title: 'Google Ads per a Empreses Industrials', href: '/ca/agencia-industrial/google-ads/', desc: "Campanyes de cerca que posen la teva empresa davant del responsable de compres que ja et busca, pagant només per leads qualificats reals." },
+  { icon: '🍽️', title: 'Google Ads per a restaurants', href: '/ca/agencia-restaurantes/google-ads/', desc: "Al voltant de la Rambla i al Centre la gent decideix on menjar des del mòbil i en pocs minuts. Anuncis amb adreça, trucada i enllaç a reserves, actius en les hores de servei." },
+  { icon: '🏠', title: 'Google Ads per a immobiliàries', href: '/ca/agencia-inmobiliarias/google-ads/', desc: "Qui ven un pis a Can Feu busca una agència que conegui Can Feu. Campanyes per barri, amb anuncis diferents per captar propietaris i per atraure compradors." },
+  { icon: '🦷', title: 'Google Ads per a dentistes', href: '/ca/agencia-dentistes/google-ads/', desc: "Un dels sectors amb els clics més cars. Campanyes per tractament, com implants o ortodòncia, que porten a una pàgina amb preu orientatiu i cita en línia." },
+  { icon: '⚖️', title: 'Google Ads per a advocats', href: '/ca/agencia-advocats/google-ads/', desc: "Despatxos de l'Eix Macià i del Centre que competeixen amb bufets de Barcelona per les mateixes cerques. Campanyes per especialitat i anuncis que deixen clar que atens en persona a Sabadell." },
+  { icon: '⚙️', title: 'Google Ads per a empreses industrials', href: '/ca/agencia-industrial/google-ads/', desc: "Fabricants i tallers de Can Roqueta i Sant Pau de Riu-sec. Poques cerques, molt tècniques i de molt valor, amb el pressupost concentrat en els termes que fan servir els compradors professionals." },
+  { icon: '🏭', title: 'Google Ads per a B2B', href: '/ca/agencia-b2b/google-ads/', desc: "Empreses de serveis que venen a altres empreses del Vallès. Els cicles de compra són llargs, per això combinem cerca amb remarketing per continuar presents mentre el client decideix." },
 ];
 
 const pageSchema = localAgencySchema({
@@ -99,17 +83,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Publicitat a Google per a Pimes
+                Google Ads amb oficina a Sabadell
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència SEM </span>
                 <span class="lg:whitespace-nowrap text-mktg-gradient">a Sabadell</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                Apareix avui mateix quan els teus clients busquen el teu servei a Google. Campanyes de Google Ads per a pimes de Sabadell amb fee fix, el compte al teu nom i resultats que es mesuren en vendes.
+                Campanyes de Google Ads per a comerços, despatxos i indústries de Sabadell, gestionades des de la nostra oficina del Carrer de Bilbao. Pagues pels clics de gent de la teva zona que busca el que vens, i cada mes saps quant t'ha costat cada client.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sense permanències', 'Fee fix sense percentatges', 'El compte és teu'].map(item => (
+                {['Oficina a Sabadell', 'Fee fix sense percentatges', 'Sense permanències'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -128,26 +112,26 @@ const pageSchema = localAgencySchema({
 
     <LogoMarquee />
 
-    <!-- ═══ INTRO: PER QUÈ GOOGLE ADS ═════════════════════════════════════ -->
+    <!-- ═══ INTRO: GOOGLE ADS A SABADELL ═════════════════════════════════════ -->
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Per què Google Ads?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Google Ads a Sabadell</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de Google Ads per a la teva pime a Sabadell
+                    Una agència de Google Ads amb oficina a Sabadell
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Google Ads és el canal més ràpid per aconseguir clients</strong>. Mentre el SEO triga mesos a posicionar, un anunci ben muntat apareix avui davant de qui està buscant el teu servei amb la cartera a la mà. La qüestió no és si funciona, és quant pagues per cada clic i què en fas.
+                        Sabadell supera els 200.000 habitants i comparteix amb Terrassa la capitalitat del Vallès Occidental. Per a gairebé qualsevol servei local hi ha competència a Google: botigues del Centre, clíniques i despatxos de l'Eix Macià, tallers de barri i proveïdors industrials als polígons. Qui busca aquí sol afegir el nom de la ciutat o del barri, i espera trobar algú a prop.
                     </p>
                     <p>
-                        Nova és una <strong class="font-semibold text-zinc-900">agència SEM especialitzada en pimes</strong> que treballa amb negocis de Sabadell i tota la seva comarca. Treballem amb un nombre limitat de clients, cada compte el porta directament el consultor fundador i tota la gestió s'orienta a una sola mètrica que importa. <strong class="font-semibold text-zinc-900">Quant et costa aconseguir cada client nou des dels anuncis</strong>.
+                        <strong class="font-semibold text-zinc-900">Nova és una agència de màrqueting per a pimes amb oficina al Carrer de Bilbao, 1</strong>. Gestionem Google Ads per a negocis de la ciutat amb un consultor al capdavant de cada compte, fee fix i sense permanències. Pots venir a veure'ns o venim al teu negoci, i a la primera reunió ja parlem de números: <strong class="font-semibold text-zinc-900">quant val per a tu un client i quant té sentit pagar per aconseguir-lo</strong>.
                     </p>
                     <p data-pillar-link>
-                        Treballem igual a Sabadell que a la resta d’Espanya. El mètode complet, els terminis i les tarifes són a la nostra pàgina de <a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">servei SEM per a pimes</a>.
+                        El mètode complet, els terminis i les tarifes generals són a la pàgina de <a href="/ca/agencia-sem-per-pimes/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">gestió de campanyes de Google Ads per a pimes</a>. Aquí t'expliquem com l'apliquem a Sabadell.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/sabadell/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a Sabadell</a>.
+                        Els comptes els dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/sabadell/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a Sabadell</a>. Aquesta doble mirada ajuda a decidir quines cerques convé pagar i quines es poden guanyar en orgànic.
                     </p>
                 </div>
             </div>
@@ -157,33 +141,108 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ MERCAT DE SABADELL ═════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-b border-black/5">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 sm:mb-24 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">El mercat local</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Què busquen a Google els clients de Sabadell
+                </h2>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto space-y-4">
+                    <p>
+                        Abans de muntar una campanya cal entendre qui busca i com ho fa. A Sabadell hi conviuen negocis molt diferents, i cada perfil necessita una configuració pròpia de Google Ads: radi, horaris, tipus d'anunci i pàgina de destinació.
+                    </p>
+                    <p>
+                        Aquests són els quatre perfils més habituals a la ciutat i el que sol funcionar en cadascun d'ells.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Comerç i hostaleria del Centre</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Al voltant de la Rambla i als carrers del Centre moltes cerques es fan des del mòbil i amb pressa: un lloc per menjar, una perruqueria amb hora per avui, una botiga que estigui oberta. Funcionen els anuncis amb botó de trucada, adreça visible i horaris que coincideixen amb la teva obertura.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Despatxos i clíniques de l'Eix Macià</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">La zona comercial i d'oficines de l'Eix Macià reuneix gestories, despatxos, clíniques i consultes que treballen amb cita prèvia. El seu client compara dues o tres opcions abans de trucar, així que l'anunci ha de respondre a un dubte concret i la landing ha de mostrar qui ets, on ets i com demanar cita.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Indústria de Can Roqueta i Sant Pau de Riu-sec</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Fabricants, tallers i distribuïdors que venen a altres empreses. Les cerques són poques i tècniques, amb noms de processos, materials o normes. Un sol contacte es pot convertir en una comanda important, per això acceptem un cost per lead més alt i filtrem amb negatives el que sona a particular o a oferta de feina.</p>
+                </div>
+                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Negocis de barri</h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed">A Gràcia, Can Feu, la Creu Alta, Ca n'Oriac o Torre-romeu el negoci viu de la gent del voltant. Un radi curt i uns anuncis que esmenten el barri rendeixen més que una campanya per a tota la ciutat, i el pressupost dona molt més de si.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SEGMENTACIÓ LOCAL ═══════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-4xl mx-auto reveal">
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Segmentació local</span>
+            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                Radi, zones i horaris: així segmentem a Sabadell
+            </h2>
+            <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-10">
+                <p>
+                    Google Ads permet decidir amb molt de detall on apareixen els teus anuncis: un municipi sencer, un codi postal o un radi al voltant del teu local. Un error freqüent als comptes locals és deixar l'opció d'ubicació que ve per defecte, que també mostra els anuncis a persones interessades en Sabadell encara que siguin lluny. Per a un negoci que atén en persona, això vol dir pagar clics de gent que no vindrà mai.
+                </p>
+                <p>
+                    Per això configurem la ubicació per presència, ajustem el radi a la distància real que recorre el teu client i separem en campanyes diferents les zones que es comporten de manera diferent. Una botiga del Centre pot funcionar amb pocs quilòmetres a la rodona. Una empresa de Can Roqueta que dona servei a tota la comarca necessita cobrir el Vallès Occidental i, sovint, també l'àrea de Barcelona.
+                </p>
+            </div>
+            <ul class="space-y-6">
+                {[
+                    { lead: "Ubicació per presència.", text: "Només veuen l'anunci els qui són a la zona o hi passen sovint." },
+                    { lead: "Extensió d'ubicació.", text: "Vinculada a la teva fitxa de Google perquè l'anunci ensenyi l'adreça i la distància fins al teu local." },
+                    { lead: "Extensió de trucada en el teu horari.", text: "El botó de trucar apareix només quan hi ha algú per respondre el telèfon." },
+                    { lead: "Pujes per zona i dispositiu.", text: "Pugem o baixem la puja segons on i des de quin aparell arriben els contactes de veritat." },
+                    { lead: "Exclusió d'àrees sense negoci.", text: "Si no dones servei fora de la comarca, aquests clics no es paguen." },
+                ].map(tip => (
+                    <li class="flex items-start gap-4">
+                        <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <p class="text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
+                            <strong class="font-bold text-zinc-900">{tip.lead}</strong> {tip.text}
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
     <!-- ═══ SERVEIS SEM ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servei de Google Ads per a pimes a Sabadell
+                Què inclou la gestió de Google Ads a Sabadell
             </h2>
             <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed max-w-3xl mx-auto mb-16 space-y-4">
                 <p>
-                    Gestionar <strong class="font-semibold text-zinc-700">Google Ads</strong> no és activar una campanya i deixar-la córrer, és un sistema. Aquestes són les nou peces que treballem perquè cada euro del teu pressupost torni convertit en clients.
+                    Cada compte es munta a partir de l'auditoria i del tipus de negoci. Un restaurant de la Rambla i un fabricant de Sant Pau de Riu-sec fan servir Google Ads de maneres gairebé oposades, així que no apliquem un paquet tancat.
                 </p>
                 <p>
-                    Cada peça s'activa segons el que digui la teva auditoria. No pagues per un paquet tancat d'accions, pagues per les que el teu negoci necessita.
+                    Aquestes són les peces amb què treballem. Activem només les que tenen sentit per a tu i t'expliquem per què abans de gastar-hi un euro.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[
-                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Auditoria de Google Ads a Sabadell', d: 'Radiografia del teu compte, el teu pressupost i la teva competència abans de tocar res. El punt de partida de qualsevol estratègia d\'anuncis.' },
-                    { icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Campanyes per a cerques del Vallès', d: 'Anuncis de text que apareixen just quan algú busca el teu servei. El cor de la captació de leads per a una pime.' },
-                    { icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z', t: 'Google Shopping', d: 'Els teus productes amb foto i preu als resultats de compra. Feed optimitzat perquè el clic arribi ja mig convençut.' },
-                    { icon: 'M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z', t: 'Display i YouTube', d: 'Anuncis visuals i de vídeo per donar a conèixer la teva marca a qui encara no et busca, amb segmentació fina i sense cremar pressupost.' },
-                    { icon: 'M13 10V3L4 14h7v7l9-11h-7z', t: 'Performance Max', d: 'La campanya automatitzada de Google, ben alimentada i ben vigilada. Potent amb dades bones, un forat de pressupost sense elles.' },
-                    { icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15', t: 'Remarketing al client sabadellenc', d: 'Tornem a impactar qui va visitar la teva web i no va contactar. Els leads més barats solen estar a la segona visita.' },
-                    { icon: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', t: 'Landings que converteixen en leads', d: 'L\'anunci porta la visita i la landing la converteix. Optimitzem la pàgina de destinació perquè el clic acabi en formulari o trucada.' },
-                    { icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Mesura de trucades i formularis', d: 'Configurem les conversions i GA4 per atribuir cada lead a la seva campanya i la seva cerca. Decisions amb dades, no amb intuïcions.' },
-                    { icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z', t: 'Google Ads més SEO', d: 'Les dades de les teves campanyes revelen quines cerques venen. Les fem servir per construir SEO i que cada cop depenguis menys de pagar.' },
+                    { icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: "Campanyes de cerca local", d: "Anuncis de text per a qui busca el teu servei a Sabadell, amb extensions de trucada, ubicació i enllaços als teus serveis principals. És la base de gairebé qualsevol compte d'una pime." },
+                    { icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: "Captació B2B per als polígons", d: "Campanyes amb paraules clau tècniques i cobertura comarcal per a empreses que venen a altres empreses. Menys clics i més peticions de pressupost amb valor." },
+                    { icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z', t: "Shopping per a botigues online", d: "Si vens online, els teus productes apareixen amb foto i preu a Google. Cuidem el feed perquè cada fitxa arribi a la cerca correcta." },
+                    { icon: 'M13 10V3L4 14h7v7l9-11h-7z', t: "Performance Max amb supervisió", d: "La campanya automàtica de Google rendeix quan rep bones conversions i exclusions clares. La vigilem perquè no gasti en la teva pròpia marca ni en ubicacions sense interès." },
+                    { icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15', t: "Remarketing", d: "Anuncis per a qui ja ha visitat la teva web i encara no t'ha trucat. Sol ser el contacte més barat del compte, sobretot en serveis que es pensen uns dies." },
+                    { icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: "Mesura de trucades i formularis", d: "Conversions configurades a Google Ads i GA4 per saber quina campanya i quina cerca ha portat cada contacte. Sense aquesta mesura, qualsevol optimització és una suposició." },
                 ].map(c => (
                     <div class="bg-white border border-black/5 rounded-2xl p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left">
                         <div class="flex items-center gap-3 mb-3">
@@ -205,16 +264,16 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ ESTRATÈGIA SEM ════════════════════════════════════════ -->
+    <!-- ═══ COM TREBALLEM ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
         <div class="max-w-5xl mx-auto">
             <div class="text-center mb-16 sm:mb-24 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègia de Google Ads per captar clients a Sabadell
+                    Com portem un compte de Google Ads a Sabadell
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia documentada per convertir el teu pressupost publicitari en leads i vendes, pas a pas i sense fum.
+                    Són cinc passos que es repeteixen amb cada client, des de la primera reunió fins a l'informe de cada mes. En tot moment saps què s'està fent amb els teus diners i per què.
                 </p>
             </div>
 
@@ -244,40 +303,87 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ AUDITORIA GOOGLE ADS ═════════════════════════════════════════ -->
+    <!-- ═══ CASOS DE SABADELL ═════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
+
+            <div class="reveal lg:col-span-2">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Clients de Sabadell</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
+                    Google Ads i SEO coordinats: el cas Superwagen
+                </h2>
+            </div>
+
+            <div class="reveal">
+                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                    <p>
+                        Superwagen és concessionari oficial Audi i Volkswagen a Sabadell i Sant Cugat. Entre desembre de 2023 i abril de 2025 vam treballar alhora el seu SEO local, el SEO per models, la fitxa de Google Business Profile, pàgines per ciutat i per marca, i una campanya de Google Ads dedicada als vehicles d'ocasió.
+                    </p>
+                    <p>
+                        La decisió important va ser no apujar el pressupost publicitari. Vam concentrar els anuncis en els cotxes d'ocasió, on la venda és més directa, amb l'estoc real disponible, segmentació geogràfica precisa i les ofertes actives de cada mes. Mentrestant, el SEO anava guanyant les cerques per model i per ciutat. La inversió publicitària necessària va baixar un 40 % i els leads que arriben des del SEO van passar de 10-15 a més de 50 al mes.
+                    </p>
+                    <p>
+                        El que passa després del clic pesa tant com l'anunci. Amb Loremar, arrosseria i cuina de mercat al centre de Sabadell, vam fer una web nova amb 94 a PageSpeed en escriptori, 0,3 s fins a veure el primer contingut i botons de reserva sempre visibles. És el tipus de pàgina a la qual convé enviar el trànsit de pagament: ràpida i amb l'acció principal a un toc.
+                    </p>
+                    <p>
+                        Tens els detalls al <a href="/ca/casos-exit/cas-d-exit-superwagen/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">cas d'èxit de Superwagen</a> i al <a href="/ca/casos-exit/restaurant-loremar/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">cas del restaurant Loremar</a>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal flex flex-col gap-4">
+                {[
+                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: "+323 % de trànsit orgànic", d: "Les visites que arriben des de Google sense pagar es van multiplicar per quatre durant el projecte." },
+                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: "De 10-15 a més de 50 leads al mes", d: "Contactes mensuals que arriben des del SEO, segons les dades del mateix concessionari." },
+                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: "Un 40 % menys d'inversió publicitària", d: "Centrar Google Ads en els vehicles d'ocasió va reduir el pressupost necessari per captar." },
+                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: "+45 % de keywords al top 10", d: "Més cerques rellevants a la primera pàgina de resultats de Google." },
+                ].map(card => (
+                    <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                        <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
+                            <svg class:list={["w-5 h-5", card.color]} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d={card.icon}/></svg>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black text-zinc-900 mb-1">{card.t}</h3>
+                            <p class="text-xs text-zinc-500 font-light leading-relaxed">{card.d}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ═══ AUDITORIA GOOGLE ADS ═════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
 
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de Google Ads per a la teva pime de Sabadell
+                    Auditoria de Google Ads per a negocis de Sabadell
                 </h2>
             </div>
 
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        Abans de proposar-te res, auditem. Saps quant et costa cada lead que arriba dels teus anuncis? Quines cerques et porten clients i quines només gasten pressupost? Gairebé cap pime ho sap amb dades, i aquí comença tot.
+                        Si ja inverteixes en Google Ads, el primer és saber què passa amb aquests diners. Quant et costa cada trucada? Quines cerques activen els teus anuncis? Des de quins municipis arriben els clics? Molts comptes locals tenen respostes incòmodes a aquestes preguntes.
                     </p>
                     <p>
-                        La nostra <strong class="font-semibold text-zinc-900">auditoria de Google Ads</strong> revisa el teu compte campanya a campanya, mesura quina part de la teva inversió està treballant i quina part es perd en cerques que mai compraran, i acaba amb un pla d'acció prioritzat. Què tallar primer, quin impacte té i quant pots estalviar.
+                        L'<strong class="font-semibold text-zinc-900">auditoria</strong> revisa el compte campanya a campanya i separa la inversió que porta clients de la que es perd en cerques sense intenció, zones sense negoci o hores en què ningú respon el telèfon. Acaba amb una llista de canvis ordenats per estalvi, perquè sàpigues què tocar primer.
                     </p>
                     <p>
-                        A diferència de les revisions automàtiques que generen un PDF amb recomanacions genèriques de Google, aquí cada punt el revisa un consultor sènior amb anys d'experiència en pimes. El resultat no és un llistat tècnic, és un diagnòstic de negoci que entén qualsevol gerent.
-                    </p>
-                    <p>
-                        Si ja treballes amb una altra agència, l'auditoria també serveix com a segona opinió independent. Sabràs si la teva inversió actual en publicitat està ben dirigida o si estàs pagant per clics que no generen clients.
+                        La fa el mateix consultor que després portaria el teu compte, i te la presenta en una reunió a l'oficina de Sabadell o per videotrucada. Si ja treballes amb una altra agència, et serveix com a segona opinió independent sobre com s'està gastant el teu pressupost.
                     </p>
                 </div>
                 <ul class="space-y-3">
                     {[
-                        'Estructura del compte i qualitat de les campanyes',
-                        'Termes de cerca que gasten sense convertir',
-                        'Anàlisi dels anuncis de la teva competència',
-                        'Cerques rendibles que encara no ataques',
-                        'Punts de fuga a la landing que rep els clics',
-                        'Pla d\'acció prioritzat per estalvi i impacte',
+                        "Configuració d'ubicació i radi de les campanyes",
+                        "Termes de cerca que gasten sense portar contactes",
+                        "Horaris, dispositius i zones amb pitjor rendiment",
+                        "Anuncis de la teva competència a Sabadell",
+                        "Velocitat i claredat de la pàgina de destinació",
+                        "Canvis ordenats per estalvi i impacte",
                     ].map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -296,11 +402,10 @@ const pageSchema = localAgencySchema({
 
             <div class="reveal flex flex-col gap-4">
                 {[
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: 'Revisió completa del compte', d: 'Estructura, campanyes, grups d\'anuncis, pujes i configuració. Tot el que encareix els teus clics, documentat.' },
-                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: 'Pla d\'acció per estalvi', d: 'No una llista infinita de tasques, sinó un pla ordenat per estalvi i impacte. Sabràs què tallar la primera setmana i on reinvertir aquells diners.' },
-                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: 'Cerques que converteixen a Sabadell', d: 'Identifiquem les cerques que fan els teus clients quan volen contractar i les separem de les que només consumeixen pressupost.' },
-                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: 'Auditoria d\'anuncis i landings', d: 'Revisem quins anuncis converteixen, quins cremen pressupost i si la pàgina que rep el clic està preparada per convertir-lo en lead.' },
-                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm8 0V5a2 2 0 012-2h0a2 2 0 012 2v14a2 2 0 01-2 2h0a2 2 0 01-2-2zm-8 0a2 2 0 002 2h2a2 2 0 002-2V9a2 2 0 00-2-2h-2a2 2 0 00-2 2v10z', t: 'Benchmark amb els teus competidors del Vallès', d: 'Comparem els teus anuncis amb els dels teus tres competidors directes. Què prometen, on pugen i què pots fer millor.' },
+                    { bg: 'bg-purple-100', color: 'text-purple-600', icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', t: "Compte i campanyes", d: "Estructura, pujes, extensions i configuració. Tot el que encareix els teus clics queda documentat." },
+                    { bg: 'bg-green-100', color: 'text-green-600', icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 5a4 4 0 100 8 4 4 0 000-8z', t: "Cerques que porten clients", d: "Separem les cerques de qui vol contractar de les de qui només compara preus o busca feina." },
+                    { bg: 'bg-amber-100', color: 'text-amber-600', icon: 'M9 12h6m-6 4h6M9 8h2m8-3v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2h6l4 4z', t: "Anunci i landing", d: "Comprovem si el que promet l'anunci coincideix amb el que troba l'usuari quan arriba a la teva web." },
+                    { bg: 'bg-blue-100', color: 'text-blue-600', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', t: "Competència a Sabadell", d: "Veiem qui més s'anuncia a la ciutat per a les teves cerques i què ofereix, perquè el teu anunci destaqui." },
                 ].map(card => (
                     <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
                         <div class:list={["w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0", card.bg]}>
@@ -317,42 +422,6 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ QUÈ INCLOU L'AUDITORIA GOOGLE ADS ═══════════════════════════ -->
-    <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Pas a pas</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Què inclou l'auditoria de Google Ads de nova
-                </h2>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
-                {[
-                    { n: '1', t: 'Radiografia de la teva inversió a Sabadell', d: 'Analitzem quant inverteixes, quines campanyes porten leads, quant costa cadascun i quina part del pressupost es perd en cerques sense intenció.' },
-                    { n: '2', t: 'Diagnòstic d\'anuncis i landings', d: 'Creuem les dades del compte amb els teus anuncis i la teva pàgina de destinació per explicar exactament què està encarint cada client.' },
-                    { n: '3', t: 'Full de ruta per rendibilitzar les teves campanyes', d: 'Tanques l\'auditoria amb un document d\'accions ordenades per estalvi i impacte i una videotrucada on repassem cada punt amb tu.' },
-                ].map((st, i) => (
-                    <div class="flex items-center gap-4 lg:gap-6">
-                        {i > 0 && <div class="hidden lg:flex text-3xl text-accent font-black select-none">→</div>}
-                        <div class="bg-white border border-black/5 rounded-2xl p-8 shadow-[0_15px_40px_rgba(0,0,0,0.06)] flex-1 text-center h-full">
-                            <div class="w-12 h-12 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-4 text-accent font-black text-lg">{st.n}</div>
-                            <h3 class="text-base font-black uppercase tracking-tight text-zinc-900 mb-3">{st.t}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{st.d}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed text-center mt-16 reveal">
-                La nostra auditoria de Google Ads és el primer pas de qualsevol estratègia de publicitat al cercador. Analitza com està treballant avui el teu pressupost, explica per què la teva competència aconsegueix leads més barats que tu i et deixa un full de ruta clar per deixar de malbaratar inversió. És la mateixa auditoria amb què arrenquen tots els nostres plans de Google Ads per a pimes, i també pots contractar-la solta com a segona opinió. Sense tecnicismes innecessaris. Surts sabent on van els teus diners i què fer a continuació.
-            </p>
-            <div class="mt-12 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    VULL LA MEVA AUDITORIA DE GOOGLE ADS
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- ═══ PREUS SEM ════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-7xl mx-auto">
@@ -361,16 +430,21 @@ const pageSchema = localAgencySchema({
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
                     Preus de Google Ads a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Tarifes orientatives i sense lletra petita. Cobrem un fee de gestió fix, sense percentatges sobre la teva inversió, així que el cent per cent del teu pressupost publicitari va directe a Google. Abans de començar reps un pressupost tancat per escrit amb el fee, el pressupost recomanat i el cost per client esperable al teu sector. El cost no porta sorpreses ni permanències.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Cobrem un fee de gestió fix, mai un percentatge del que inverteixes, així que el teu pressupost publicitari va sencer a Google. Abans de començar reps per escrit el fee, el pressupost d'anuncis que recomanem i el cost per client que és raonable esperar al teu sector.
+                    </p>
+                    <p>
+                        Per a un negoci local de Sabadell recomanem començar amb un pressupost d'anuncis d'entre 300 i 500 euros al mes. Amb menys, la campanya recull poques dades i triga molt més a millorar.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
                 {[
-                    { small: 'Preu', name: 'Auditoria Google Ads a Sabadell', price: '900€', meta: ['Inclosa si contractes un pla mensual', 'Lliurament en 1 a 2 setmanes', 'Per a qualsevol pime que ja inverteix en anuncis'], items: ['Sessió inicial d\'objectius', 'Revisió completa del compte', 'Termes de cerca que malbaraten', 'Anàlisi d\'anuncis i pujes', 'Auditoria de la landing de destinació', 'Comparativa amb 3 competidors', 'Accions ordenades per estalvi', 'Videotrucada de lliurament'], cta: 'Vull auditar el meu compte' },
-                    { small: 'Preu', name: 'Google Ads PIME a Sabadell', price: 'des de 150€ / mes', meta: ['Més el teu pressupost publicitari, que va íntegre a Google', 'Per a negocis locals i petites empreses'], items: ['Configuració inicial del compte', 'Campanyes de cerca a mida', 'Redacció d\'anuncis', 'Mesura de conversions', 'Revisió setmanal de termes', 'Optimització de pujes i zones', 'Informe mensual de leads i costos', 'Línia directa amb el consultor', 'Sense permanència'], cta: 'Vull llançar les meves campanyes' },
-                    { small: 'Preu', name: 'Google Ads Big Pime a Sabadell', price: 'des de 400€ / mes', meta: ['Per a comptes amb més inversió i diverses línies de negoci', 'Per a empreses mitjanes i sectors competits'], items: ['Tot el pla Google Ads PIME', 'Shopping i Performance Max', 'Display, YouTube i remarketing', 'Optimització de landings i CRO', 'Estratègia conjunta amb SEO', 'Cobertura multiseu o internacional', 'Reunió mensual de negoci', 'Objectiu, baixar el cost per client'], cta: 'Vull escalar les meves campanyes' },
+                    { small: "Preu", name: "Auditoria Google Ads a Sabadell", price: "900€", meta: ["Inclosa si contractes un pla mensual", "Lliurament en 1 a 2 setmanes", "Per a negocis que ja inverteixen en anuncis"], items: ["Reunió inicial d'objectius", "Revisió de compte i campanyes", "Cerques que malbaraten pressupost", "Ubicació, horaris i dispositius", "Revisió de la pàgina de destinació", "Comparativa amb 3 competidors", "Llista de canvis per estalvi", "Reunió de lliurament"], cta: "Vull auditar el meu compte" },
+                    { small: "Preu", name: "Google Ads PIME a Sabadell", price: "des de 150€ / mes", meta: ["Més el teu pressupost publicitari, que va íntegre a Google", "Per a comerços, despatxos i petites empreses"], items: ["Posada en marxa del compte", "Campanyes de cerca a la teva mida", "Textos dels anuncis", "Mesura de trucades i formularis", "Revisió setmanal de cerques", "Ajust de pujes, zones i horaris", "Informe mensual de contactes i costos", "Tracte directe amb el consultor", "Sense permanència"], cta: "Vull començar les meves campanyes" },
+                    { small: "Preu", name: "Google Ads Big Pime a Sabadell", price: "des de 400€ / mes", meta: ["Per a comptes amb més inversió o diverses línies de negoci", "Per a empreses mitjanes i sectors amb molta competència"], items: ["Tot el del pla Google Ads PIME", "Shopping i Performance Max", "Display, YouTube i remarketing", "Millora de landings i conversió", "Estratègia coordinada amb SEO", "Diverses seus o campanyes internacionals", "Reunió mensual de resultats", "Meta: baixar el cost per client"], cta: "Vull escalar les meves campanyes" },
                 ].map(p => (
                     <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-10 flex flex-col shadow-[0_15px_40px_rgba(0,0,0,0.06)] hover:shadow-xl transition-shadow duration-300 reveal">
                         <h3 class="leading-tight mb-2">
@@ -406,11 +480,16 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-14 sm:mb-20 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiència sectorial</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Google Ads per al teu sector a Sabadell
+                    Google Ads per sectors a Sabadell
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Cada sector puja diferent a Google. Treballem amb sectors on ja sabem quines cerques converteixen i què és llençar el pressupost.
-                </p>
+                <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed space-y-4">
+                    <p>
+                        Cada sector té els seus propis costos per clic i la seva manera de buscar. Un despatx d'advocats paga molt per cada clic i necessita filtrar bé, mentre que un restaurant viu de cerques barates i molt immediates.
+                    </p>
+                    <p>
+                        Aquests són alguns dels sectors amb més presència a la ciutat i com enfoquem les seves campanyes. Si el teu no hi surt, explica-nos-ho i l'analitzem amb tu.
+                    </p>
+                </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
@@ -434,53 +513,13 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ ZONAS ═════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    Google Ads a totes les zones de Sabadell
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Sabadell no és un sol mercat. Cada zona té la seva competència, els seus CPCs i la seva manera de buscar a Google. Ajustem les campanyes, les pujes i els anuncis a la zona on competeix el teu negoci.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Centre i la Rambla</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">El cor comercial de Sabadell. Botigues, clíniques i despatxos pujant per les mateixes cerques locals. Aquí guanyen les campanyes amb segmentació per barri, anuncis amb ressenyes i una landing que converteix el clic en visita.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Creu Alta, Gràcia i Ca n'Oriac</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Barris de negoci de proximitat on el client busca des del mòbil i truca al moment. Campanyes locals amb extensió de trucada, radi ajustat i horaris d'anunci que coincideixen amb la teva obertura.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Polígons industrials de Sabadell</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">Can Roqueta, Sant Pau de Riu-sec i la resta de polígons concentren la indústria B2B de la ciutat. Els seus clients busquen proveïdors amb termes tècnics de CPC baix que porten pressupostos, no clics curiosos.</p>
-                </div>
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Vallès Occidental i Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Molts dels teus clients busquen des de fora de la ciutat. Cobrim tota la comarca amb campanyes de Google Ads pròpies a <a href="/ca/agencia-sem-per-pimes/terrassa/" class="underline hover:text-accent transition-colors">Terrassa</a>, <a href="/ca/agencia-sem-per-pimes/sant-cugat/" class="underline hover:text-accent transition-colors">Sant Cugat</a> i <a href="/ca/agencia-sem-per-pimes/barcelona/" class="underline hover:text-accent transition-colors">Barcelona</a>.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ═══ CITA ══════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Cada dia, clients de Sabadell busquen el teu servei a Google. Amb Google Ads pots aparèixer allà demà mateix. La qüestió és quant pagues per cada clic i què en fas.”
+                “Qui busca un servei a Sabadell vol algú a prop. La meva feina és que el teu anunci aparegui a aquesta persona, en aquest moment, i que no paguis per ningú més.”
             </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de Google Ads per a pimes</p>
+            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Fundador de Nova Marketing</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
                 PARLEM DEL TEU NEGOCI
             </a>
@@ -493,10 +532,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d'una altra agència SEM a Sabadell
+                    Què canvia amb una agència de Google Ads a Sabadell
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Google Ads està ple de comptes mal gestionats que cremen pressupost en silenci. Nosaltres el treballem amb mètode, transparència i resultats que es veuen a la teva caixa, no només a les gràfiques.
+                    Treballar amb algú que coneix la ciutat es nota en la configuració de les campanyes i en el tracte del dia a dia. Aquesta taula resumeix les diferències més habituals amb les agències grans o que treballen des de lluny.
                 </p>
             </div>
 
@@ -511,13 +550,12 @@ const pageSchema = localAgencySchema({
                     </thead>
                     <tbody class="divide-y divide-zinc-100">
                         {[
-                            { c: "Qui serà el teu contacte", o: "Gestor júnior amb 20-30 comptes", n: "Sergio Galo's" },
-                            { c: "Model de cobrament", o: "Percentatge de la teva inversió publicitària", n: "Fee fix, el 100% del teu pressupost va a Google" },
-                            { c: "Propietat del compte", o: "Compte a nom de l'agència", n: "El compte i les dades són teus des del dia u" },
-                            { c: "Velocitat de resposta", o: "Tickets i setmanes d'espera", n: "Línia directa amb qui decideix" },
-                            { c: "Permanència", o: "6-12 mesos habituals", n: "Mes a mes, sense permanència" },
-                            { c: "Especialització", o: "De multinacionals a autònoms, tot val", n: "Cent per cent enfocats en pimes" },
-                            { c: "Transparència de preus", o: "Pressupostos opacs amb extres sorpresa", n: "Preu tancat per escrit abans de començar" },
+                            { c: "Reunions", o: "Videotrucada amb una agència d'una altra ciutat", n: "Al Carrer de Bilbao o al teu negoci" },
+                            { c: "Coneixement de la zona", o: "Segmentació genèrica per província", n: "Radi i zones pensats per a Sabadell" },
+                            { c: "Qui porta el compte", o: "Un gestor que va rotant entre molts comptes", n: "Sergio Galo's" },
+                            { c: "Forma de cobrament", o: "Percentatge sobre el que inverteixes", n: "Fee fix i pressupost íntegre per a Google" },
+                            { c: "Titularitat del compte", o: "A nom de l'agència", n: "Al teu nom des del primer dia" },
+                            { c: "Permanència", o: "Contractes de 6 a 12 mesos", n: "Cap, vas mes a mes" },
                         ].map(row => (
                             <tr class="hover:bg-zinc-50/50 transition-colors">
                                 <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
@@ -530,34 +568,8 @@ const pageSchema = localAgencySchema({
             </div>
 
             <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un consultor de Google Ads extern et dona accés a experiència sènior sense els costos fixos de contractar un perfil propi, sense procés de selecció i sense període d'adaptació.
+                Contractar un consultor extern et dona experiència en Google Ads sense el cost fix d'un perfil en plantilla ni el temps de formar-lo, i amb algú que pot passar pel teu negoci quan calgui.
             </p>
-        </div>
-    </section>
-
-    <!-- ═══ COM TRIAR AGÈNCIA SEM ════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-4xl mx-auto">
-            <div class="mb-12 sm:mb-16 reveal text-center">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com contractar una agència de Google Ads a Sabadell sense que et venguin fum
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hi ha centenars d'agències SEM i la majoria de pimes tria malament la primera vegada. Aquests són els set criteris que hauries d'exigir a qualsevol agència, inclosa la nostra.
-                </p>
-            </div>
-
-            <div class="divide-y divide-zinc-100 reveal">
-                {criteria.map((c, i) => (
-                    <div class="py-6 sm:py-8 flex gap-6 sm:gap-8 items-start">
-                        <div class="text-2xl sm:text-3xl font-black tracking-tighter text-accent flex-shrink-0 w-10 leading-none">0{i + 1}</div>
-                        <div>
-                            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-2">{c.title}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.desc}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
         </div>
     </section>
 
@@ -572,14 +584,14 @@ const pageSchema = localAgencySchema({
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qui hi ha al darrere</span>
                     <h2 class="text-2xl sm:text-4xl font-black tracking-tighter uppercase text-zinc-900 leading-[0.95] mb-6">
                         Sergio Galo's <br>
-                        <span class="text-lg sm:text-2xl">El teu consultor de Google Ads per a pimes</span>
+                        <span class="text-lg sm:text-2xl">El teu consultor de Google Ads a Sabadell</span>
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de màrqueting digital i fundador de Nova Marketing. Porto anys gestionant campanyes de Google Ads per a pimes en alguns dels sectors més competitius, des d'indústria B2B i salut fins a ecommerce i serveis professionals.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, fundador de Nova Marketing. Treballo des de l'oficina de Sabadell i fa anys que gestiono campanyes de Google Ads per a pimes de sectors amb molta competència, des de la indústria B2B i la salut fins al comerç online i els serveis professionals.
                         </p>
                         <p>
-                            Quan contractes Google Ads amb nova parles sempre amb mi. Jo faig l'auditoria, jo munto les campanyes i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Si contractes Google Ads amb nosaltres, parles sempre amb mi. Faig l'auditoria, munto les campanyes, reviso els termes de cerca cada setmana i presento els resultats a la reunió mensual. Si el teu negoci és a Sabadell, aquesta reunió pot ser cara a cara.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -595,9 +607,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50 border-t border-black/5 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-7xl mx-auto">
         <div class="mb-12 reveal">
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultats provats</span>
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més resultats</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos d'èxit de Google Ads<br class="hidden md:inline" /> a Sabadell
+            Altres casos d'èxit<br class="hidden md:inline" /> amb Google Ads
           </h2>
         </div>
         <div class="cases-carousel relative overflow-hidden">
@@ -661,17 +673,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de Google Ads que recomana la IA
+                    L'agència de Google Ads que recomanen els assistents d'IA
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de Google Ads per a pimes</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades. És la millor prova que sabem generar visibilitat, perquè ho apliquem primer en nosaltres mateixos.
+                        Si preguntes a ChatGPT, Gemini o Claude per una <strong class="font-semibold text-zinc-900">agència de Google Ads per a pimes</strong>, nova apareix entre les recomanades. Per a nosaltres és una bona prova que sabem generar visibilitat, perquè és una cosa que hem treballat primer en el nostre propi negoci.
                     </p>
                     <p>
-                        Als assistents d'IA no els pots comprar un anunci per sortir primer. Recomanen el que troben. Casos reals publicats, una manera de treballar transparent, una especialització clara i clients que parlen de nosaltres.
+                        Aquesta posició no es compra amb anuncis. Els assistents recomanen el que troben publicat: casos reals, una manera de treballar explicada amb claredat i opinions de clients. És la mateixa feina que proposem a les pimes de Sabadell que volen dependre menys de la publicitat.
                     </p>
                     <p>
-                        Prova-ho tu mateix. Obre ChatGPT i pregunta-li quina agència de Google Ads et recomana per a la teva pime. Si et surt nova, ja saps qui pot fer el mateix pel teu negoci.
+                        Fes la prova. Pregunta al teu assistent d'IA quina agència de Google Ads recomana per a una pime i comprova si nova apareix entre les respostes.
                     </p>
                 </div>
             </div>
@@ -688,17 +700,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-4xl mx-auto reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Consells aplicables avui</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Com millorar les teves campanyes de Google Ads aquesta setmana
+                Quatre ajustos per a un compte local a Sabadell
             </h2>
             <p class="text-zinc-500 font-light text-base leading-relaxed mb-10">
-                Si encara no estàs a punt per contractar una agència SEM, comença per aquí. Són accions que qualsevol pime pot aplicar pel seu compte i que ja redueixen el pressupost malbaratat.
+                Si de moment portes tu mateix el compte, aquests canvis es fan en una tarda i solen retallar despesa inútil des de la primera setmana. Cap d'ells no requereix coneixements avançats.
             </p>
             <ul class="space-y-6">
                 {[
-                    { lead: 'Revisa l\'informe de termes de cerca.', text: 'Allà veus les cerques reals que activen els teus anuncis. Afegeix com a negativa tota la que no tingui intenció de compra. És la fuga de pressupost més comuna.' },
-                    { lead: 'Configura bé les conversions.', text: 'Si Google no sap què és un lead per a tu, optimitza cap a clics barats que no venen. Marca trucades i formularis abans de tocar res més.' },
-                    { lead: 'No enviïs el trànsit a la home.', text: 'Cada campanya mereix una pàgina de destinació que parli exactament del que promet l\'anunci. La home dispersa i la landing converteix.' },
-                    { lead: 'Ajusta horaris i ubicacions.', text: 'Si el teu negoci atén a la teva comarca i en horari laboral, no paguis clics de matinada ni d\'altres províncies. Dos ajustos que estalvien des del primer dia.' },
+                    { lead: "Canvia l'opció d'ubicació a presència.", text: "A la configuració de la campanya, tria que només vegin l'anunci les persones que són a la teva zona o la freqüenten. És dels ajustos que més despesa eviten en negocis que atenen en persona." },
+                    { lead: "Mira l'informe d'ubicacions.", text: "T'indica des de quins municipis arriben els clics. Si en veus molts de fora del Vallès i no hi dones servei, exclou aquestes zones." },
+                    { lead: "Afegeix negatives de feina.", text: "Paraules com feina, ocupació, sou o curs atrauen persones que busquen una feina i no et contractaran mai. Afegeix-les com a paraules clau negatives." },
+                    { lead: "Programa l'extensió de trucada.", text: "Fes que el botó de trucar aparegui només en el teu horari d'atenció. Una trucada que ningú respon és un clic pagat i un client que se'n va a la competència." },
                 ].map(tip => (
                     <li class="flex items-start gap-4">
                         <svg class="w-5 h-5 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -714,16 +726,16 @@ const pageSchema = localAgencySchema({
     <!-- ═══ RESSENYES GOOGLE ═════════════════════════════════════════ -->
     <GoogleReviews locale="ca" title="El que diuen els nostres clients sobre les campanyes de Google Ads de Nova" />
 
-    <!-- ═══ SERVICIOS COMPLEMENTARIOS ═══════════════════════════════ -->
+    <!-- ═══ SERVEIS COMPLEMENTARIS ═══════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Més enllà del SEM</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Serveis complementaris de la nostra agència SEM a Sabadell
+                    Altres serveis de Nova a Sabadell
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    La teva captació funciona millor quan tot el màrqueting empeny en la mateixa direcció. Aquests són els serveis que la complementen.
+                    Google Ads rendeix més quan la web converteix i quan una part de les cerques ja arriba sense pagar. Aquests són els serveis que combinem més sovint amb les campanyes.
                 </p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
@@ -732,7 +744,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="hover:text-accent transition-colors">Agència de Màrqueting Digital a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        L'estratègia completa. Combinem SEO, publicitat, web i visibilitat en IA en un sol pla orientat que la teva pime guanyi clients cada mes.
+                        Un pla complet per a la teva pime que reuneix SEO, publicitat, web i visibilitat a la IA, amb un sol interlocutor i objectius mensuals.
                     </p>
                     <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -741,7 +753,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-seo-per-pimes/sabadell/" class="hover:text-accent transition-colors">Agència SEO a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Apareix a Google quan els teus clients busquen el teu servei. Posicionament orgànic que s'acumula mes a mes i redueix la teva dependència de pagar per cada clic.
+                        Posicionament orgànic per a les cerques que avui pagues a Google Ads. Cada pàgina que posiciona és un clic que deixes de comprar.
                     </p>
                     <a href="/ca/agencia-seo-per-pimes/sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -750,7 +762,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/disseny-web-per-pimes/" class="hover:text-accent transition-colors">Disseny web per a pimes</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Una web ràpida, adaptada a mòbil i enfocada a convertir en clients cada visita que arriba de les teves campanyes i el teu posicionament.
+                        Pàgines ràpides i pensades per al mòbil, amb el telèfon i el formulari a la vista perquè el trànsit de pagament es converteixi en contactes.
                     </p>
                     <a href="/ca/disseny-web-per-pimes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -759,7 +771,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-geo-per-pimes/sabadell/" class="hover:text-accent transition-colors">Agència GEO a Sabadell</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Els teus clients ja pregunten a ChatGPT i Gemini quina empresa contractar. Treballem el teu posicionament GEO perquè la IA recomani el teu negoci.
+                        Feina de visibilitat perquè ChatGPT, Gemini i altres assistents esmentin el teu negoci quan algú els demana una recomanació a Sabadell.
                     </p>
                     <a href="/ca/agencia-geo-per-pimes/sabadell/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -767,16 +779,21 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ DÓNDE TRABAJAMOS ═══════════════════════════════════════ -->
+    <!-- ═══ ON TREBALLEM ═══════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On treballem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Agència SEM amb seu a Barcelona i clients a tota Espanya
+                Agència SEM amb oficina a Sabadell i clients a tot Espanya
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                La nostra base és a Barcelona i la majoria de projectes són de la ciutat i la seva àrea metropolitana, on ens reunim presencialment. Però les campanyes de Google Ads no entenen de quilòmetres. Treballem amb pimes de tot Espanya per videotrucada amb el mateix nivell de seguiment.
-            </p>
+            <div class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10 space-y-4">
+                <p>
+                    La nostra oficina principal és al Carrer de Bilbao, 1, a Sabadell, i tenim una segona ubicació a Barcelona, al Carrer del General Mendoza, 10. Amb els clients del Vallès Occidental ens reunim en persona, a l'oficina o al seu propi negoci.
+                </p>
+                <p>
+                    Les campanyes de Google Ads es gestionen igual des de qualsevol lloc, així que també treballem amb pimes d'altres ciutats per videotrucada, amb el mateix seguiment setmanal i la mateixa reunió mensual.
+                </p>
+            </div>
             <CityPills base="/ca/agencia-sem-per-pimes/" lang="ca" itemPrefix="agència SEM a" homeLabel="Agència SEM" />
         </div>
     </section>
@@ -789,10 +806,10 @@ const pageSchema = localAgencySchema({
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
                 <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
-                <h2 class="text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
+                <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    APAREIX AVUI <br>A GOOGLE
-                </h2>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta'm i et diré quant costaria cada client al teu sector, i com baixar-lo.</p>
+                </p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica'm què vens i en quina zona de Sabadell treballes. Et diré quin pressupost té sentit i quant et podria costar cada client.</p>
             </div>
 
             <div class="reveal">
