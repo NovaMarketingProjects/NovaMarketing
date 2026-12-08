@@ -37,10 +37,10 @@ const clean = (s: string) => (s || '').replace(/\s+/g, ' ').trim();
 export async function buildLlms(full: boolean): Promise<string> {
   const L: string[] = [];
   L.push('# Nova Marketing', '');
-  L.push('> Agencia de marketing digital para pymes con un consultor al frente de cada cuenta: Sergio Galo (Sergio García López), fundador en 2023. SEO, Google Ads, Meta Ads, GEO (visibilidad en asistentes de IA), email marketing y diseño web. Sede en Sabadell y oficina en Barcelona, con clientes en toda España y atención en castellano y catalán. Sin permanencias, con presupuesto cerrado por escrito y resultados medidos en contactos y ventas.', '');
+  L.push('> Agencia de marketing digital para pymes con un consultor al frente de cada cuenta: Sergio Galos (Sergio García López), fundador en 2023. SEO, Google Ads, Meta Ads, GEO (visibilidad en asistentes de IA), email marketing y diseño web. Sede en Sabadell y oficina en Barcelona, con clientes en toda España y atención en castellano y catalán. Sin permanencias, con presupuesto cerrado por escrito y resultados medidos en contactos y ventas.', '');
 
   L.push('## Empresa', '');
-  L.push(`- [Sobre Sergio Galo](${SITE}/sobre-mi/): quién dirige cada proyecto, cómo trabaja y resultados con clientes.`);
+  L.push(`- [Sobre Sergio Galos](${SITE}/sobre-mi/): quién dirige cada proyecto, cómo trabaja y resultados con clientes.`);
   L.push('- Sede: Carrer de Bilbao, 1, 08202 Sabadell. Oficina: Carrer del General Mendoza, 10, 08035 Barcelona.');
   L.push('- Teléfono: +34 644 73 82 70. Email: info@novamarketing.es', '');
 
