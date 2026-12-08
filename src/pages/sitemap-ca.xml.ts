@@ -24,6 +24,7 @@ const STATIC_PAGES: { path: string; lastmod: string }[] = [
   { path: '/ca/casos-exit/restaurant-loremar/', lastmod: '2026-10-22' },
   { path: '/ca/blog/', lastmod: '2026-07-20' },
   { path: '/ca/sobre-mi/', lastmod: '2026-12-07' },
+  { path: '/ca/contacte/', lastmod: '2026-12-08' },
   { path: '/ca/agencia-de-marketing-digital-a-barcelona/', lastmod: '2026-07-23' },
   { path: '/ca/agencia-de-marketing-digital-a-sabadell/', lastmod: '2026-07-20' },
   { path: '/ca/agencia-de-marketing-digital-a-sant-cugat/', lastmod: '2026-07-20' },

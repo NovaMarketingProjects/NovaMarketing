@@ -9,7 +9,8 @@ import AuthorCard from '../../components/blog/AuthorCard.astro';
 import BlogCard from '../../components/blog/BlogCard.astro';
 import { strapiClient } from '../../lib/strapi';
 import { buildAlternates } from '../../lib/i18n';
-import { articleSchema } from '../../lib/schema';
+import { blogPostingSchema } from '../../lib/schema';
+import { extractToc } from '../../lib/toc';
 import type { BlogPost, Author } from '../../lib/strapi';
 import { getStrapiImageUrl } from '../../lib/strapi';
 
@@ -129,6 +130,22 @@ const ctaTitle = categoryName.includes('seo') || categoryName.includes('consulto
   ? 'Presentación de diseño funcional para tu web'
   : 'Auditoría para tu web';
 const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio gar') ? "Sergio Galo's" : author?.name;
+
+// Índice: secciones H2 del artículo (solo si hay al menos tres)
+const toc = extractToc(post.page_blocks);
+
+// Schema del artículo: BlogPosting con autor, fechas e imagen, y migas de pan
+const articleUrl = `${canonicalUrl}/`;
+schemas.push(blogPostingSchema({
+  url: articleUrl,
+  lang: 'es',
+  title: post.title,
+  description: post.metadescription || post.excerpt || '',
+  image: coverUrl.startsWith('http') ? coverUrl : `${SITE_URL}${coverUrl}`,
+  datePublished: post.publishedDate || post.publishedAt,
+  dateModified: (post as any).updatedAt,
+  section: post.category?.name || (post as any).categories?.[0]?.name,
+}));
 ---
 
 <BaseLayout
@@ -157,9 +174,13 @@ const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio 
 
     <div class="max-w-5xl mx-auto w-full relative z-10 animate-reveal">
       <div class="flex flex-wrap items-center gap-4 mb-8">
-        <a href="/blog/" class="text-white/60 hover:text-white text-[10px] font-black uppercase tracking-[0.3em] flex items-center gap-2 transition-colors">
-            ← VOLVER AL BLOG
-        </a>
+        <nav aria-label="Migas de pan" class="text-white/60 text-[10px] font-black uppercase tracking-[0.3em]">
+          <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-white transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/blog/" class="hover:text-white transition-colors">Blog</a></li>
+          </ol>
+        </nav>
         <span class="w-1 h-1 bg-white/30 rounded-full"></span>
         {post.category && (
           <span class="px-3 py-1 text-[10px] tracking-widest font-black uppercase bg-accent text-white rounded-lg">
@@ -189,7 +210,7 @@ const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio 
                     />
                 )}
                 <div>
-                   <div class="text-white font-bold text-lg leading-none mb-1">{authorDisplayName}</div>
+                   <a href="/sobre-mi/" class="block text-white font-bold text-lg leading-none mb-1 hover:underline">{authorDisplayName}</a>
                    <div class="text-white/40 text-[10px] font-black uppercase tracking-widest">{author.job_title || 'Equipo Nova'}</div>
                 </div>
             </div>
@@ -220,8 +241,19 @@ const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio 
             </p>
         )}
 
+        {toc.length >= 3 && (
+          <nav aria-label="Índice del artículo" class="mb-16 p-8 rounded-[2rem] bg-zinc-50 border border-zinc-100">
+            <p class="text-[10px] font-black tracking-[0.25em] uppercase text-zinc-400 mb-5">En este artículo</p>
+            <ol class="flex flex-col gap-3 list-decimal list-inside marker:text-accent marker:font-black">
+              {toc.map((h) => (
+                <li class="text-sm sm:text-base text-zinc-700"><a href={`#${h.id}`} class="hover:text-accent transition-colors">{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
         {post.page_blocks?.length > 0
-          ? <PageBlocks blocks={post.page_blocks} />
+          ? <PageBlocks blocks={post.page_blocks} headingIds />
           : <p class="text-zinc-500 italic">Contenido no disponible.</p>
         }
 
@@ -257,7 +289,7 @@ const authorDisplayName = author?.name?.trim().toLowerCase().startsWith('sergio 
           <div class="bg-black p-8 rounded-[2rem] text-white">
             <span class="inline-block px-3 py-1 bg-accent text-[9px] font-black tracking-widest rounded-full mb-5">AUDITORÍA GRATUITA</span>
             <div class="text-2xl font-black mb-3 leading-tight uppercase">{ctaTitle}</div>
-            <p class="text-white/50 font-light mb-7 text-sm leading-relaxed">Analizamos 5 puntos clave de tu web que empieces a facturar más.</p>
+            <p class="text-white/50 font-light mb-7 text-sm leading-relaxed">Analizamos 5 puntos clave de tu web para que empieces a facturar más.</p>
             <button class="contact-modal-trigger block w-full text-center py-4 bg-white text-black text-[10px] font-black tracking-widest rounded-xl hover:bg-accent hover:text-white transition-all cursor-pointer">
               SOLICITAR AHORA
             </button>

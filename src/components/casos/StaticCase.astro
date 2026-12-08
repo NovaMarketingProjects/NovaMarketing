@@ -11,6 +11,7 @@ import PageBlocks from '../blocks/PageBlocks.astro';
 import MoreCases from './MoreCases.astro';
 import { staticSlug } from '../../data/casos';
 import { buildAlternates } from '../../lib/i18n';
+import { caseStudyPageSchema } from '../../lib/schema';
 
 interface Props {
   data: any;
@@ -65,6 +66,26 @@ const coverUrl = data.cover;
 // La portada puede ser absoluta (p. ej. Cloudinary) o relativa al sitio.
 const ogImageUrl = coverUrl.startsWith('http') ? coverUrl : `${SITE_URL}${coverUrl}`;
 
+// Web del cliente (solo las verificadas). El resto de casos se muestran sin enlace.
+const CLIENT_SITES: Record<string, string> = {
+  'Dipole RFID': 'https://www.dipolerfid.es/',
+  'Palacio del Bebé': 'https://palaciodelbebe.com/',
+  'Tattoox': 'https://tattoox.es/',
+  'Villazón Mercé Abogados': 'https://villazonmerceabogados.com/',
+  'Voltura Projects': 'https://volturaprojects.es/',
+};
+const clientSite = data.website ?? CLIENT_SITES[data.company];
+const pageUrl = `${SITE_URL}${data.paths[locale]}`;
+const schemas = [caseStudyPageSchema({
+  url: pageUrl,
+  lang: locale,
+  title: t.title,
+  description: t.metaDescription,
+  image: ogImageUrl,
+  company: data.company,
+  website: clientSite,
+})];
+
 
 const ui = isCa ? {
   back: 'TORNAR A CASOS', backHref: '/ca/casos-exit/',
@@ -110,6 +131,7 @@ const ui = isCa ? {
   ogImage={ogImageUrl}
   locale={locale}
   alternates={alternates}
+  schemas={schemas}
 >
   <!-- Cinematic Hero -->
   <header class="relative min-h-[70vh] flex items-end pb-20 px-6 sm:px-12 overflow-hidden bg-black">
@@ -125,9 +147,13 @@ const ui = isCa ? {
 
     <div class="max-w-5xl mx-auto w-full relative z-10 animate-fade-in-up">
       <div class="flex flex-wrap items-center gap-4 mb-8">
-        <a href={ui.backHref} class="text-white/60 hover:text-white text-xs font-bold uppercase tracking-widest flex items-center gap-2 transition-colors">
-          ← {ui.back}
-        </a>
+        <nav aria-label={isCa ? 'Molles de pa' : 'Migas de pan'} class="text-white/60 text-xs font-bold uppercase tracking-widest">
+          <ol class="flex items-center gap-2">
+            <li><a href={isCa ? '/ca/' : '/'} class="hover:text-white transition-colors">{isCa ? 'Inici' : 'Inicio'}</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href={ui.backHref} class="hover:text-white transition-colors">{isCa ? "Casos d'èxit" : 'Casos de éxito'}</a></li>
+          </ol>
+        </nav>
         <span class="w-1 h-1 bg-white/30 rounded-full"></span>
         {t.categories.map((cat: string) => (
           <span class="px-3 py-1 text-[10px] tracking-widest font-black uppercase bg-accent text-white rounded-lg">{cat}</span>
@@ -142,7 +168,9 @@ const ui = isCa ? {
       <div class="flex flex-wrap items-center gap-8 border-t border-white/10 pt-10">
         <div class="flex flex-col">
           <span class="text-white/40 text-[10px] font-black uppercase tracking-widest mb-1">{ui.company}</span>
-          <span class="text-white font-bold text-xl">{data.company}</span>
+          {clientSite
+            ? <a href={clientSite} target="_blank" rel="noopener" class="text-white font-bold text-xl hover:underline">{data.company} <span class="text-white/50 text-sm font-normal">↗</span></a>
+            : <span class="text-white font-bold text-xl">{data.company}</span>}
         </div>
         <div class="flex flex-col max-w-md">
           <span class="text-white/40 text-[10px] font-black uppercase tracking-widest mb-1">{ui.goal}</span>

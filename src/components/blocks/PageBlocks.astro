@@ -22,13 +22,16 @@
 import StrapiBlocks from './StrapiBlocks.astro';
 import { safeHref } from '../../lib/url';
 import { faqSchema } from '../../lib/schema';
+import { addHeadingIds } from '../../lib/toc';
 import sharp from 'sharp';
 import nodePath from 'node:path';
 
 interface Props {
   blocks: any[];
+  /** Da un id a cada <h2> de los bloques HTML (para el índice del artículo). */
+  headingIds?: boolean;
 }
-const { blocks: rawBlocks } = Astro.props;
+const { blocks: rawBlocks, headingIds = false } = Astro.props;
 
 // URLs retiradas: reescribimos los enlaces que aún existan en el contenido del CMS
 // y añadimos title a las imágenes embebidas que solo traen alt.
@@ -139,7 +142,7 @@ function embedUrl(url: string): string {
 
     {/* ── HTML personalizado ── */}
     {block.__component === 'blocks.html' && block.content && (
-      <div class="pb-html sb-content" set:html={block.content} />
+      <div class="pb-html sb-content" set:html={headingIds ? addHeadingIds(block.content) : block.content} />
     )}
 
     {/* ── Rich Text ── */}
@@ -749,6 +752,9 @@ function embedUrl(url: string): string {
 .pb-image--normal { max-width: 56rem; margin-left: auto; margin-right: auto; }
 .pb-image--wide   { max-width: 72rem; margin-left: auto; margin-right: auto; }
 .pb-image--full   { width: 100%; }
+
+/* Anclas del índice del artículo: que el encabezado no quede debajo de la cabecera fija */
+.pb-html h2[id] { scroll-margin-top: 7rem; }
 
 .pb-img {
   width: 100%;

@@ -395,7 +395,127 @@ export function localAgencySchema(opts: {
   };
 }
 
-// ── Artículo de Blog ──────────────────────────────────────
+// ── Artículo del blog (BlogPosting + BreadcrumbList) ──────
+// El autor es siempre la misma entidad Person del resto de la web (@id #sergio-garcia),
+// con su página /sobre-mi/, para que Google y los asistentes de IA la reconozcan.
+export function blogPostingSchema(o: {
+  url: string;                // URL absoluta con barra final
+  lang: 'es' | 'ca';
+  title: string;
+  description: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+  section?: string;           // categoría principal
+}) {
+  const ca = o.lang === 'ca';
+  const home = ca ? `${SITE_URL}/ca/` : `${SITE_URL}/`;
+  const blog = ca ? `${SITE_URL}/ca/blog/` : `${SITE_URL}/blog/`;
+  const iso = (d?: string) => (d ? new Date(d).toISOString() : undefined);
+  const published = iso(o.datePublished);
+  const modified = iso(o.dateModified);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting',
+        '@id': `${o.url}#article`,
+        headline: o.title.slice(0, 110),
+        description: o.description,
+        ...(o.image ? { image: o.image } : {}),
+        url: o.url,
+        mainEntityOfPage: { '@id': `${o.url}#webpage` },
+        inLanguage: ca ? 'ca-ES' : 'es-ES',
+        ...(published ? { datePublished: published } : {}),
+        ...((modified && published && modified > published) ? { dateModified: modified } : published ? { dateModified: published } : {}),
+        ...(o.section ? { articleSection: o.section } : {}),
+        author: {
+          '@type': 'Person',
+          '@id': `${SITE_URL}/#sergio-garcia`,
+          name: 'Sergio García López',
+          alternateName: ['Sergio Galo', "Sergio Galo's"],
+          url: `${SITE_URL}${ca ? '/ca' : ''}/sobre-mi/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#organization`,
+          name: 'Nova Marketing',
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}/agencia-marketing-pymes-nova-marketing-logo.png`, width: 500, height: 500 },
+        },
+        breadcrumb: { '@id': `${o.url}#breadcrumb` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${o.url}#webpage`,
+        url: o.url,
+        name: o.title,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        inLanguage: ca ? 'ca-ES' : 'es-ES',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${o.url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ca ? 'Inici' : 'Inicio', item: home },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: blog },
+          { '@type': 'ListItem', position: 3, name: o.title, item: o.url },
+        ],
+      },
+    ],
+  };
+}
+
+// ── Caso de éxito (Article sobre la empresa cliente + BreadcrumbList) ──
+export function caseStudyPageSchema(o: {
+  url: string;                // URL absoluta con barra final
+  lang: 'es' | 'ca';
+  title: string;
+  description: string;
+  image?: string;
+  company: string;
+  website?: string;           // web del cliente, si se conoce
+}) {
+  const ca = o.lang === 'ca';
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${o.url}#article`,
+        headline: o.title.slice(0, 110),
+        description: o.description,
+        ...(o.image ? { image: o.image } : {}),
+        url: o.url,
+        articleSection: ca ? "Cas d'èxit" : 'Caso de éxito',
+        inLanguage: ca ? 'ca-ES' : 'es-ES',
+        mainEntityOfPage: { '@id': `${o.url}#webpage` },
+        about: { '@type': 'Organization', name: o.company, ...(o.website ? { url: o.website } : {}) },
+        author: { '@type': 'Person', '@id': `${SITE_URL}/#sergio-garcia`, name: 'Sergio García López', alternateName: ['Sergio Galo', "Sergio Galo's"], url: `${SITE_URL}${ca ? '/ca' : ''}/sobre-mi/` },
+        publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Nova Marketing' },
+        breadcrumb: { '@id': `${o.url}#breadcrumb` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${o.url}#webpage`,
+        url: o.url,
+        name: o.title,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        inLanguage: ca ? 'ca-ES' : 'es-ES',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${o.url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ca ? 'Inici' : 'Inicio', item: `${SITE_URL}${ca ? '/ca/' : '/'}` },
+          { '@type': 'ListItem', position: 2, name: ca ? "Casos d'èxit" : 'Casos de éxito', item: `${SITE_URL}${ca ? '/ca/casos-exit/' : '/casos-exito/'}` },
+          { '@type': 'ListItem', position: 3, name: o.title, item: o.url },
+        ],
+      },
+    ],
+  };
+}
+
+// ── Artículo de Blog (antiguo, sin uso) ───────────────────
 export function articleSchema(post: BlogPost, author: AuthorSettings, canonicalUrl: string) {
   return {
     '@context': 'https://schema.org',
