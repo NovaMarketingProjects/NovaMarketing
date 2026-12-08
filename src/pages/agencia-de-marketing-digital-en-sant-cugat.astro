@@ -6,6 +6,10 @@ import { strapiClient } from '../lib/strapi';
 import LogoMarquee from '../components/sections/LogoMarquee.astro';
 import FaqHome from '../components/sections/FaqHome.astro';
 import GoogleReviews from '../components/global/GoogleReviews.astro';
+import PSection from '../components/pillar/PSection.astro';
+import PVenn from '../components/pillar/PVenn.astro';
+import PStack from '../components/pillar/PStack.astro';
+import PCards from '../components/pillar/PCards.astro';
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://novamarketing.es';
 const alternates = buildAlternates('/agencia-de-marketing-digital-en-sant-cugat/', '/ca/agencia-de-marketing-digital-a-sant-cugat/', SITE_URL);
@@ -16,38 +20,66 @@ try {
   allCases = casesRes.data.map((i: any) => i.attributes ?? i);
 } catch {}
 
-const steps = [
-  { title: "Diagnóstico Local", desc: "Auditamos tu web, tu visibilidad actual y tu competencia directa en Sant Cugat y el área metropolitana. Detectamos fugas de tráfico, keywords rentables sin explotar y oportunidades de venta que tu competencia ya está capturando." },
-  { title: "Estrategia Documentada", desc: "Recibes una hoja de ruta por escrito: qué canales usar, qué keywords atacar, qué inversión necesita cada fase y qué resultados esperar en 3, 6 y 12 meses. Sabes en qué se invierte cada euro antes de invertirlo." },
-  { title: "Ejecución Multicanal", desc: "Coordinamos SEO, Google Ads, contenidos y analítica para que la inversión genere leads de calidad desde el primer mes. Ads acelera el corto plazo mientras el SEO construye tu activo a medio plazo." },
-  { title: "Medición Sin Humo", desc: "Configuramos la analítica para atribuir cada lead a su canal. En el informe mensual verás llamadas, formularios y ventas generadas, no métricas de vanidad. Reunión mensual con el consultor para revisar números." },
-  { title: "Optimización Continua", desc: "Exprimimos cada euro adaptando campañas y contenidos a los picos de demanda de Sant Cugat: estacionalidad del sector, cambios de algoritmo y movimientos de tu competencia." }
+// Cifras verificadas del caso Superwagen (diciembre 2023 a abril 2025).
+const superwagenStats = [
+  { value: "+323 %", label: "de tráfico orgánico mensual entre diciembre de 2023 y abril de 2025" },
+  { value: "+50", label: "leads al mes desde el SEO, cuando al empezar llegaban entre 10 y 15" },
+  { value: "-40 %", label: "de inversión publicitaria necesaria para sostener la captación" },
+  { value: "+45 %", label: "de keywords en el top 10 de Google" },
 ];
 
-const districts = [
-  { title: "Centro y Estación", desc: "El eje comercial de Sant Cugat, con un cliente de renta alta y expectativas exigentes. Aquí ganan los negocios con una presencia digital cuidada: web impecable, reseñas excelentes y un posicionamiento local dominante." },
-  { title: "Mira-sol, Valldoreix y La Floresta", desc: "Zonas residenciales donde el cliente busca servicios \"cerca de mí\" desde el móvil, de reformas a salud o educación. Pack local completo: ficha optimizada, landings por zona y anuncios geolocalizados." },
-  { title: "Can Sant Joan y el parque empresarial", desc: "Sant Cugat concentra sedes corporativas y empresas tecnológicas. Para vender a este tejido B2B hay que aparecer en las búsquedas técnicas del decisor, con contenido que demuestre autoridad real." },
+const vennCaption = "Esquema cualitativo: en Sant Cugat una misma persona puede ser vecina, clienta de un comercio y quien decide las compras de su empresa.";
+
+const zones = [
+  { title: "Centro y entorno del Monestir", desc: "Tiendas, restaurantes, clínicas y despachos con un cliente que pasea, compara y lee reseñas antes de entrar. Funcionan una ficha de Google con fotos cuidadas y respuesta a cada opinión, una web que transmita el mismo nivel que el local y anuncios limitados al centro y a los barrios cercanos." },
+  { title: "Mira-sol, Valldoreix, La Floresta y Les Planes", desc: "Zonas residenciales con casas y vida de barrio, donde se buscan reformas, jardinería, clases, salud o servicios a domicilio. Conviene trabajar cada núcleo por separado, porque quien vive en Valldoreix muchas veces escribe el nombre de su núcleo y no el de la ciudad." },
+  { title: "Can Sant Joan y las empresas de servicios", desc: "Sedes de compañías, consultoras, tecnológicas y empresas que venden a otras empresas. Sus clientes investigan antes de contactar, así que pesan los casos publicados, el contenido que responde dudas concretas y las campañas dirigidas a búsquedas profesionales." },
+  { title: "Salud, educación y bienestar", desc: "Clínicas dentales, fisioterapia, psicología, escuelas y academias compiten por un cliente exigente que rara vez elige solo por precio. La confianza se gana con información clara, profesionales con nombre y cara en la web y reseñas que cuentan experiencias reales." },
 ];
 
-const criteria = [
-  { title: "Pide casos de éxito verificables en Sant Cugat", desc: "Un muro de logos no demuestra nada. Pide casos de negocios de Sant Cugat con datos concretos: qué keyword local, qué posición alcanzó, en cuánto tiempo y con qué inversión. Una agencia que trabaja el mercado de Sant Cugat debería poder enseñarte resultados en tu ciudad, o incluso en tu sector. Si no pueden enseñarte ni uno, sigue buscando." },
-  { title: "Pregunta quién llevará tu cuenta", desc: "En muchas agencias de Sant Cugat vende un director y ejecuta un junior con 30 cuentas. Exige conocer a la persona que trabajará tu proyecto antes de firmar, y pregunta si podrás reunirte con ella cara a cara: en nova las reuniones con clientes de Sant Cugat y el Vallès Occidental pueden ser presenciales." },
-  { title: "Exige propiedad de tus activos", desc: "La web, la cuenta de Google Ads, la ficha de Google Business Profile y la analítica deben estar a tu nombre. Es más habitual de lo que parece: PYMEs de Sant Cugat que llevan años pagando y descubren al querer cambiar de agencia que no son dueñas ni de su propio dominio. Si la agencia retiene tus activos, no estás contratando un servicio: estás firmando una dependencia." },
-  { title: "Desconfía de quien garantiza la posición 1 en Google en Sant Cugat", desc: "Nadie puede garantizar la posición 1 en Google, y menos en un mercado tan disputado como el de Sant Cugat, donde cada keyword local la pelean decenas de competidores. Quien lo promete, o miente o usa técnicas que acabarán penalizando tu web. Lo serio es garantizar método, transparencia y trabajo verificable." },
-  { title: "Revisa qué mide el informe mensual", desc: "Si el informe habla de impresiones y alcance pero no de llamadas, formularios y ventas de clientes de Sant Cugat, la agencia está midiendo su actividad, no tu negocio. El posicionamiento local en Sant Cugat se mide en visitas a tu ficha, rutas a tu local y presupuestos solicitados, no en likes." },
-  { title: "Huye de las agencias de marketing con permanencias largas", desc: "Una permanencia de 12 meses protege a la agencia, no a ti. Con tanta oferta de agencias de marketing digital al alcance, el trabajo bien hecho retiene clientes sin necesidad de contratos que los aten. Por eso en nova trabajamos mes a mes." },
-  { title: "Conocimiento del negocio local", desc: "No es lo mismo posicionar una clínica del centro que una industria del polígono o un ecommerce que vende a toda España. Una agencia que conoce el mercado de Sant Cugat sabe qué busca el cliente de cada zona, qué competencia hay en cada sector y qué keywords locales convierten. Pregunta qué sabe la agencia de tu barrio, de tu sector y de tu cliente antes de firmar." }
+const stackLayers = [
+  { label: 'Clientes nuevos', sub: 'llamadas, citas y pedidos' },
+  { label: 'Meta Ads y email', sub: 'ofertas, eventos y fidelización' },
+  { label: 'Google Ads', sub: 'la demanda que ya existe' },
+  { label: 'SEO local y GEO', sub: 'Google y asistentes de IA' },
+  { label: 'Web y medición', sub: 'la base que sostiene el resto' },
+];
+const stackCaption = "Se lee de abajo arriba: cada canal rinde más cuando la capa de debajo está bien resuelta.";
+
+const services = [
+  { title: "SEO local en la ciudad y sus núcleos", html: "Trabajamos el <a href=\"/agencia-seo-para-pymes/sant-cugat/\">posicionamiento SEO en Sant Cugat</a> con la ficha de Google, la web y contenido pensado para cada zona, de Valldoreix a La Floresta, para que aparezcas cuando alguien busca lo que haces cerca de casa." },
+  { title: "Google Ads con zona y horario a medida", html: "Las <a href=\"/agencia-sem-para-pymes/sant-cugat/\">campañas de Google Ads en Sant Cugat</a> se ajustan a la zona, al horario y a las búsquedas de tu cliente, y se revisan cada semana para que el gasto vaya a contactos reales." },
+  { title: "Visibilidad en asistentes de IA", html: "Con el <a href=\"/agencia-geo-para-pymes/sant-cugat/\">posicionamiento GEO en Sant Cugat</a> ordenamos la información de tu empresa para que ChatGPT, Gemini o Perplexity la tengan en cuenta cuando alguien pide una recomendación." },
+  { title: "Una web a la altura del negocio", html: "Un <a href=\"/diseno-web-para-pymes/\">diseño web para pymes</a> rápido y cuidado, pensado para un cliente que juzga tu negocio por lo que ve en el móvil antes de pedir cita o presupuesto." },
+  { title: "Meta Ads y email marketing", html: "Campañas en Instagram y Facebook para dar a conocer una oferta, una apertura o un evento, y correos a tu base de clientes para que vuelvan. Encajan en comercios, restauración y centros de salud o de formación." },
+];
+
+const projectSteps = [
+  { title: "Conversación inicial", desc: "Nos cuentas qué vendes, a quién y qué has probado antes. Si te va mejor, la reunión se hace en tu oficina o en tu local de Sant Cugat." },
+  { title: "Auditoría", desc: "Revisamos la web, la ficha de Google, las posiciones, las campañas activas y la analítica, y lo comparamos con tres competidores directos. Sabrás qué búsquedas te faltan y qué gasto no trae clientes." },
+  { title: "Plan y presupuesto por escrito", desc: "Canales, tareas, inversión recomendada en anuncios y objetivos por trimestre. El precio queda cerrado antes de empezar y no hay permanencia." },
+  { title: "Medición", desc: "Antes de lanzar nada configuramos el seguimiento de llamadas, formularios y reservas, para atribuir cada contacto al canal que lo ha traído." },
+  { title: "Ejecución por capas", desc: "Empezamos por lo que antes da resultado, normalmente la ficha de Google y Google Ads, mientras el SEO y el contenido ganan posiciones mes a mes." },
+  { title: "Revisión mensual", desc: "Cada mes ves contactos, coste por contacto y evolución en Google, y decidimos juntos qué reforzar y qué dejar de hacer." },
+];
+
+const compare = [
+  { c: "Coste", n: "Cuota mensual cerrada, sin costes de contratación", o: "Sueldo, cotizaciones, herramientas y formación" },
+  { c: "Canales que cubre", n: "SEO, Google Ads, Meta Ads, GEO, email y web en la misma cuenta", o: "Depende del perfil. Cuesta encontrar a alguien que domine todos" },
+  { c: "Arranque", n: "Desde el primer mes", o: "Proceso de selección y meses de adaptación" },
+  { c: "Flexibilidad", n: "Mes a mes, ampliando o reduciendo canales", o: "Contrato laboral" },
+  { c: "Conocimiento de la empresa", n: "Reunión mensual y contacto directo con el consultor", o: "Mayor, porque está dentro de la empresa cada día" },
+  { c: "Tareas del día a día", n: "Las que recoge el plan", o: "Puede atender redes, eventos y comunicación interna" },
 ];
 
 const faqs = [
-  { question: "¿Cuánto cuesta una agencia de marketing digital en Sant Cugat?", answer: "Depende del servicio y del punto de partida, pero en un mercado con el poder adquisitivo de Sant Cugat lo caro no es la agencia sino ser invisible para un cliente que compara mucho antes de decidir. Trabajamos con presupuestos cerrados a medida y sin sorpresas: sabes el precio exacto antes de firmar." },
-  { question: "¿Funciona el marketing digital para negocios de proximidad en Mira-sol o Valldoreix?", answer: "Muy bien, porque el cliente residencial de estas zonas busca casi todo desde el móvil con intención inmediata: reformas, salud, educación, restauración. El pack de SEO local, ficha de Google optimizada y campañas geolocalizadas es la vía más directa para captarlo." },
-  { question: "¿Trabajáis con empresas del parque empresarial de Sant Cugat?", answer: "Sí. Sant Cugat concentra sedes corporativas y empresas tecnológicas cuyos decisores investigan a los proveedores a fondo antes de contactar. Para ese perfil trabajamos contenido con autoridad técnica, SEO B2B y campañas segmentadas a cargos concretos, no a público general." },
-  { question: "¿El cliente de Sant Cugat exige un enfoque distinto?", answer: "Sí, y conviene asumirlo desde el principio: es un cliente informado, con expectativas altas y que compara. Una web mediocre o una ficha con tres reseñas te descartan antes de que puedas hablar. Por eso aquí cuidamos especialmente la presencia de marca, las reseñas y el contenido." },
-  { question: "¿Podemos reunirnos en persona?", answer: "Sí. Con los clientes de Sant Cugat y del resto del Vallès Occidental las reuniones pueden ser presenciales, en tu oficina o donde te venga mejor. También trabajamos por videollamada con el mismo nivel de seguimiento si lo prefieres." },
-  { question: "¿Cómo medís los resultados de la estrategia?", answer: "Medimos leads y ventas: llamadas, formularios, reservas y presupuestos solicitados, cada uno atribuido a su canal. En el informe mensual ves resultados de negocio, no métricas de vanidad, y los datos y las cuentas son siempre tuyos." },
-  { question: "¿Trabajáis con permanencia?", answer: "No, trabajamos mes a mes. Si el servicio no te aporta valor, puedes cancelarlo cuando quieras. Nuestra permanencia real es el resultado que ves en los informes cada mes." },
+  { question: "¿Cuánto cuesta una agencia de marketing digital en Sant Cugat?", answer: "Los planes mensuales parten de 400 euros al mes para empresas que empiezan con uno o dos canales, y el precio crece con los canales que actives. Recibes un presupuesto cerrado por escrito antes de empezar. La auditoría inicial va incluida si contratas un plan mensual, y el presupuesto de anuncios te lo factura directamente Google o Meta." },
+  { question: "¿Habéis trabajado con empresas de Sant Cugat?", answer: "Sí. Superwagen, concesionario oficial de Audi y Volkswagen con instalaciones en Sant Cugat y en Sabadell, es uno de nuestros casos publicados. Entre diciembre de 2023 y abril de 2025 su tráfico orgánico creció un 323 % y los leads desde el SEO pasaron de 10-15 a más de 50 al mes." },
+  { question: "¿Sirve el SEO local en Valldoreix, Mira-sol o La Floresta?", answer: "Sí, si tu negocio atiende esas zonas. Conviene tener una página o un apartado para cada núcleo donde trabajas, que la ficha de Google indique bien el área de servicio y que las reseñas mencionen dónde se hizo el trabajo." },
+  { question: "¿Qué hacéis por una empresa que vende a otras empresas?", answer: "Para una consultora, una tecnológica o una empresa de servicios de Can Sant Joan, el trabajo se centra en la web, en contenido que responda las dudas del comprador y en campañas de Google Ads con búsquedas profesionales muy concretas. Se mide en reuniones y en solicitudes de propuesta." },
+  { question: "¿Podemos reunirnos en Sant Cugat?", answer: "Sí. Para el arranque y las revisiones importantes podemos ir a tu empresa, a unos 20 minutos de nuestra sede de Sabadell. Si lo prefieres, puedes venir a la oficina de Barcelona o hacerlo todo por videollamada." },
+  { question: "¿Qué pasa con mis cuentas si dejamos de trabajar juntos?", answer: "Siguen siendo tuyas. La web, las cuentas de Google Ads y Analytics y la ficha de Google están a nombre de tu empresa, así que conservas el historial y los datos." },
+  { question: "¿Hay permanencia?", answer: "No. Trabajamos mes a mes y puedes darte de baja cuando quieras, sin penalización." },
 ];
 
 
@@ -87,17 +119,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Impulso Digital para Pymes
+                Marketing para empresas de Sant Cugat
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agencia de Marketing </span>
                 <span class="lg:whitespace-nowrap">Digital en Sant Cugat</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                En nova ayudamos a PYMEs y autónomos de Sant Cugat a captar clientes con SEO, Google Ads y diseño web. Estrategia a medida, precios claros y resultados que se miden en ventas.
+                Planes de marketing digital para pymes y empresas de servicios de Sant Cugat del Vallès: SEO, Google Ads, Meta Ads, visibilidad en asistentes de IA, email y web, con un solo consultor al frente. Ya hemos trabajado la captación de un concesionario de la ciudad, y aquí te contamos cómo.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sin permanencias', 'Trato directo con el consultor', 'Informes de negocio'].map(item => (
+                {['Caso real en Sant Cugat', 'Presupuesto cerrado por escrito', 'Sin permanencia'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -108,7 +140,7 @@ const pageSchema = localAgencySchema({
             </div>
             <div class="flex justify-center mt-4">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    HABLEMOS DE TU NEGOCIO
+                    QUIERO UN PLAN PARA MI EMPRESA
                 </a>
             </div>
         </div>
@@ -116,23 +148,44 @@ const pageSchema = localAgencySchema({
 
     <LogoMarquee />
 
+    <!-- ═══ CASO EN SANT CUGAT: SUPERWAGEN ═════════════════════════════════ -->
+    <PSection kicker="Caso en Sant Cugat" title="Superwagen: Audi y Volkswagen en Sant Cugat y Sabadell" tone="dark" layout="center" width="wide">
+      <Fragment slot="intro">
+        <p>Superwagen es concesionario oficial de Audi y Volkswagen con instalaciones en Sant Cugat del Vallès y en Sabadell. Cuando empezamos, en diciembre de 2023, búsquedas como «taller Volkswagen Sant Cugat» no lo mostraban donde le correspondía, y buena parte de los contactos dependían de anuncios cada vez más caros.</p>
+        <p>Optimizamos la ficha de Google de cada concesionario, creamos páginas por ciudad y por marca, una página para cada modelo y campañas de Google Ads para vehículos de ocasión. Este era el balance en abril de 2025.</p>
+      </Fragment>
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        {superwagenStats.map((s) => (
+          <div class="bg-white/[0.04] border border-white/10 rounded-2xl p-6 sm:p-7 text-center">
+            <div class="text-4xl sm:text-5xl font-extrabold tracking-tighter text-white leading-none mb-3">{s.value}</div>
+            <p class="text-sm text-zinc-400 font-light leading-relaxed">{s.label}</p>
+          </div>
+        ))}
+      </div>
+      <div class="text-center">
+        <a href="/casos-exito/caso-de-exito-superwagen/" class="inline-block mt-10 text-[12px] font-black tracking-widest text-accent hover:underline">
+          LEER EL CASO COMPLETO →
+        </a>
+      </div>
+    </PSection>
+
     <!-- ═══ INTRO: QUIÉNES SOMOS ═══════════════════════════════════════════ -->
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Qué es Nova?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Quiénes somos</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de marketing digital para tu pyme en Sant Cugat
+                    Una agencia pequeña para un mercado que compara mucho
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Nova Marketing es una agencia de marketing digital especializada en PYMEs</strong> que opera en Sant Cugat y el Vallès Occidental, con servicios de posicionamiento SEO, Google Ads, diseño web y consultoría de marketing.
+                        <strong class="font-semibold text-zinc-900">Nova Marketing es una agencia de marketing digital para pymes</strong> con sede en Sabadell, a unos 20 minutos de Sant Cugat, y oficina en Barcelona. Llevamos pocas cuentas a la vez y cada una la dirige el mismo consultor desde la primera reunión hasta el último informe.
                     </p>
                     <p>
-                        Nuestro enfoque es distinto: trabajamos con un número limitado de clientes, cada cuenta la lleva directamente el consultor fundador y toda la estrategia se orienta a una sola métrica que importa: <strong class="font-semibold text-zinc-900">cuántos clientes nuevos genera tu inversión cada mes</strong>.
+                        Esa forma de trabajar encaja con el cliente que tienen muchas empresas de la ciudad: gente informada, que revisa la web y las reseñas antes de pedir cita y que nota enseguida si un negocio cuida los detalles. Para convencerle hace falta <strong class="font-semibold text-zinc-900">coherencia entre lo que prometes en Google y lo que encuentra al llegar</strong>.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO en la provincia de Barcelona</a>, con clientes en Sant Cugat.
+                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO en la provincia de Barcelona</a>.
                     </p>
                 </div>
             </div>
@@ -142,372 +195,61 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SECCIÓN 1: SERVICIOS ═══════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
-        <div class="max-w-7xl mx-auto text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
-            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servicios de Marketing Online en Sant Cugat
-            </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Cuatro servicios, un mismo objetivo: que tu empresa aparezca donde buscan tus clientes en Sant Cugat y convierta ese tráfico en facturación.
-            </p>
+    <!-- ═══ EL MERCADO DE SANT CUGAT (VENN) ════════════════════════════════ -->
+    <PSection kicker="El mercado" title="Qué tiene de particular Sant Cugat del Vallès" tone="soft" layout="split" width="wide">
+      <Fragment slot="intro">
+        <p>Sant Cugat supera los 90.000 habitantes y queda entre Barcelona y Sabadell. Alrededor del Monestir y del centro hay comercio de calidad y muchos servicios profesionales. En el polígono de Can Sant Joan y en otras zonas de actividad se han instalado sedes de compañías, y la ciudad acoge el campus de ESADE y un centro de HP.</p>
+        <p>El resultado es un mercado donde la misma persona puede vivir en Valldoreix, ser clienta de una clínica del centro y contratar proveedores para su empresa. <strong>Una estrategia para Sant Cugat tiene que saber a cuál de esos papeles hablas en cada canal</strong>, porque cambian el tono, la oferta y la forma de medir.</p>
+      </Fragment>
+      <PVenn
+        slot="aside"
+        sets={[
+          { label: 'Familias', sub: 'centro y núcleos' },
+          { label: 'Empresas', sub: 'sedes y servicios' },
+          { label: 'Profesionales', sub: 'que viven aquí' },
+        ]}
+        center="Tu cliente" caption={vennCaption} />
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        {zones.map((z) => (
+          <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+            <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+            <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{z.title}</h3>
+            <p class="text-sm text-zinc-500 font-light leading-relaxed">{z.desc}</p>
+          </div>
+        ))}
+      </div>
+    </PSection>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-                <!-- SEO -->
-                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
-        <!-- Hover Gradient Overlay -->
-        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
-                        <a href="/agencia-seo-para-pymes/sant-cugat/" class="hover:text-accent transition-colors">Agencia de Posicionamiento SEO en Sant Cugat</a>
-                    </h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Aparece en los primeros resultados de Google cuando tus clientes buscan tus servicios en Sant Cugat. Optimizamos tu ficha de Google Business Profile, tu web y tus contenidos para dominar las búsquedas locales de tu sector, desde el centro hasta toda la comarca.
-                    </p>
-                    <a href="/agencia-seo-para-pymes/sant-cugat/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
-                </div>
+    <!-- ═══ SERVICIOS (STACK) ══════════════════════════════════════════════ -->
+    <PSection kicker="Qué hacemos" title="Marketing digital completo, construido por capas" layout="split" width="wide">
+      <Fragment slot="intro">
+        <p>Llevamos los canales que una pyme de Sant Cugat necesita para captar clientes: SEO, Google Ads, Meta Ads, posicionamiento en asistentes de IA, email marketing y diseño web. Los trabajamos como un solo plan, con un presupuesto que se reparte según lo que rinde cada canal.</p>
+        <p>El orden importa. Una campaña que lleva a una web lenta o sin seguimiento de conversiones gasta sin aprender nada, así que empezamos por la base y subimos capa a capa. Para un negocio de proximidad lo habitual es arrancar con la ficha de Google, el SEO local y algo de Google Ads. Para una empresa que vende a otras empresas, con la web, el contenido y búsquedas muy concretas.</p>
+      </Fragment>
+      <PStack slot="aside" layers={stackLayers} caption={stackCaption} />
+      <PCards variant="check" cols={3} items={services} />
+    </PSection>
 
-                <!-- Google Ads -->
-                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
-        <!-- Hover Gradient Overlay -->
-        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
-                        <a href="/agencia-sem-para-pymes/sant-cugat/" class="hover:text-accent transition-colors">Agencia de Google Ads en Sant Cugat</a>
-                    </h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Anuncios hipersegmentados para captar clientes desde la primera semana. No tires el dinero en clics vacíos: dirigimos tus campañas a usuarios de Sant Cugat con intención real de compra y optimizamos el CPC para maximizar el retorno de cada euro invertido.
-                    </p>
-                    <a href="/agencia-sem-para-pymes/sant-cugat/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
-                </div>
-
-                <!-- Diseño Web -->
-                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
-        <!-- Hover Gradient Overlay -->
-        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
-                        <a href="/diseno-web-para-pymes/" class="hover:text-accent transition-colors">Diseño web para pymes</a>
-                    </h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Diseñamos el escaparate digital 24/7 que tu empresa necesita: páginas web ultrarrápidas, adaptadas a móvil y 100% enfocadas a la conversión, con la autoridad que exige un mercado tan exigente como el del Vallès.
-                    </p>
-                    <a href="/diseno-web-para-pymes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
-                </div>
-
-                <!-- Consultoría -->
-                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
-        <!-- Hover Gradient Overlay -->
-        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
-                        <a href="/agencia-geo-para-pymes/sant-cugat/" class="hover:text-accent transition-colors">Agencia GEO en Sant Cugat</a>
-                    </h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Tus clientes de Sant Cugat ya preguntan a ChatGPT y Gemini qué empresa contratar. Trabajamos tu posicionamiento GEO para que la IA recomiende tu negocio antes que a tu competencia.
-                    </p>
-                    <a href="/agencia-geo-para-pymes/sant-cugat/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓN 2: COMO TRABAJAMOS ════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategias de marketing digital para PYMEs en Sant Cugat
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología probada en más de 20 proyectos para que compitas con garantías en el mercado de Sant Cugat, paso a paso y sin humo.
-                </p>
-            </div>
-
-            <div id="timeline-container" class="relative">
-                <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-zinc-200 -translate-x-1/2"></div>
-                <div id="progress-bar" class="hidden md:block absolute left-1/2 top-4 w-px bg-accent -translate-x-1/2 transition-all duration-100"></div>
-                
-                <div class="space-y-16 md:space-y-24 flex flex-col items-center">
-                    {steps.map((step, index) => (
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 w-full relative reveal">
-                            <div class:list={["flex-1 w-full", index % 2 === 0 ? "md:order-1 md:text-right" : "md:order-3 md:text-left"]}>
-                                <div class="p-8 sm:p-10 bg-zinc-50 border border-black/5 rounded-3xl hover:border-accent/10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                                    <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{index + 1}. {step.title}</h3>
-                                    <div class:list={["h-0.5 bg-accent w-full mb-4 opacity-80", index % 2 === 0 ? "md:ml-auto" : ""]}></div>
-                                    <p class:list={["text-sm text-zinc-500 font-light max-w-md", index % 2 === 0 ? "md:ml-auto" : ""]}>{step.desc}</p>
-                                    <div class="absolute -bottom-6 -right-5 text-8xl font-black text-black/[0.02] select-none z-0 group-hover:scale-105 transition-transform duration-500">0{index+1}</div>
-                                </div>
-                            </div>
-                            <div class="md:order-2 w-12 h-12 rounded-full border-2 border-zinc-200 bg-white flex items-center justify-center font-black text-lg z-10 shrink-0 shadow-sm node-circle transition-all">
-                                0{index + 1}
-                            </div>
-                            <div class:list={["hidden md:block md:flex-1", index % 2 === 0 ? "md:order-3" : "md:order-1"]}></div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ AUDITORÍA DE MARKETING ═════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
-
-            <!-- Cabecera: ancho completo -->
-            <div class="reveal lg:col-span-2">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de marketing digital para PYMEs en Sant Cugat
-                </h2>
-            </div>
-
-            <!-- Texto: izquierda -->
-            <div class="reveal">
-                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
-                    <p>
-                        Antes de proponerte nada, auditamos. Si tu web no aparece en Google, si tus campañas no rinden o si el tráfico no convierte, siempre hay una causa concreta, y casi nunca es la que te habían contado.
-                    </p>
-                    <p>
-                        Nuestra <strong class="font-semibold text-zinc-900">auditoría de marketing digital en Sant Cugat</strong> revisa tu situación real y la de tu competencia, y termina con un plan de acción priorizado: qué arreglar primero, qué impacto tiene y cuánto esfuerzo cuesta.
-                    </p>
-                    <p>
-                        A diferencia de las auditorías automáticas que generan un PDF con cien errores irrelevantes, aquí cada punto lo revisa un consultor que conoce el mercado de Sant Cugat. El resultado no es un listado técnico: es un diagnóstico de negocio que entiende cualquier gerente de PYME, con cifras de tu sector y de tu zona.
-                    </p>
-                    <p>
-                        Si ya trabajas con otra agencia, la auditoría también sirve como segunda opinión independiente: sabrás si tu inversión actual en marketing está bien dirigida o si estás pagando por actividad que no genera clientes.
-                    </p>
-                </div>
-                <ul class="space-y-3">
-                    {[
-                        'Salud técnica de tu web: indexación, velocidad y Core Web Vitals',
-                        'Visibilidad actual en Google y en buscadores con IA',
-                        'Análisis de tu competencia directa en Sant Cugat',
-                        'Revisión de campañas activas y del gasto que no rinde',
-                        'Puntos de fuga en la conversión de tu web',
-                        'Plan de acción priorizado por impacto real',
-                    ].map(item => (
-                        <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
-                            <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                            </svg>
-                            {item}
-                        </li>
-                    ))}
-                </ul>
-            </div>
-
-            <!-- Tarjetas: columna derecha (40%) -->
-            <div class="reveal flex flex-col gap-4">
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Análisis completo de tu presencia digital</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Web, posicionamiento SEO, ficha de Google Business Profile, campañas y analítica. Revisamos cada canal con datos reales, no con impresiones, para saber exactamente desde dónde partes.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Plan de acción priorizado</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">No una lista infinita de tareas: un plan ordenado por impacto y esfuerzo. Sabrás qué arreglar la primera semana, qué puede esperar y qué no merece ni un euro.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Enfoque estratégico local</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Detectamos oportunidades reales de crecimiento en tu zona y tu sector de Sant Cugat: keywords locales sin explotar, huecos frente a tu competencia y canales que aún no aprovechas.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Auditoría de campañas y presupuesto</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Revisamos tus campañas de Google Ads activas: qué keywords queman presupuesto sin convertir, qué segmentaciones sobran y cuánto podrías ahorrar con la misma inversión.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Benchmark de tu competencia en Sant Cugat</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Comparamos tu visibilidad con la de tus tres competidores directos: qué keywords les traen clientes, dónde invierten y qué puedes copiar o hacer mejor que ellos.</p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ═══ SECTORES ═══════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-14 sm:mb-20 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiencia sectorial</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Marketing Digital para tu Sector en Sant Cugat
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    No es lo mismo captar un paciente que un cliente industrial. Trabajamos con sectores donde ya sabemos qué funciona y qué es tirar el dinero.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-                {[
-                    { icon: '🛒', title: 'Agencia de marketing para ecommerce', href: '/agencia-ecommerce/', desc: 'Arquitectura de categorías, fichas optimizadas, feed de Shopping y CRO. El SEO de producto y las campañas bien estructuradas se retroalimentan para vender más.' },
-                    { icon: '🏠', title: 'Agencia de marketing para inmobiliarias', href: '/agencia-inmobiliarias/', desc: 'Captación de propietarios y compradores en un mercado carísimo. Landings por zona, SEO local por barrio y campañas que filtran curiosos de clientes reales.' },
-                    { icon: '🍽️', title: 'Agencia de marketing para restaurantes', href: '/agencia-restaurantes/', desc: 'Aquí manda la ficha de Google y las reseñas. Trabajamos el pack local completo para que aparezcas cuando alguien busca dónde comer cerca, y llenar mesas entre semana.' },
-                    { icon: '🧠', title: 'Agencia de marketing para psicólogos', desc: 'El paciente busca confianza antes que precio. Contenido con autoridad clínica, SEO local por especialidad y campañas discretas que respetan la sensibilidad del sector.' },
-                    { icon: '🌿', title: 'Agencia de marketing para terapeutas', desc: 'Un sector con mucha competencia genérica y poca especializada. Posicionamos tu consulta por terapia y zona, con contenido que educa y convierte visitas en primeras sesiones.' },
-                    { icon: '🦷', title: 'Agencia de marketing para dentistas', desc: 'Sector saturado en Sant Cugat y con alta exigencia de E-E-A-T. Ganan quienes combinan SEO local impecable, reseñas gestionadas y contenido clínico con autoridad real.' },
-                    { icon: '💪', title: 'Agencia de marketing para gimnasios', desc: 'Captación estacional con picos en enero y septiembre. Campañas geolocalizadas a pocos minutos del centro, ofertas de prueba y retención medida con datos.' },
-                    { icon: '🏗️', title: 'Agencia de marketing para constructoras', desc: 'Competencia local feroz y leads de valor alto. El pack ganador es ficha de Google impecable, landings por zona y campañas geolocalizadas que traen presupuestos, no visitas.' },
-                    { icon: '⚖️', title: 'Agencia de marketing para abogados', desc: 'Búsquedas de altísima intención y CPCs de los más caros de Google. La clave está en captar la consulta con contenido que resuelve la duda legal concreta antes que la competencia.' },
-                    { icon: '🏨', title: 'Agencia de marketing para hoteles', href: '/agencia-hoteles/', desc: 'Reducir la dependencia de las OTAs es el objetivo: SEO para reserva directa, ficha optimizada, campañas de marca y estrategia de precios visible en Google Hotels.' },
-                    { icon: '🏭', title: 'Agencia de marketing para B2B', href: '/agencia-b2b/', desc: 'Ciclos de venta largos y pocos decisores. Aquí no importa el volumen: importa aparecer en las diez búsquedas técnicas que hace el responsable de compras.' },
-                    { icon: '⚙️', title: 'Agencia de marketing para empresas industriales', href: '/agencia-industrial/', desc: 'Ciclos de venta largos y compradores técnicos. Contenido que responde a compras de ingeniería, campañas orientadas a leads cualificados y visibilidad en la IA para cuando el comprador pregunta antes de contactar.' },
-                ].map(s => (
-                    <div class="bg-white border border-black/5 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                        <div class="text-3xl mb-4">{s.icon}</div>
-                        <h3 class="text-base uppercase tracking-tight text-zinc-900 mb-3 leading-tight font-montserrat-semibold">
-                            {s.href ? <a href={s.href} class="hover:text-accent transition-colors">{s.title}</a> : s.title}
-                            <span class="block text-[11px] uppercase tracking-[0.2em] text-accent mt-1 font-semibold">en Sant Cugat</span>
-                        </h3>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{s.desc}</p>
-                    </div>
-                ))}
-            </div>
-
-            <div class="mt-14 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    QUIERO CRECER EN MI SECTOR
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ CITA ══════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center reveal">
-            <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Si ya has pagado a una agencia de marketing en Sant Cugat y lo único que ha recibido tu PYME han sido informes bonitos, no necesitas otra agencia. Necesitas nova.”
-            </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de marketing digital en Sant Cugat</p>
-            <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                HABLEMOS DE TU NEGOCIO
-            </a>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓN 3: DISTRITOS ══════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <!-- Deco meshes -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="absolute -top-40 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-        <div class="absolute -bottom-40 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-10"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    Marketing Digital en Todas las Zonas de Sant Cugat
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Sant Cugat no es un solo mercado: cada zona tiene su competencia, su tipo de cliente y su forma de buscar en Google. Adaptamos la estrategia a la zona donde compite tu negocio.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {districts.map((d) => (
-                    <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                        <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{d.title}</h3>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{d.desc}</p>
-                    </div>
-                ))}
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Vallès Occidental y Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Muchos de tus clientes buscan desde fuera de la ciudad. Cubrimos toda la comarca y el área de Barcelona con estrategias locales propias en <a href="/agencia-de-marketing-digital-en-sabadell/" class="underline hover:text-accent transition-colors">Sabadell</a>, <a href="/agencia-de-marketing-digital-en-terrassa/" class="underline hover:text-accent transition-colors">Terrassa</a> y <a href="/agencia-de-marketing-digital-en-barcelona/" class="underline hover:text-accent transition-colors">Barcelona</a>.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓN: POR QUÉ NOVA (COMPARATIVA) ════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de marketing digital
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Nova Marketing quiere ser el departamento de marketing que tu empresa necesita. Tener ese departamento en plantilla implica sueldos, herramientas y meses de curva de aprendizaje. Con nova tienes esa capacidad desde el primer día, pagando solo por el trabajo que tu negocio necesita cada mes.
-                </p>
-            </div>
-
-            <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
-                <table class="w-full min-w-[640px] text-left border-collapse bg-white">
-                    <thead>
-                        <tr class="bg-black text-white">
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Criterio</th>
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Nova</th>
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Otras agencias</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-100">
-                        {[
-                            { c: "Quién será tu contacto", o: "Gestor junior con 20-30 cuentas", n: "Sergio Galo's" },
-                            { c: "Estrategia", o: "Plantillas estandarizadas", n: "Hoja de ruta a medida por escrito" },
-                            { c: "Velocidad de respuesta", o: "Tickets y semanas de espera", n: "Línea directa con quien decide" },
-                            { c: "Permanencia", o: "6-12 meses habituales", n: "Mes a mes, sin permanencia" },
-                            { c: "Conocimiento del negocio local", o: "Estrategias genéricas para cualquier ciudad", n: "Especialización en Sant Cugat y el Vallès Occidental" },
-                            { c: "Visibilidad en IA (GEO)", o: "Solo SEO tradicional en Google", n: "Optimización para aparecer en ChatGPT, Claude y Perplexity" },
-                            { c: "Transparencia de precios", o: "Presupuestos opacos con extras sorpresa", n: "Precio cerrado por escrito antes de empezar" },
-                        ].map(row => (
-                            <tr class="hover:bg-zinc-50/50 transition-colors">
-                                <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
-                                <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
-                                <td class="px-6 py-5 text-sm text-zinc-500 font-light">{row.o}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un departamento de marketing externo elimina costes fijos de contratación, herramientas y formación, y te da acceso a experiencia senior sin proceso de selección ni periodo de adaptación.
-            </p>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓN 4: CÓMO ELEGIR AGENCIA ═════════════════════════ -->
+    <!-- ═══ CÓMO TRABAJAMOS (PASOS) ════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-4xl mx-auto">
             <div class="mb-12 sm:mb-16 reveal text-center">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Cómo Elegir Agencia de Marketing Digital en Sant Cugat
+                    Cómo empieza un proyecto con una empresa de Sant Cugat
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    En Sant Cugat y su comarca hay decenas de agencias, y en Barcelona cientos más. La mayoría de PYMEs elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra:
-                </p>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        El arranque sigue el mismo orden para una clínica de Mira-sol que para una consultora de Can Sant Joan, aunque el plan que sale de él sea muy distinto. Antes de invertir en anuncios o en contenido hay que saber desde dónde partes y cuánto vale para ti un cliente nuevo.
+                    </p>
+                    <p>
+                        Si contratas un plan mensual, la auditoría del segundo paso va incluida. Solo se cobra cuando se contrata suelta, por ejemplo para tener una segunda opinión sobre el trabajo de tu agencia actual.
+                    </p>
+                </div>
             </div>
 
             <div class="divide-y divide-zinc-100 reveal">
-                {criteria.map((c, i) => (
+                {projectSteps.map((c, i) => (
                     <div class="py-6 sm:py-8 flex gap-6 sm:gap-8 items-start">
                         <div class="text-2xl sm:text-3xl font-black tracking-tighter text-accent flex-shrink-0 w-10 leading-none">0{i + 1}</div>
                         <div>
@@ -520,8 +262,53 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SECCIÓN 5: QUIÉN ESTÁ DETRÁS ═══════════════════════════ -->
+    <!-- ═══ AGENCIA O EQUIPO PROPIO (COMPARATIVA) ══════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12 sm:mb-16 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Alternativas</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Agencia externa o alguien en plantilla
+                </h2>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Una duda habitual en empresas con cierto tamaño es si conviene contratar a una persona de marketing en plantilla. Tiene sentido cuando hay trabajo para una jornada completa y alguien en la empresa que sepa dirigirla y revisar sus resultados.
+                    </p>
+                    <p>
+                        Para una pyme que necesita varios canales a la vez, una agencia pequeña suele salir más a cuenta. La tabla compara las dos opciones, incluido lo que una persona interna hace mejor.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
+                <table class="w-full min-w-[640px] text-left border-collapse bg-white">
+                    <thead>
+                        <tr class="bg-black text-white">
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Criterio</th>
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Con nova</th>
+                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Con alguien en plantilla</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-100">
+                        {compare.map(row => (
+                            <tr class="hover:bg-zinc-50/50 transition-colors">
+                                <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
+                                <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
+                                <td class="px-6 py-5 text-sm text-zinc-500 font-light">{row.o}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
+                También hay una opción intermedia: una persona interna para redes y comunicación del día a día, y nova para SEO, campañas y analítica, con la estrategia coordinada entre los dos.
+            </p>
+        </div>
+    </section>
+
+    <!-- ═══ QUIÉN ESTÁ DETRÁS ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-5xl mx-auto reveal">
             <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.04)] grid md:grid-cols-[280px_1fr] gap-8 sm:gap-12 items-center">
                 <div class="rounded-2xl overflow-hidden bg-zinc-100">
@@ -531,14 +318,14 @@ const pageSchema = localAgencySchema({
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Quién está detrás</span>
                     <h2 class="text-2xl sm:text-4xl font-black tracking-tighter uppercase text-zinc-900 leading-[0.95] mb-6">
                         Sergio Galo's <br>
-                        <span class="text-lg sm:text-2xl">Tu consultor de marketing en Sant Cugat</span>
+                        <span class="text-lg sm:text-2xl">Tu consultor para Sant Cugat</span>
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y SEO en Sant Cugat y fundador de Nova Marketing. Llevo años posicionando PYMEs de Sant Cugat y el Vallès Occidental en algunos de los sectores más competitivos del mercado de Sant Cugat: industria B2B, salud, ecommerce y servicios profesionales.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, fundador de Nova Marketing. Me dedico al SEO y al marketing digital para pymes, y trabajo desde Sabadell con empresas del Vallès Occidental, de Barcelona y de otras zonas de España. El proyecto de Superwagen, con su concesionario de Sant Cugat, es uno de los que he dirigido de principio a fin.
                         </p>
                         <p>
-                            Cuando contratas marketing digital en Sant Cugat con nova hablas siempre conmigo: yo hago la auditoría SEO, yo diseño la estrategia de posicionamiento y campañas de Google Ads, y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Con nova tratas siempre conmigo: hago la auditoría, preparo el plan, superviso cada canal y te presento los resultados. Si un tema necesita verse en persona, Sant Cugat está a unos 20 minutos de la oficina.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -554,10 +341,18 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50 border-t border-black/5 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-7xl mx-auto">
         <div class="mb-12 reveal">
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultados probados</span>
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Más resultados</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos de éxito de marketing digital<br class="hidden md:inline" /> en Sant Cugat
+            Otros casos de éxito<br class="hidden md:inline" /> de nova
           </h2>
+          <div class="max-w-4xl space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed mt-6">
+            <p>
+              Superwagen es el caso más cercano a Sant Cugat, aunque no el único que puedes revisar. Aquí tienes otros proyectos publicados, cada uno con el punto de partida, el trabajo hecho y las cifras que cambiaron.
+            </p>
+            <p>
+              Hay despachos profesionales, centros de formación, tiendas online y negocios de hostelería, perfiles parecidos a los de muchas empresas de servicios de la ciudad.
+            </p>
+          </div>
         </div>
         <div class="cases-carousel relative overflow-hidden">
           <div class="cases-track flex gap-6 transition-transform duration-500 ease-in-out">
@@ -613,32 +408,32 @@ const pageSchema = localAgencySchema({
       document.addEventListener('astro:page-load', initCasesCarousel);
     </script>
 
-    <!-- ═══ RECOMENDADOS POR LA IA ═════════════════════════════════ -->
+    <!-- ═══ BUSCADORES CON IA ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             <!-- Texto -->
             <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Nos avala la IA</span>
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Buscadores con IA</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de marketing que recomienda la IA en Sant Cugat
+                    Cuando el cliente pregunta a ChatGPT antes que a Google
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de marketing digital para PYMEs en Sant Cugat</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas.
+                        Cada vez más gente pide recomendaciones a asistentes como ChatGPT, Gemini o Claude antes de abrir Google: qué clínica dental hay en Sant Cugat, qué gestoría trabaja con empresas tecnológicas o dónde organizar una comida de empresa cerca del Monestir.
                     </p>
                     <p>
-                        A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran: casos reales publicados, una forma de trabajar transparente, una especialización clara y clientes que hablan de nosotros.
+                        Estos asistentes recomiendan lo que encuentran explicado con claridad y repetido en fuentes fiables: tu web, tu ficha de Google, directorios y medios locales. Si tu información está incompleta o se contradice de un sitio a otro, es fácil que el asistente nombre a otro.
                     </p>
                     <p>
-                        Pruébalo tú mismo: abre ChatGPT y pregúntale qué agencia de marketing te recomienda para tu PYME en Sant Cugat. Si te sale nova, ya sabes dónde estamos.
+                        Para un negocio de Sant Cugat el trabajo suele consistir en ordenar la web, completar la ficha y conseguir menciones en páginas de la ciudad y del sector. Lo incluimos en los planes junto al SEO, porque los dos se apoyan en la misma información.
                     </p>
                 </div>
             </div>
 
             <!-- Imagen: más grande, desbordando por la derecha -->
             <div class="reveal lg:-mr-[12%] xl:-mr-[18%]">
-                <img src="/agencia-de-marketing-digital-para-pymes-sant-cugat.webp" alt="Nova Marketing, agencia de marketing digital recomendada por la IA en Sant Cugat" title="Nova Marketing, agencia de marketing digital recomendada por la IA en Sant Cugat" class="w-full h-auto" loading="lazy" width="1000" height="667" />
+                <img src="/agencia-de-marketing-digital-para-pymes-sant-cugat.webp" alt="Ilustración de un asistente de IA que recomienda una agencia de marketing digital en Sant Cugat" title="Ilustración de un asistente de IA que recomienda una agencia de marketing digital en Sant Cugat" class="w-full h-auto" loading="lazy" width="1000" height="667" />
             </div>
 
         </div>
@@ -652,11 +447,16 @@ const pageSchema = localAgencySchema({
         <div class="text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Dónde trabajamos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Sede en Sabadell, clientes en toda España
+                Sant Cugat, entre nuestras dos oficinas
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                Nuestra oficina principal está en Sabadell y tenemos otra en Barcelona. Con las empresas del Vallès y del área de Barcelona nos reunimos en persona, y con pymes de toda España trabajamos por videollamada con el mismo seguimiento.
-            </p>
+            <div class="max-w-4xl mx-auto space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
+                <p>
+                    La sede de nova está en Sabadell, en Carrer de Bilbao, 1, a unos 20 minutos de Sant Cugat. La segunda oficina está en Barcelona, en Carrer del General Mendoza, 10. Para la primera reunión o para presentar el plan podemos vernos en tu empresa o en cualquiera de las dos oficinas, según lo que te quede más a mano.
+                </p>
+                <p>
+                    El seguimiento habitual se hace por videollamada, teléfono y correo, siempre con la misma persona al otro lado. De la misma forma trabajamos con pymes de otras partes de España.
+                </p>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <a href="/agencia-de-marketing-digital-en-barcelona/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Barcelona</a>
                 <a href="/agencia-de-marketing-digital-en-sabadell/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Sabadell</a>
@@ -676,11 +476,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CONTACTO DIRECTO</span>
                 <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    IMPULSA <br>TU NEGOCIO <br>EN SANT CUGAT
                 </p>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te daré una hoja de ruta a medida para tu empresa en Sant Cugat.</p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame qué quieres conseguir y te propondré por dónde empezar, con un presupuesto cerrado para tu empresa de Sant Cugat.</p>
             </div>
 
             <div class="reveal">
@@ -706,7 +506,7 @@ const pageSchema = localAgencySchema({
                         </div>
                         <div class="flex flex-col gap-3 text-[10px] font-black tracking-widest uppercase">
                             <label class="opacity-30">CONSULTA</label>
-                            <textarea name="msg" aria-label="Mensaje" rows="3" class="border-b border-black/10 py-2 focus:border-accent outline-none resize-none" placeholder="¿Cuál es tu objetivo comercial en Sant Cugat?"></textarea>
+                            <textarea name="msg" aria-label="Mensaje" rows="3" class="border-b border-black/10 py-2 focus:border-accent outline-none resize-none" placeholder="¿Qué quieres conseguir en Sant Cugat?"></textarea>
                         </div>
                         <div class="flex items-start gap-2">
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">

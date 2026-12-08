@@ -6,6 +6,10 @@ import { strapiClient } from '../../lib/strapi';
 import LogoMarquee from '../../components/sections/LogoMarquee.astro';
 import FaqHome from '../../components/sections/FaqHome.astro';
 import GoogleReviews from '../../components/global/GoogleReviews.astro';
+import PSection from '../../components/pillar/PSection.astro';
+import PMatrix from '../../components/pillar/PMatrix.astro';
+import PFlow from '../../components/pillar/PFlow.astro';
+import PCards from '../../components/pillar/PCards.astro';
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://novamarketing.es';
 const alternates = buildAlternates('/agencia-de-marketing-digital-en-terrassa/', '/ca/agencia-de-marketing-digital-a-terrassa/', SITE_URL);
@@ -16,53 +20,49 @@ try {
   allCases = casesRes.data.map((i: any) => i.attributes ?? i);
 } catch {}
 
-const steps = [
-  { title: "Diagnòstic Local", desc: "Auditem la teva web, la teva visibilitat actual i la teva competència directa a Terrassa i l'àrea metropolitana. Detectem fugues de trànsit, keywords rendibles sense explotar i oportunitats de venda que la teva competència ja està capturant." },
-  { title: "Estratègia Documentada", desc: "Reps un full de ruta per escrit: quins canals fer servir, quines keywords atacar, quina inversió necessita cada fase i quins resultats esperar en 3, 6 i 12 mesos. Saps en què s'inverteix cada euro abans d'invertir-lo." },
-  { title: "Execució Multicanal", desc: "Coordinem SEO, Google Ads, continguts i analítica perquè la inversió generi leads de qualitat des del primer mes. Ads accelera el curt termini mentre el SEO construeix el teu actiu a mitjà termini." },
-  { title: "Mesura Sense Fum", desc: "Configurem l'analítica per atribuir cada lead al seu canal. A l'informe mensual veuràs trucades, formularis i vendes generades, no mètriques de vanitat. Reunió mensual amb el consultor per revisar números." },
-  { title: "Optimització Contínua", desc: "Espremem cada euro adaptant campanyes i continguts als pics de demanda de Terrassa: estacionalitat del sector, canvis d'algoritme i moviments de la teva competència." }
+const profiles = [
+  { title: "Indústria de Santa Margarida, Can Parellada i Colom", href: "/ca/agencia-industrial/", desc: "Fabricants, tallers i distribuïdors que venen a altres empreses, sovint fora de Terrassa. Qui compra és un tècnic o un responsable de compres que compara proveïdors abans de trucar. Aquí rendeixen les pàgines per procés o per producte, el SEO de termes tècnics i campanyes de Google Ads amb poques paraules clau molt concretes." },
+  { title: "Comerç i serveis del centre", desc: "El Raval de Montserrat i els carrers del voltant reuneixen botigues, clíniques, acadèmies i despatxos. El client decideix en pocs minuts i gairebé sempre amb el mòbil a la mà. Hi pesen la fitxa de Google Business Profile, les ressenyes recents, una web que carregui ràpid i anuncis limitats a un radi curt al voltant del local." },
+  { title: "Empreses tècniques i creatives", desc: "Enginyeries, estudis de disseny i productores que es mouen a prop de la UPC o del Parc Audiovisual de Catalunya venen coneixement. La seva web ha d'ensenyar projectes acabats i respondre dubtes tècnics amb contingut propi. L'email ajuda a mantenir el contacte amb clients que triguen mesos a decidir." },
+  { title: "Restauració i visitants", href: "/ca/agencia-restaurantes/", desc: "Qui ve a veure la Seu d'Ègara o passa un matí al mNACTEC sol quedar-se a dinar a la ciutat. Restaurants, bars i allotjaments aconsegueixen reserves amb una fitxa completa, fotos actuals i campanyes a Meta Ads que s'activen els caps de setmana i els dies de més moviment." },
 ];
 
-const districts = [
-  { title: "Centre i Vapor Gran", desc: "L'eix comercial de Terrassa: retail, clíniques i despatxos competint per les mateixes cerques. Aquí el posicionament es guanya amb una fitxa de Google impecable, ressenyes gestionades i SEO local quirúrgic." },
-  { title: "Ca n'Aurell, Sant Pere i barris residencials", desc: "Barris de negoci de proximitat on el client busca \"a prop meu\" des del mòbil. Treballem el pack local complet: fitxa optimitzada, landings per zona i anuncis geolocalitzats a pocs minuts del teu local." },
-  { title: "Polígons industrials de Terrassa", desc: "Can Parellada, Els Bellots i la resta de polígons concentren la indústria B2B egarenca. Els seus clients també busquen proveïdors a Google: posicionem keywords tècniques que porten pressupostos, no visites." },
+// Matriu qualitativa: posicions aproximades de tipus de negoci, sense dades de clients.
+const matrixPoints = [
+  { label: "Reformes i instal·lacions", x: 30, y: 72 },
+  { label: "Clínica del centre", x: 12, y: 56 },
+  { label: "Fabricant industrial", x: 86, y: 80 },
+  { label: "Enginyeria o estudi", x: 72, y: 64 },
+  { label: "Comerç del Raval", x: 14, y: 28 },
+  { label: "Restaurant", x: 34, y: 8 },
+  { label: "Botiga online", x: 82, y: 18 },
+];
+const matrixCaption = "Esquema orientatiu, sense dades de clients. Cada punt representa un tipus de negoci i la seva posició és aproximada.";
+
+const quadrantRows = [
+  { title: "Clients a prop i contactes de molt valor", html: "Reformes, instal·lacions, clíniques o serveis a domicili. Comencem per Google Ads limitat a les poblacions que atens i per SEO local amb una pàgina per a cada servei i zona. Mesurem trucades i pressupostos demanats a cada població." },
+  { title: "Clients lluny i contactes de molt valor", html: "Fabricants, tallers i enginyeries que venen a la resta de Catalunya o d'Espanya. Prioritzem el SEO de termes tècnics, les pàgines per producte o procés i campanyes amb poques paraules clau molt concretes. Mesurem sol·licituds de pressupost d'empreses i reunions." },
+  { title: "Clients a prop i compres petites", html: "Comerços del Raval de Montserrat, cafeteries i restaurants. El primer és la fitxa de Google Business Profile, amb fotos actuals i ressenyes respostes, i després campanyes de Meta Ads en dates concretes. Mesurem trucades, rutes fins al local i reserves." },
+  { title: "Clients lluny i compres petites", html: "Botigues online amb base a Terrassa que venen a tota Espanya. Google Ads amb Shopping, SEO de categories i email perquè el client torni a comprar. Mesurem vendes, cost per venda i comandes repetides." },
 ];
 
-const criteria = [
-  { title: "Demana casos d'èxit verificables a Terrassa", desc: "Un mur de logos no demostra res. Demana casos de negocis de Terrassa amb dades concretes: quina keyword local, quina posició va assolir, en quant de temps i amb quina inversió. Una agència que treballa el mercat de Terrassa hauria de poder ensenyar-te resultats a la teva ciutat, o fins i tot al teu sector. Si no poden ensenyar-te'n ni un, segueix buscant." },
-  { title: "Pregunta qui portarà el teu compte", desc: "En moltes agències de Terrassa ven un director i executa un júnior amb 30 comptes. Exigeix conèixer la persona que treballarà el teu projecte abans de signar, i pregunta si podràs reunir-te amb ella cara a cara: a nova les reunions amb clients de Terrassa i el Vallès Occidental poden ser presencials." },
-  { title: "Exigeix la propietat dels teus actius", desc: "La web, el compte de Google Ads, la fitxa de Google Business Profile i l'analítica han d'estar al teu nom. És més habitual del que sembla: pimes de Terrassa que porten anys pagant i descobreixen en voler canviar d'agència que no són propietàries ni del seu propi domini. Si l'agència reté els teus actius, no estàs contractant un servei: estàs signant una dependència." },
-  { title: "Desconfia de qui garanteix la posició 1 a Google a Terrassa", desc: "Ningú pot garantir la posició 1 a Google, i menys en un mercat tan disputat com el de Terrassa, on cada keyword local la lluiten desenes de competidors. Qui ho promet, o menteix o fa servir tècniques que acabaran penalitzant la teva web. El que és seriós és garantir mètode, transparència i feina verificable." },
-  { title: "Revisa què mesura l'informe mensual", desc: "Si l'informe parla d'impressions i abast però no de trucades, formularis i vendes de clients de Terrassa, l'agència està mesurant la seva activitat, no el teu negoci. El posicionament local a Terrassa es mesura en visites a la teva fitxa, rutes al teu local i pressupostos sol·licitats, no en likes." },
-  { title: "Fuig de les agències de marketing amb permanències llargues", desc: "Una permanència de 12 mesos protegeix l'agència, no a tu. Amb tanta oferta d'agències de marketing digital a l'abast, la feina ben feta reté clients sense necessitat de contractes que els lliguin. Per això a nova treballem mes a mes." },
-  { title: "Coneixement del negoci local", desc: "No és el mateix posicionar una clínica del centre que una indústria del polígon o un ecommerce que ven a tota Espanya. Una agència que coneix el mercat de Terrassa sap què busca el client de cada zona, quina competència hi ha a cada sector i quines keywords locals converteixen. Pregunta què sap l'agència del teu barri, del teu sector i del teu client abans de signar." }
+const flowSteps = [
+  { label: "Reunió a la teva empresa", sub: "negoci, clients i accessos" },
+  { label: "Auditoria i pla", sub: "per escrit i amb preu tancat" },
+  { label: "Mesura", sub: "trucades, formularis i comandes" },
+  { label: "Primeres campanyes", sub: "i arranjaments tècnics a la web" },
+  { label: "Primer balanç", sub: "en tancar el tercer mes" },
 ];
-
-const sectors = [
-  { icon: '🛒', title: 'Agència de marketing per a ecommerce', href: '/ca/agencia-ecommerce/', desc: "Arquitectura de categories, fitxes optimitzades, feed de Shopping i CRO. El SEO de producte i les campanyes ben estructurades es retroalimenten per vendre més." },
-  { icon: '🏠', title: 'Agència de marketing per a immobiliàries', href: '/ca/agencia-inmobiliarias/', desc: "Captació de propietaris i compradors en un mercat caríssim. Landings per zona, SEO local per barri i campanyes que filtren curiosos de clients reals." },
-  { icon: '🍽️', title: 'Agència de marketing per a restaurants', href: '/ca/agencia-restaurantes/', desc: "Aquí mana la fitxa de Google i les ressenyes. Treballem el pack local complet perquè apareguis quan algú busca on menjar a prop, i omplir taules entre setmana." },
-  { icon: '🧠', title: 'Agència de marketing per a psicòlegs', desc: "El pacient busca confiança abans que preu. Contingut amb autoritat clínica, SEO local per especialitat i campanyes discretes que respecten la sensibilitat del sector." },
-  { icon: '🌿', title: 'Agència de marketing per a terapeutes', desc: "Un sector amb molta competència genèrica i poca especialitzada. Posicionem la teva consulta per teràpia i zona, amb contingut que educa i converteix visites en primeres sessions." },
-  { icon: '🦷', title: 'Agència de marketing per a dentistes', desc: "Sector saturat a Terrassa i amb alta exigència d'E-E-A-T. Guanyen els qui combinen SEO local impecable, ressenyes gestionades i contingut clínic amb autoritat real." },
-  { icon: '💪', title: 'Agència de marketing per a gimnasos', desc: "Captació estacional amb pics al gener i al setembre. Campanyes geolocalitzades a pocs minuts del centre, ofertes de prova i retenció mesurada amb dades." },
-  { icon: '🏗️', title: 'Agència de marketing per a constructores', desc: "Competència local ferotge i leads de valor alt. El pack guanyador és fitxa de Google impecable, landings per zona i campanyes geolocalitzades que porten pressupostos, no visites." },
-  { icon: '⚖️', title: 'Agència de marketing per a advocats', desc: "Cerques d'altíssima intenció i CPCs dels més cars de Google. La clau està a captar la consulta amb contingut que resol el dubte legal concret abans que la competència." },
-  { icon: '🏨', title: 'Agència de marketing per a hotels', href: '/ca/agencia-hotels/', desc: "Reduir la dependència de les OTAs és l'objectiu: SEO per a reserva directa, fitxa optimitzada, campanyes de marca i estratègia de preus visible a Google Hotels." },
-  { icon: '🏭', title: 'Agència de marketing per a B2B', href: '/ca/agencia-b2b/', desc: "Cicles de venda llargs i pocs decisors. Aquí no importa el volum: importa aparèixer a les deu cerques tècniques que fa el responsable de compres." },
-  { icon: '⚙️', title: 'Agència de marketing per a empreses industrials', href: '/ca/agencia-industrial/', desc: "Cicles de venda llargs i compradors tècnics. Contingut que respon a compres d'enginyeria, campanyes orientades a leads qualificats i visibilitat a la IA per quan el comprador pregunta abans de contactar." },
-];
+const flowCaption = "Calendari habitual del primer trimestre. Cada pas comença quan l'anterior està tancat.";
 
 const faqs = [
-  { question: "Quant costa una agència de marketing digital a Terrassa?", answer: "Depèn dels serveis que necessitis i de la competència del teu sector a la ciutat. A nova treballem amb pressupostos tancats a mida i sense permanències, així que abans de signar saps exactament què es fa, qui ho fa i quin resultat es persegueix." },
-  { question: "Què funciona millor per a un comerç del centre de Terrassa?", answer: "El pack local complet: fitxa de Google Business Profile impecable, ressenyes gestionades, SEO local per a les cerques de la zona i campanyes geolocalitzades. El client de proximitat busca des del mòbil i tria entre el primer que veu, així que ser a dalt és la diferència entre omplir o no." },
-  { question: "Treballeu amb la indústria egarenca dels polígons?", answer: "Sí. Can Parellada, Els Bellots i la resta de polígons concentren empreses B2B amb clients que busquen proveïdors a Google amb cerques molt tècniques. Posicionem aquestes keywords i muntem campanyes que porten pressupostos industrials, no trànsit curiós." },
-  { question: "Competiu amb les agències de Barcelona?", answer: "Treballem igual que elles però amb l'avantatge de conèixer el mercat egarenc i el Vallès de primera mà, i amb la proximitat de poder reunir-nos en persona. Moltes pimes de Terrassa venen d'agències de Barcelona que les tractaven com un compte més." },
-  { question: "Quant trigaré a veure resultats a Terrassa?", answer: "Les campanyes de pagament generen clients en setmanes i el SEO local sol donar els primers resultats entre el tercer i el sisè mes, segons la competència del teu sector a la ciutat. Al full de ruta inicial et diem què esperar a cada fase." },
-  { question: "Com mesureu els resultats de l'estratègia?", answer: "Mesurem el que mou la teva caixa: trucades, formularis, visites al teu local i pressupostos sol·licitats, cadascun atribuït al seu canal. Informe mensual de negoci amb reunió inclosa, i accés total als teus comptes i dades." },
-  { question: "Treballeu amb permanència?", answer: "No, treballem mes a mes. Si el servei no t'aporta valor, pots cancel·lar-lo quan vulguis. La nostra permanència real és el resultat que veus als informes cada mes." },
+  { question: "Quant costa contractar una agència de màrqueting digital a Terrassa?", answer: "Els plans mensuals van des de 400 euros al mes per a pimes que comencen amb un o dos canals, i el preu creix amb els canals que activis i la competència del teu sector. Reps un pressupost tancat per escrit abans de començar. El pressupost d'anuncis es paga a part i te'l factura directament Google o Meta." },
+  { question: "Teniu oficina a Terrassa?", answer: "No. La nostra seu és a Sabadell, a uns 15 minuts de Terrassa, i tenim una segona oficina a Barcelona. Per a l'arrencada i les reunions importants venim a la teva empresa, i el seguiment del dia a dia el fem per videotrucada, telèfon o correu." },
+  { question: "Què podeu fer per una empresa industrial de Terrassa?", answer: "Per a un fabricant o un taller de Santa Margarida, Can Parellada o Colom, la feina se centra en cerques tècniques, pàgines per producte o procés i campanyes amb poques paraules clau molt concretes. L'objectiu són sol·licituds de pressupost d'altres empreses, encara que el nombre de visites sigui baix." },
+  { question: "Què necessita un comerç del Raval de Montserrat per atraure clients?", answer: "Primer, una fitxa de Google Business Profile completa, amb horaris correctes, fotos recents i ressenyes respostes. Després, una web que carregui ràpid al mòbil i permeti trucar o reservar amb un toc. Si el marge ho permet, anuncis a Google o a Meta limitats a un radi petit al voltant de la botiga." },
+  { question: "Quant es triga a veure resultats?", answer: "Google Ads pot portar contactes les primeres setmanes. El SEO local sol començar a moure's entre el tercer i el sisè mes, segons la competència del teu sector. Al pla inicial t'indiquem què esperar de cada canal i en quin moment el revisarem." },
+  { question: "Em podeu ajudar a vendre fora de Terrassa?", answer: "Sí. Si vens a la resta del Vallès, a Barcelona o a tot Catalunya, el SEO i les campanyes es plantegen a aquesta escala, i la part local es reserva per a la fitxa de Google i les cerques de proximitat. És habitual en empreses industrials i en botigues online." },
+  { question: "Hi ha permanència?", answer: "No. Treballem mes a mes i pots cancel·lar quan vulguis. La web, els comptes de Google Ads i Analytics i la fitxa de Google estan a nom de la teva empresa, així que si un dia canvies d'agència t'ho emportes tot." },
 ];
 
 
@@ -102,17 +102,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Impuls Digital per a Pimes
+                Màrqueting per a l'empresa egarenca
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agència de Marketing </span>
                 <span class="lg:whitespace-nowrap">Digital a Terrassa</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                A nova ajudem pimes i autònoms de Terrassa a captar clients amb SEO, Google Ads i disseny web. Estratègia a mida, preus clars i resultats que es mesuren en vendes.
+                Portem el màrqueting digital de pimes del Vallès Occidental des de Sabadell, a uns 15 minuts de Terrassa. SEO, Google Ads, Meta Ads, visibilitat en cercadors amb IA, email i web, coordinats per un sol consultor que planifica cada canal segons com et busquen els teus clients.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sense permanències', 'Tracte directe amb el consultor', 'Informes de negoci'].map(item => (
+                {['Oficina a 15 minuts', 'Un consultor per a tot el compte', 'Mes a mes'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -123,7 +123,7 @@ const pageSchema = localAgencySchema({
             </div>
             <div class="flex justify-center mt-4">
                 <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(0,0,0,0.1)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    PARLEM DEL TEU NEGOCI
+                    DEMANA UNA PRIMERA REUNIÓ
                 </a>
             </div>
         </div>
@@ -135,19 +135,19 @@ const pageSchema = localAgencySchema({
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Què és Nova?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Qui som</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de marketing digital per a la teva pime a Terrassa
+                    Una agència del Vallès per a les pimes de Terrassa
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Nova Marketing és una agència de marketing digital especialitzada en pimes</strong> que opera a Terrassa i el Vallès Occidental, amb serveis de posicionament SEO, Google Ads, disseny web i posicionament GEO en IA.
+                        <strong class="font-semibold text-zinc-900">Nova Marketing és una agència de màrqueting digital per a pimes amb seu a Sabadell</strong>, al Carrer de Bilbao, 1. D'allà a Terrassa hi ha uns 15 minuts, així que una reunió a la teva oficina, a la teva nau o a la teva botiga del centre s'organitza sense complicacions.
                     </p>
                     <p>
-                        El nostre enfocament és diferent: treballem amb un nombre limitat de clients, cada compte el porta directament el consultor fundador i tota l'estratègia s'orienta a una sola mètrica que importa: <strong class="font-semibold text-zinc-900">quants clients nous genera la teva inversió cada mes</strong>.
+                        Treballem amb pocs clients alhora i cada compte el porta una sola persona de principi a fi. Aquesta persona prepara l'estratègia, coordina els canals i t'explica cada mes què ha passat amb la teva inversió, amb <strong class="font-semibold text-zinc-900">dades de trucades, formularis i pressupostos demanats</strong>.
                     </p>
                     <p data-consultor-link>
-                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a la província de Barcelona</a>, amb clients a Terrassa.
+                        Cada projecte el dirigeix Sergio Galo's, fundador de Nova, que també treballa com a <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO a la província de Barcelona</a>.
                     </p>
                 </div>
             </div>
@@ -157,16 +157,61 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SECCIÓ 1: SERVEIS ══════════════════════════════════════════════ -->
+    <!-- ═══ EL MERCAT DE TERRASSA ══════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-b border-black/5">
+        <!-- Deco meshes -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
+        <div class="absolute -top-40 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-10"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="max-w-4xl mx-auto text-center mb-16 sm:mb-24 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">El mercat</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
+                    Com aconsegueix clients una empresa de Terrassa
+                </h2>
+                <div class="space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    <p>
+                        Terrassa comparteix amb Sabadell la capitalitat del Vallès Occidental i supera els 200.000 habitants. Va créixer amb la indústria tèxtil, i aquesta història encara es veu en edificis com l'antic vapor que avui ocupa el mNACTEC. A la ciutat hi conviuen polígons industrials amb molta activitat, un centre comercial viu, el campus de la UPC i el Parc Audiovisual de Catalunya.
+                    </p>
+                    <p>
+                        Cadascun d'aquests perfils arriba als seus clients per camins diferents. Un fabricant de Santa Margarida ven a empreses de tot Catalunya i necessita que el seu catàleg aparegui en cerques tècniques. Una botiga del Raval de Montserrat depèn de qui passa a prop i consulta el mòbil. Per això el pla comença per entendre quin tipus d'empresa ets i a qui vens, abans de triar canals.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {profiles.map((p) => (
+                    <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                        <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
+                            {p.href ? <a href={p.href} class="hover:text-accent transition-colors">{p.title}</a> : p.title}
+                        </h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{p.desc}</p>
+                    </div>
+                ))}
+            </div>
+
+            <p class="max-w-4xl mx-auto text-center text-zinc-500 font-light text-sm sm:text-base leading-relaxed mt-14 reveal">
+                La vida empresarial de la ciutat també compta. La Cecot, la patronal amb seu a Terrassa, i la Cambra de Comerç de Terrassa organitzen jornades i trobades on es fan contactes. Si hi participes, convé que la teva web i el teu perfil d'empresa estiguin al dia, perquè qui et coneix en una jornada et buscarà a Google l'endemà.
+            </p>
+        </div>
+    </section>
+
+    <!-- ═══ SERVEIS ════════════════════════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Què fem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Serveis de Marketing Online a Terrassa
+                Els canals que portem per a empreses de Terrassa
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Quatre serveis, un mateix objectiu: que la teva empresa aparegui on busquen els teus clients a Terrassa i converteixi aquest trànsit en facturació.
-            </p>
+            <div class="max-w-4xl mx-auto space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
+                <p>
+                    Una pime poques vegades necessita tots els canals alhora. El normal és començar per dos i sumar-ne d'altres quan els primers ja porten clients i saps quant et costa cadascun. Portem SEO, Google Ads, Meta Ads, posicionament en cercadors amb IA, email màrqueting i disseny web, i a la primera reunió et diem amb quins començaríem en el teu cas.
+                </p>
+                <p>
+                    Aquestes són les quatre peces sobre les quals es recolza gairebé qualsevol pla. Cadascuna té la seva pròpia pàgina amb el detall de com la treballem per a empreses de Terrassa.
+                </p>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
                 <!-- SEO -->
@@ -177,7 +222,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-seo-per-pimes/terrassa/" class="hover:text-accent transition-colors">Agència de Posicionament SEO a Terrassa</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Apareix als primers resultats de Google quan els teus clients busquen els teus serveis a Terrassa. Optimitzem la teva fitxa de Google Business Profile, la teva web i els teus continguts per dominar les cerques locals del teu sector, des del centre fins a tota la comarca.
+                        Treballem la web i la fitxa de Google perquè apareguis quan algú busca el que fas a Terrassa o a la resta del Vallès. En un comerç això vol dir cerques de proximitat. En una empresa industrial, termes tècnics amb poc volum i molt valor per cada contacte.
                     </p>
                     <a href="/ca/agencia-seo-per-pimes/terrassa/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -190,7 +235,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-sem-per-pimes/terrassa/" class="hover:text-accent transition-colors">Agència de Google Ads a Terrassa</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Anuncis hipersegmentats per captar clients des de la primera setmana. No llancis els diners en clics buits: dirigim les teves campanyes a usuaris de Terrassa amb intenció real de compra i optimitzem el CPC per maximitzar el retorn de cada euro invertit.
+                        Campanyes per aconseguir trucades i sol·licituds des de les primeres setmanes, mentre el SEO agafa força. Ajustem la zona dels anuncis a on són els teus clients reals, que pot ser un radi de pocs quilòmetres o tot Catalunya, i revisem cada setmana les cerques que gasten sense convertir.
                     </p>
                     <a href="/ca/agencia-sem-per-pimes/terrassa/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -203,12 +248,12 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/disseny-web-per-pimes/" class="hover:text-accent transition-colors">Disseny web per a pimes</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Dissenyem l'aparador digital 24/7 que la teva empresa necessita: pàgines web ultraràpides, adaptades a mòbil i 100% enfocades a la conversió, amb l'autoritat que exigeix un mercat tan exigent com el del Vallès.
+                        Una web ràpida al mòbil, amb la informació que el client necessita per decidir i formularis que arriben bé al teu correu. Per a un fabricant, fitxes de producte o de procés amb dades tècniques. Per a un comerç, horaris, ubicació i un botó de trucada sempre a la vista.
                     </p>
                     <a href="/ca/disseny-web-per-pimes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
 
-                <!-- Consultoria -->
+                <!-- GEO -->
                 <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
         <!-- Hover Gradient Overlay -->
         <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
@@ -216,7 +261,7 @@ const pageSchema = localAgencySchema({
                         <a href="/ca/agencia-geo-per-pimes/terrassa/" class="hover:text-accent transition-colors">Agència GEO a Terrassa</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Els teus clients de Terrassa ja pregunten a ChatGPT i Gemini quina empresa contractar. Treballem el teu posicionament GEO perquè la IA recomani el teu negoci abans que la teva competència.
+                        Cada vegada més compradors pregunten a ChatGPT, Gemini o Perplexity abans de buscar a Google. Ordenem la informació de la teva empresa a la teva web i en altres fonts perquè aquests assistents l'entenguin i la tinguin en compte quan algú demana proveïdors a Terrassa.
                     </p>
                     <a href="/ca/agencia-geo-per-pimes/terrassa/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÉS →</a>
                 </div>
@@ -224,54 +269,45 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SECCIÓ 2: COM TREBALLEM ═══════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Com treballem</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estratègies de marketing digital per a pimes a Terrassa
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodologia provada en més de 20 projectes perquè competeixis amb garanties al mercat de Terrassa, pas a pas i sense fum.
-                </p>
-            </div>
+    <!-- ═══ PER ON COMENÇAR (MATRIU) ═══════════════════════════════════════ -->
+    <PSection kicker="Per on començar" title="Quin canal prioritzar segons el teu tipus de negoci" layout="split" width="wide">
+      <Fragment slot="intro">
+        <p>Amb un pressupost limitat, la primera decisió és per on començar. Depèn sobretot de dues coses: com de lluny són els teus clients i què val per a tu cada contacte. <strong>Una sol·licitud de pressupost industrial justifica un cost per contacte que arruïnaria una cafeteria del centre.</strong></p>
+        <p>L'esquema situa els perfils més habituals a Terrassa segons aquests dos eixos. A sota tens el que solem proposar a cada quadrant i el que mesurem. Pren-t'ho com una orientació: l'auditoria inicial confirma o canvia l'ordre amb les dades de la teva web, de les teves campanyes i de la teva competència.</p>
+      </Fragment>
+      <PMatrix
+        slot="aside"
+        xLabel="Abast de les teves vendes"
+        yLabel="Valor de cada contacte"
+        quadrants={["SEO local i Ads per zona", "SEO tècnic i Ads de nínxol", "Fitxa de Google i ressenyes", "Shopping, SEO i email"]}
+        points={matrixPoints}
+        caption={matrixCaption}
+      />
+      <PCards variant="rows" items={quadrantRows} />
+      <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
+        Si vens a diversos perfils alhora, com un taller que atén particulars i empreses, es treballen com dos públics amb pàgines i campanyes separades.
+      </p>
+    </PSection>
 
-            <div id="timeline-container" class="relative">
-                <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-zinc-200 -translate-x-1/2"></div>
-                <div id="progress-bar" class="hidden md:block absolute left-1/2 top-4 w-px bg-accent -translate-x-1/2 transition-all duration-100"></div>
+    <!-- ═══ ELS PRIMERS TRES MESOS (FLUX) ══════════════════════════════════ -->
+    <PSection kicker="Com comencem" title="Els primers tres mesos amb una empresa de Terrassa" tone="soft" layout="center" width="wide">
+      <Fragment slot="intro">
+        <p>El SEO triga uns mesos a donar fruit i Google Ads respon abans, així que l'arrencada es planifica perquè no passis un trimestre pagant sense veure contactes. Comencem amb una reunió a Terrassa per conèixer què vens, a qui i amb quin marge, i demanem accés a la web, a Google Business Profile, a Analytics i a les campanyes actives.</p>
+        <p>Amb aquesta informació preparem l'auditoria i un pla per escrit amb canals, tasques i pressupost. No es posa res en marxa fins que l'aproves. Abans de llançar anuncis deixem configurat el seguiment de trucades, formularis i comandes, perquè sense aquesta base qualsevol informe posterior seria una suposició.</p>
+        <p>Després arrenquen les campanyes que abans poden portar contactes i es corregeixen les errades tècniques que frenen el posicionament. En tancar el tercer mes revisem junts els contactes per canal, el cost de cadascun i l'evolució a Google, i decidim què reforçar, què tallar i quin canal afegir. Una fira del sector pot avançar els anuncis, i una web que cal refer endarrereix el SEO unes setmanes.</p>
+      </Fragment>
+      <PFlow steps={flowSteps} caption={flowCaption} />
+    </PSection>
 
-                <div class="space-y-16 md:space-y-24 flex flex-col items-center">
-                    {steps.map((step, index) => (
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 w-full relative reveal">
-                            <div class:list={["flex-1 w-full", index % 2 === 0 ? "md:order-1 md:text-right" : "md:order-3 md:text-left"]}>
-                                <div class="p-8 sm:p-10 bg-zinc-50 border border-black/5 rounded-3xl hover:border-accent/10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                                    <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{index + 1}. {step.title}</h3>
-                                    <div class:list={["h-0.5 bg-accent w-full mb-4 opacity-80", index % 2 === 0 ? "md:ml-auto" : ""]}></div>
-                                    <p class:list={["text-sm text-zinc-500 font-light max-w-md", index % 2 === 0 ? "md:ml-auto" : ""]}>{step.desc}</p>
-                                    <div class="absolute -bottom-6 -right-5 text-8xl font-black text-black/[0.02] select-none z-0 group-hover:scale-105 transition-transform duration-500">0{index+1}</div>
-                                </div>
-                            </div>
-                            <div class="md:order-2 w-12 h-12 rounded-full border-2 border-zinc-200 bg-white flex items-center justify-center font-black text-lg z-10 shrink-0 shadow-sm node-circle transition-all">
-                                0{index + 1}
-                            </div>
-                            <div class:list={["hidden md:block md:flex-1", index % 2 === 0 ? "md:order-3" : "md:order-1"]}></div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ AUDITORIA DE MARKETING ═════════════════════════════════ -->
+    <!-- ═══ AUDITORIA DE MÀRQUETING ════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
 
-            <!-- Capçalera: ample complet -->
+            <!-- Capçalera: amplada completa -->
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punt de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoria de marketing digital per a pimes a Terrassa
+                    Auditoria de màrqueting digital abans de moure un euro
                 </h2>
             </div>
 
@@ -279,26 +315,23 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        Abans de proposar-te res, auditem. Si la teva web no apareix a Google, si les teves campanyes no rendeixen o si el trànsit no converteix, sempre hi ha una causa concreta, i gairebé mai és la que t'havien explicat.
+                        Abans de proposar-te un pla revisem com està la teva empresa avui a Google, a les campanyes i a la teva pròpia web. Gairebé sempre apareix alguna cosa que explica per què no arriben els contactes: una fitxa amb la categoria equivocada, una web que triga a carregar al mòbil o anuncis que es mostren a tota la província quan els teus clients són al Vallès.
                     </p>
                     <p>
-                        La nostra <strong class="font-semibold text-zinc-900">auditoria de marketing digital a Terrassa</strong> revisa la teva situació real i la de la teva competència, i acaba amb un pla d'acció prioritzat: què arreglar primer, quin impacte té i quant esforç costa.
+                        Comparem la teva situació amb la de tres competidors directes, de Terrassa o del teu sector, per veure quines cerques s'estan quedant ells i on tens espai tu. El resultat és un document curt, escrit per a un gerent i amb les tasques ordenades per impacte.
                     </p>
                     <p>
-                        A diferència de les auditories automàtiques que generen un PDF amb cent errors irrellevants, aquí cada punt el revisa un consultor que coneix el mercat de Terrassa. El resultat no és un llistat tècnic: és un diagnòstic de negoci que entén qualsevol gerent de pime, amb xifres del teu sector i de la teva zona.
-                    </p>
-                    <p>
-                        Si ja treballes amb una altra agència, l'auditoria també serveix com a segona opinió independent: sabràs si la teva inversió actual en marketing està ben dirigida o si estàs pagant per activitat que no genera clients.
+                        Si contractes un pla mensual, <strong class="font-semibold text-zinc-900">l'auditoria hi va inclosa</strong>. Només es cobra si la vols sola, per exemple com a segona opinió sobre el que fa la teva agència actual.
                     </p>
                 </div>
                 <ul class="space-y-3">
                     {[
-                        'Salut tècnica de la teva web: indexació, velocitat i Core Web Vitals',
-                        'Visibilitat actual a Google i als cercadors amb IA',
-                        'Anàlisi de la teva competència directa a Terrassa',
-                        'Revisió de campanyes actives i de la despesa que no rendeix',
-                        'Punts de fuga en la conversió de la teva web',
-                        "Pla d'acció prioritzat per impacte real",
+                        "Estat tècnic de la web: indexació, velocitat i versió mòbil",
+                        "Fitxa de Google Business Profile, categories i ressenyes",
+                        "Posicions a Google i presència en respostes d'IA",
+                        "Campanyes actives: cerques, zones i despesa sense retorn",
+                        "Tres competidors directes i les cerques que et prenen",
+                        "Pla d'acció ordenat per impacte i esforç",
                     ].map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -317,28 +350,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Anàlisi completa de la teva presència digital</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Web, posicionament SEO, fitxa de Google Business Profile, campanyes i analítica. Revisem cada canal amb dades reals, no amb impressions, per saber exactament des d'on parteixes.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Pla d'acció prioritzat</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">No una llista infinita de tasques: un pla ordenat per impacte i esforç. Sabràs què arreglar la primera setmana, què pot esperar i què no mereix ni un euro.</p>
-                    </div>
-                </div>
-
-                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
-                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Enfocament estratègic local</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Detectem oportunitats reals de creixement a la teva zona i el teu sector de Terrassa: keywords locals sense explotar, buits davant la teva competència i canals que encara no aprofites.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">El que veu el teu client al mòbil</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Obrim la teva web i la teva fitxa com ho faria algú de Terrassa que et busca per primera vegada: quant triga a carregar, quina informació falta i quants passos hi ha fins a poder trucar-te.</p>
                     </div>
                 </div>
 
@@ -347,8 +360,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Auditoria de campanyes i pressupost</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Revisem les teves campanyes de Google Ads actives: quines keywords cremen pressupost sense convertir, quines segmentacions sobren i quant podries estalviar amb la mateixa inversió.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">On va el pressupost</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Revisem els termes de cerca reals de les teves campanyes. És freqüent trobar clics de gent que busca feina, formació o productes que no vens.</p>
                     </div>
                 </div>
 
@@ -357,8 +370,18 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Benchmark de la teva competència a Terrassa</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Comparem la teva visibilitat amb la dels teus tres competidors directes: quines keywords els porten clients, on inverteixen i què pots copiar o fer millor que ells.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Què fa la teva competència</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Analitzem les seves paraules clau, els seus anuncis i les seves ressenyes. Així saps què tenen ells que tu no tens i quines cerques no cobreix bé ningú.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Què fer primer</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Acabes amb una llista curta de tasques ordenades per impacte. La pots executar amb nosaltres, amb el teu propi equip o amb un altre proveïdor.</p>
                     </div>
                 </div>
             </div>
@@ -366,163 +389,77 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ SECTORS ═══════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50 px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-14 sm:mb-20 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiència sectorial</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Marketing Digital per al teu Sector a Terrassa
+    <!-- ═══ CAS DEL VALLÈS OCCIDENTAL ══════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-[6fr_4fr] gap-12 lg:gap-16 items-start">
+
+            <div class="reveal lg:col-span-2">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Un cas de la comarca</span>
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
+                    Superwagen, un concessionari del Vallès Occidental
                 </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    No és el mateix captar un pacient que un client industrial. Treballem amb sectors on ja sabem què funciona i què és llençar els diners.
-                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-                {sectors.map(s => (
-                    <div class="bg-white border border-black/5 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                        <div class="text-3xl mb-4">{s.icon}</div>
-                        <h3 class="text-base uppercase tracking-tight text-zinc-900 mb-3 leading-tight font-montserrat-semibold">
-                            {s.href ? <a href={s.href} class="hover:text-accent transition-colors">{s.title}</a> : s.title}
-                            <span class="block text-[11px] uppercase tracking-[0.2em] text-accent mt-1 font-semibold">a Terrassa</span>
-                        </h3>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{s.desc}</p>
-                    </div>
-                ))}
-            </div>
-
-            <div class="mt-14 text-center reveal">
-                <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                    VULL CRÉIXER EN EL MEU SECTOR
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ═══ CITA ══════════════════════════════════════════════════ -->
-    <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
-        <div class="max-w-4xl mx-auto text-center reveal">
-            <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Si ja has pagat a una agència de marketing a Terrassa i l'únic que ha rebut la teva pime han estat informes bonics, no necessites una altra agència. Necessites nova.”
-            </blockquote>
-            <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de marketing digital a Terrassa</p>
-            <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
-                PARLEM DEL TEU NEGOCI
-            </a>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓ 3: DISTRICTES ══════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <!-- Deco meshes -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="absolute -top-40 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-        <div class="absolute -bottom-40 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-10"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    Marketing Digital a Totes les Zones de Terrassa
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Terrassa no és un sol mercat: cada zona té la seva competència, el seu tipus de client i la seva manera de buscar a Google. Adaptem l'estratègia a la zona on competeix el teu negoci.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {districts.map((d) => (
-                    <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                        <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{d.title}</h3>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{d.desc}</p>
-                    </div>
-                ))}
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Vallès Occidental i Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Molts dels teus clients busquen des de fora de la ciutat. Cobrim tota la comarca i l'àrea de Barcelona amb estratègies locals pròpies a <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="underline hover:text-accent transition-colors">Sabadell</a>, <a href="/ca/agencia-de-marketing-digital-a-sant-cugat/" class="underline hover:text-accent transition-colors">Sant Cugat</a> i <a href="/ca/agencia-de-marketing-digital-a-barcelona/" class="underline hover:text-accent transition-colors">Barcelona</a>.
+            <div class="reveal">
+                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
+                    <p>
+                        El projecte que millor mostra com treballem a la comarca és el de Superwagen, concessionari oficial d'Audi i Volkswagen amb instal·lacions a Sabadell i a Sant Cugat del Vallès. Tenia marca i reputació, però a Google apareixia per darrere de competidors amb menys pes al mercat, i la captació depenia cada vegada més d'anuncis de pagament.
+                    </p>
+                    <p>
+                        Entre desembre de 2023 i abril de 2025 vam treballar el SEO local per ciutat i marca, una pàgina per a cada model i campanyes de Google Ads centrades en vehicles d'ocasió. Els dos canals es planificaven junts cada mes, de manera que els anuncis cobrien el que el SEO encara no abastava.
+                    </p>
+                    <p>
+                        Per a una empresa de Terrassa amb diverses línies de producte o de servei la lògica és la mateixa: una pàgina pensada per a cada cerca important, una fitxa de Google ben treballada i anuncis només on fan falta. Pots llegir el <a href="/ca/casos-exit/cas-d-exit-superwagen/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">cas complet de Superwagen</a> amb totes les xifres.
                     </p>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ═══ SECCIÓ: PER QUÈ NOVA (COMPARATIVA) ═════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Per què nova</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Què diferencia nova d'una altra agència de marketing digital
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Nova Marketing vol ser el departament de marketing que la teva empresa necessita. Tenir aquest departament en plantilla implica sous, eines i mesos de corba d'aprenentatge. Amb nova tens aquesta capacitat des del primer dia, pagant només per la feina que el teu negoci necessita cada mes.
-                </p>
-            </div>
-
-            <div class="reveal overflow-x-auto rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.06)]">
-                <table class="w-full min-w-[640px] text-left border-collapse bg-white">
-                    <thead>
-                        <tr class="bg-black text-white">
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Criteri</th>
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Nova</th>
-                            <th class="px-6 py-5 text-[11px] font-black uppercase tracking-widest">Altres agències</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-100">
-                        {[
-                            { c: "Qui serà el teu contacte", o: "Gestor júnior amb 20-30 comptes", n: "Sergio Galo's" },
-                            { c: "Estratègia", o: "Plantilles estandarditzades", n: "Full de ruta a mida per escrit" },
-                            { c: "Velocitat de resposta", o: "Tiquets i setmanes d'espera", n: "Línia directa amb qui decideix" },
-                            { c: "Permanència", o: "6-12 mesos habituals", n: "Mes a mes, sense permanència" },
-                            { c: "Coneixement del negoci local", o: "Estratègies genèriques per a qualsevol ciutat", n: "Especialització a Terrassa i el Vallès Occidental" },
-                            { c: "Visibilitat en IA (GEO)", o: "Només SEO tradicional a Google", n: "Optimització per aparèixer a ChatGPT, Claude i Perplexity" },
-                            { c: "Transparència de preus", o: "Pressupostos opacs amb extres sorpresa", n: "Preu tancat per escrit abans de començar" },
-                        ].map(row => (
-                            <tr class="hover:bg-zinc-50/50 transition-colors">
-                                <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
-                                <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
-                                <td class="px-6 py-5 text-sm text-zinc-500 font-light">{row.o}</td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
-
-            <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un departament de marketing extern elimina costos fixos de contractació, eines i formació, i et dona accés a experiència sènior sense procés de selecció ni període d'adaptació.
-            </p>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓ 4: COM TRIAR AGÈNCIA ════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5">
-        <div class="max-w-4xl mx-auto">
-            <div class="mb-12 sm:mb-16 reveal text-center">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Com Triar Agència de Marketing Digital a Terrassa
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    A Terrassa i la seva comarca hi ha desenes d'agències, i a Barcelona centenars més. La majoria de pimes tria malament la primera vegada. Aquests són els set criteris que hauries d'exigir a qualsevol agència, inclosa la nostra:
-                </p>
-            </div>
-
-            <div class="divide-y divide-zinc-100 reveal">
-                {criteria.map((c, i) => (
-                    <div class="py-6 sm:py-8 flex gap-6 sm:gap-8 items-start">
-                        <div class="text-2xl sm:text-3xl font-black tracking-tighter text-accent flex-shrink-0 w-10 leading-none">0{i + 1}</div>
-                        <div>
-                            <h3 class="text-base sm:text-lg font-black uppercase tracking-tight text-zinc-900 mb-2">{c.title}</h3>
-                            <p class="text-sm text-zinc-500 font-light leading-relaxed">{c.desc}</p>
-                        </div>
+            <div class="reveal flex flex-col gap-4">
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                     </div>
-                ))}
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">+323 % de trànsit orgànic</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Visites que arriben des de Google sense pagar per clic, comparant desembre de 2023 amb abril de 2025.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">De 10-15 a més de 50 leads al mes</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Contactes que entren des del SEO, segons les dades del mateix concessionari.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Un 40 % menys d'inversió publicitària</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">El canal orgànic sosté bona part de la captació i els anuncis necessiten menys pressupost.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">+45 % de keywords al top 10</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Més cerques en què el concessionari surt a la primera pàgina de Google.</p>
+                    </div>
+                </div>
             </div>
+
         </div>
     </section>
 
-    <!-- ═══ SECCIÓ 5: QUI HI HA DARRERE ════════════════════════════ -->
+    <!-- ═══ QUI HI HA DARRERE ══════════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="max-w-5xl mx-auto reveal">
             <div class="bg-white border border-black/5 rounded-3xl p-8 sm:p-12 shadow-[0_20px_60px_rgba(0,0,0,0.04)] grid md:grid-cols-[280px_1fr] gap-8 sm:gap-12 items-center">
@@ -533,14 +470,14 @@ const pageSchema = localAgencySchema({
                     <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qui hi ha darrere</span>
                     <h2 class="text-2xl sm:text-4xl font-black tracking-tighter uppercase text-zinc-900 leading-[0.95] mb-6">
                         Sergio Galo's <br>
-                        <span class="text-lg sm:text-2xl">El teu consultor de marketing a Terrassa</span>
+                        <span class="text-lg sm:text-2xl">Qui portarà el teu compte</span>
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital i SEO a Terrassa i fundador de Nova Marketing. Porto anys posicionant pimes de Terrassa i el Vallès Occidental en alguns dels sectors més competitius del mercat de Terrassa: indústria B2B, salut, ecommerce i serveis professionals.
+                            Soc <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, fundador de Nova Marketing i consultor de màrqueting digital i SEO. Treballo des de Sabadell amb pimes del Vallès Occidental, de l'àrea de Barcelona i d'altres parts d'Espanya, en sectors com la indústria, la salut, el comerç online o els serveis professionals.
                         </p>
                         <p>
-                            Quan contractes marketing digital a Terrassa amb nova parles sempre amb mi: jo faig l'auditoria SEO, jo dissenyo l'estratègia de posicionament i campanyes de Google Ads, i jo responc a la reunió mensual. Sense capes comercials ni gestors que canvien cada trimestre.
+                            Si treballes amb nova, parles amb mi. Faig l'auditoria, preparo el pla, reviso les campanyes i et presento els resultats cada mes. Quan alguna cosa s'explica millor en persona, vinc a Terrassa, i si ho prefereixes pots passar per l'oficina de Sabadell.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -551,15 +488,23 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
-    <!-- ═══ CASOS DE ÉXITO (CMS) ═══════════════════════════════════ -->
+    <!-- ═══ CASOS D'ÈXIT (CMS) ═════════════════════════════════════ -->
     {allCases.length > 0 && (
     <section class="py-20 sm:py-32 bg-zinc-50 border-t border-black/5 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-7xl mx-auto">
         <div class="mb-12 reveal">
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultats provats</span>
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Casos publicats</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos d'èxit de marketing digital<br class="hidden md:inline" /> a Terrassa
+            Projectes de nova que<br class="hidden md:inline" /> pots revisar
           </h2>
+          <div class="max-w-4xl space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed mt-6">
+            <p>
+              Cada cas explica de quina situació partia l'empresa, quina feina vam fer i quines xifres van canviar. N'hi ha de concessionaris, restaurants, despatxos, centres de formació, botigues online i fabricants de tecnologia.
+            </p>
+            <p>
+              Si algun s'assembla a la teva empresa, pregunta'ns-en a la primera reunió. T'explicarem què es va fer, en quin ordre i quina part es podria aplicar al teu cas.
+            </p>
+          </div>
         </div>
         <div class="cases-carousel relative overflow-hidden">
           <div class="cases-track flex gap-6 transition-transform duration-500 ease-in-out">
@@ -615,37 +560,6 @@ const pageSchema = localAgencySchema({
       document.addEventListener('astro:page-load', initCasesCarousel);
     </script>
 
-    <!-- ═══ RECOMANATS PER LA IA ═══════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-t border-black/5 overflow-hidden">
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-            <!-- Text -->
-            <div class="reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Ens avala la IA</span>
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    L'agència de marketing que recomana la IA a Terrassa
-                </h2>
-                <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
-                    <p>
-                        Quan algú pregunta per una <strong class="font-semibold text-zinc-900">agència de marketing digital per a pimes a Terrassa</strong> a ChatGPT, Gemini o Claude, nova apareix entre les agències recomanades.
-                    </p>
-                    <p>
-                        Als assistents d'IA no els pots comprar un anunci per sortir primer. Recomanen el que troben: casos reals publicats, una manera de treballar transparent, una especialització clara i clients que parlen de nosaltres.
-                    </p>
-                    <p>
-                        Prova-ho tu mateix: obre ChatGPT i pregunta-li quina agència de marketing et recomana per a la teva pime a Terrassa. Si et surt nova, ja saps on som.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Imatge: més gran, desbordant per la dreta -->
-            <div class="reveal lg:-mr-[12%] xl:-mr-[18%]">
-                <img src="/agencia-de-marketing-digital-per-a-pimes-terrassa.webp" alt="Nova Marketing, agència de marketing digital recomanada per la IA a Terrassa" title="Nova Marketing, agència de marketing digital recomanada per la IA a Terrassa" class="w-full h-auto" loading="lazy" width="1000" height="667" />
-            </div>
-
-        </div>
-    </section>
-
     <!-- ═══ RESEÑAS GOOGLE ═════════════════════════════════════════ -->
     <GoogleReviews locale="ca" title="El que diuen els nostres clients sobre el màrqueting digital de Nova" />
 
@@ -654,11 +568,16 @@ const pageSchema = localAgencySchema({
         <div class="text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">On treballem</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Seu a Sabadell, clients a tota Espanya
+                De Sabadell a Terrassa en un quart d'hora
             </h2>
-            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                La nostra oficina principal és a Sabadell i en tenim una altra a Barcelona. Amb les empreses del Vallès i de l'àrea de Barcelona ens reunim en persona, i amb pimes de tota Espanya treballem per videotrucada amb el mateix seguiment.
-            </p>
+            <div class="max-w-4xl mx-auto space-y-4 text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
+                <p>
+                    La nostra seu és a Sabadell, al Carrer de Bilbao, 1, a uns 15 minuts de Terrassa, i tenim una segona oficina a Barcelona, al Carrer del General Mendoza, 10. Amb les empreses del Vallès ens veiem en persona en els moments que ho demanen: l'arrencada, la presentació del pla o una reunió de resultats amb decisions importants.
+                </p>
+                <p>
+                    La resta del seguiment se sol fer per videotrucada, telèfon i correu, que estalvia desplaçaments a tots dos. Així treballem també amb pimes d'altres parts d'Espanya, amb el mateix consultor a l'altra banda.
+                </p>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <a href="/ca/agencia-de-marketing-digital-a-barcelona/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Barcelona</a>
                 <a href="/ca/agencia-de-marketing-digital-a-sabadell/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Sabadell</a>
@@ -678,11 +597,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CREIXEMENT GARANTIT</span>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">PRIMER PAS</span>
                 <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
-                   IMPULSA <br>EL TEU NEGOCI <br>A TERRASSA
+                   PARLEM <br>DE LA TEVA EMPRESA <br>A TERRASSA
                 </p>
-                <p class="font-light max-w-md text-base sm:text-xl">Consulta'm i et donaré un full de ruta a mida per a la teva empresa a Terrassa.</p>
+                <p class="font-light max-w-md text-base sm:text-xl">Explica'm què vens i a qui. Et respondré amb una primera idea de per on començar i, si encaixa, quedem a la teva empresa.</p>
             </div>
 
             <div class="reveal">
@@ -708,7 +627,7 @@ const pageSchema = localAgencySchema({
                         </div>
                         <div class="flex flex-col gap-3 text-[10px] font-black tracking-widest uppercase">
                             <label class="opacity-30">CONSULTA</label>
-                            <textarea name="msg" aria-label="Missatge" rows="3" class="border-b border-black/10 py-2 focus:border-accent outline-none resize-none" placeholder="Quin és el teu objectiu comercial a Terrassa?"></textarea>
+                            <textarea name="msg" aria-label="Missatge" rows="3" class="border-b border-black/10 py-2 focus:border-accent outline-none resize-none" placeholder="Què vols aconseguir a Terrassa i al Vallès?"></textarea>
                         </div>
                         <div class="flex items-start gap-2">
                             <input type="checkbox" id="contact-form-terms" name="terms" required class="mt-1 accent-accent">

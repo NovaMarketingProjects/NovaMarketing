@@ -6,6 +6,10 @@ import { strapiClient } from '../lib/strapi';
 import LogoMarquee from '../components/sections/LogoMarquee.astro';
 import FaqHome from '../components/sections/FaqHome.astro';
 import GoogleReviews from '../components/global/GoogleReviews.astro';
+import PSection from '../components/pillar/PSection.astro';
+import PCards from '../components/pillar/PCards.astro';
+import PSerp from '../components/pillar/PSerp.astro';
+import PFunnel from '../components/pillar/PFunnel.astro';
 
 const SITE_URL = import.meta.env.PUBLIC_SITE_URL || 'https://novamarketing.es';
 const alternates = buildAlternates('/agencia-de-marketing-digital-en-barcelona/', '/ca/agencia-de-marketing-digital-a-barcelona/', SITE_URL);
@@ -16,38 +20,110 @@ try {
   allCases = casesRes.data.map((i: any) => i.attributes ?? i);
 } catch {}
 
+const marketPoints = [
+  { title: "Más competencia por cada búsqueda", desc: "Para salir en el mapa de Google cuando alguien busca lo tuyo en tu barrio necesitas una ficha completa, reseñas recientes y una web que Google relacione con esa zona." },
+  { title: "Dos idiomas, a veces tres", desc: "Una web solo en castellano deja fuera a quien busca en catalán. Si tu negocio vive del visitante, el inglés también entra en la ecuación." },
+  { title: "Clics más caros", desc: "En Google Ads cada euro tiene que ir a búsquedas con intención de compra y a la zona que de verdad atiendes, sin repartirse por toda la provincia." },
+  { title: "Picos de demanda", desc: "Ferias, congresos y temporadas turísticas mueven la demanda de hoteles, restaurantes, transporte y servicios. Las campañas se preparan con semanas de margen." },
+];
+
+const marketIcons = [
+  '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+  '<path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/>',
+  '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+];
+
+// Ilustración: dominios y textos genéricos, no son resultados reales.
+const serpResults = [
+  { url: 'clinica-ejemplo-a.es', title: "Clínica dental en el Eixample · Pide tu primera visita", desc: "Implantes, ortodoncia invisible y estética dental. Reserva tu cita online.", label: 'Anuncio' },
+  { url: 'clinica-ejemplo-b.com', title: "Dentista en Barcelona con financiación a tu medida", desc: "Tratamientos para toda la familia. Pide presupuesto sin compromiso.", label: 'Anuncio' },
+  { url: 'directorio-ejemplo.es › barcelona › eixample', title: "Dentistas del Eixample: opiniones y precios", desc: "Compara las clínicas del barrio según lo que dicen sus pacientes." },
+  { url: 'tuclinica.es', title: "Tu clínica dental en el Eixample", desc: "Ficha completa, reseñas recientes y una página propia para el barrio: así se gana sitio entre tanto resultado.", highlight: true, label: 'Tu negocio' },
+];
+const serpCaption = "Ilustración con nombres genéricos, no son resultados reales. En una búsqueda local de Barcelona compiten por el mismo clic anuncios, directorios y decenas de webs del barrio.";
+
+const funnelStages = [
+  { label: 'Te descubre', sub: 'Meta Ads y respuestas de IA', side: 'Todavía no te conoce, pero ya tiene la necesidad.' },
+  { label: 'Te busca', sub: 'SEO y Google Ads', side: 'Escribe tu servicio y su barrio en Google.' },
+  { label: 'Te compara', sub: 'Ficha de Google, reseñas y web', side: 'Decide entre tres o cuatro opciones cercanas.' },
+  { label: 'Te contacta', sub: 'Llamada, formulario o reserva', side: 'Es lo que medimos cada mes en el informe.' },
+  { label: 'Vuelve', sub: 'Email y fidelización', side: 'Quien ya confió en ti es el cliente más fácil de recuperar.' },
+];
+const funnelCaption = "Esquema ilustrativo, no son datos de un cliente. Cada etapa es más estrecha porque solo una parte de quien descubre tu negocio acaba contactando contigo.";
+
+const barcelonaCases = [
+  { tag: "Puericultura · Tienda y ecommerce", name: "Palacio del Bebé", href: "/casos-exito/palacio-del-bebe/", desc: "Tienda de puericultura de Barcelona con local y venta online. Con SEO técnico, contenido en las categorías y Google Shopping en paralelo, su tráfico orgánico creció un 47 %, alcanzó la primera posición en seis búsquedas clave, entre ellas «tienda de bebé barcelona», y las búsquedas de su marca pasaron de casi cero a más de 2.500 al mes." },
+  { tag: "Formación", name: "CTS Formación", href: "/casos-exito/cts-formacion/", desc: "Centro de formación de Barcelona con más de 200 cursos. Sustituimos una web lenta por una web a medida en cuatro idiomas y con buscador de cursos. Pasó de 46 a 100 en PageSpeed móvil y los leads subieron un 25 % desde el lanzamiento." },
+  { tag: "Reformas y rehabilitación", name: "Voltura Projects", href: "/casos-exito/voltura-projects/", desc: "Empresa de reformas con sede en Barcelona que trabajaba solo por recomendación. Creamos su web desde cero, en castellano y catalán, y en siete meses posicionó 122 keywords, 12 de ellas en el top 10. Google ya la cita en seis respuestas de IA." },
+  { tag: "Abogados", name: "Villazón Mercé Abogados", href: "/casos-exito/villazon-merce-abogados/", desc: "Bufete penalista de Barcelona con una web anticuada y ninguna búsqueda posicionada. Con la web nueva, una página por delito y SEO local, sumó 191 keywords en sus dos primeros meses, mientras Google Ads cubría las urgencias." },
+  { tag: "Deporte", name: "CB L'Hospitalet", href: "/casos-exito/cb-hospitalet/", desc: "Club de baloncesto de L'Hospitalet. Diseñamos la web de su torneo junior con grupos, resultados y fichas de equipo. En diciembre, el mes en que se jugó el torneo, registró 18.000 páginas vistas, más de 4.000 en un solo día." },
+];
+
 const steps = [
-  { title: "Diagnóstico Local", desc: "Auditamos tu web, tu visibilidad actual y tu competencia directa en Barcelona y el área metropolitana. Detectamos fugas de tráfico, keywords rentables sin explotar y oportunidades de venta que tu competencia ya está capturando." },
-  { title: "Estrategia Documentada", desc: "Recibes una hoja de ruta por escrito: qué canales usar, qué keywords atacar, qué inversión necesita cada fase y qué resultados esperar en 3, 6 y 12 meses. Sabes en qué se invierte cada euro antes de invertirlo." },
-  { title: "Ejecución Multicanal", desc: "Coordinamos SEO, Google Ads, contenidos y analítica para que la inversión genere leads de calidad desde el primer mes. Ads acelera el corto plazo mientras el SEO construye tu activo a medio plazo." },
-  { title: "Medición Sin Humo", desc: "Configuramos la analítica para atribuir cada lead a su canal. En el informe mensual verás llamadas, formularios y ventas generadas, no métricas de vanidad. Reunión mensual con el consultor para revisar números." },
-  { title: "Optimización Continua", desc: "Exprimimos cada euro adaptando campañas y contenidos a los picos de demanda de Barcelona: estacionalidad del sector, cambios de algoritmo y movimientos de tu competencia." }
+  { title: "Primera reunión", html: "Nos vemos en la oficina de Carrer del General Mendoza o por videollamada, como prefieras. Nos cuentas qué vendes, a quién y en qué zona de Barcelona, qué has probado hasta ahora y qué resultado esperas. Con eso sabemos qué accesos y datos pedirte." },
+  { title: "Auditoría y competencia", html: "Revisamos tu web, tus cuentas publicitarias y tu ficha de Google, y estudiamos a los tres o cuatro competidores que te quitan clientes en tu barrio o en tu especialidad. Ahí suelen aparecer las mejoras más rápidas." },
+  { title: "Plan con presupuesto cerrado", html: "Te entregamos por escrito qué canales vamos a trabajar, en qué orden, cuánto cuesta cada mes y qué esperamos conseguir a tres, seis y doce meses. Firmas sabiendo lo que pagas y lo que recibes, sin permanencia." },
+  { title: "Puesta en marcha", html: "Empezamos por lo que antes trae contactos, muchas veces Google Ads y la ficha de Google, mientras el SEO, la web y el contenido avanzan en paralelo. Textos y anuncios en castellano y en catalán cuando tu público busca en los dos idiomas." },
+  { title: "Informe y reunión mensual", html: "Cada mes ves las llamadas, formularios, reservas o ventas que ha traído cada canal y lo revisas con Sergio Galo's. Lo que no rinde se corrige ese mismo mes y el presupuesto se mueve hacia lo que funciona." }
+];
+
+const auditPoints = [
+  'Velocidad, indexación y errores técnicos de tu web',
+  'Posición en el mapa de Google frente a los negocios de tu barrio',
+  'Presencia en ChatGPT, Gemini y las respuestas de IA de Google',
+  'Gasto en Google Ads y Meta Ads que no genera contactos',
+  'Formularios, llamadas y reservas: en qué paso se pierden',
+  'Versión en catalán o en otros idiomas, si tu público la necesita',
+];
+
+const sectors = [
+  { icon: '🛍️', title: 'Comercio con tienda física y online', href: '/agencia-ecommerce/', desc: "Muchas tiendas de Barcelona venden en el local y en la web a la vez. El SEO de categorías, Google Shopping y la ficha de Google se refuerzan entre sí, porque quien te descubre online acaba pasando por la tienda. Es lo que trabajamos con Palacio del Bebé." },
+  { icon: '⚖️', title: 'Despachos de abogados y asesorías', href: '/agencia-abogados/', desc: "Búsquedas urgentes y de alto valor, con clics de los más caros de Google. Funcionan una página por cada problema concreto que resuelves, el SEO local para salir en el mapa y Google Ads para las consultas que no pueden esperar." },
+  { icon: '🦷', title: 'Clínicas y centros de salud', desc: "Dentistas, fisioterapeutas o psicólogos compiten calle a calle en cada barrio. El paciente busca confianza: reseñas bien gestionadas, profesionales con nombre y cara en la web y contenido que responda a sus dudas antes de pedir cita." },
+  { icon: '🏗️', title: 'Reformas y construcción', href: '/agencia-constructoras/', desc: "Proyectos de importe alto y clientes que comparan varios presupuestos. Una web con trabajos reales, páginas por servicio y por zona y guías sobre ayudas a la rehabilitación atrae contactos con intención de contratar. Así trabajamos con Voltura Projects." },
+  { icon: '🎓', title: 'Academias y centros de formación', desc: "Catálogos con decenas o cientos de cursos y matrículas que se concentran en ciertas épocas del año. Hace falta una web rápida con buscador, fichas de curso bien posicionadas y campañas que se activen antes de cada inicio de curso. Es el caso de CTS Formación." },
+  { icon: '🏨', title: 'Hostelería y turismo', href: '/agencia-hoteles/', desc: "Restaurantes, hoteles y guías dependen de Google Maps, de las reseñas y de las plataformas de reserva. Reforzamos la ficha y la reserva directa, y planificamos campañas para las fechas con más visitantes, como el Mobile World Congress o los grandes congresos de la Fira." },
 ];
 
 const districts = [
-  { title: "Eixample y Centro de Barcelona", desc: "La zona más disputada de la ciudad: clínicas, despachos profesionales y retail compitiendo por las mismas búsquedas. Aquí el posicionamiento se gana con SEO local quirúrgico, una ficha de Google Business Profile impecable y reseñas que te diferencien del vecino de la misma calle." },
-  { title: "22@, Poblenou y Sant Martí", desc: "El nodo tecnológico de Barcelona. Para startups, SaaS y B2B que operan aquí, la captación pasa por keywords de nicho con alta intención, contenido que demuestre autoridad técnica y campañas segmentadas a decisores, no a curiosos." },
-  { title: "Gràcia, Sants, Les Corts y Sarrià", desc: "Barrios de negocio de proximidad donde el cliente busca \"cerca de mí\" desde el móvil. Trabajamos el pack local completo: Google Business Profile, reseñas, landings por zona y anuncios geolocalizados a pocos minutos de tu local." },
+  { title: "Eixample", desc: "Clínicas, despachos, academias y tiendas comparten calle y pelean por las mismas búsquedas. Quien compara tres opciones desde el móvil decide por reseñas, fotos y rapidez de carga, así que la ficha de Google y una web ágil pesan tanto como el posicionamiento." },
+  { title: "Ciutat Vella", desc: "Restauración, comercio y alojamiento con mucho visitante de paso. Muchas búsquedas llegan en inglés y en otros idiomas, y se hacen desde Google Maps a pocos metros del local. Trabajamos la ficha, las reseñas y una web preparada para varios idiomas." },
+  { title: "Gràcia y Sants", desc: "Comercio de barrio y servicios de proximidad con clientela fiel. Aquí funcionan las búsquedas con el nombre del barrio, el boca a boca convertido en reseñas y campañas de Meta Ads a pocas calles para dar a conocer una apertura o una promoción." },
+  { title: "Sant Martí, 22@ y Poblenou", desc: "Empresas tecnológicas, estudios y negocios que venden a otras empresas. La captación pasa por contenido especializado, búsquedas técnicas con poco volumen y mucho valor, y campañas dirigidas a quien decide la compra dentro de cada empresa." },
+  { title: "Sarrià-Sant Gervasi y Les Corts", desc: "Clientes que priorizan la confianza y el servicio: clínicas, centros educativos, reformas de vivienda o asesorías. La web, los casos y las opiniones tienen que transmitir calidad antes de la primera llamada, porque aquí se elige más por confianza que por precio." },
+  { title: "Área metropolitana", desc: "Para muchos negocios L'Hospitalet, Badalona, Cornellà o Sant Cugat forman parte del mismo mercado que Barcelona. Si atiendes a clientes de fuera de la ciudad, la estrategia incluye esas búsquedas y esas zonas en las campañas, como hicimos con el CB L'Hospitalet." },
+];
+
+const compare = [
+  { c: "Quién lleva tu cuenta", o: "Un gestor junior que reparte su tiempo entre decenas de clientes", n: "Sergio Galo's, de la primera reunión al informe mensual" },
+  { c: "Reuniones", o: "Videollamadas con quien te toque ese mes", n: "En persona en nuestra oficina de Barcelona o por videollamada" },
+  { c: "Idiomas", o: "El catalán como traducción de última hora", n: "Web, ficha y anuncios en castellano y catalán" },
+  { c: "Contrato", o: "Permanencias de 6 a 12 meses", n: "Mes a mes" },
+  { c: "Precio", o: "Extras que aparecen después de firmar", n: "Presupuesto cerrado por escrito" },
+  { c: "Tus cuentas y datos", o: "A nombre de la agencia", n: "A nombre de tu empresa desde el primer día" },
+  { c: "Qué mide el informe", o: "Impresiones, alcance y clics", n: "Llamadas, formularios, reservas y ventas por canal" },
 ];
 
 const criteria = [
-  { title: "Pide casos de éxito verificables en Barcelona", desc: "Un muro de logos no demuestra nada. Pide casos de negocios de Barcelona con datos concretos: qué keyword local, qué posición alcanzó, en cuánto tiempo y con qué inversión. Una agencia que trabaja el mercado barcelonés debería poder enseñarte resultados en tu ciudad, o incluso en tu sector. Si no pueden enseñarte ni uno, sigue buscando." },
-  { title: "Pregunta quién llevará tu cuenta", desc: "En muchas agencias de Barcelona vende un director y ejecuta un junior con 30 cuentas. Exige conocer a la persona que trabajará tu proyecto antes de firmar, y pregunta si podrás reunirte con ella cara a cara: en nova las reuniones con clientes de Barcelona y su área metropolitana pueden ser presenciales." },
-  { title: "Exige propiedad de tus activos", desc: "La web, la cuenta de Google Ads, la ficha de Google Business Profile y la analítica deben estar a tu nombre. Es más habitual de lo que parece: PYMEs de Barcelona que llevan años pagando y descubren al querer cambiar de agencia que no son dueñas ni de su propio dominio. Si la agencia retiene tus activos, no estás contratando un servicio: estás firmando una dependencia." },
-  { title: "Desconfía de quien garantiza la posición 1 en Google en Barcelona", desc: "Nadie puede garantizar la posición 1 en Google, y menos en un mercado tan disputado como el de Barcelona, donde cada keyword local la pelean decenas de competidores. Quien lo promete, o miente o usa técnicas que acabarán penalizando tu web. Lo serio es garantizar método, transparencia y trabajo verificable." },
-  { title: "Revisa qué mide el informe mensual", desc: "Si el informe habla de impresiones y alcance pero no de llamadas, formularios y ventas de clientes de Barcelona, la agencia está midiendo su actividad, no tu negocio. El posicionamiento local en Barcelona se mide en visitas a tu ficha, rutas a tu local y presupuestos solicitados, no en likes." },
-  { title: "Huye de las agencias de marketing con permanencias largas", desc: "Una permanencia de 12 meses protege a la agencia, no a ti. En una ciudad con tanta oferta de agencias de marketing digital como Barcelona, el trabajo bien hecho retiene clientes sin necesidad de contratos que los aten. Por eso en nova trabajamos mes a mes." },
-  { title: "Conocimiento del negocio local", desc: "No es lo mismo posicionar una clínica en el Eixample que una industria en el Vallès o un ecommerce que vende a toda España. Una agencia que conoce el mercado de Barcelona sabe qué busca el cliente de cada zona, qué competencia hay en cada sector y qué keywords locales convierten. Pregunta qué sabe la agencia de tu barrio, de tu sector y de tu cliente antes de firmar." }
+  { title: "Que te enseñe casos de Barcelona con cifras", desc: "Pide resultados de negocios de la ciudad o de su área metropolitana, con datos y enlaces que puedas comprobar: qué búsquedas mejoraron, cuántos contactos llegaron y en cuánto tiempo. Si la agencia solo puede enseñarte logos, no tienes forma de saber qué consiguió para ellos." },
+  { title: "Que puedas sentarte con quien hace el trabajo", desc: "En Barcelona reunirse en persona es fácil, así que aprovéchalo. Pide conocer a quien llevará tu cuenta antes de firmar y pregunta cuántos clientes atiende a la vez. En muchas agencias vende un director y ejecuta un perfil junior con decenas de cuentas." },
+  { title: "Que conozca tu zona y a tu competencia", desc: "Una agencia que trabaja la ciudad debería saber decirte en la primera reunión quién aparece por delante de ti en el mapa de Google y por qué. Si no ha mirado tu barrio, tu sector y tus reseñas, la propuesta que recibas será la misma que recibe cualquier otro negocio." },
+  { title: "Que trabaje en castellano y en catalán", desc: "En Barcelona una parte de las búsquedas se hace en catalán. Pregunta si la web, la ficha de Google y los anuncios se preparan en los dos idiomas desde el principio o si el catalán llegará como una traducción al final del proyecto." },
+  { title: "Que todo quede a nombre de tu empresa", desc: "Dominio, web, cuentas de Google Ads y Meta, ficha de Google Business Profile y analítica tienen que ser tuyos. Hay pymes que descubren al cambiar de agencia que no controlan ni su propio dominio. Con nova todo está a tu nombre desde el primer día." },
+  { title: "Que no te ate con permanencias", desc: "Con tantas agencias en la ciudad, un contrato de doce meses protege a quien lo redacta. Nosotros trabajamos mes a mes con presupuesto cerrado por escrito: si un mes dejamos de aportarte valor, puedes irte sin penalización." },
+  { title: "Que no te prometa el número uno", desc: "Nadie controla el algoritmo de Google, y menos en búsquedas que disputan decenas de negocios de la misma ciudad. Quien garantiza la primera posición o desconoce cómo funciona o usa técnicas que acaban en penalización. Lo que sí se puede garantizar es método, transparencia y trabajo que puedes revisar." }
 ];
 
 const faqs = [
-  { question: "¿Cuánto cuesta una agencia de marketing digital en Barcelona?", answer: "Depende mucho de los servicios que necesites y de si es un proyecto puntual o un trabajo recurrente. No cuesta lo mismo una auditoría o el lanzamiento de una web que una estrategia mensual de posicionamiento y captación. Por eso en nova no trabajamos con tarifas genéricas sino con presupuestos cerrados a medida: antes de firmar sabes exactamente qué se hace, quién lo hace y qué resultado se persigue." },
-  { question: "¿Qué incluye una estrategia de marketing digital para una PYME en Barcelona?", answer: "Incluye una auditoría inicial, una hoja de ruta documentada y la ejecución y medición mensual de cada acción. Analizamos tu situación actual y tu competencia en Barcelona, definimos qué canales usar, qué inversión necesita cada fase y qué resultados esperar a 3, 6 y 12 meses. No aplicamos plantillas: cada sector y cada zona de Barcelona compite de forma distinta." },
-  { question: "¿Quién llevará mi cuenta?", answer: "Tu cuenta la lleva directamente Sergio Galo's, consultor de marketing digital en Barcelona y fundador de Nova Marketing. Sin gestores junior ni intermediarios: la persona que diseña tu estrategia es la misma que la ejecuta y la que te responde en la reunión mensual." },
-  { question: "¿Cuánto tardaré en ver resultados?", answer: "Hay acciones que generan clientes en semanas y otras que consolidan resultados entre el sexto y el duodécimo mes. El plazo exacto depende del punto de partida de tu negocio y de la competencia de tu sector en Barcelona. En la hoja de ruta inicial te decimos qué esperar en cada fase, con plazos realistas y sin promesas de humo." },
-  { question: "¿Cómo medís los resultados de la estrategia?", answer: "Medimos leads y ventas: cada llamada, formulario o pedido queda atribuido a su canal de origen. Configuramos la analítica desde el primer día y en el informe mensual ves resultados de negocio, no métricas de vanidad. Además tienes acceso total a tus cuentas y herramientas: los datos son tuyos." },
-  { question: "¿Trabajáis con permanencia?", answer: "No, trabajamos mes a mes. Si el servicio no te aporta valor, puedes cancelarlo cuando quieras. Nuestra permanencia real es el resultado que ves en los informes cada mes." },
-  { question: "¿Atendéis solo a empresas de Barcelona ciudad?", answer: "No: tenemos oficina en Barcelona y la sede en Sabadell, y trabajamos con clientes en toda España. La mayor parte de nuestros proyectos están en Barcelona y su área metropolitana (Sabadell, Sant Cugat, Terrassa), donde las reuniones pueden ser presenciales, y con el resto de clientes trabajamos por videollamada con el mismo nivel de seguimiento." }
+  { question: "¿Cuánto cuesta una agencia de marketing digital en Barcelona?", answer: "Depende de los canales que necesites y de si es un proyecto puntual, como una web nueva o una auditoría, o un trabajo continuo de SEO, campañas y contenidos. Después de la primera reunión recibes un presupuesto cerrado por escrito con el trabajo de cada mes, quién lo hace y qué objetivo perseguimos. Sin permanencia y sin extras que aparezcan más tarde." },
+  { question: "¿Puedo reunirme con vosotros en persona en Barcelona?", answer: "Sí. Tenemos oficina en Carrer del General Mendoza, 10, y con los clientes de la ciudad y del área metropolitana las reuniones pueden ser presenciales. Si te resulta más cómodo, también trabajamos por videollamada con el mismo seguimiento y la misma reunión mensual." },
+  { question: "¿Quién llevará mi cuenta?", answer: "Sergio Galo's, fundador de Nova Marketing y consultor de marketing digital en Barcelona. Diseña la estrategia, revisa las campañas y te presenta los resultados cada mes. No hay gestores intermedios ni cambios de interlocutor a mitad de proyecto." },
+  { question: "¿Hacéis webs y campañas en catalán?", answer: "Sí. En Barcelona una parte de las búsquedas se hace en catalán, así que preparamos webs, fichas de Google y anuncios en castellano y en catalán cuando tu público lo pide. Las webs de Voltura Projects y de Villazón Mercé Abogados se lanzaron con las dos versiones completas, y la de CTS Formación funciona en cuatro idiomas." },
+  { question: "¿Tenéis clientes en Barcelona?", answer: "Sí. Entre los casos publicados con cifras están Palacio del Bebé (+47 % de tráfico orgánico), CTS Formación (+25 % de leads con la web nueva), Voltura Projects (122 keywords en siete meses), Villazón Mercé Abogados (191 keywords en dos meses) y el CB L'Hospitalet (18.000 páginas vistas en un mes). Cada uno tiene su caso de éxito completo en esta web." },
+  { question: "¿Cuánto tardaré en ver resultados?", answer: "Google Ads y la ficha de Google pueden traer contactos en las primeras semanas. El SEO va más despacio: una web nueva suele necesitar entre seis y doce meses para coger velocidad. Como referencia, partiendo de cero, la web de Villazón Mercé Abogados posicionó 191 keywords en sus dos primeros meses y la de Voltura Projects 122 en siete. En el plan inicial te damos plazos realistas para tu caso." },
+  { question: "¿Trabajáis con permanencia?", answer: "No. Trabajamos mes a mes con presupuesto cerrado por escrito. Si un mes consideras que el servicio no te compensa, puedes darlo de baja sin penalización. Preferimos que sigas con nosotros por los resultados que ves en el informe." },
+  { question: "¿Trabajáis solo con empresas de Barcelona ciudad?", answer: "No. La mayor parte de nuestros proyectos están en Barcelona y su área metropolitana, donde nos reunimos en persona, y la sede de Nova está en Sabadell. Con pymes del resto de España trabajamos por videollamada, con el mismo seguimiento." }
 ];
 
 
@@ -98,17 +174,17 @@ const pageSchema = localAgencySchema({
         <div class="max-w-5xl mx-auto reveal">
             <span class="inline-flex items-center gap-2 bg-accent/5 backdrop-blur-sm px-4 py-2 border border-accent/10 rounded-full text-accent text-[8px] sm:text-[10px] font-black uppercase tracking-[0.3em] mb-8 shadow-sm">
                 <span class="w-1.5 h-1.5 bg-accent rounded-full animate-ping"></span>
-                Impulso Digital para Pymes
+                Pymes de Barcelona y su área
             </span>
             <h1 class="text-3xl sm:text-5xl md:text-7xl lg:text-8xl uppercase font-extrabold tracking-tighter leading-[0.88] mb-8 text-gradient flex flex-col items-center text-center">
                 <span class="lg:whitespace-nowrap">Agencia de Marketing </span>
                 <span class="lg:whitespace-nowrap">Digital en Barcelona</span>
             </h1>
             <p class="text-lg sm:text-xl text-zinc-500 font-light leading-relaxed w-[75%] mx-auto mb-8">
-                En nova ayudamos a PYMEs y autónomos de Barcelona a captar clientes con SEO, Google Ads y diseño web. Estrategia a medida, precios claros y resultados que se miden en ventas.
+                Llevamos el marketing digital completo de pymes de Barcelona y su área metropolitana: SEO, Google Ads, Meta Ads, GEO, email y web, con un solo consultor al frente y un presupuesto cerrado por escrito.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mb-10">
-                {['Sin permanencias', 'Trato directo con el consultor', 'Informes de negocio'].map(item => (
+                {['Oficina en Barcelona', 'Un consultor por cuenta', 'Sin permanencias'].map(item => (
                     <span class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-widest text-zinc-700">
                         <svg class="w-4 h-4 text-accent flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -127,23 +203,23 @@ const pageSchema = localAgencySchema({
 
     <LogoMarquee />
 
-    <!-- ═══ INTRO: QUIÉNES SOMOS ═══════════════════════════════════════════ -->
+    <!-- ═══ INTRO: NOVA EN BARCELONA ═══════════════════════════════════════ -->
     <section class="py-16 sm:py-24 bg-white px-4 sm:px-6 border-b border-black/5">
         <div class="max-w-6xl mx-auto reveal grid md:grid-cols-[1.3fr_1fr] gap-10 md:gap-16 items-center">
             <div>
-                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">¿Qué es Nova?</p>
+                <p class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4">Nova en Barcelona</p>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-8 text-zinc-900 leading-[0.9]">
-                    La agencia de marketing digital para tu pyme en Barcelona
+                    Marketing digital para pymes que compiten en Barcelona
                 </h2>
                 <div class="space-y-6 text-zinc-600 font-light text-base sm:text-lg leading-relaxed">
                     <p>
-                        <strong class="font-semibold text-zinc-900">Nova Marketing es una agencia de marketing digital especializada en PYMEs</strong> que opera en Barcelona y su área metropolitana, con servicios de posicionamiento SEO, Google Ads, diseño web y consultoría de marketing.
+                        <strong class="font-semibold text-zinc-900">Nova Marketing es una agencia de marketing digital para pymes con oficina en Barcelona</strong>, en Carrer del General Mendoza, 10. Desde aquí llevamos el SEO, las campañas de Google Ads y Meta Ads, la visibilidad en buscadores con IA, el email y la web de empresas de la ciudad y de su área metropolitana.
                     </p>
                     <p>
-                        Nuestro enfoque es distinto: trabajamos con un número limitado de clientes, cada cuenta la lleva directamente el consultor fundador y toda la estrategia se orienta a una sola métrica que importa: <strong class="font-semibold text-zinc-900">cuántos clientes nuevos genera tu inversión cada mes</strong>.
+                        Trabajamos con pocos clientes a la vez para que cada cuenta reciba la atención que necesita. Firmas un presupuesto cerrado, sin permanencia, y cada mes revisamos juntos <strong class="font-semibold text-zinc-900">cuántos clientes nuevos te ha traído la inversión</strong>.
                     </p>
                     <p data-consultor-link>
-                        Cada proyecto lo dirige Sergio Galo's, fundador de Nova, que también trabaja como <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO en Barcelona</a>.
+                        Al frente de cada proyecto está Sergio Galo's, que además de dirigir Nova ejerce como <a href="https://sergiogalos.es/consultor-seo/barcelona/" class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent" target="_blank" rel="noopener">consultor SEO en Barcelona</a>.
                     </p>
                 </div>
             </div>
@@ -153,15 +229,38 @@ const pageSchema = localAgencySchema({
         </div>
     </section>
 
+    <!-- ═══ EL MERCADO DE BARCELONA ════════════════════════════════════════ -->
+    <PSection kicker="El mercado" title="Qué cambia cuando tu cliente está en Barcelona" tone="soft" layout="split" width="wide">
+        <Fragment slot="intro">
+            <p>Barcelona supera los 1,6 millones de habitantes y es el mercado más competido de Cataluña. Para una pyme eso significa que casi cualquier búsqueda con el nombre de la ciudad la disputan decenas de negocios con web, reseñas y anuncios activos. En sectores como la abogacía, la salud o las reformas, <strong>el clic en Google Ads suele costar bastante más que en una ciudad mediana</strong>.</p>
+            <p>La ciudad tampoco se comporta como un solo mercado. Cada distrito tiene su tipo de cliente, se busca en castellano, en catalán y, en las zonas con más visitantes, en inglés. La demanda también cambia con el calendario de la Fira de Barcelona y de congresos como el Mobile World Congress.</p>
+            <p>Por eso una estrategia copiada de otra ciudad rinde poco aquí. Antes de invertir un euro miramos quién compite contigo en tu zona, en qué idioma te buscan y en qué momentos del año se concentra tu demanda.</p>
+        </Fragment>
+        <PSerp slot="aside" query="dentista eixample" results={serpResults} caption={serpCaption} />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+            {marketPoints.map((m, i) => (
+                <div class="bg-white rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.08)] p-5 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-full bg-purple-100 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true" set:html={marketIcons[i]} />
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">{m.title}</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">{m.desc}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </PSection>
+
     <!-- ═══ SECCIÓN 1: SERVICIOS ═══════════════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50 border-b border-black/5 px-4 sm:px-6">
+    <section class="py-20 sm:py-32 bg-white border-t border-black/5 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto text-center reveal">
             <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Qué hacemos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Servicios de Marketing Online en Barcelona
+                Todo tu marketing digital, coordinado desde Barcelona
             </h2>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-16">
-                Cuatro servicios, un mismo objetivo: que tu empresa aparezca donde buscan tus clientes en Barcelona y convierta ese tráfico en facturación.
+                SEO, Google Ads, Meta Ads, GEO, email y web rinden más cuando los decide la misma persona. Así el presupuesto va cada mes al canal que mejor funciona para tu negocio, sin repartir horas entre proveedores que no hablan entre sí.
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
@@ -173,7 +272,7 @@ const pageSchema = localAgencySchema({
                         <a href="/agencia-seo-para-pymes/barcelona/" class="hover:text-accent transition-colors">Agencia de Posicionamiento SEO en Barcelona</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Aparece en los primeros resultados de Google cuando tus clientes buscan tus servicios en Barcelona. Optimizamos tu ficha de Google Business Profile, tu web y tus contenidos para dominar las búsquedas locales de tu sector, desde el Eixample hasta el área metropolitana.
+                        Trabajamos la web y la ficha de Google Business Profile para las búsquedas que hace tu cliente en tu barrio y en toda la ciudad, en castellano y en catalán. Con Palacio del Bebé, el SEO llevó la tienda a la primera posición para «tienda de bebé barcelona».
                     </p>
                     <a href="/agencia-seo-para-pymes/barcelona/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
                 </div>
@@ -186,9 +285,46 @@ const pageSchema = localAgencySchema({
                         <a href="/agencia-sem-para-pymes/barcelona/" class="hover:text-accent transition-colors">Agencia de Google Ads en Barcelona</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Anuncios hipersegmentados para captar clientes desde la primera semana. No tires el dinero en clics vacíos: dirigimos tus campañas a usuarios de Barcelona con intención real de compra y optimizamos el CPC para maximizar el retorno de cada euro invertido.
+                        Con clics más caros que en otras ciudades, el presupuesto se reparte con cuidado: palabras clave con intención de compra, un radio limitado a la zona que atiendes y anuncios activos en las horas en que tu negocio puede responder.
                     </p>
                     <a href="/agencia-sem-para-pymes/barcelona/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
+                </div>
+
+                <!-- Meta Ads -->
+                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+        <!-- Hover Gradient Overlay -->
+        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
+                        Meta Ads en Barcelona
+                    </h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
+                        Instagram y Facebook sirven para que te conozcan antes de que te busquen. Segmentamos por barrio y por intereses para restaurantes, tiendas, gimnasios o centros de formación, y medimos el resultado en reservas, visitas o solicitudes.
+                    </p>
+                </div>
+
+                <!-- GEO -->
+                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+        <!-- Hover Gradient Overlay -->
+        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
+                        <a href="/agencia-geo-para-pymes/barcelona/" class="hover:text-accent transition-colors">Agencia GEO en Barcelona</a>
+                    </h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
+                        Cada vez más gente pregunta a ChatGPT o a Gemini qué empresa contratar en Barcelona. Preparamos tu web y tu presencia en otras fuentes para que la IA te encuentre y te cite, como ya hace Google con Voltura Projects en seis de sus respuestas.
+                    </p>
+                    <a href="/agencia-geo-para-pymes/barcelona/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
+                </div>
+
+                <!-- Email -->
+                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
+        <!-- Hover Gradient Overlay -->
+        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
+                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
+                        Email marketing
+                    </h3>
+                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
+                        Tus clientes actuales son los más fáciles de recuperar. Montamos newsletters y automatizaciones sencillas para anunciar novedades, recordar citas o recuperar carritos abandonados, con una frecuencia que no sature a nadie.
+                    </p>
                 </div>
 
                 <!-- Diseño Web -->
@@ -199,65 +335,88 @@ const pageSchema = localAgencySchema({
                         <a href="/diseno-web-para-pymes/" class="hover:text-accent transition-colors">Diseño web para pymes</a>
                     </h3>
                     <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Diseñamos el escaparate digital 24/7 que tu empresa necesita: páginas web ultrarrápidas, adaptadas a móvil y 100% enfocadas a la conversión, con la autoridad que exige un mercado internacional como el de Barcelona.
+                        Webs rápidas, preparadas para varios idiomas cuando tu público lo pide y pensadas para que cada visita acabe en una llamada o un formulario. La nueva web de CTS Formación pasó de 46 a 100 en PageSpeed móvil.
                     </p>
                     <a href="/diseno-web-para-pymes/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
                 </div>
-
-                <!-- Consultoría -->
-                <div class="service-card p-8 bg-white rounded-2xl border border-zinc-100/80 shadow-sm hover:shadow-2xl hover:-translate-y-2 hover:border-accent/10 transition-all duration-500 relative overflow-hidden flex flex-col justify-between">
-        <!-- Hover Gradient Overlay -->
-        <div class="absolute inset-x-0 h-1 bottom-0 bg-gradient-to-r from-accent via-accent/90 to-purple-600 w-0 group-hover:w-full transition-all duration-500"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">
-                        <a href="/agencia-geo-para-pymes/barcelona/" class="hover:text-accent transition-colors">Agencia GEO en Barcelona</a>
-                    </h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">
-                        Tus clientes de Barcelona ya preguntan a ChatGPT y Gemini qué empresa contratar. Trabajamos tu posicionamiento GEO para que la IA recomiende tu negocio antes que a tu competencia.
-                    </p>
-                    <a href="/agencia-geo-para-pymes/barcelona/" class="text-[11px] font-black tracking-widest text-accent hover:underline">SABER MÁS →</a>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- ═══ SECCIÓN 2: COMO TRABAJAMOS ════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Cómo trabajamos</span>
+    <!-- ═══ RECORRIDO DEL CLIENTE ══════════════════════════════════════════ -->
+    <PSection kicker="El recorrido" title="Qué hace cada canal en el camino de tu cliente" tone="soft" layout="split" width="wide">
+        <Fragment slot="intro">
+            <p>Un cliente de Barcelona rara vez te contrata en su primera visita. Puede verte en Instagram, buscarte días después en Google, comparar tu ficha con la de dos negocios del mismo barrio y acabar llamando desde el móvil.</p>
+            <p>Por eso no tratamos cada canal por separado. Si los anuncios de Meta despiertan interés pero tu ficha de Google tiene pocas reseñas, ese interés se pierde al comparar. <strong>Revisamos el recorrido completo</strong> y reforzamos la etapa donde se te escapan más clientes.</p>
+        </Fragment>
+        <PFunnel slot="aside" stages={funnelStages} caption={funnelCaption} />
+    </PSection>
+
+    <!-- ═══ CASOS EN BARCELONA ═════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-white px-4 sm:px-6 border-b border-black/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-14 sm:mb-20 reveal">
+                <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Casos en Barcelona</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Estrategias de marketing digital para PYMEs en Barcelona
+                    Resultados de pymes de Barcelona y su área
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Una metodología probada en más de 20 proyectos para que compitas con garantías en el mercado barcelonés, paso a paso y sin humo.
+                    Proyectos reales de la ciudad y de L'Hospitalet, con las cifras publicadas en cada caso de éxito. Cada uno partía de un problema distinto: una web lenta, un despacho sin visibilidad o una empresa que solo trabajaba por recomendación.
                 </p>
             </div>
 
-            <div id="timeline-container" class="relative">
-                <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-zinc-200 -translate-x-1/2"></div>
-                <div id="progress-bar" class="hidden md:block absolute left-1/2 top-4 w-px bg-accent -translate-x-1/2 transition-all duration-100"></div>
-                
-                <div class="space-y-16 md:space-y-24 flex flex-col items-center">
-                    {steps.map((step, index) => (
-                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-12 w-full relative reveal">
-                            <div class:list={["flex-1 w-full", index % 2 === 0 ? "md:order-1 md:text-right" : "md:order-3 md:text-left"]}>
-                                <div class="p-8 sm:p-10 bg-zinc-50 border border-black/5 rounded-3xl hover:border-accent/10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
-                                    <h3 class="text-xl font-black uppercase tracking-tighter mb-2 text-zinc-900">{index + 1}. {step.title}</h3>
-                                    <div class:list={["h-0.5 bg-accent w-full mb-4 opacity-80", index % 2 === 0 ? "md:ml-auto" : ""]}></div>
-                                    <p class:list={["text-sm text-zinc-500 font-light max-w-md", index % 2 === 0 ? "md:ml-auto" : ""]}>{step.desc}</p>
-                                    <div class="absolute -bottom-6 -right-5 text-8xl font-black text-black/[0.02] select-none z-0 group-hover:scale-105 transition-transform duration-500">0{index+1}</div>
-                                </div>
-                            </div>
-                            <div class="md:order-2 w-12 h-12 rounded-full border-2 border-zinc-200 bg-white flex items-center justify-center font-black text-lg z-10 shrink-0 shadow-sm node-circle transition-all">
-                                0{index + 1}
-                            </div>
-                            <div class:list={["hidden md:block md:flex-1", index % 2 === 0 ? "md:order-3" : "md:order-1"]}></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                {barcelonaCases.map((cs) => (
+                    <div class="bg-white border border-black/5 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-accent mb-4 block">{cs.tag}</span>
+                            <h3 class="text-base font-black uppercase tracking-tight text-zinc-900 mb-3 leading-tight">
+                                <a href={cs.href} class="hover:text-accent transition-colors">{cs.name}</a>
+                            </h3>
+                            <p class="text-sm text-zinc-500 font-light leading-relaxed mb-4">{cs.desc}</p>
                         </div>
-                    ))}
-                </div>
+                        <a href={cs.href} class="text-[11px] font-black tracking-widest text-accent hover:underline">VER EL CASO →</a>
+                    </div>
+                ))}
             </div>
         </div>
     </section>
+
+    <!-- ═══ DISTRITOS ═════════════════════════════════════════════ -->
+    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden">
+        <!-- Deco meshes -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
+        <div class="absolute -top-40 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-20 animate-pulse"></div>
+        <div class="absolute -bottom-40 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-10"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 sm:mb-24 reveal">
+                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
+                    Cada distrito de Barcelona compite a su manera
+                </h2>
+                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
+                    Un mismo servicio se busca de forma distinta en el Eixample, en Gràcia o en el 22@. Cambian el tipo de cliente, el idioma, la competencia y hasta la hora del día en que busca, así que adaptamos la estrategia a la zona donde está tu negocio.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {districts.map((d) => (
+                    <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
+                        <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
+                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{d.title}</h3>
+                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{d.desc}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CÓMO TRABAJAMOS ════════════════════════════ -->
+    <PSection kicker="Cómo trabajamos" title="Así llevamos el marketing de una pyme de Barcelona" layout="center" width="wide">
+        <Fragment slot="intro">
+            <p>Cinco pasos que hemos repetido en más de 20 proyectos, desde la primera reunión hasta el informe de cada mes. En todo momento sabes qué se está haciendo, quién lo hace y por qué.</p>
+        </Fragment>
+        <PCards variant="numbered" cols={3} items={steps} />
+    </PSection>
 
     <!-- ═══ AUDITORÍA DE MARKETING ═════════════════════════════════ -->
     <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5 overflow-hidden">
@@ -267,7 +426,7 @@ const pageSchema = localAgencySchema({
             <div class="reveal lg:col-span-2">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Punto de partida</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase text-zinc-900 leading-[0.9]">
-                    Auditoría de marketing digital para PYMEs en la Ciudad Condal
+                    Auditoría de marketing digital para tu negocio en Barcelona
                 </h2>
             </div>
 
@@ -275,27 +434,17 @@ const pageSchema = localAgencySchema({
             <div class="reveal">
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed mb-8">
                     <p>
-                        Antes de proponerte nada, auditamos. Si tu web no aparece en Google, si tus campañas no rinden o si el tráfico no convierte, siempre hay una causa concreta, y casi nunca es la que te habían contado.
+                        Antes de proponerte un plan revisamos desde dónde partes. Es habitual encontrar cuentas de Google Ads duplicadas, píxeles que nadie recuerda haber instalado o fichas de Google a medio completar, sobre todo en empresas que ya han pasado por otra agencia.
                     </p>
                     <p>
-                        Nuestra <strong class="font-semibold text-zinc-900">auditoría de marketing digital en Barcelona</strong> revisa tu situación real y la de tu competencia, y termina con un plan de acción priorizado: qué arreglar primero, qué impacto tiene y cuánto esfuerzo cuesta.
+                        La <strong class="font-semibold text-zinc-900">auditoría de marketing digital</strong> analiza tu web, tu visibilidad en Google y en los asistentes de IA, tus campañas y a los competidores que aparecen por delante de ti en tu zona. El resultado es una lista de acciones ordenada por impacto y esfuerzo, explicada en lenguaje de negocio.
                     </p>
                     <p>
-                        A diferencia de las auditorías automáticas que generan un PDF con cien errores irrelevantes, aquí cada punto lo revisa un consultor que conoce el mercado barcelonés. El resultado no es un listado técnico: es un diagnóstico de negocio que entiende cualquier gerente de PYME, con cifras de tu sector y de tu zona.
-                    </p>
-                    <p>
-                        Si ya trabajas con otra agencia, la auditoría también sirve como segunda opinión independiente: sabrás si tu inversión actual en marketing está bien dirigida o si estás pagando por actividad que no genera clientes.
+                        Si ya trabajas con otra agencia, te sirve como segunda opinión: verás qué parte de lo que pagas cada mes se convierte en clientes y qué parte se queda en actividad que nadie aprovecha.
                     </p>
                 </div>
                 <ul class="space-y-3">
-                    {[
-                        'Salud técnica de tu web: indexación, velocidad y Core Web Vitals',
-                        'Visibilidad actual en Google y en buscadores con IA',
-                        'Análisis de tu competencia directa en Barcelona',
-                        'Revisión de campañas activas y del gasto que no rinde',
-                        'Puntos de fuga en la conversión de tu web',
-                        'Plan de acción priorizado por impacto real',
-                    ].map(item => (
+                    {auditPoints.map(item => (
                         <li class="flex items-start gap-3 text-sm text-zinc-700 font-light">
                             <svg class="w-4 h-4 text-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -313,8 +462,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Análisis completo de tu presencia digital</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Web, posicionamiento SEO, ficha de Google Business Profile, campañas y analítica. Revisamos cada canal con datos reales, no con impresiones, para saber exactamente desde dónde partes.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Tu ficha de Google frente a la del vecino</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Comparamos reseñas, categorías, fotos y horarios con los negocios que salen en el mapa cuando alguien busca lo que haces en tu zona de Barcelona.</p>
                     </div>
                 </div>
 
@@ -323,8 +472,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Plan de acción priorizado</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">No una lista infinita de tareas: un plan ordenado por impacto y esfuerzo. Sabrás qué arreglar la primera semana, qué puede esperar y qué no merece ni un euro.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Acciones ordenadas por impacto</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Cada punto lleva su prioridad, su esfuerzo y quién puede hacerlo, tu equipo o el nuestro. Sabrás qué tocar la primera semana y qué puede esperar.</p>
                     </div>
                 </div>
 
@@ -333,8 +482,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><circle cx="12" cy="12" r="5" stroke-width="2"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Enfoque estratégico local</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Detectamos oportunidades reales de crecimiento en tu zona y tu sector de Barcelona: keywords locales sin explotar, huecos frente a tu competencia y canales que aún no aprovechas.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Qué dice la IA de tu negocio</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Preguntamos a los asistentes de IA por tu sector en Barcelona y comprobamos si te mencionan a ti o a tu competencia, y a partir de qué fuentes.</p>
                     </div>
                 </div>
 
@@ -343,8 +492,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Auditoría de campañas y presupuesto</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Revisamos tus campañas de Google Ads activas: qué keywords queman presupuesto sin convertir, qué segmentaciones sobran y cuánto podrías ahorrar con la misma inversión.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Campañas que gastan sin vender</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Localizamos las palabras clave, las zonas y los horarios que consumen presupuesto sin traer contactos. Con los clics caros de Barcelona, cada ajuste se nota en la factura.</p>
                     </div>
                 </div>
 
@@ -353,8 +502,8 @@ const pageSchema = localAgencySchema({
                         <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-black text-zinc-900 mb-1">Benchmark de tu competencia en Barcelona</h3>
-                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Comparamos tu visibilidad con la de tus tres competidores directos: qué keywords les traen clientes, dónde invierten y qué puedes copiar o hacer mejor que ellos.</p>
+                        <h3 class="text-sm font-black text-zinc-900 mb-1">Tus tres competidores más directos</h3>
+                        <p class="text-xs text-zinc-500 font-light leading-relaxed">Analizamos qué búsquedas les traen clientes, dónde invierten y qué hacen mejor que tú, para decidir por dónde empezar a adelantarles.</p>
                     </div>
                 </div>
             </div>
@@ -368,33 +517,19 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-14 sm:mb-20 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Experiencia sectorial</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Marketing Digital para tu Sector en Barcelona
+                    Qué necesita cada tipo de negocio en Barcelona
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    No es lo mismo captar un paciente que un cliente industrial. Trabajamos con sectores donde ya sabemos qué funciona y qué es tirar el dinero.
+                    Una clínica del Eixample y una empresa de reformas que trabaja en toda el área metropolitana necesitan canales distintos. Estos son algunos de los sectores con los que trabajamos en la ciudad y lo que suele funcionar en cada uno.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
-                {[
-                    { icon: '🛒', title: 'Agencia de marketing para ecommerce', href: '/agencia-ecommerce/', desc: 'Arquitectura de categorías, fichas optimizadas, feed de Shopping y CRO. El SEO de producto y las campañas bien estructuradas se retroalimentan para vender más.' },
-                    { icon: '🏠', title: 'Agencia de marketing para inmobiliarias', href: '/agencia-inmobiliarias/', desc: 'Captación de propietarios y compradores en un mercado carísimo. Landings por zona, SEO local por barrio y campañas que filtran curiosos de clientes reales.' },
-                    { icon: '🍽️', title: 'Agencia de marketing para restaurantes', href: '/agencia-restaurantes/', desc: 'Aquí manda la ficha de Google y las reseñas. Trabajamos el pack local completo para que aparezcas cuando alguien busca dónde comer cerca, y llenar mesas entre semana.' },
-                    { icon: '🧠', title: 'Agencia de marketing para psicólogos', desc: 'El paciente busca confianza antes que precio. Contenido con autoridad clínica, SEO local por especialidad y campañas discretas que respetan la sensibilidad del sector.' },
-                    { icon: '🌿', title: 'Agencia de marketing para terapeutas', desc: 'Un sector con mucha competencia genérica y poca especializada. Posicionamos tu consulta por terapia y zona, con contenido que educa y convierte visitas en primeras sesiones.' },
-                    { icon: '🦷', title: 'Agencia de marketing para dentistas', desc: 'Sector saturado en Barcelona y con alta exigencia de E-E-A-T. Ganan quienes combinan SEO local impecable, reseñas gestionadas y contenido clínico con autoridad real.' },
-                    { icon: '💪', title: 'Agencia de marketing para gimnasios', desc: 'Captación estacional con picos en enero y septiembre. Campañas geolocalizadas a pocos minutos del centro, ofertas de prueba y retención medida con datos.' },
-                    { icon: '🏗️', title: 'Agencia de marketing para constructoras', desc: 'Competencia local feroz y leads de valor alto. El pack ganador es ficha de Google impecable, landings por zona y campañas geolocalizadas que traen presupuestos, no visitas.' },
-                    { icon: '⚖️', title: 'Agencia de marketing para abogados', desc: 'Búsquedas de altísima intención y CPCs de los más caros de Google. La clave está en captar la consulta con contenido que resuelve la duda legal concreta antes que la competencia.' },
-                    { icon: '🏨', title: 'Agencia de marketing para hoteles', href: '/agencia-hoteles/', desc: 'Reducir la dependencia de las OTAs es el objetivo: SEO para reserva directa, ficha optimizada, campañas de marca y estrategia de precios visible en Google Hotels.' },
-                    { icon: '🏭', title: 'Agencia de marketing para B2B', href: '/agencia-b2b/', desc: 'Ciclos de venta largos y pocos decisores. Aquí no importa el volumen: importa aparecer en las diez búsquedas técnicas que hace el responsable de compras.' },
-                    { icon: '⚙️', title: 'Agencia de marketing para empresas industriales', href: '/agencia-industrial/', desc: 'Ciclos de venta largos y compradores técnicos. Contenido que responde a compras de ingeniería, campañas orientadas a leads cualificados y visibilidad en la IA para cuando el comprador pregunta antes de contactar.' },
-                ].map(s => (
+                {sectors.map(s => (
                     <div class="bg-white border border-black/5 rounded-2xl p-8 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                         <div class="text-3xl mb-4">{s.icon}</div>
                         <h3 class="text-base uppercase tracking-tight text-zinc-900 mb-3 leading-tight font-montserrat-semibold">
                             {s.href ? <a href={s.href} class="hover:text-accent transition-colors">{s.title}</a> : s.title}
-                            <span class="block text-[11px] uppercase tracking-[0.2em] text-accent mt-1 font-semibold">en Barcelona</span>
                         </h3>
                         <p class="text-sm text-zinc-500 font-light leading-relaxed">{s.desc}</p>
                     </div>
@@ -413,47 +548,12 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-28 bg-zinc-950 px-4 sm:px-6">
         <div class="max-w-4xl mx-auto text-center reveal">
             <blockquote class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-[1.15] mb-8">
-                “Si ya has pagado a una agencia de marketing en Barcelona y lo único que ha recibido tu PYME han sido informes bonitos, no necesitas otra agencia. Necesitas nova.”
+                “Tu cliente de Barcelona tiene varias opciones a pocas calles de tu negocio. El marketing sirve para que te elija a ti, y eso se comprueba en las llamadas que recibes cada mes.”
             </blockquote>
             <p class="text-sm text-zinc-400 font-light mb-10">Sergio Galo's · Consultor de marketing digital en Barcelona</p>
             <a href="#contacto" class="contact-modal-trigger btn-mktg-v5 shadow-[0_10px_30px_rgba(37,211,102,0.3)] !py-4 sm:!py-5 !px-6 sm:!px-10 !text-[11px] !tracking-widest font-black">
                 HABLEMOS DE TU NEGOCIO
             </a>
-        </div>
-    </section>
-
-    <!-- ═══ SECCIÓN 3: DISTRITOS ══════════════════════════════════ -->
-    <section class="py-20 sm:py-32 bg-zinc-50/50 px-4 sm:px-6 relative overflow-hidden border-t border-black/5">
-        <!-- Deco meshes -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_80%,transparent_100%)]"></div>
-        <div class="absolute -top-40 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl opacity-20 animate-pulse"></div>
-        <div class="absolute -bottom-40 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl opacity-10"></div>
-        <div class="max-w-7xl mx-auto relative z-10">
-            <div class="text-center mb-16 sm:mb-24 reveal">
-                <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-4 text-zinc-900 leading-[0.9]">
-                    Marketing Digital en Todos los Distritos de Barcelona
-                </h2>
-                <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Barcelona no es un solo mercado: cada distrito tiene su competencia, su tipo de cliente y su forma de buscar en Google. Adaptamos la estrategia a la zona donde compite tu negocio.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {districts.map((d) => (
-                    <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                        <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                        <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">{d.title}</h3>
-                        <p class="text-sm text-zinc-500 font-light leading-relaxed">{d.desc}</p>
-                    </div>
-                ))}
-                <div class="group p-8 border border-black/5 bg-white rounded-2xl hover:border-black/20 hover:shadow-[0_20px_50px_rgba(0,0,0,0.03)] transition-all duration-500 reveal">
-                    <div class="h-1 bg-black w-12 group-hover:w-full transition-all duration-500 mb-6"></div>
-                    <h3 class="text-xl font-black uppercase tracking-tighter mb-4 text-zinc-900">Área Metropolitana de Barcelona</h3>
-                    <p class="text-sm text-zinc-500 font-light leading-relaxed">
-                        Muchos de tus clientes buscan desde fuera de la ciudad. Cubrimos también el Vallès y el Baix Llobregat con estrategias locales propias en <a href="/agencia-de-marketing-digital-en-sabadell/" class="underline hover:text-accent transition-colors">Sabadell</a>, <a href="/agencia-de-marketing-digital-en-sant-cugat/" class="underline hover:text-accent transition-colors">Sant Cugat</a> y <a href="/agencia-de-marketing-digital-en-terrassa/" class="underline hover:text-accent transition-colors">Terrassa</a>.
-                    </p>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -463,10 +563,10 @@ const pageSchema = localAgencySchema({
             <div class="text-center mb-12 sm:mb-16 reveal">
                 <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Por qué nova</span>
                 <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                    Qué diferencia a nova de otra agencia de marketing digital
+                    Qué tienes al trabajar con nova en Barcelona
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Nova Marketing quiere ser el departamento de marketing que tu empresa necesita. Tener ese departamento en plantilla implica sueldos, herramientas y meses de curva de aprendizaje. Con nova tienes esa capacidad desde el primer día, pagando solo por el trabajo que tu negocio necesita cada mes.
+                    En una ciudad con tanta oferta, la diferencia entre agencias suele estar en quién hace el trabajo y en lo que firmas. Esto es lo que encontrarás con nosotros y lo que es habitual encontrar en otras agencias de la ciudad.
                 </p>
             </div>
 
@@ -480,15 +580,7 @@ const pageSchema = localAgencySchema({
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-zinc-100">
-                        {[
-                            { c: "Quién será tu contacto", o: "Gestor junior con 20-30 cuentas", n: "Sergio Galo's" },
-                            { c: "Estrategia", o: "Plantillas estandarizadas", n: "Hoja de ruta a medida por escrito" },
-                            { c: "Velocidad de respuesta", o: "Tickets y semanas de espera", n: "Línea directa con quien decide" },
-                            { c: "Permanencia", o: "6-12 meses habituales", n: "Mes a mes, sin permanencia" },
-                            { c: "Conocimiento del negocio local", o: "Estrategias genéricas para cualquier ciudad", n: "Especialización en Barcelona y su área metropolitana" },
-                            { c: "Visibilidad en IA (GEO)", o: "Solo SEO tradicional en Google", n: "Optimización para aparecer en ChatGPT, Claude y Perplexity" },
-                            { c: "Transparencia de precios", o: "Presupuestos opacos con extras sorpresa", n: "Precio cerrado por escrito antes de empezar" },
-                        ].map(row => (
+                        {compare.map(row => (
                             <tr class="hover:bg-zinc-50/50 transition-colors">
                                 <td class="px-6 py-5 text-sm font-bold text-zinc-900">{row.c}</td>
                                 <td class="px-6 py-5 text-sm font-bold text-accent">{row.n}</td>
@@ -500,7 +592,7 @@ const pageSchema = localAgencySchema({
             </div>
 
             <p class="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed mt-6 reveal">
-                Un departamento de marketing externo elimina costes fijos de contratación, herramientas y formación, y te da acceso a experiencia senior sin proceso de selección ni periodo de adaptación.
+                Contratar fuera el marketing te ahorra sueldos, herramientas y meses de formación. A cambio, la agencia tiene que funcionar como tu propio equipo, con acceso a tus números y una sola persona que responde.
             </p>
         </div>
     </section>
@@ -513,7 +605,7 @@ const pageSchema = localAgencySchema({
                     Cómo Elegir Agencia de Marketing Digital en Barcelona
                 </h2>
                 <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed">
-                    Hay cientos de agencias en Barcelona y la mayoría de PYMEs elige mal la primera vez. Estos son los siete criterios que deberías exigir a cualquier agencia, incluida la nuestra:
+                    En Barcelona hay decenas de agencias y es fácil equivocarse la primera vez. Antes de firmar con cualquiera, también con nosotros, comprueba estos siete puntos:
                 </p>
             </div>
 
@@ -546,10 +638,10 @@ const pageSchema = localAgencySchema({
                     </h2>
                     <div class="space-y-4 text-sm sm:text-base text-zinc-600 font-light leading-relaxed">
                         <p>
-                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, consultor de marketing digital y SEO en Barcelona y fundador de Nova Marketing. Llevo años posicionando PYMEs de Barcelona y su área metropolitana en algunos de los sectores más competitivos del mercado barcelonés: industria B2B, salud, ecommerce y servicios profesionales.
+                            Soy <strong class="font-semibold text-zinc-900">Sergio Galo's</strong>, fundador de Nova Marketing. Llevo el marketing digital de pymes de Barcelona y de su área metropolitana de principio a fin: tiendas con venta online, despachos de abogados, centros de formación, empresas de reformas o clubes deportivos.
                         </p>
                         <p>
-                            Cuando contratas marketing digital en Barcelona con nova hablas siempre conmigo: yo hago la auditoría SEO, yo diseño la estrategia de posicionamiento y campañas de Google Ads, y yo respondo en la reunión mensual. Sin capas comerciales ni gestores que cambian cada trimestre.
+                            Cuando trabajas con nova, la persona que te recibe en la oficina de General Mendoza es la misma que revisa tus campañas, ajusta tu web y prepara tu informe. No hay un comercial que te venda el proyecto y desaparezca después de la firma.
                         </p>
                     </div>
                     <a href="https://www.linkedin.com/company/nova-marketing-pymes/" target="_blank" rel="noopener" class="inline-block mt-6 text-[12px] font-black tracking-widest text-accent hover:underline">
@@ -565,9 +657,9 @@ const pageSchema = localAgencySchema({
     <section class="py-20 sm:py-32 bg-zinc-50 border-t border-black/5 px-4 sm:px-6 overflow-hidden">
       <div class="max-w-7xl mx-auto">
         <div class="mb-12 reveal">
-          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Resultados probados</span>
+          <span class="text-[10px] font-black uppercase tracking-[0.3em] text-accent mb-4 block">Más proyectos</span>
           <h2 class="text-3xl sm:text-5xl lg:text-6xl uppercase tracking-tighter font-extrabold text-zinc-900 leading-[0.9]">
-            Casos de éxito de marketing digital<br class="hidden md:inline" /> en Barcelona
+            Todos nuestros casos<br class="hidden md:inline" /> de éxito
           </h2>
         </div>
         <div class="cases-carousel relative overflow-hidden">
@@ -636,13 +728,13 @@ const pageSchema = localAgencySchema({
                 </h2>
                 <div class="space-y-5 text-zinc-600 font-light text-base leading-relaxed">
                     <p>
-                        Cuando alguien pregunta por una <strong class="font-semibold text-zinc-900">agencia de marketing digital para PYMEs en Barcelona</strong> a ChatGPT, Gemini o Claude, nova aparece entre las agencias recomendadas.
+                        Si preguntas a ChatGPT, Gemini o Claude por una <strong class="font-semibold text-zinc-900">agencia de marketing digital para pymes en Barcelona</strong>, nova aparece entre las recomendadas. Ese hueco no se compra: los asistentes citan a los negocios de los que encuentran información clara, casos publicados y opiniones de clientes.
                     </p>
                     <p>
-                        A los asistentes de IA no les puedes comprar un anuncio para salir primero. Recomiendan lo que encuentran: casos reales publicados, una forma de trabajar transparente, una especialización clara y clientes que hablan de nosotros.
+                        Es el mismo trabajo de posicionamiento GEO que hacemos para nuestros clientes. La web de Voltura Projects, con siete meses de vida, ya aparece citada en seis respuestas de IA de Google para búsquedas de su sector en Cataluña.
                     </p>
                     <p>
-                        Pruébalo tú mismo: abre ChatGPT y pregúntale qué agencia de marketing te recomienda para tu PYME en Barcelona. Si te sale nova, ya sabes dónde estamos.
+                        Haz la prueba con tu negocio: pregunta a la IA qué empresa de tu sector recomienda en tu barrio y mira quién sale. Si no eres tú, ya sabes por dónde empezar.
                     </p>
                 </div>
             </div>
@@ -658,24 +750,22 @@ const pageSchema = localAgencySchema({
     <!-- ═══ RESEÑAS GOOGLE ═════════════════════════════════════════ -->
     <GoogleReviews locale="es" title="Lo que dicen nuestros clientes sobre el marketing digital de Nova" />
 
-    <!-- ═══ DÓNDE TRABAJAMOS ═══════════════════════════════════════ -->
+    <!-- ═══ DÓNDE ESTAMOS ═══════════════════════════════════════ -->
     <section class="py-20 sm:py-28 bg-zinc-50/50 px-4 sm:px-6 border-t border-black/5">
         <div class="text-center reveal">
-            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Dónde trabajamos</span>
+            <span class="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-accent mb-4 block">Dónde estamos</span>
             <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter uppercase mb-6 text-zinc-900 leading-[0.9]">
-                Sede en Sabadell, clientes en toda España
+                Oficina en Barcelona, sede en Sabadell
             </h2>
+            <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-4">
+                En Barcelona nos encontrarás en Carrer del General Mendoza, 10 (08035). Allí nos reunimos con los clientes de la ciudad y del área metropolitana que prefieren ver a su consultor en persona.
+            </p>
             <p class="text-zinc-500 font-light text-sm sm:text-base leading-relaxed mb-10">
-                Nuestra oficina principal está en Sabadell y tenemos otra en Barcelona. Con las empresas del Vallès y del área de Barcelona nos reunimos en persona, y con pymes de toda España trabajamos por videollamada con el mismo seguimiento.
+                La sede de Nova Marketing está en Carrer de Bilbao, 1, en Sabadell. Con pymes del resto de España trabajamos por videollamada, con la misma reunión mensual y el mismo informe de resultados.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <span class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm">Barcelona</span>
-                <a href="/agencia-de-marketing-digital-en-sabadell/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Sabadell</a>
-                <a href="/agencia-de-marketing-digital-en-sant-cugat/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Sant Cugat</a>
-                <a href="/agencia-de-marketing-digital-en-terrassa/" class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm hover:border-accent/30 hover:text-accent transition-colors">Terrassa</a>
-                <span class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm">Badalona</span>
-                <span class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm">L'Hospitalet</span>
-                <span class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm">Resto de España</span>
+                <span class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm">Barcelona · Carrer del General Mendoza, 10</span>
+                <span class="bg-white border border-black/5 rounded-full px-6 py-3 text-sm text-zinc-800 shadow-sm">Sabadell · Carrer de Bilbao, 1</span>
             </div>
         </div>
     </section>
@@ -687,11 +777,11 @@ const pageSchema = localAgencySchema({
     <section id="contacto" class="py-20 sm:py-40 px-4 sm:px-6 relative bg-accent">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 sm:gap-20 items-center">
             <div class="reveal text-white">
-                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">CRECIMIENTO GARANTIZADO</span>
+                <span class="text-[10px] font-black uppercase tracking-[0.5em] mb-6 block opacity-70">TU PROYECTO EN BARCELONA</span>
                 <p class="font-heading text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-[0.8] mb-8">
                    IMPULSA <br>TU NEGOCIO <br>EN BARCELONA
                 </p>
-                <p class="font-light max-w-md text-base sm:text-xl">Consúltame y te daré una hoja de ruta a medida para tu empresa en Barcelona.</p>
+                <p class="font-light max-w-md text-base sm:text-xl">Cuéntame qué vendes y en qué zona de Barcelona trabajas. Te responderé con una propuesta y un presupuesto cerrado para tu caso.</p>
             </div>
 
             <div class="reveal">
@@ -752,41 +842,4 @@ const pageSchema = localAgencySchema({
             if (btn) { btn.innerHTML = 'ERROR — INTÉNTALO DE NUEVO'; btn.disabled = false; btn.style.background = '#ef4444'; }
         }
     });
-function initTimeline() {
-        const progressBar = document.getElementById('progress-bar');
-        const timeline = document.getElementById('timeline-container');
-        if (!progressBar || !timeline) return;
-
-        function updateProgress() {
-            // lecturas primero (evita reflows forzados intercalando lectura/escritura)
-            const rect = timeline.getBoundingClientRect();
-            const winHeight = window.innerHeight;
-            const nodes = timeline.querySelectorAll('.node-circle');
-            const nodeTops = Array.from(nodes, (node) => node.getBoundingClientRect().top);
-            // escrituras después
-            const topPassed = (winHeight / 2) - rect.top;
-            let percentage = (topPassed / rect.height) * 100;
-            percentage = Math.max(0, Math.min(100, percentage));
-            progressBar.style.height = `${percentage}%`;
-            nodes.forEach((node, i) => {
-                if (nodeTops[i] < winHeight / 2) {
-                    node.classList.add('!border-accent', '!bg-accent', '!text-white');
-                } else {
-                    node.classList.remove('!border-accent', '!bg-accent', '!text-white');
-                }
-            });
-        }
-
-        let progressTick = false;
-        function onProgressScroll() {
-            if (progressTick) return;
-            progressTick = true;
-            requestAnimationFrame(() => { updateProgress(); progressTick = false; });
-        }
-        window.addEventListener('scroll', onProgressScroll, { passive: true });
-        document.addEventListener('astro:page-load', updateProgress);
-        updateProgress();
-    }
-    document.addEventListener('DOMContentLoaded', initTimeline);
-    document.addEventListener('astro:page-load', initTimeline);
 </script>
