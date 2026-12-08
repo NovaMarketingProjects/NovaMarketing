@@ -139,7 +139,7 @@ interface LocalBusinessData {
 const LOCAL_BUSINESSES: LocalBusinessData[] = [
   {
     id: LB_MAIN_ID,
-    name: 'Nova Marketing | Agencia de marketing digital en Sabadell',
+    name: 'Nova Marketing | Agencia SEO en Sabadell',
     url: { es: `${SITE_URL}/`, ca: `${SITE_URL}/ca/` },
     street: 'Carrer de Bilbao, 1',
     postalCode: '08202',
@@ -167,7 +167,7 @@ const LOCAL_BUSINESSES: LocalBusinessData[] = [
     city: 'Barcelona',
     geo: { lat: 41.4212924, lng: 2.1415525 },
     hasMap: 'https://maps.app.goo.gl/9fbB12UcK32bgjj89',
-    rating: { ratingValue: '5.0', reviewCount: '12' },
+    rating: { ratingValue: '5.0', reviewCount: '15' },
     areaServed: [
       { es: 'Barcelona', ca: 'Barcelona', type: 'City' },
       { es: 'Cataluña', ca: 'Catalunya', type: 'AdministrativeArea' },
