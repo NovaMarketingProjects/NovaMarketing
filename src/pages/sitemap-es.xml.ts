@@ -1,167 +1,180 @@
 import type { APIRoute } from 'astro';
 import { strapiClient } from '../lib/strapi';
+import LASTMOD from '../data/sitemap-lastmod.json';
 
 const SITE = 'https://novamarketing.es';
 
-// Páginas estáticas ES. lastmod = fecha real del último commit que tocó el
-// fichero fuente (git log), NO la fecha de build.
-const STATIC_PAGES: { path: string; lastmod: string }[] = [
-  { path: '/', lastmod: '2026-07-23' },
-  { path: '/agencia-seo-para-pymes/', lastmod: '2026-07-23' },
-  { path: '/agencia-sem-para-pymes/', lastmod: '2026-07-23' },
-  { path: '/diseno-web-para-pymes/', lastmod: '2026-07-23' },
-  { path: '/casos-exito/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/tattoox/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/palacio-del-bebe/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/voltura-projects/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/cb-hospitalet/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/clustag/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/villazon-merce-abogados/', lastmod: '2026-10-20' },
-  { path: '/casos-exito/caso-de-exito-dipole-rfid/', lastmod: '2026-10-21' },
-  { path: '/casos-exito/cts-formacion/', lastmod: '2026-10-21' },
-  { path: '/casos-exito/caso-de-exito-superwagen/', lastmod: '2026-10-22' },
-  { path: '/casos-exito/restaurante-loremar/', lastmod: '2026-10-22' },
-  { path: '/blog/', lastmod: '2026-07-20' },
-  { path: '/sobre-mi/', lastmod: '2026-12-07' },
-  { path: '/contacto/', lastmod: '2026-12-08' },
-  { path: '/agencia-de-marketing-digital-en-barcelona/', lastmod: '2026-07-23' },
-  { path: '/agencia-de-marketing-digital-en-sabadell/', lastmod: '2026-07-20' },
-  { path: '/agencia-de-marketing-digital-en-sant-cugat/', lastmod: '2026-07-20' },
-  { path: '/agencia-de-marketing-digital-en-terrassa/', lastmod: '2026-07-20' },
-  { path: '/agencia-seo-para-pymes/barcelona/', lastmod: '2026-07-23' },
-  { path: '/agencia-seo-para-pymes/sabadell/', lastmod: '2026-07-20' },
-  { path: '/agencia-seo-para-pymes/sant-cugat/', lastmod: '2026-07-20' },
-  { path: '/agencia-seo-para-pymes/terrassa/', lastmod: '2026-07-20' },
-  { path: '/agencia-sem-para-pymes/barcelona/', lastmod: '2026-07-23' },
-  { path: '/agencia-sem-para-pymes/sabadell/', lastmod: '2026-07-20' },
-  { path: '/agencia-sem-para-pymes/sant-cugat/', lastmod: '2026-07-20' },
-  { path: '/agencia-sem-para-pymes/terrassa/', lastmod: '2026-07-20' },
-  { path: '/agencia-geo-para-pymes/', lastmod: '2026-07-23' },
-  { path: '/agencia-geo-para-pymes/barcelona/', lastmod: '2026-07-23' },
-  { path: '/agencia-geo-para-pymes/sabadell/', lastmod: '2026-07-20' },
-  { path: '/agencia-geo-para-pymes/sant-cugat/', lastmod: '2026-07-20' },
-  { path: '/agencia-geo-para-pymes/terrassa/', lastmod: '2026-07-20' },
-  { path: '/agencia-ecommerce/', lastmod: '2026-07-23' },
-  { path: '/agencia-ecommerce/diseno-web/', lastmod: '2026-07-23' },
-  { path: '/agencia-ecommerce/seo/', lastmod: '2026-07-23' },
-  { path: '/agencia-ecommerce/google-ads/', lastmod: '2026-07-23' },
-  { path: '/agencia-ecommerce/meta-ads/', lastmod: '2026-07-23' },
-  { path: '/agencia-ecommerce/email-marketing/', lastmod: '2026-07-23' },
-  { path: '/agencia-ecommerce/posicionamiento-geo/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/diseno-web/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/seo/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/google-ads/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/meta-ads/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/email-marketing/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/posicionamiento-geo/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/wordpress/', lastmod: '2026-07-23' },
-  { path: '/agencia-inmobiliarias/desarrollo-propio/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/diseno-web/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/seo/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/google-ads/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/meta-ads/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/email-marketing/', lastmod: '2026-07-23' },
-  { path: '/agencia-restaurantes/posicionamiento-geo/', lastmod: '2026-07-23' },
-  { path: '/agencia-psicologos/', lastmod: '2026-08-15' },
-  { path: '/agencia-psicologos/diseno-web/', lastmod: '2026-08-15' },
-  { path: '/agencia-psicologos/seo/', lastmod: '2026-08-15' },
-  { path: '/agencia-psicologos/google-ads/', lastmod: '2026-08-15' },
-  { path: '/agencia-psicologos/meta-ads/', lastmod: '2026-08-15' },
-  { path: '/agencia-psicologos/email-marketing/', lastmod: '2026-08-15' },
-  { path: '/agencia-psicologos/posicionamiento-geo/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/diseno-web/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/seo/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/google-ads/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/meta-ads/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/email-marketing/', lastmod: '2026-08-15' },
-  { path: '/agencia-terapeutas/posicionamiento-geo/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/diseno-web/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/seo/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/google-ads/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/meta-ads/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/email-marketing/', lastmod: '2026-08-15' },
-  { path: '/agencia-dentistas/posicionamiento-geo/', lastmod: '2026-08-15' },
-  { path: '/agencia-gimnasios/', lastmod: '2026-08-17' },
-  { path: '/agencia-gimnasios/diseno-web/', lastmod: '2026-08-17' },
-  { path: '/agencia-gimnasios/seo/', lastmod: '2026-08-17' },
-  { path: '/agencia-gimnasios/google-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-gimnasios/meta-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-gimnasios/email-marketing/', lastmod: '2026-08-17' },
-  { path: '/agencia-gimnasios/posicionamiento-geo/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/diseno-web/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/seo/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/google-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/meta-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/email-marketing/', lastmod: '2026-08-17' },
-  { path: '/agencia-constructoras/posicionamiento-geo/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/diseno-web/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/seo/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/google-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/meta-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/email-marketing/', lastmod: '2026-08-17' },
-  { path: '/agencia-abogados/posicionamiento-geo/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/diseno-web/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/seo/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/google-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/meta-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/email-marketing/', lastmod: '2026-08-17' },
-  { path: '/agencia-industrial/posicionamiento-geo/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/diseno-web/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/seo/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/google-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/meta-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/email-marketing/', lastmod: '2026-08-17' },
-  { path: '/agencia-hoteles/posicionamiento-geo/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/diseno-web/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/seo/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/google-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/meta-ads/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/email-marketing/', lastmod: '2026-08-17' },
-  { path: '/agencia-b2b/posicionamiento-geo/', lastmod: '2026-08-17' },
-  { path: '/aviso-legal/', lastmod: '2026-07-20' },
-  { path: '/privacidad/', lastmod: '2026-07-20' },
-  { path: '/cookies/', lastmod: '2026-07-20' },
-  { path: '/terminos-y-condiciones/', lastmod: '2026-07-20' },
+// Páginas estáticas ES. El lastmod de cada una sale de src/data/sitemap-lastmod.json,
+// que calcula scripts/sitemap-lastmod.mjs con la fecha en que se publicó el último
+// cambio de su contenido (npm run sitemap:lastmod antes de cada push).
+const STATIC_PAGES: string[] = [
+  '/',
+  '/agencia-seo-para-pymes/',
+  '/agencia-sem-para-pymes/',
+  '/diseno-web-para-pymes/',
+  '/casos-exito/',
+  '/casos-exito/tattoox/',
+  '/casos-exito/palacio-del-bebe/',
+  '/casos-exito/voltura-projects/',
+  '/casos-exito/cb-hospitalet/',
+  '/casos-exito/clustag/',
+  '/casos-exito/villazon-merce-abogados/',
+  '/casos-exito/caso-de-exito-dipole-rfid/',
+  '/casos-exito/cts-formacion/',
+  '/casos-exito/caso-de-exito-superwagen/',
+  '/casos-exito/restaurante-loremar/',
+  '/blog/',
+  '/sobre-mi/',
+  '/contacto/',
+  '/agencia-de-marketing-digital-en-barcelona/',
+  '/agencia-de-marketing-digital-en-sabadell/',
+  '/agencia-de-marketing-digital-en-sant-cugat/',
+  '/agencia-de-marketing-digital-en-terrassa/',
+  '/agencia-seo-para-pymes/barcelona/',
+  '/agencia-seo-para-pymes/sabadell/',
+  '/agencia-seo-para-pymes/sant-cugat/',
+  '/agencia-seo-para-pymes/terrassa/',
+  '/agencia-sem-para-pymes/barcelona/',
+  '/agencia-sem-para-pymes/sabadell/',
+  '/agencia-sem-para-pymes/sant-cugat/',
+  '/agencia-sem-para-pymes/terrassa/',
+  '/agencia-geo-para-pymes/',
+  '/agencia-geo-para-pymes/barcelona/',
+  '/agencia-geo-para-pymes/sabadell/',
+  '/agencia-geo-para-pymes/sant-cugat/',
+  '/agencia-geo-para-pymes/terrassa/',
+  '/agencia-ecommerce/',
+  '/agencia-ecommerce/diseno-web/',
+  '/agencia-ecommerce/seo/',
+  '/agencia-ecommerce/google-ads/',
+  '/agencia-ecommerce/meta-ads/',
+  '/agencia-ecommerce/email-marketing/',
+  '/agencia-ecommerce/posicionamiento-geo/',
+  '/agencia-inmobiliarias/',
+  '/agencia-inmobiliarias/diseno-web/',
+  '/agencia-inmobiliarias/seo/',
+  '/agencia-inmobiliarias/google-ads/',
+  '/agencia-inmobiliarias/meta-ads/',
+  '/agencia-inmobiliarias/email-marketing/',
+  '/agencia-inmobiliarias/posicionamiento-geo/',
+  '/agencia-inmobiliarias/wordpress/',
+  '/agencia-inmobiliarias/desarrollo-propio/',
+  '/agencia-restaurantes/',
+  '/agencia-restaurantes/diseno-web/',
+  '/agencia-restaurantes/seo/',
+  '/agencia-restaurantes/google-ads/',
+  '/agencia-restaurantes/meta-ads/',
+  '/agencia-restaurantes/email-marketing/',
+  '/agencia-restaurantes/posicionamiento-geo/',
+  '/agencia-psicologos/',
+  '/agencia-psicologos/diseno-web/',
+  '/agencia-psicologos/seo/',
+  '/agencia-psicologos/google-ads/',
+  '/agencia-psicologos/meta-ads/',
+  '/agencia-psicologos/email-marketing/',
+  '/agencia-psicologos/posicionamiento-geo/',
+  '/agencia-terapeutas/',
+  '/agencia-terapeutas/diseno-web/',
+  '/agencia-terapeutas/seo/',
+  '/agencia-terapeutas/google-ads/',
+  '/agencia-terapeutas/meta-ads/',
+  '/agencia-terapeutas/email-marketing/',
+  '/agencia-terapeutas/posicionamiento-geo/',
+  '/agencia-dentistas/',
+  '/agencia-dentistas/diseno-web/',
+  '/agencia-dentistas/seo/',
+  '/agencia-dentistas/google-ads/',
+  '/agencia-dentistas/meta-ads/',
+  '/agencia-dentistas/email-marketing/',
+  '/agencia-dentistas/posicionamiento-geo/',
+  '/agencia-gimnasios/',
+  '/agencia-gimnasios/diseno-web/',
+  '/agencia-gimnasios/seo/',
+  '/agencia-gimnasios/google-ads/',
+  '/agencia-gimnasios/meta-ads/',
+  '/agencia-gimnasios/email-marketing/',
+  '/agencia-gimnasios/posicionamiento-geo/',
+  '/agencia-constructoras/',
+  '/agencia-constructoras/diseno-web/',
+  '/agencia-constructoras/seo/',
+  '/agencia-constructoras/google-ads/',
+  '/agencia-constructoras/meta-ads/',
+  '/agencia-constructoras/email-marketing/',
+  '/agencia-constructoras/posicionamiento-geo/',
+  '/agencia-abogados/',
+  '/agencia-abogados/diseno-web/',
+  '/agencia-abogados/seo/',
+  '/agencia-abogados/google-ads/',
+  '/agencia-abogados/meta-ads/',
+  '/agencia-abogados/email-marketing/',
+  '/agencia-abogados/posicionamiento-geo/',
+  '/agencia-industrial/',
+  '/agencia-industrial/diseno-web/',
+  '/agencia-industrial/seo/',
+  '/agencia-industrial/google-ads/',
+  '/agencia-industrial/meta-ads/',
+  '/agencia-industrial/email-marketing/',
+  '/agencia-industrial/posicionamiento-geo/',
+  '/agencia-hoteles/',
+  '/agencia-hoteles/diseno-web/',
+  '/agencia-hoteles/seo/',
+  '/agencia-hoteles/google-ads/',
+  '/agencia-hoteles/meta-ads/',
+  '/agencia-hoteles/email-marketing/',
+  '/agencia-hoteles/posicionamiento-geo/',
+  '/agencia-b2b/',
+  '/agencia-b2b/diseno-web/',
+  '/agencia-b2b/seo/',
+  '/agencia-b2b/google-ads/',
+  '/agencia-b2b/meta-ads/',
+  '/agencia-b2b/email-marketing/',
+  '/agencia-b2b/posicionamiento-geo/',
+  '/aviso-legal/',
+  '/privacidad/',
+  '/cookies/',
+  '/terminos-y-condiciones/',
 ];
 
 function e(str: string): string {
   return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function entry(path: string, lastmod: string): string {
+const PAGE_DATES = (LASTMOD as { pages: Record<string, { lastmod: string }> }).pages;
+
+// Sin fecha conocida se omite <lastmod> (es opcional) en vez de inventar una.
+function entry(path: string, lastmod?: string): string {
+  const date = lastmod ? `\n    <lastmod>${lastmod.split('T')[0]}</lastmod>` : '';
   return `  <url>
-    <loc>${e(SITE + path)}</loc>
-    <lastmod>${lastmod.split('T')[0]}</lastmod>
+    <loc>${e(SITE + path)}</loc>${date}
   </url>`;
 }
 
 export const GET: APIRoute = async () => {
-  const entries: string[] = [];
-
   // Páginas estáticas
+  const dates = new Map<string, string | undefined>();
   for (const p of STATIC_PAGES) {
-    entries.push(entry(p.path, p.lastmod));
+    dates.set(p, PAGE_DATES[p]?.lastmod);
+    if (!PAGE_DATES[p]) console.warn(`[sitemap] ${p} no está en sitemap-lastmod.json: se publica sin lastmod`);
   }
+  const dynamic: string[] = [];
 
   // Blog posts
+  let newestPost = '';
   try {
     const res = await strapiClient.getBlogPosts('es', { limit: 500 });
     for (const item of (res.data ?? []) as any[]) {
       const post = item.attributes ?? item;
       const lastmod = post.publishedAt || post.publishedDate;
       if (!post.slug || !lastmod) continue;
-      entries.push(entry(`/blog/${post.slug}/`, lastmod));
+      dynamic.push(entry(`/blog/${post.slug}/`, lastmod));
+      const listed = String(post.publishedDate || lastmod).split('T')[0];
+      if (listed > newestPost) newestPost = listed;
     }
   } catch {}
+
+  // El listado del blog cambia cuando sale un artículo nuevo.
+  const blogDate = dates.get('/blog/');
+  if (newestPost && (!blogDate || newestPost > blogDate)) dates.set('/blog/', newestPost);
 
   // Casos de éxito (solo isPublic)
   try {
@@ -169,13 +182,14 @@ export const GET: APIRoute = async () => {
     for (const item of (res.data ?? []) as any[]) {
       const cs = item.attributes ?? item;
       if (!cs.slug || !cs.isPublic || !cs.publishedAt || cs._static) continue;
-      entries.push(entry(`/casos-exito/${cs.slug}/`, cs.publishedAt));
+      dynamic.push(entry(`/casos-exito/${cs.slug}/`, cs.publishedAt));
     }
   } catch {}
 
   // Las páginas de categoría de blog y de casos de éxito ya no existen:
   // el filtrado es en cliente sobre /blog/ y /casos-exito/.
 
+  const entries = [...[...dates].map(([p, d]) => entry(p, d)), ...dynamic];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join('\n')}
