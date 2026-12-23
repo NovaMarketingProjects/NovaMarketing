@@ -17,14 +17,16 @@ const pageUrl = `${SITE_URL}${ca ? '/ca/contacte/' : '/contacto/'}`;
 
 const PHONE = '+34 644 73 82 70';
 const PHONE_HREF = 'tel:+34644738270';
+const EMAIL = 'info@novamarketing.es';
+const EMAIL_HREF = `mailto:${EMAIL}`;
 const WA_HREF = `https://wa.me/34644738270?text=${encodeURIComponent(ca ? 'Hola, voldria parlar del meu negoci.' : 'Hola, me gustaría hablar de mi negocio.')}`;
 
 const T = ca ? {
   title: 'Contacte | Nova Marketing, agència a Sabadell i Barcelona',
-  description: 'Contacta amb Nova Marketing: telèfon, WhatsApp i formulari. Seu a Sabadell (Carrer de Bilbao, 1) i oficina a Barcelona, de dilluns a divendres.',
+  description: 'Contacta amb Nova Marketing: telèfon, email, WhatsApp i formulari. Seu a Sabadell (Carrer de Bilbao, 1) i oficina a Barcelona, de dilluns a divendres.',
   kicker: 'Contacte',
   h1: 'Parlem del teu negoci',
-  lead: "Explica'm què necessites i et respondré jo mateix. Pots escriure'ns pel formulari, per WhatsApp o trucar-nos.",
+  lead: "Explica'm què necessites i et respondré jo mateix. Pots fer servir el formulari, escriure'ns per WhatsApp o per email, o trucar-nos.",
   form: 'Obrir el formulari',
   call: 'Trucar',
   officesTitle: 'On som',
@@ -35,6 +37,8 @@ const T = ca ? {
   hours: 'De dilluns a divendres, de 9:00 a 20:00',
   hoursLabel: 'Horari',
   phoneLabel: 'Telèfon',
+  emailLabel: 'Email',
+  emailLine: 'També ens pots escriure a',
   mapLink: 'Veure a Google Maps',
   hq: 'Seu',
   office: 'Oficina',
@@ -53,10 +57,10 @@ const T = ca ? {
   home: 'Inici',
 } : {
   title: 'Contacto | Nova Marketing, agencia en Sabadell y Barcelona',
-  description: 'Contacta con Nova Marketing: teléfono, WhatsApp y formulario. Sede en Sabadell (Carrer de Bilbao, 1) y oficina en Barcelona, de lunes a viernes.',
+  description: 'Contacta con Nova Marketing: teléfono, email, WhatsApp y formulario. Sede en Sabadell (Carrer de Bilbao, 1) y oficina en Barcelona, de lunes a viernes.',
   kicker: 'Contacto',
   h1: 'Hablemos de tu negocio',
-  lead: 'Cuéntame qué necesitas y te responderé yo mismo. Puedes escribirnos por el formulario, por WhatsApp o llamarnos.',
+  lead: 'Cuéntame qué necesitas y te responderé yo mismo. Puedes usar el formulario, escribirnos por WhatsApp o por email, o llamarnos.',
   form: 'Abrir el formulario',
   call: 'Llamar',
   officesTitle: 'Dónde estamos',
@@ -67,6 +71,8 @@ const T = ca ? {
   hours: 'De lunes a viernes, de 9:00 a 20:00',
   hoursLabel: 'Horario',
   phoneLabel: 'Teléfono',
+  emailLabel: 'Email',
+  emailLine: 'También puedes escribirnos a',
   mapLink: 'Ver en Google Maps',
   hq: 'Sede',
   office: 'Oficina',
@@ -142,6 +148,7 @@ const schema = {
         <a href={WA_HREF} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-6 sm:px-8 py-4 text-[11px] font-black uppercase tracking-widest text-zinc-900 hover:border-accent/40 hover:text-accent transition-colors">WhatsApp</a>
         <a href={PHONE_HREF} class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-6 sm:px-8 py-4 text-[11px] font-black uppercase tracking-widest text-zinc-900 hover:border-accent/40 hover:text-accent transition-colors">{T.call} · {PHONE}</a>
       </div>
+      <p class="mt-6 text-sm sm:text-base text-zinc-500 font-light">{T.emailLine} <a href={EMAIL_HREF} class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent">{EMAIL}</a></p>
     </div>
   </section>
 
@@ -165,6 +172,7 @@ const schema = {
               <dl class="mt-5 grid gap-2 text-sm">
                 <div><dt class="inline font-bold text-zinc-900">{T.hoursLabel}: </dt><dd class="inline text-zinc-600">{T.hours}</dd></div>
                 <div><dt class="inline font-bold text-zinc-900">{T.phoneLabel}: </dt><dd class="inline"><a href={PHONE_HREF} class="text-accent hover:underline">{PHONE}</a></dd></div>
+                <div><dt class="inline font-bold text-zinc-900">{T.emailLabel}: </dt><dd class="inline"><a href={EMAIL_HREF} class="text-accent hover:underline">{EMAIL}</a></dd></div>
               </dl>
               <a href={o.gbp} target="_blank" rel="noopener" class="inline-block mt-6 text-[11px] font-black tracking-widest uppercase text-accent hover:underline">{T.mapLink} →</a>
             </div>
@@ -192,6 +200,7 @@ const schema = {
         {T.legal.map(([k, v]) => (
           <div class="p-6 bg-white rounded-2xl border border-black/5"><dt class="text-[10px] font-black uppercase tracking-[0.25em] text-zinc-400 mb-2">{k}</dt><dd class="text-zinc-800">{v}</dd></div>
         ))}
+        <div class="p-6 bg-white rounded-2xl border border-black/5"><dt class="text-[10px] font-black uppercase tracking-[0.25em] text-zinc-400 mb-2">{T.emailLabel}</dt><dd><a href={EMAIL_HREF} class="text-accent hover:underline">{EMAIL}</a></dd></div>
       </dl>
       <p class="text-base text-zinc-600 font-light leading-relaxed mt-8">{T.legalMore[0]}<a href={T.legalHref} class="text-accent font-medium underline decoration-accent/30 underline-offset-4 hover:decoration-accent">{T.legalMore[1]}</a>{T.legalMore[2]}</p>
     </div>

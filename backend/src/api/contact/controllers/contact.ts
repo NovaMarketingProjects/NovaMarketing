@@ -221,7 +221,7 @@ export default {
       <tr>
         <td style="background:#f4f4f5;padding:20px 40px;border-top:1px solid #e4e4e7;">
           <p style="font-family:'Inter',Arial,sans-serif;font-size:12px;color:#a1a1aa;margin:0;">
-            &copy; Nova Marketing &middot; <a href="mailto:hola@novamarketing.es" style="color:#a1a1aa;text-decoration:none;">hola@novamarketing.es</a>
+            &copy; Nova Marketing &middot; <a href="mailto:info@novamarketing.es" style="color:#a1a1aa;text-decoration:none;">info@novamarketing.es</a>
           </p>
         </td>
       </tr>
